@@ -2506,7 +2506,7 @@ def show():
             </div>
             <div class="kpi-value-row">
                 <span class="kpi-num">{n_analizadas}</span>
-                <span class="kpi-total">empresas</span>
+                <span class="kpi-total">{'empresa' if n_analizadas == 1 else 'empresas'}</span>
             </div>
             <div class="kpi-track"><div class="kpi-bar" style="width: 100%;"></div></div>
             <div class="kpi-caption">Universo cotizado activo</div>
@@ -2577,7 +2577,7 @@ def show():
         
     st.html('<div class="ranking-divider"></div>')
     n_visibles = len(empresas_filtradas)
-    st.markdown(f'<div class="sl-section-title">Tabla de Clasificación <span class="table-counter">{n_visibles} activos</span></div>', unsafe_allow_html=True)
+    st.markdown(f'<div class="sl-section-title">Tabla de Clasificación <span class="table-counter">{n_visibles} {"activo" if n_visibles == 1 else "activos"}</span></div>', unsafe_allow_html=True)
 
     # ═══════════════════════════════════════════════════════════════════
     # 📊 TABLA HTML PREMIUM — FINANCE TERMINAL ARCHITECTURE

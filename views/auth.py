@@ -392,19 +392,22 @@ def _inyectar_estilos_auth() -> None:
                 padding: 4px !important;
                 gap: 4px !important;
             }
+            .st-key-sl_auth_card .stTabs [data-baseweb="tab-list"] {
+                overflow: visible !important;
+            }
+            .st-key-sl_auth_card .stTabs button[aria-label*="Scroll tabs"] {
+                display: none !important;
+            }
             .st-key-sl_auth_card .stTabs [data-baseweb="tab"] {
                 flex: 1 1 0 !important;
                 min-width: 0 !important;
                 justify-content: center !important;
                 border-radius: 8px !important;
-                font-size: clamp(0.71rem, 0.92vw, 0.79rem) !important;
+                font-size: clamp(0.70rem, 0.88vw, 0.78rem) !important;
                 font-weight: 600 !important;
-                padding: 8px 4px !important;
+                padding: 7px 2px !important;
                 color: #94a3b8 !important;
                 white-space: nowrap !important;
-            }
-            .st-key-sl_auth_card .stTabs [data-baseweb="tab-list"] {
-                overflow: visible !important;
             }
             .st-key-sl_auth_card .stTabs [data-baseweb="tab"]:hover {
                 color: #e2e8f0 !important;
@@ -611,7 +614,7 @@ def show_auth_gate() -> None:
     _procesar_callback_oauth()
     _inyectar_estilos_auth()
 
-    col_left, _, col_right = st.columns([1.28, 0.10, 0.82], vertical_alignment="center")
+    col_left, _, col_right = st.columns([1.20, 0.08, 0.92], vertical_alignment="center")
 
     with col_left:
         _render_panel_marca()

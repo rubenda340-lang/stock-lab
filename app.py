@@ -298,6 +298,16 @@ st.markdown("""
         outline: 2px solid var(--sl-accent-bright) !important;
         outline-offset: 2px !important;
     }
+    section[data-testid="stMain"] .st-key-topbar_nav .st-key-topbar_btn_cuenta div[data-testid="stButton"] button {
+        background: rgba(15, 23, 42, 0.72) !important;
+        border: 1px solid rgba(148, 163, 184, 0.26) !important;
+        color: #e2e8f0 !important;
+    }
+    section[data-testid="stMain"] .st-key-topbar_nav .st-key-topbar_btn_cuenta div[data-testid="stButton"] button:hover {
+        border-color: rgba(56, 189, 248, 0.54) !important;
+        background: rgba(56, 189, 248, 0.10) !important;
+        color: #ffffff !important;
+    }
 
     section[data-testid="stMain"] {
         position: relative !important;
