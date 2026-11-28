@@ -4727,13 +4727,13 @@ def _render_auditoria_metodologia() -> None:
                     <span class="tag-badge {c13_badge_cls}">{c13_badge_txt}</span>
                 </div>
                 <div class="ia-audit-desc">
-                    Las senales emitidas en una misma fecha comparten el movimiento del mercado de ese dia y no son independientes entre si. Tratar N = {m_vivo.get('n_senales', 0)} senales como observaciones i.i.d. subestimaria drasticamente la varianza.
+                    Las señales emitidas en una misma fecha comparten el movimiento del mercado de ese día y no son independientes entre sí. Tratar N = {m_vivo.get('n_senales', 0)} señales como observaciones i.i.d. subestimaría drásticamente la varianza.
                     <br/><b>Acierto en 3 clases:</b> {vivo_3c_txt} &mdash; <b>{ic_3c_audit}</b>.
                     <br/><b>Acierto de signo:</b> {vivo_signo_txt} &mdash; <b>{ic_sig_audit}</b>.
-                    <br/><b>Aviso metodologico:</b> {aviso_v}. Ninguna prueba trata las senales del mismo dia como independientes ni se declara significacion estadistica con menos de 30 fechas.
+                    <br/><b>Aviso metodológico:</b> {aviso_v}. Ninguna prueba trata las señales del mismo día como independientes ni se declara significación estadística con menos de 30 fechas.
                 </div>
                 <div class="ia-audit-highlight {'cyan' if suf_v else 'amber'}">
-                    <span>{'Suficiencia estadistica:' if suf_v else 'Aviso de inferencia honesta:'}</span> {aviso_v} &middot; Error robusto por bloques de fecha (cluster) y N_efectivo integrados en todas las metricas.
+                    <span>{'Suficiencia estadística:' if suf_v else 'Aviso de inferencia honesta:'}</span> {aviso_v} &middot; Error robusto por bloques de fecha (cluster) y N_efectivo integrados en todas las métricas.
                 </div>
             </div>
     """
@@ -4786,12 +4786,12 @@ def _render_auditoria_metodologia() -> None:
                 <div class="ia-audit-head">
                     <div class="ia-audit-title-wrap">
                         <span class="ia-audit-icon">[C-11]</span>
-                        <span class="ia-audit-title">Entrada Operable desde Apertura S+1 (Evaluacion C-11, MEDIDO)</span>
+                        <span class="ia-audit-title">Entrada Operable desde Apertura S+1 (Evaluación C-11, MEDIDO)</span>
                     </div>
                     <span class="tag-badge tag-cyan">N = {n_ev_c11} EVALUADAS</span>
                 </div>
                 <div class="ia-audit-desc">
-                    Las senales se emiten tras el cierre de la sesion S (corte 18:30 Madrid), por lo que el primer precio operable real es la apertura (<b>Open</b>) de la sesion habil siguiente (<b>S+1</b>).
+                    Las señales se emiten tras el cierre de la sesión S (corte 18:30 Madrid), por lo que el primer precio operable real es la apertura (<b>Open</b>) de la sesión hábil siguiente (<b>S+1</b>).
                     En el agregado auditado (<b>{et_c11}</b>), el <b>Acierto en 3 clases</b> en precio pasa de <b>{t_cp_c11:.2f}%</b> (desde Cierre S) a <b>{t_ap_c11:.2f}%</b> (desde Apertura S+1), un cambio de <b>{d_p_c11:+.2f} pp</b>. {rt_summary_txt}{signo_c11_txt}
                 </div>
                 <div class="ia-audit-highlight cyan">
@@ -4805,12 +4805,12 @@ def _render_auditoria_metodologia() -> None:
                 <div class="ia-audit-head">
                     <div class="ia-audit-title-wrap">
                         <span class="ia-audit-icon">[C-11]</span>
-                        <span class="ia-audit-title">Entrada Operable desde Apertura S+1 (Evaluacion C-11)</span>
+                        <span class="ia-audit-title">Entrada Operable desde Apertura S+1 (Evaluación C-11)</span>
                     </div>
                     <span class="tag-badge tag-cyan">N = 0 EVALUADAS</span>
                 </div>
                 <div class="ia-audit-desc">
-                    Comparativa entre el acierto medido desde el cierre de emision (S) y desde la apertura operable de la sesion habil siguiente (S+1) pendiente de senales evaluadas.
+                    Comparativa entre el acierto medido desde el cierre de emisión (S) y desde la apertura operable de la sesión hábil siguiente (S+1) pendiente de señales evaluadas.
                 </div>
             </div>
         """
@@ -4973,7 +4973,7 @@ def _render_auditoria_metodologia() -> None:
                     <span class="tag-badge tag-cyan">BENCHMARK INGENUO</span>
                 </div>
                 <div class="ia-audit-desc">
-                    En <b>Acierto en 3 clases</b>, la regla pasiva e ingenua de predecir siempre LATERAL es la referencia a batir. En el backtest supero a las senales dinamicas del modelo en los mismos horizontes y activos.
+                    En <b>Acierto en 3 clases</b>, la regla pasiva e ingenua de predecir siempre LATERAL es la referencia a batir. En el backtest superó a las señales dinámicas del modelo en los mismos horizontes y activos.
                     Muestra viva sellada: {vivo_3c_txt} [{et_vivo}].
                 </div>
                 <div class="ia-audit-highlight cyan">

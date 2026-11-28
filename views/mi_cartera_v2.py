@@ -2369,7 +2369,7 @@ def _dialog_nueva_operacion():
         # Priorizar arriba las empresas actualmente en cartera para agilizar el registro
         tickers_en_cartera = {
             str(p.get('ticker') or '').strip().upper()
-            for p in calcular_posiciones_filtradas(tipo_cartera)
+            for p in calcular_posiciones_abiertas_filtradas(tipo_cartera)
             if p.get('ticker')
         }
         empresas_ord_div = sorted(

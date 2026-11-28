@@ -685,7 +685,7 @@ def _mostrar_ficha(empresa):
         f"  </div>"
         f"  <div class='metric-mini-card'>"
         f"    <span class='metric-mini-label'>52 Semanas</span>"
-        f"    <span class='metric-mini-value' style='white-space:nowrap;font-size:clamp(0.84rem,1.08vw,1.02rem);'>{rango_52}</span>"
+        f"    <span class='metric-mini-value' style='white-space:nowrap;font-size:clamp(0.74rem,0.90vw,0.94rem);'>{rango_52}</span>"
         f"  </div>"
         f"  <div class='metric-mini-card'>"
         f"    <span class='metric-mini-label'>ROE</span>"

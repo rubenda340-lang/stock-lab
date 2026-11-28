@@ -235,7 +235,7 @@ def mostrar_modal_cuenta() -> None:
         st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
         es_email_auth = str(user.get("provider") or "email").lower() == "email"
         if es_email_auth:
-            col_a1, col_a2 = st.columns(2, gap="medium")
+            col_a1, col_a2, col_a3 = st.columns([1.4, 1.0, 0.8], gap="small")
             with col_a1:
                 if st.button("Enviar correo para cambiar contraseña", key="cuenta_btn_pwd", use_container_width=True):
                     ok_r, msg_r = send_password_reset(user.get("email", ""))
@@ -247,10 +247,18 @@ def mostrar_modal_cuenta() -> None:
                 if st.button("Cerrar Sesión", key="cuenta_btn_logout", use_container_width=True):
                     sign_out()
                     st.rerun()
+            with col_a3:
+                if st.button("Cerrar", key="cuenta_btn_close", use_container_width=True):
+                    st.rerun()
         else:
-            if st.button("Cerrar Sesión", key="cuenta_btn_logout", use_container_width=True):
-                sign_out()
-                st.rerun()
+            col_g1, col_g2 = st.columns([1.6, 1.0], gap="small")
+            with col_g1:
+                if st.button("Cerrar Sesión", key="cuenta_btn_logout", use_container_width=True):
+                    sign_out()
+                    st.rerun()
+            with col_g2:
+                if st.button("Cerrar", key="cuenta_btn_close", use_container_width=True):
+                    st.rerun()
 
         with st.expander("Zona de Privacidad (RGPD) — Borrar todos mis datos", expanded=False):
             st.warning(
