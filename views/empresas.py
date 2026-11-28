@@ -400,24 +400,42 @@ def _obtener_info_completa(ticker, force_refresh=False):
 
 
 def _generar_resumen_corto(info, sector):
-    """Genera un resumen en español de una línea para la empresa."""
-    # Usamos campos de yfinance disponibles para construir un resumen siempre en español
-    pais = info.get('country', '')
+    """Genera un resumen limpio íntegramente en español para la empresa."""
+    _PAISES_ES = {
+        "spain": "España",
+        "france": "Francia",
+        "germany": "Alemania",
+        "united kingdom": "Reino Unido",
+        "netherlands": "Países Bajos",
+        "luxembourg": "Luxemburgo",
+        "portugal": "Portugal",
+        "italy": "Italia",
+        "united states": "Estados Unidos",
+        "switzerland": "Suiza",
+        "ireland": "Irlanda",
+        "belgium": "Bélgica",
+    }
+    pais_raw = str(info.get('country') or '').strip()
+    pais = _PAISES_ES.get(pais_raw.lower(), pais_raw)
     empleados = info.get('fullTimeEmployees')
-    industria = info.get('industry', '')
 
     partes = []
     if sector and sector != '—':
         partes.append(f"Compañía cotizada en el sector de {sector.lower()}")
-    if industria:
-        partes.append(f"especializada en {industria.lower()}")
+    else:
+        partes.append("Compañía cotizada en el mercado continuo español (BME)")
     if pais:
         partes.append(f"con sede en {pais}")
     if empleados:
-        partes.append(f"y una plantilla de {empleados:,} empleados".replace(',', '.'))
+        try:
+            emp_int = int(empleados)
+            if emp_int > 0:
+                partes.append(f"y una plantilla de {emp_int:,} empleados".replace(',', '.'))
+        except (TypeError, ValueError):
+            pass
 
     if partes:
-        return '. '.join([' '.join(partes)]) + '.'
+        return ' '.join(partes) + '.'
     return "Ficha de cotización de mercado, histórico y análisis fundamental unificado."
 
 
@@ -617,9 +635,19 @@ def _mostrar_ficha(empresa):
     beta_raw = _num_val(info_scoring, ticker_info, 'beta')
     beta_val = f"{beta_raw:.2f}" if beta_raw is not None else "N/A"
 
-    # Rango 52 semanas
+    # Rango 52 semanas (con respaldo en histórico 1Y si ticker_info aún no pobló fiftyTwoWeekLow/High)
     low_52 = _num_val(ticker_info, info_scoring, 'fiftyTwoWeekLow')
     high_52 = _num_val(ticker_info, info_scoring, 'fiftyTwoWeekHigh')
+    if low_52 is None or high_52 is None or low_52 <= 0 or high_52 <= 0:
+        try:
+            _df_1y = market_data.get_price_history(ticker, period="1y", interval="1d")
+            if _df_1y is not None and not _df_1y.empty:
+                _df_1y = _df_1y.dropna(subset=["Close"])
+                if not _df_1y.empty:
+                    low_52 = float(_df_1y["Low"].min()) if "Low" in _df_1y.columns else float(_df_1y["Close"].min())
+                    high_52 = float(_df_1y["High"].max()) if "High" in _df_1y.columns else float(_df_1y["Close"].max())
+        except Exception:
+            pass
     rango_52 = (
         f"{_fmt_price(low_52, suffix=curr_symbol)} – {_fmt_price(high_52, suffix=curr_symbol)}"
         if (low_52 is not None and high_52 is not None and low_52 > 0 and high_52 > 0)
@@ -657,7 +685,7 @@ def _mostrar_ficha(empresa):
         f"  </div>"
         f"  <div class='metric-mini-card'>"
         f"    <span class='metric-mini-label'>52 Semanas</span>"
-        f"    <span class='metric-mini-value'>{rango_52}</span>"
+        f"    <span class='metric-mini-value' style='white-space:nowrap;font-size:clamp(0.84rem,1.08vw,1.02rem);'>{rango_52}</span>"
         f"  </div>"
         f"  <div class='metric-mini-card'>"
         f"    <span class='metric-mini-label'>ROE</span>"
@@ -969,7 +997,12 @@ def _mostrar_ficha(empresa):
             period_vol  = int(_df_clean['Volume'].sum()) if 'Volume' in _df_clean.columns else None
             str_high = _fmt_price(period_high, suffix=curr_sym_hdr, use_comma=True)
             str_low  = _fmt_price(period_low,  suffix=curr_sym_hdr, use_comma=True)
-            str_vol  = _format_cap(period_vol) if period_vol is not None else "N/A"
+            if period_vol is None:
+                str_vol = "N/A"
+            elif period_vol >= 1_000_000:
+                str_vol = _format_cap(period_vol)
+            else:
+                str_vol = f"{int(period_vol):,}"
         except Exception:
             str_high = str_low = str_vol = "N/A"
     else:
@@ -1396,7 +1429,7 @@ def _mostrar_listado(empresas):
         if 'Sector' in df.columns:
             for sector_nombre in sorted(df['Sector'].unique()):
                 df_sector = df[df['Sector'] == sector_nombre]
-                with st.expander(f"{sector_nombre} ({len(df_sector)} empresas)"):
+                with st.expander(f"{sector_nombre} ({len(df_sector)} {'empresa' if len(df_sector) == 1 else 'empresas'})"):
                     # Reemplazamos espacios en el nombre del sector para crear un sufijo seguro
                     sufijo_sector = str(sector_nombre).replace(" ", "_").lower()
                     renderizar_catalogo_botones_premium(

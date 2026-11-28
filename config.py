@@ -25,21 +25,23 @@ load_dotenv(override=False)
 def get_env(key: str, default: str = "") -> str:
     """
     Obtiene una variable de entorno de forma segura.
-
-    Parameters
-    ----------
-    key : str
-        Nombre de la variable de entorno.
-    default : str
-        Valor por defecto si la variable no existe.
-
-    Returns
-    -------
-    str
-        Valor de la variable o default. Nunca retorna None.
+    Busca primero en `os.environ` (`.env` / variables del sistema) y, como respaldo
+    en despliegue nube (Streamlit Community Cloud), en `st.secrets`.
     """
-    value = os.environ.get(key, default)
-    return value.strip() if value else default
+    value = os.environ.get(key)
+    if value is not None and str(value).strip():
+        return str(value).strip()
+
+    try:
+        import streamlit as st
+        if key in st.secrets:
+            sec_val = st.secrets[key]
+            if sec_val is not None and str(sec_val).strip():
+                return str(sec_val).strip()
+    except Exception:
+        pass
+
+    return default
 
 
 # ═══════════════════════════════════════════════════════════════════

@@ -77,6 +77,18 @@ def mostrar_modal_cuenta() -> None:
                 border-color: rgba(248, 113, 113, 0.62) !important;
                 color: #fecaca !important;
             }
+            div[data-testid="stDialog"] button[aria-label="Close"] {
+                color: #cbd5e1 !important;
+                opacity: 1 !important;
+                background: rgba(148, 163, 184, 0.12) !important;
+                border: 1px solid rgba(148, 163, 184, 0.24) !important;
+                border-radius: 8px !important;
+            }
+            div[data-testid="stDialog"] button[aria-label="Close"]:hover {
+                color: #ffffff !important;
+                background: rgba(56, 189, 248, 0.18) !important;
+                border-color: rgba(56, 189, 248, 0.48) !important;
+            }
             div[data-testid="stDialog"] div[data-testid="stCheckbox"] label,
             div[data-testid="stDialog"] div[data-testid="stCheckbox"] label p,
             div[data-testid="stDialog"] div[data-testid="stToggle"] label,

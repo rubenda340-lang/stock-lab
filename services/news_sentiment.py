@@ -123,16 +123,30 @@ def resumen_sentimiento(noticias: List[Dict]) -> Dict:
 # 📰 OBTENCIÓN DE NOTICIAS
 # ═══════════════════════════════════════════════════════════════════
 
+def _parse_fecha_rfc822(raw: str):
+    """Parsea pubDate RFC-822 a datetime aware UTC (o None si falla)."""
+    try:
+        from datetime import timezone
+        dt_obj = parsedate_to_datetime(raw)
+        if dt_obj.tzinfo is None:
+            dt_obj = dt_obj.replace(tzinfo=timezone.utc)
+        return dt_obj.astimezone(timezone.utc)
+    except Exception:
+        return None
+
+
 def _fmt_fecha_rfc822(raw: str) -> str:
     """Convierte pubDate RFC-822 a 'DD/MM/YYYY'."""
-    try:
-        return parsedate_to_datetime(raw).strftime("%d/%m/%Y")
-    except Exception:
-        return (raw or "")[:16]
+    dt_obj = _parse_fecha_rfc822(raw)
+    if dt_obj is not None:
+        return dt_obj.strftime("%d/%m/%Y")
+    return (raw or "")[:16]
 
 
 def _google_news_rss(nombre: str, ticker: str, max_items: int) -> List[Dict]:
-    """Titulares de Google News RSS (español, España)."""
+    """Titulares recientes de Google News RSS (español, España), ordenados y sin enlaces obsoletos."""
+    from datetime import datetime, timedelta, timezone
+
     base = ticker.replace(".MC", "").strip()
     consulta = quote(f'"{nombre}" {base} bolsa')
     url = (f"https://news.google.com/rss/search?q={consulta}"
@@ -141,26 +155,39 @@ def _google_news_rss(nombre: str, ticker: str, max_items: int) -> List[Dict]:
     resp.raise_for_status()
     root = ET.fromstring(resp.content)
 
-    noticias = []
+    corte_antiguedad = datetime.now(timezone.utc) - timedelta(days=540)
+    noticias_con_ts = []
+    noticias_backup = []
     for item in root.iter("item"):
         titulo = (item.findtext("title") or "").strip()
         if not titulo:
             continue
         fuente = (item.findtext("source") or "").strip()
-        fecha = _fmt_fecha_rfc822(item.findtext("pubDate") or "")
+        pub_raw = item.findtext("pubDate") or ""
+        dt_pub = _parse_fecha_rfc822(pub_raw)
+        fecha = dt_pub.strftime("%d/%m/%Y") if dt_pub is not None else _fmt_fecha_rfc822(pub_raw)
         link = (item.findtext("link") or "").strip()
         # El formato de Google suele ser "Titular - Fuente": limpiar sufijo
         if fuente and titulo.endswith(f" - {fuente}"):
             titulo = titulo[: -len(f" - {fuente}")].strip()
         sentimiento, score = clasificar_sentimiento(titulo)
-        noticias.append({
+        item_dict = {
             "titulo": titulo, "fuente": fuente or "Google News",
             "fecha": fecha, "link": link,
             "sentimiento": sentimiento, "score": score,
-        })
-        if len(noticias) >= max_items:
-            break
-    return noticias
+        }
+        ts_ord = dt_pub.timestamp() if dt_pub is not None else 0.0
+        if dt_pub is None or dt_pub >= corte_antiguedad:
+            noticias_con_ts.append((ts_ord, item_dict))
+        else:
+            noticias_backup.append((ts_ord, item_dict))
+
+    noticias_con_ts.sort(key=lambda x: x[0], reverse=True)
+    if len(noticias_con_ts) < max_items and not noticias_con_ts and noticias_backup:
+        # Solo si no hay ninguna noticia reciente (<18 meses), usar las más recientes disponibles
+        noticias_backup.sort(key=lambda x: x[0], reverse=True)
+        noticias_con_ts = noticias_backup[:max_items]
+    return [it for _, it in noticias_con_ts[:max_items]]
 
 
 def _yfinance_news(ticker: str, max_items: int) -> List[Dict]:

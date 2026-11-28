@@ -1118,11 +1118,16 @@ CSS_RANKING = """
     /* --- THEMATIC KPI CARDS (STOCKLAB OBSIDIAN NEON) --- */
     .kpi-row {
         display: grid;
-        grid-template-columns: repeat(4, 1fr);
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: stretch;
         gap: 14px;
         margin: 14px 0 18px 0;
     }
     .kpi-card {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        height: 100%;
         background:
             radial-gradient(ellipse 85% 65% at 50% -15%, var(--kpi-glow-light), transparent 72%),
             var(--sl-surface-glass);
@@ -2257,9 +2262,10 @@ def show():
     st.html(cabecera_html)
 
     # ═══════════════════════════════════════════════════════════════════
-    # 🚀 OBTENCIÓN INSTANTÁNEA DE DATOS DESDE CACHÉ EN MEMORIA (0 ms)
+    # 🚀 OBTENCIÓN DE DATOS DESDE CACHÉ EN MEMORIA (con spinner en arranque frío)
     # ═══════════════════════════════════════════════════════════════════
-    empresas_data_cached = obtener_empresas_ranking_procesadas()
+    with st.spinner("Calculando Ranking BME (116 cotizadas)..."):
+        empresas_data_cached = obtener_empresas_ranking_procesadas()
     if not empresas_data_cached:
         st.warning("No hay empresas activas en la base de datos.")
         return
@@ -2870,7 +2876,7 @@ def show():
 
   <!-- PANEL 3: Desglose Calidad Empresarial -->
   <div class="insp-panel">
-    <div class="insp-panel-title">Auditoría de Calidad Empresarial</div>
+    <div class="insp-panel-title">Auditoría de Calidad Empresarial (base 95 pts escalada a 100)</div>
     <div class="sub-grid">
       <div>
         {bar_html("Calidad del Negocio", desglose_calidad['calidad_negocio'], 40, "ROE · Margen Operativo calibrado · Crecimiento", "cf-green", "#34d399", reason=desglose_calidad.get('_reason_calidad_negocio', ''))}

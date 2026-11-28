@@ -3385,8 +3385,8 @@ def _render_tabla_referencias_ingenuas_html(tabla_c14: Optional[Dict], es_audito
                 <span class="tag-badge tag-cyan">{et}</span>
             </div>
             <div class="ia-audit-desc">
-                Comparativa exhaustiva y simultanea del motor de senales (<b>v5-frozen</b>) contra las 5 referencias ingenuas sin look-ahead sobre exactamente las mismas observaciones resueltas:
-                <b>1) Siempre alcista</b>, <b>2) Siempre bajista</b>, <b>3) Siempre lateral</b>, <b>4) Continuacion del ultimo movimiento</b> (inercia del propio activo), y <b>5) Direccion del IBEX</b> (marea del mercado general).
+                Comparativa exhaustiva y simultánea del motor de señales (<b>v5-frozen</b>) contra las 5 referencias ingenuas sin look-ahead sobre exactamente las mismas observaciones resueltas:
+                <b>1) Siempre alcista</b>, <b>2) Siempre bajista</b>, <b>3) Siempre lateral</b>, <b>4) Continuación del último movimiento</b> (inercia del propio activo), y <b>5) Dirección del IBEX</b> (marea del mercado general).
             </div>
             <div class="ia-desc-table-wrap" style="margin-top: 10px;">
                 <table class="ia-desc-table" style="width:100%;">
@@ -3541,7 +3541,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
     inf_3c = m.get("inferencia_3clases") or {}
     inf_signo = m.get("inferencia_signo") or {}
     muestra_suficiente = bool(inf_3c.get("muestra_suficiente", False))
-    aviso_muestra_txt = inf_3c.get("aviso_muestra") or f"Muestra insuficiente ({n_fechas_emision}/30 fechas de emision)"
+    aviso_muestra_txt = inf_3c.get("aviso_muestra") or f"Muestra insuficiente ({n_fechas_emision}/30 fechas de emisión)"
 
     if inf_3c.get("ic95_inf") is not None and inf_3c.get("ic95_sup") is not None:
         ic_3c_txt = f"IC 95% (por fecha): [{inf_3c['ic95_inf']:.1f}%, {inf_3c['ic95_sup']:.1f}%] &middot; &plusmn;{inf_3c.get('ic95_semiancho_pct', 0.0):.1f} pp"
@@ -3557,7 +3557,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
         ic_sig_txt = "IC 95%: n/d"
         se_sig_txt = f"{n_fechas_emision} fechas"
 
-    tasa_str = f"{tasa_acierto:.1f}%" if tasa_acierto is not None else "En calculo"
+    tasa_str = f"{tasa_acierto:.1f}%" if tasa_acierto is not None else "En cálculo"
     tasa_cls = (
         "pos" if (tasa_acierto is not None and pct_base_lateral is not None and tasa_acierto > pct_base_lateral)
         else ("amber" if tasa_acierto is not None else "cyan")
@@ -3660,11 +3660,11 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
                 f" (Ref. azar: 50.0% &middot; Subidas: {rs_txt}{ic_h_s}){aviso_h}"
             )
         hz_lineas_c09.append(f'<span>{txt_h} <span style="color:#64748b;">[{et_h}]</span></span>')
-    prelim_c09 = "" if muestra_suficiente else f" (Muestra insuficiente: {n_fechas_emision}/30 fechas de emision)"
+    prelim_c09 = "" if muestra_suficiente else f" (Muestra insuficiente: {n_fechas_emision}/30 fechas de emisión)"
     st.html(f"""
     <div class="ia-regime-strip" style="margin-bottom: 10px; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
         <span>Muestra (regla v1 sellada): <b>{etiqueta_html}</b></span>
-        <span>Acierto en 3 clases: senal emitida == clase real (ALCISTA / LATERAL / BAJISTA). Acierto de signo: solo ALCISTA / BAJISTA, acierta si el precio se mueve en esa direccion.</span>
+        <span>Acierto en 3 clases: señal emitida == clase real (ALCISTA / LATERAL / BAJISTA). Acierto de signo: solo ALCISTA / BAJISTA, acierta si el precio se mueve en esa dirección.</span>
     </div>
     <div class="ia-regime-strip" style="margin-bottom: 14px; flex-direction: column; align-items: flex-start; gap: 4px;">
         <span>Desglose por horizonte{prelim_c09}:</span>
@@ -4708,9 +4708,9 @@ def _render_auditoria_metodologia() -> None:
                     <span class="tag-badge tag-cyan">{et_vivo}</span>
                 </div>
                 <div class="ia-audit-desc">
-                    Dos metricas con nombre propio sobre las senales v5-frozen resueltas (regla v1 sellada).
-                    <b>Acierto en 3 clases</b>: la senal emitida (ALCISTA / LATERAL / BAJISTA) coincide con la clase real; su referencia ingenua es <b>"siempre lateral"</b>.
-                    <b>Acierto de signo</b>: solo senales ALCISTA / BAJISTA, acierta si el precio se mueve en esa direccion; sus referencias son el <b>azar (50.0%)</b> y la <b>frecuencia base de subidas</b>.
+                    Dos métricas con nombre propio sobre las señales v5-frozen resueltas (regla v1 sellada).
+                    <b>Acierto en 3 clases</b>: la señal emitida (ALCISTA / LATERAL / BAJISTA) coincide con la clase real; su referencia ingenua es <b>"siempre lateral"</b>.
+                    <b>Acierto de signo</b>: solo señales ALCISTA / BAJISTA, acierta si el precio se mueve en esa dirección; sus referencias son el <b>azar (50.0%)</b> y la <b>frecuencia base de subidas</b>.
                     Resultado: {vivo_3c_txt}; {vivo_signo_txt}.
                 </div>
                 <div class="ia-audit-highlight cyan">
@@ -4957,7 +4957,7 @@ def _render_auditoria_metodologia() -> None:
                     <span class="tag-badge tag-cyan">HIT RATE ~49.0%</span>
                 </div>
                 <div class="ia-audit-desc">
-                    En el <b>backtest walk-forward</b> archivado (observaciones del backtest, no la muestra viva), el <b>Acierto de signo</b> direccional fue ~49.0%, estadisticamente indistinguible de la referencia azar del 50% y por debajo de la base historica de subidas del mercado (50-51%), sin evidencia de alpha predictivo sostenible.
+                    En el <b>backtest walk-forward</b> archivado (observaciones del backtest, no la muestra viva), el <b>Acierto de signo</b> direccional fue ~49.0%, estadísticamente indistinguible de la referencia azar del 50% y por debajo de la base histórica de subidas del mercado (50-51%), sin evidencia de alpha predictivo sostenible.
                     Esta cifra es distinta del Acierto en 3 clases y del Acierto de signo de la muestra viva sellada: muestra viva {vivo_signo_txt} [{et_vivo}].
                 </div>
                 <div class="ia-audit-highlight cyan">

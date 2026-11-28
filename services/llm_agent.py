@@ -33,8 +33,18 @@ from typing import Callable, Dict, List, Optional
 import pandas as pd
 import streamlit as st
 
-from config import GEMINI_API_KEY, GEMINI_SEARCH_ENABLED
+from config import GEMINI_API_KEY, GEMINI_SEARCH_ENABLED, get_env as _cfg_get_env
 from services import assistant_engine
+
+
+def _get_gemini_api_key() -> str:
+    """Resuelve dinámicamente la API key de Gemini (soporta .env y st.secrets en nube)."""
+    return (
+        _cfg_get_env("STOCKLAB_GEMINI_API_KEY")
+        or _cfg_get_env("GEMINI_API_KEY")
+        or GEMINI_API_KEY
+        or ""
+    ).strip()
 
 # Mapeo de modelos seleccionables a sus identificadores de API reales con cascada de fallback
 # (Verificados contra client.models.list() de la API Key activa)
@@ -351,7 +361,7 @@ def _build_system_prompt() -> str:
 
 def disponible() -> bool:
     """True si hay API key configurada y el SDK instalado."""
-    if not GEMINI_API_KEY:
+    if not _get_gemini_api_key():
         return False
     try:
         from google import genai  # noqa: F401
@@ -717,7 +727,7 @@ def _responder_gemini(pregunta: str, ctx: Dict, modelo_elegido: str = DEFAULT_MO
     from google import genai
     from google.genai import types
 
-    client = genai.Client(api_key=GEMINI_API_KEY)
+    client = genai.Client(api_key=_get_gemini_api_key())
     holder: Dict = {
         "titulo": "Agente StockLab",
         "df": None,

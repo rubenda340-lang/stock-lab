@@ -147,7 +147,7 @@ st.markdown("""
     }
     .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
         display: grid !important;
-        grid-template-columns: minmax(160px, 2.05fr) minmax(94px, 1.08fr) minmax(90px, 1.02fr) minmax(90px, 1.02fr) minmax(84px, 0.96fr) minmax(98px, 1.12fr) minmax(68px, 0.74fr) minmax(160px, 2.05fr);
+        grid-template-columns: minmax(145px, 1.65fr) minmax(78px, 1.0fr) minmax(74px, 0.96fr) minmax(74px, 0.96fr) minmax(68px, 0.90fr) minmax(82px, 1.05fr) minmax(44px, 0.60fr) minmax(110px, 1.25fr);
         gap: 6px !important;
         align-items: center !important;
         width: 100%;
@@ -155,6 +155,21 @@ st.markdown("""
     .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div {
         width: 100% !important;
         min-width: 0 !important;
+    }
+    .st-key-topbar_nav .st-key-topbar_btn_cuenta {
+        max-width: 138px !important;
+        margin-left: auto !important;
+    }
+    .st-key-topbar_nav .st-key-topbar_btn_cuenta button {
+        background: rgba(15, 23, 42, 0.72) !important;
+        border: 1px solid rgba(148, 163, 184, 0.24) !important;
+        color: #e2e8f0 !important;
+        padding: 0 12px !important;
+    }
+    .st-key-topbar_nav .st-key-topbar_btn_cuenta button:hover {
+        border-color: rgba(56, 189, 248, 0.52) !important;
+        background: rgba(56, 189, 248, 0.10) !important;
+        color: #ffffff !important;
     }
     /* Los bloques de Streamlit que envuelven la barra ya aportan tres huecos. */
     .topbar-spacer {
@@ -201,19 +216,27 @@ st.markdown("""
         font: 600 .54rem/1.1 var(--sl-font-body);
         letter-spacing: .18em;
     }
-    @media (max-width: 1080px) {
+    @media (max-width: 1120px) {
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
-            grid-template-columns: minmax(150px, 1.55fr) minmax(82px, 1.06fr) minmax(78px, 1.02fr) minmax(78px, 1.02fr) minmax(72px, 0.95fr) minmax(86px, 1.12fr) minmax(56px, 0.74fr) minmax(24px, 0.45fr);
+            grid-template-columns: minmax(128px, 1.35fr) minmax(72px, 1.0fr) minmax(68px, 0.94fr) minmax(68px, 0.94fr) minmax(62px, 0.88fr) minmax(76px, 1.04fr) minmax(38px, 0.55fr) minmax(86px, 0.95fr);
+            gap: 4px !important;
         }
+        section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button {
+            padding: 0 6px !important;
+        }
+        .stocklab-logo-container { padding-left: 40px; }
+        .stocklab-logo-container::before { width: 32px; height: 32px; }
+        .stocklab-logo-title { font-size: 1.18rem; }
+        .stocklab-logo-subtitle { font-size: .48rem; letter-spacing: .12em; }
     }
-    @media (max-width: 740px) {
-        :root { --sl-nav-height: 90px; }
+    @media (max-width: 780px) {
+        :root { --sl-nav-height: 92px; }
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
             grid-template-columns: minmax(68px, 1fr) repeat(3, minmax(0, 1fr));
-            gap: 2px !important;
+            gap: 3px !important;
         }
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:first-child { grid-row: span 2; }
-        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:last-child { display: none; }
+        .st-key-topbar_nav .st-key-topbar_btn_cuenta { max-width: none !important; margin-left: 0 !important; }
         .stocklab-logo-container { padding-left: 0; }
         .stocklab-logo-container::before { display: none; }
         .stocklab-logo-title { font-size: 1.06rem; }
@@ -697,7 +720,7 @@ if _is_cloud_auth() and not _is_cloud_authed():
 #     Ejecuta una única vez por sesión para calentar todas las cachés en memoria
 #     (Dashboard, Empresas, Watchlist, Ranking, Mi Cartera e IA). Tras esto, la navegación es instantánea (0 ms).
 if "_ecosistema_precargado" not in st.session_state:
-    with st.spinner("Sincronizando datos de Stocklab"):
+    with st.spinner("Sincronizando datos de StockLab"):
         try:
             from services.prewarm import precargar_ecosistema_completo
             precargar_ecosistema_completo()
@@ -781,7 +804,7 @@ with st.container(key="topbar_nav"):
                 args=(pag,)
             )
 
-    # Columna 7: Acceso compacto a Mi Cuenta y Alertas (alineado a la derecha)
+    # Columna 7: Acceso compacto a Mi Cuenta y Alertas (alineado a la derecha sin columnas anidadas)
     with cols[7]:
         _u_top = _get_auth_user()
         _lbl_cuenta = (
@@ -789,10 +812,8 @@ with st.container(key="topbar_nav"):
             if _u_top
             else "Cuenta"
         )
-        _, _c_acc = st.columns([1.0, 1.2])
-        with _c_acc:
-            if st.button(_lbl_cuenta, key="topbar_btn_cuenta", use_container_width=True, type="secondary"):
-                st.session_state["mostrar_modal_cuenta"] = True
+        if st.button(_lbl_cuenta, key="topbar_btn_cuenta", use_container_width=True, type="secondary"):
+            st.session_state["mostrar_modal_cuenta"] = True
 
 st.markdown("<div class='topbar-spacer'></div>", unsafe_allow_html=True)
 

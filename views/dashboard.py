@@ -1127,13 +1127,37 @@ def show():
             df_ibex = df_ibex.dropna(subset=['Close'])
 
             if not df_ibex.empty:
-                # Lectura única de datos de mercado para 1D (evita 3 llamadas redundantes)
+                # Lectura única de datos de mercado para 1D y alineación de subasta de cierre en 5D
                 datos_mercado_ibex = None
-                if periodo_ibex == "1D":
+                if periodo_ibex in ("1D", "5D"):
                     try:
                         datos_mercado_ibex = market_data.get_stock_data("^IBEX") or {}
                     except Exception:
                         datos_mercado_ibex = {}
+
+                if periodo_ibex == "5D" and datos_mercado_ibex:
+                    try:
+                        precio_cierre_of = datos_mercado_ibex.get("precio_actual")
+                        if precio_cierre_of is not None and float(precio_cierre_of) > 0:
+                            last_ts_5d = df_ibex.index[-1]
+                            p_last_5d = float(df_ibex["Close"].iloc[-1])
+                            if abs(float(precio_cierre_of) - p_last_5d) > 0.01:
+                                idx_close_5d = last_ts_5d + pd.Timedelta(minutes=5)
+                                fila_cierre_5d = pd.DataFrame(
+                                    {
+                                        "Open": [float(precio_cierre_of)],
+                                        "High": [float(precio_cierre_of)],
+                                        "Low": [float(precio_cierre_of)],
+                                        "Close": [float(precio_cierre_of)],
+                                        "Volume": [0],
+                                    },
+                                    index=[idx_close_5d],
+                                )
+                                df_ibex = pd.concat([df_ibex, fila_cierre_5d]).sort_index()
+                    except Exception:
+                        pass
+
+                if periodo_ibex == "1D":
 
                     # Estructuración robusta del DataFrame intradía 1D (velas 5m):
                     # - No desplazar 5D (son velas de 30m, desplazar +5m distorsiona las marcas horarias).
@@ -1501,7 +1525,7 @@ def show():
                     f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
                     f'padding:2px 8px;border-radius:999px;border:1px solid rgba(16,185,129,0.24);">'
                     f'<span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block;"></span>'
-                    f'{n_positivas} buena{"s" if n_positivas != 1 else ""}</span>'
+                    f'{n_positivas} positiva{"s" if n_positivas != 1 else ""}</span>'
                 )
             if n_informativas:
                 _badges.append(

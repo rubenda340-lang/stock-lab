@@ -393,14 +393,18 @@ def _inyectar_estilos_auth() -> None:
                 gap: 4px !important;
             }
             .st-key-sl_auth_card .stTabs [data-baseweb="tab"] {
-                flex: 1 !important;
+                flex: 1 1 0 !important;
+                min-width: 0 !important;
                 justify-content: center !important;
                 border-radius: 8px !important;
-                font-size: 0.79rem !important;
+                font-size: clamp(0.71rem, 0.92vw, 0.79rem) !important;
                 font-weight: 600 !important;
-                padding: 8px 8px !important;
+                padding: 8px 4px !important;
                 color: #94a3b8 !important;
                 white-space: nowrap !important;
+            }
+            .st-key-sl_auth_card .stTabs [data-baseweb="tab-list"] {
+                overflow: visible !important;
             }
             .st-key-sl_auth_card .stTabs [data-baseweb="tab"]:hover {
                 color: #e2e8f0 !important;
@@ -664,23 +668,29 @@ def show_auth_gate() -> None:
                         else:
                             st.error(msg)
 
-                    with st.expander("¿Problemas para acceder?", expanded=False):
+                    _help_open = bool(st.session_state.get("_auth_help_open", False))
+                    with st.expander("¿Problemas para acceder?", expanded=_help_open):
                         email_help = st.text_input("CORREO ASOCIADO A TU CUENTA", placeholder="nombre@correo.com", key="auth_help_email")
                         c_h1, c_h2 = st.columns(2)
+                        help_res = None
                         with c_h1:
                             if st.button("Restablecer clave", key="auth_rec_btn", use_container_width=True):
-                                ok_r, msg_r = send_password_reset(email_help)
-                                if ok_r:
-                                    st.success(msg_r)
-                                else:
-                                    st.error(msg_r)
+                                st.session_state["_auth_help_open"] = True
+                                help_res = send_password_reset(email_help)
                         with c_h2:
                             if st.button("Reenviar confirmación", key="auth_resend_btn", use_container_width=True):
-                                ok_c, msg_c = resend_confirmation_email(email_help)
-                                if ok_c:
-                                    st.success(msg_c)
-                                else:
-                                    st.error(msg_c)
+                                st.session_state["_auth_help_open"] = True
+                                help_res = resend_confirmation_email(email_help)
+                        if help_res is not None:
+                            st.session_state["_auth_help_feedback"] = help_res
+                            st.rerun()
+                        _fb = st.session_state.pop("_auth_help_feedback", None)
+                        if _fb is not None:
+                            ok_fb, msg_fb = _fb
+                            if ok_fb:
+                                st.success(msg_fb)
+                            else:
+                                st.error(msg_fb)
 
                 with tab_signup:
                     with st.form("sl_form_signup", clear_on_submit=False):

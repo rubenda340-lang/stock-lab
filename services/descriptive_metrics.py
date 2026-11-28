@@ -26,16 +26,73 @@ CACHE_PRECIOS = os.path.join(BASE_DIR, "data", "backtest_cache_6y.parquet")
 CACHE_FUNDAMENTALS_DIR = os.path.join(BASE_DIR, "data", "cache", "fundamentals_dp")
 
 
-@st.cache_data(ttl=3600, show_spinner=False)
+def _construir_cache_historico_nube() -> Optional[pd.DataFrame]:
+    """
+    Descarga un histórico diario (3 años) vía yfinance cuando no existe el parquet local
+    (entorno nube / Streamlit Community Cloud), y lo guarda en disco del contenedor si es posible.
+    """
+    try:
+        import yfinance as yf
+        from database.connection import query_all
+
+        rows = query_all("SELECT ticker FROM empresas WHERE activa = 1 ORDER BY ticker")
+        tickers = sorted({str(r["ticker"]).strip().upper() for r in rows if r.get("ticker")})
+        if "^IBEX" not in tickers:
+            tickers.append("^IBEX")
+        if not tickers:
+            return None
+
+        df_raw = yf.download(
+            tickers,
+            period="3y",
+            interval="1d",
+            group_by="ticker",
+            auto_adjust=True,
+            threads=True,
+            progress=False,
+        )
+        if df_raw is None or df_raw.empty or not isinstance(df_raw.columns, pd.MultiIndex):
+            return None
+
+        # Normalizar nivel 0 = Ticker, nivel 1 = Price (Close, High, Low, Open, Volume)
+        lvl1 = set(df_raw.columns.get_level_values(1))
+        if "Close" not in lvl1 and "Close" in set(df_raw.columns.get_level_values(0)):
+            df_raw = df_raw.swaplevel(0, 1, axis=1).sort_index(axis=1)
+
+        try:
+            os.makedirs(os.path.dirname(CACHE_PRECIOS), exist_ok=True)
+            df_raw.to_parquet(CACHE_PRECIOS)
+        except Exception:
+            pass
+        return df_raw
+    except Exception:
+        return None
+
+
+@st.cache_data(ttl=14400, show_spinner="Sincronizando histórico cuantitativo BME...")
 def cargar_datos_cache_historico() -> Tuple[pd.DataFrame, pd.DataFrame, pd.DataFrame, pd.DataFrame]:
-    """Carga las matrices de precios, volumen y rangos desde el parquet local (cacheado en memoria)."""
-    if not os.path.exists(CACHE_PRECIOS):
+    """Carga las matrices de precios, volumen y rangos desde parquet local o bootstrap en nube."""
+    df_cache = None
+    if os.path.exists(CACHE_PRECIOS):
+        try:
+            df_cache = pd.read_parquet(CACHE_PRECIOS)
+        except Exception:
+            df_cache = None
+
+    if df_cache is None or df_cache.empty:
+        df_cache = _construir_cache_historico_nube()
+
+    if df_cache is None or df_cache.empty or not isinstance(df_cache.columns, pd.MultiIndex):
         return pd.DataFrame(), pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
-    df_cache = pd.read_parquet(CACHE_PRECIOS)
+
+    lvl1 = set(df_cache.columns.get_level_values(1))
+    if "Close" not in lvl1:
+        return pd.DataFrame(), pd.DataFrame(), pd.DataFrame(), pd.DataFrame()
+
     closes = df_cache.xs("Close", level=1, axis=1)
-    highs = df_cache.xs("High", level=1, axis=1)
-    lows = df_cache.xs("Low", level=1, axis=1)
-    vols = df_cache.xs("Volume", level=1, axis=1)
+    highs = df_cache.xs("High", level=1, axis=1) if "High" in lvl1 else pd.DataFrame(index=closes.index)
+    lows = df_cache.xs("Low", level=1, axis=1) if "Low" in lvl1 else pd.DataFrame(index=closes.index)
+    vols = df_cache.xs("Volume", level=1, axis=1) if "Volume" in lvl1 else pd.DataFrame(index=closes.index)
     return closes, highs, lows, vols
 
 

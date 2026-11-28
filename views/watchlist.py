@@ -591,26 +591,44 @@ def _render_tarjeta_empresa(
         badge_border = "rgba(139,92,246,0.24)"
         badge_color = "#a78bfa"
 
-    # ── Días en seguimiento ──────────────────────────────────────────────
-    # ── Días en seguimiento ──────────────────────────────────────────────
+    # ── Días en seguimiento (soporta ISO UTC de Supabase y fechas YYYY-MM-DD sin falsas horas) ──
     try:
-        try:
-            fecha_dt = datetime.strptime(fecha_adicion, "%Y-%m-%d %H:%M:%S")
-        except ValueError:
-            fecha_dt = datetime.strptime(fecha_adicion, "%Y-%m-%d")
-        
-        diff = datetime.now() - fecha_dt
-        dias = diff.days
-        segundos = diff.seconds
-        horas = segundos // 3600
-        minutos = (segundos % 3600) // 60
-        
-        if dias > 0:
-            dias_str = f"Hace {dias} día{'s' if dias != 1 else ''}"
-        elif horas > 0:
-            dias_str = f"Hace {horas} hora{'s' if horas != 1 else ''}"
+        raw_fa = str(fecha_adicion or "").strip()
+        if len(raw_fa) == 10 and raw_fa[4] == "-" and raw_fa[7] == "-":
+            fecha_d = datetime.strptime(raw_fa, "%Y-%m-%d").date()
+            dias = (datetime.now().date() - fecha_d).days
+            if dias <= 0:
+                dias_str = "Hoy"
+            elif dias == 1:
+                dias_str = "Ayer"
+            else:
+                dias_str = f"Hace {dias} días"
         else:
-            dias_str = f"Hace {minutos} minuto{'s' if minutos != 1 else ''}"
+            from datetime import timezone
+            fa_norm = raw_fa.replace("Z", "+00:00")
+            try:
+                fecha_dt = datetime.fromisoformat(fa_norm)
+            except ValueError:
+                fecha_dt = datetime.strptime(raw_fa[:19], "%Y-%m-%d %H:%M:%S")
+
+            if fecha_dt.tzinfo is not None:
+                ahora_ref = datetime.now(timezone.utc)
+                diff = ahora_ref - fecha_dt.astimezone(timezone.utc)
+            else:
+                diff = datetime.now() - fecha_dt
+
+            total_secs = max(0, int(diff.total_seconds()))
+            dias = total_secs // 86400
+            horas = (total_secs % 86400) // 3600
+            minutos = (total_secs % 3600) // 60
+            if dias > 0:
+                dias_str = f"Hace {dias} día{'s' if dias != 1 else ''}"
+            elif horas > 0:
+                dias_str = f"Hace {horas} hora{'s' if horas != 1 else ''}"
+            elif minutos > 0:
+                dias_str = f"Hace {minutos} minuto{'s' if minutos != 1 else ''}"
+            else:
+                dias_str = "Hace un momento"
     except Exception:
         dias_str = str(fecha_adicion).capitalize()
 
@@ -680,6 +698,21 @@ def _render_tarjeta_empresa(
     if en_cartera:
         meta_pills_html += '<span class="wl-meta-pill wl-in-port" title="Tienes una posición abierta de este activo en Mi Cartera">En Cartera</span>'
 
+    # Evitar duplicar píldora cuando estado y prioridad dicen exactamente lo mismo (ej. Objetivo Alcanzado)
+    prio_pill_html = ""
+    if str(label_prioridad or "").strip().lower() != str(badge_texto or "").strip().lower():
+        prio_pill_html = (
+            f'<span style="background:{glow_prioridad};border:1px solid {color_prioridad}38;color:{color_prioridad};'
+            f'font-size:0.62rem;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:0.06em;">'
+            f'{label_prioridad}</span>'
+        )
+    ticker_corto = ticker.split(".")[0]
+    subtitulo_empresa_html = (
+        f'<div style="font-size:0.85rem;color:var(--sl-text-secondary);font-weight:500;margin-top:2px;">{nombre_esc}</div>'
+        if nombre_esc.strip().upper() != ticker_corto.strip().upper()
+        else ""
+    )
+
     card_html = (
         f'<div class="wl-asset-card" style="background:var(--sl-surface-glass);border:1px solid {border_color};border-radius:var(--sl-radius-lg);padding:0;margin-bottom:16px;box-shadow:var(--sl-shadow-card);transition:transform 240ms var(--sl-ease), border-color 240ms var(--sl-ease), box-shadow 240ms var(--sl-ease);position:relative;overflow:hidden;font-family:var(--sl-font-body);">'
         f'<div style="position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,{color_prioridad}88,transparent);"></div>'
@@ -688,13 +721,13 @@ def _render_tarjeta_empresa(
         f'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">'
         f'<div>'
         f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">'
-        f'<span style="font-size:1.30rem;font-weight:800;color:#f8fafc;font-family:var(--sl-font-mono);letter-spacing:-0.02em;">{ticker.split(".")[0]}</span>'
+        f'<span style="font-size:1.30rem;font-weight:800;color:#f8fafc;font-family:var(--sl-font-mono);letter-spacing:-0.02em;">{ticker_corto}</span>'
         f'<span class="wl-sec-pill {sec_cls}">{sec_txt_esc}</span>'
         f'<span style="background:{badge_bg};border:1px solid {badge_border};color:{badge_color};font-size:0.68rem;font-weight:600;padding:3px 10px;border-radius:999px;letter-spacing:0.01em;">{badge_texto}</span>'
-        f'<span style="background:{glow_prioridad};border:1px solid {color_prioridad}38;color:{color_prioridad};font-size:0.62rem;font-weight:700;padding:2px 8px;border-radius:999px;text-transform:uppercase;letter-spacing:0.06em;">{label_prioridad}</span>'
+        f'{prio_pill_html}'
         f'{meta_pills_html}'
         f'</div>'
-        f'<div style="font-size:0.85rem;color:var(--sl-text-secondary);font-weight:500;margin-top:2px;">{nombre_esc}</div>'
+        f'{subtitulo_empresa_html}'
         f'</div>'
         f'</div>'
         f'<div style="display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 24px;margin-bottom:20px;">'

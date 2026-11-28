@@ -583,7 +583,7 @@ const chart = new Chart(ctx, {{
           color: '#78879c',
           font: {{ family: 'Inter, sans-serif', size: 11, weight: '500' }},
           count: 5,
-          callback: (v) => v.toLocaleString('es-ES', {{minimumFractionDigits: numDecimals, maximumFractionDigits: numDecimals}}),
+          callback: (v) => v.toLocaleString('es-ES', {{minimumFractionDigits: numDecimals, maximumFractionDigits: numDecimals, useGrouping: 'always'}}),
         }},
       }},
     }},

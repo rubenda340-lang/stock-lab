@@ -520,10 +520,10 @@ STYLES = """
         color: #38bdf8 !important;
     }
 
-    /* Primary buttons */
+    /* Primary buttons (excluye secundarios Cancelar / Eliminar dentro de formularios) */
     button[kind="primary"]:not(.st-key-topbar_nav *),
-    .stFormSubmitButton button,
-    [data-testid="stFormSubmitButton"] button,
+    [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"],
+    [data-testid="stFormSubmitButton"] button[data-testid="baseButton-primaryFormSubmit"],
     button[class*="baseButton-primary"]:not(.st-key-topbar_nav *) {
         background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
         border: 1px solid rgba(56, 189, 248, 0.30) !important;
@@ -534,8 +534,8 @@ STYLES = """
         animation: none !important;
     }
     button[kind="primary"]:not(.st-key-topbar_nav *):hover,
-    .stFormSubmitButton button:hover,
-    [data-testid="stFormSubmitButton"] button:hover,
+    [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"]:hover,
+    [data-testid="stFormSubmitButton"] button[data-testid="baseButton-primaryFormSubmit"]:hover,
     button[class*="baseButton-primary"]:not(.st-key-topbar_nav *):hover {
         background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%) !important;
         border-color: rgba(56, 189, 248, 0.39) !important;
@@ -1249,19 +1249,22 @@ def _calcular_rendimiento_ytd(tipo_cartera: str) -> float:
 
     patrimonio_fin_ano = float(df_ano_actual.iloc[-1]['patrimonio'])
 
-    # Capital aportado neto durante este año
-    ops_efectivo_ano = query_all("""
-        SELECT tipo, importe_total FROM cartera 
-        WHERE tipo IN ('INGRESO_EFECTIVO', 'RETIRADA_EFECTIVO') 
-        AND notas LIKE ? AND fecha >= ? AND fecha <= ?
-    """, (f"%{prefijo}%", fecha_inicio_ano, f"{year_actual}-12-31"))
+    # Capital aportado neto durante este año (compatible con modo nube Supabase y local SQLite)
+    todas_ops_ytd = obtener_operaciones()
+    f_limite_ano = f"{year_actual}-12-31"
+    ops_ano = [
+        op for op in todas_ops_ytd
+        if prefijo in (op.get('notas') or '')
+        and fecha_inicio_ano <= str(op.get('fecha') or '')[:10] <= f_limite_ano
+    ]
 
     capital_aportado_ano = 0.0
-    for op in ops_efectivo_ano:
-        if op['tipo'] == 'INGRESO_EFECTIVO':
-            capital_aportado_ano += op.get('importe_total', 0.0) or 0.0
-        elif op['tipo'] == 'RETIRADA_EFECTIVO':
-            capital_aportado_ano -= op.get('importe_total', 0.0) or 0.0
+    for op in ops_ano:
+        tipo_op = str(op.get('tipo') or '').upper()
+        if tipo_op == 'INGRESO_EFECTIVO':
+            capital_aportado_ano += float(op.get('importe_total') or 0.0)
+        elif tipo_op == 'RETIRADA_EFECTIVO':
+            capital_aportado_ano -= float(op.get('importe_total') or 0.0)
 
     if patrimonio_inicio > 0:
         base = patrimonio_inicio + max(capital_aportado_ano, 0.0)
@@ -1271,11 +1274,12 @@ def _calcular_rendimiento_ytd(tipo_cartera: str) -> float:
         # Si la cartera comenzó este año
         capital_base = capital_aportado_ano
         if capital_base <= 0:
-            ops_compras_ano = query_all("""
-                SELECT cantidad, precio_unitario, comision FROM cartera
-                WHERE tipo = 'COMPRA' AND notas LIKE ? AND fecha >= ? AND fecha <= ?
-            """, (f"%{prefijo}%", fecha_inicio_ano, f"{year_actual}-12-31"))
-            capital_base = sum((op['cantidad'] * op['precio_unitario']) + (op.get('comision') or 0.0) for op in ops_compras_ano)
+            ops_compras_ano = [op for op in ops_ano if str(op.get('tipo') or '').upper() == 'COMPRA']
+            capital_base = sum(
+                (float(op.get('cantidad') or 0.0) * float(op.get('precio_unitario') or 0.0))
+                + float(op.get('comision') or 0.0)
+                for op in ops_compras_ano
+            )
         
         beneficio_ano = patrimonio_fin_ano - capital_base
         return (beneficio_ano / capital_base * 100) if capital_base > 0 else 0.0
@@ -1288,24 +1292,20 @@ def _renderizar_tarjetas_kpi():
     # Usar función optimizada con filtro por tipo de cartera
     resumen = calcular_patrimonio_total_filtrado(tipo_cartera)
 
-    # Obtener número total de operaciones filtradas
+    # Obtener número total de operaciones filtradas (compatible con Supabase y SQLite)
     todas_ops = obtener_operaciones()
     prefijo = f"[{tipo_cartera}]"
     ops_filtradas = [op for op in todas_ops if prefijo in (op.get('notas') or '')]
     num_operaciones = len(ops_filtradas)
 
-    # Calcular Capital Aportado (Deposits - Withdrawals)
-    ops_efectivo = query_all("""
-        SELECT tipo, importe_total FROM cartera 
-        WHERE tipo IN ('INGRESO_EFECTIVO', 'RETIRADA_EFECTIVO') AND notas LIKE ?
-    """, (f"%{prefijo}%",))
-
+    # Calcular Capital Aportado (Deposits - Withdrawals) desde ops_filtradas (Supabase/SQLite)
     capital_aportado = 0.0
-    for op in ops_efectivo:
-        if op['tipo'] == 'INGRESO_EFECTIVO':
-            capital_aportado += op['importe_total']
-        elif op['tipo'] == 'RETIRADA_EFECTIVO':
-            capital_aportado -= op['importe_total']
+    for op in ops_filtradas:
+        tipo_op = str(op.get('tipo') or '').upper()
+        if tipo_op == 'INGRESO_EFECTIVO':
+            capital_aportado += float(op.get('importe_total') or 0.0)
+        elif tipo_op == 'RETIRADA_EFECTIVO':
+            capital_aportado -= float(op.get('importe_total') or 0.0)
 
     # Calcular Beneficio Acumulado (Patrimonio Total - Capital Aportado)
     beneficio_acumulado = resumen['patrimonio_total'] - capital_aportado
@@ -2140,14 +2140,28 @@ def _renderizar_cards_posiciones():
 
             with col_btn4:
                 if st.button("Editar", key=f"btn_editar_{pos['empresa_id']}", use_container_width=True):
-                    # Cargar TODAS las operaciones individuales de compra/venta de esta empresa en esta cartera
+                    # Cargar TODAS las operaciones individuales de compra/venta (compatible con Supabase y SQLite)
                     prefijo = f"[{tipo_cartera}]"
-                    ops_db = query_all("""
-                        SELECT id, tipo, cantidad, precio_unitario, comision, notas, fecha
-                        FROM cartera
-                        WHERE empresa_id = ? AND tipo IN ('COMPRA', 'VENTA') AND notas LIKE ?
-                        ORDER BY fecha DESC, id DESC
-                    """, (pos['empresa_id'], f"%{prefijo}%"))
+                    ticker_pos = str(pos.get('ticker') or '').strip().upper()
+                    ops_db = [
+                        {
+                            'id': op.get('id'),
+                            'tipo': op.get('tipo'),
+                            'cantidad': op.get('cantidad'),
+                            'precio_unitario': op.get('precio_unitario'),
+                            'comision': op.get('comision'),
+                            'notas': op.get('notas'),
+                            'fecha': op.get('fecha'),
+                        }
+                        for op in obtener_operaciones()
+                        if (
+                            op.get('empresa_id') == pos['empresa_id']
+                            or (ticker_pos and str(op.get('ticker') or '').strip().upper() == ticker_pos)
+                        )
+                        and str(op.get('tipo') or '').upper() in ('COMPRA', 'VENTA')
+                        and prefijo in (op.get('notas') or '')
+                    ]
+                    ops_db.sort(key=lambda r: (str(r.get('fecha') or ''), int(r.get('id') or 0)), reverse=True)
 
                     st.session_state["cartera_modal_open"] = False
                     st.session_state['scroll_al_techo'] = True
@@ -2352,7 +2366,17 @@ def _dialog_nueva_operacion():
             notas = st.text_area("Notas (opcional)", height=60, key="dlg_notas_venta")
 
     elif tipo_operacion == "Dividendos":
-        opciones_empresas = [f"{e['ticker']} - {e['nombre']}" for e in empresas]
+        # Priorizar arriba las empresas actualmente en cartera para agilizar el registro
+        tickers_en_cartera = {
+            str(p.get('ticker') or '').strip().upper()
+            for p in calcular_posiciones_filtradas(tipo_cartera)
+            if p.get('ticker')
+        }
+        empresas_ord_div = sorted(
+            empresas,
+            key=lambda e: (0 if str(e.get('ticker') or '').strip().upper() in tickers_en_cartera else 1, str(e.get('nombre') or '')),
+        )
+        opciones_empresas = [f"{e['ticker']} - {e['nombre']}" for e in empresas_ord_div]
         empresa_sel = st.selectbox("Empresa", options=opciones_empresas, key="dlg_empresa_div")
 
         col1, col2 = st.columns(2)
@@ -2523,10 +2547,21 @@ def _renderizar_historial_colapsable():
         col_filtro1, col_filtro2 = st.columns(2)
         empresas_disp = obtener_empresas_disponibles()
 
+        _TIPO_LABELS = {
+            "Todas": "Todas",
+            "COMPRA": "Compra",
+            "VENTA": "Venta",
+            "DIVIDENDO": "Dividendo",
+            "INGRESO_EFECTIVO": "Ingreso efectivo",
+            "RETIRADA_EFECTIVO": "Retirada efectivo",
+            "COMISION": "Comisión",
+        }
+
         with col_filtro1:
             filtro_tipo = st.selectbox(
                 "TIPO DE OPERACIÓN",
                 options=["Todas", "COMPRA", "VENTA", "DIVIDENDO", "INGRESO_EFECTIVO", "RETIRADA_EFECTIVO", "COMISION"],
+                format_func=lambda t: _TIPO_LABELS.get(t, t),
                 key=f"hist_filtro_tipo_{tipo_cartera}",
             )
 
@@ -2558,19 +2593,20 @@ def _renderizar_historial_colapsable():
             """)
             return
 
-        # Construir DataFrame
+        # Construir DataFrame con etiquetas legibles y notas limpias sin prefijo interno
         filas = []
         for op in operaciones:
+            notas_raw = str(op.get('notas') or '').replace(f"{prefijo} ", "").replace(prefijo, "").strip()
             filas.append({
                 'Fecha': op['fecha'],
-                'Tipo': op['tipo'],
+                'Tipo': _TIPO_LABELS.get(str(op['tipo']).upper(), op['tipo']),
                 'Ticker': op.get('ticker') or '—',
                 'Empresa': op.get('empresa_nombre') or '—',
                 'Cantidad': f"{op['cantidad']:.2f}" if (op.get('cantidad') or 0) > 0 else '—',
                 'Precio': _formatear_moneda(op['precio_unitario']) if (op.get('precio_unitario') or 0) > 0 else '—',
                 'Importe': _formatear_moneda(op.get('importe_total', 0)),
                 'Comisión': _formatear_moneda(op['comision']),
-                'Notas': op['notas'] or '—'
+                'Notas': notas_raw or '—'
             })
 
         df_historial = pd.DataFrame(filas)
@@ -2587,7 +2623,7 @@ def _renderizar_historial_colapsable():
         h_col1, h_col2, h_col3, h_col4 = st.columns([4.2, 1.3, 1.3, 1.8], vertical_alignment="bottom")
 
         etiquetas_hist = [
-            f"#{o['id']} · {o['fecha']} · {o['tipo']} · {(o.get('ticker') or 'Efectivo')} · {_formatear_moneda(float(o.get('importe_total') or 0.0))}"
+            f"#{o['id']} · {o['fecha']} · {_TIPO_LABELS.get(str(o['tipo']).upper(), o['tipo'])} · {(o.get('ticker') or 'Efectivo')} · {_formatear_moneda(float(o.get('importe_total') or 0.0))}"
             for o in operaciones
         ]
         with h_col1:
@@ -2917,10 +2953,10 @@ def _renderizar_modal_edicion():
             submitted = st.form_submit_button("Guardar Cambios", use_container_width=True, type="primary")
 
         with col_btn2:
-            cancel = st.form_submit_button("Cancelar", use_container_width=True)
+            cancel = st.form_submit_button("Cancelar", use_container_width=True, type="secondary")
 
         with col_btn3:
-            pedir_eliminar = st.form_submit_button("Eliminar", use_container_width=True)
+            pedir_eliminar = st.form_submit_button("Eliminar", use_container_width=True, type="secondary")
 
         if submitted:
             notas_guardar = f"{prefijo} {nuevas_notas.strip()}".strip() if nuevas_notas.strip() else prefijo
