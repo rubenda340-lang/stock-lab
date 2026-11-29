@@ -124,6 +124,7 @@ st.markdown("""
         box-sizing: border-box;
         padding: 0 var(--sl-gutter) !important;
         display: flex !important;
+        align-items: center !important;
         justify-content: center !important;
         background: var(--sl-bg-topbar) !important;
         backdrop-filter: blur(6px);
@@ -134,6 +135,23 @@ st.markdown("""
         will-change: transform;
         contain: layout style;
         z-index: 99999 !important;
+    }
+    .st-key-topbar_nav > div[data-testid="stVerticalBlock"],
+    .st-key-topbar_nav [data-testid="stColumn"] > div[data-testid="stVerticalBlock"] {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        gap: 0 !important;
+        display: flex !important;
+        justify-content: center !important;
+    }
+    .st-key-topbar_nav [data-testid="stElementContainer"],
+    .st-key-topbar_nav [data-testid="stMarkdown"],
+    .st-key-topbar_nav [data-testid="stMarkdownContainer"] {
+        margin: 0 !important;
+        padding: 0 !important;
+        display: flex !important;
+        align-items: center !important;
     }
     .st-key-topbar_nav::after {
         content: "";
@@ -179,10 +197,15 @@ st.markdown("""
     }
     .stocklab-logo-container {
         position: relative;
+        display: inline-flex;
+        flex-direction: column;
+        justify-content: center;
+        height: 38px;
         padding-left: 46px;
         width: max-content;
         text-align: left;
         line-height: 1;
+        margin: 0;
     }
     .stocklab-logo-container::before {
         content: "";
@@ -207,13 +230,13 @@ st.markdown("""
         -webkit-background-clip: text;
         -webkit-text-fill-color: transparent;
         background-clip: text;
-        font: 800 1.38rem/1.15 var(--sl-font-display);
+        font: 800 1.36rem/1.05 var(--sl-font-display);
         letter-spacing: -.048em;
     }
     .stocklab-logo-subtitle {
-        margin-top: 4px;
+        margin-top: 3px;
         color: var(--sl-text-muted);
-        font: 600 .54rem/1.1 var(--sl-font-body);
+        font: 600 .54rem/1 var(--sl-font-body);
         letter-spacing: .18em;
     }
     @media (max-width: 1120px) {
@@ -793,12 +816,13 @@ with st.container(key="topbar_nav"):
     
     # Columna 0: Logo StockLab + INVESTMENT TERMINAL
     with cols[0]:
-        st.markdown("""
-        <div class="stocklab-logo-container">
-            <div class="stocklab-logo-title">StockLab</div>
-            <div class="stocklab-logo-subtitle">INVESTMENT TERMINAL</div>
-        </div>
-        """, unsafe_allow_html=True)
+        st.markdown(
+            '<div class="stocklab-logo-container">'
+            '<div class="stocklab-logo-title">StockLab</div>'
+            '<div class="stocklab-logo-subtitle">INVESTMENT TERMINAL</div>'
+            '</div>',
+            unsafe_allow_html=True,
+        )
     
     # Columnas 1-6: Tabs de Navegación Nativas (100% Streamlit st.button + on_click)
     for idx, pag in enumerate(paginas):

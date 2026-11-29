@@ -274,8 +274,23 @@ def _obtener_yahoo(ticker: str) -> Dict:
             info = None
 
         if not info:
-            t = yf.Ticker(ticker, session=_session)
-            info = t.info
+            for intento in range(2):
+                try:
+                    if intento > 0:
+                        _time.sleep(0.65)
+                    # Dejar que yfinance use su sesión curl_cffi nativa (evita 429 frente a requests.Session)
+                    t = yf.Ticker(ticker)
+                    info = t.info
+                    if info and len(info) >= 5 and (
+                        info.get('regularMarketPrice')
+                        or info.get('currentPrice')
+                        or info.get('previousClose')
+                    ):
+                        break
+                except Exception:
+                    info = None
+                    if intento == 0:
+                        continue
 
         if not info or len(info) < 5:
             return {}
@@ -342,7 +357,7 @@ def _obtener_yahoo(ticker: str) -> Dict:
             d = _enriquecer_con_fast_info_dp(t, d)
         elif d.get('marketCap') is None:
             try:
-                t = yf.Ticker(ticker, session=_session)
+                t = yf.Ticker(ticker)
                 d = _enriquecer_con_fast_info_dp(t, d)
             except Exception:
                 pass

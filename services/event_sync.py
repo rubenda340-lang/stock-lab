@@ -66,25 +66,36 @@ def sincronizar_eventos_db(force=False):
     hoy_str = hoy.isoformat()
     cache_dir = "data/cache"
     cache_path = os.path.join(cache_dir, "last_event_sync.txt")
+    attempt_path = os.path.join(cache_dir, "last_event_attempt.txt")
     oficiales_path = os.path.join("data", "dividendos_oficiales.json")
 
     # ── Cache check ──────────────────────────────────────────────────────
+    # Solo respetamos el sello diario si realmente hay >=1 evento futuro en SQLite;
+    # si Yahoo limitó temporalmente y dejó 0 eventos, aplicamos cooldown corto (5 min)
+    # para reintentar automáticamente sin quedarse todo el día vacío.
     if not force:
         try:
-            if os.path.exists(cache_path):
+            conn_chk = get_connection()
+            try:
+                cur_chk = conn_chk.cursor()
+                cur_chk.execute("DELETE FROM eventos WHERE fecha < ?", (hoy_str,))
+                conn_chk.commit()
+                row_cnt = cur_chk.execute(
+                    "SELECT COUNT(*) AS n FROM eventos WHERE fecha >= ?", (hoy_str,)
+                ).fetchone()
+                eventos_futuros = int(row_cnt["n"]) if row_cnt else 0
+            finally:
+                conn_chk.close()
+
+            if eventos_futuros > 0 and os.path.exists(cache_path):
                 with open(cache_path, "r", encoding="utf-8") as f:
                     last_date = f.read().strip()
                 if last_date == hoy_str:
-                    # Limpiar eventos obsoletos y volver
-                    conn = get_connection()
-                    try:
-                        cursor = conn.cursor()
-                        cursor.execute(
-                            "DELETE FROM eventos WHERE fecha < ?", (hoy_str,)
-                        )
-                        conn.commit()
-                    finally:
-                        conn.close()
+                    return
+            elif eventos_futuros == 0 and os.path.exists(attempt_path):
+                with open(attempt_path, "r", encoding="utf-8") as f:
+                    last_ts = float(f.read().strip() or 0)
+                if (time.time() - last_ts) < 300:
                     return
         except Exception:
             pass
@@ -161,22 +172,26 @@ def sincronizar_eventos_db(force=False):
             pass
 
         # ── NIVEL 3: Yahoo Finance (confianza 70) ────────────────────────
-        # Solo procesar tickers SIN datos oficiales para dividendos
+        # Dejar que yfinance use su sesión curl_cffi nativa (evita 429) y reintentar 1 vez ante rate-limit.
         def fetch_calendar(t_ticker):
-            try:
-                time.sleep(0.05)
-                t_obj = yf.Ticker(t_ticker, session=_yf_session)
-                cal = t_obj.calendar
-                is_est = False
-                if cal and 'Earnings Date' in cal and cal['Earnings Date']:
-                    is_est = t_obj.info.get('isEarningsDateEstimate', False)
-                return t_ticker, cal, is_est
-            except Exception:
-                return t_ticker, None, False
+            for intento in range(2):
+                try:
+                    time.sleep(0.12 if intento == 0 else 0.75)
+                    t_obj = yf.Ticker(t_ticker)
+                    cal = t_obj.calendar
+                    is_est = False
+                    if cal and 'Earnings Date' in cal and cal['Earnings Date']:
+                        is_est = t_obj.info.get('isEarningsDateEstimate', False)
+                    if cal:
+                        return t_ticker, cal, is_est
+                except Exception:
+                    if intento == 0:
+                        continue
+            return t_ticker, None, False
 
         calendars_dict = {}
         estimates_dict = {}
-        with concurrent.futures.ThreadPoolExecutor(max_workers=5) as executor:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=3) as executor:
             futuros = {executor.submit(fetch_calendar, t): t for t in tickers}
             for futuro in concurrent.futures.as_completed(futuros):
                 t_ticker, cal_data, is_est = futuro.result()
@@ -234,10 +249,16 @@ def sincronizar_eventos_db(force=False):
 
         conn.commit()
 
-        # Actualizar caché
+        # Actualizar caché: solo marcar éxito diario si quedaron eventos futuros reales
         os.makedirs(cache_dir, exist_ok=True)
-        with open(cache_path, "w", encoding="utf-8") as f:
-            f.write(hoy_str)
+        with open(attempt_path, "w", encoding="utf-8") as f:
+            f.write(str(time.time()))
+        row_post = cursor.execute(
+            "SELECT COUNT(*) AS n FROM eventos WHERE fecha >= ?", (hoy_str,)
+        ).fetchone()
+        if row_post and int(row_post["n"]) > 0:
+            with open(cache_path, "w", encoding="utf-8") as f:
+                f.write(hoy_str)
 
     except Exception:
         pass  # Fallo silencioso: no debe impedir arrancar StockLab
