@@ -119,8 +119,9 @@ def sincronizar_eventos_db(force=False):
     try:
         cursor = conn.cursor()
 
-        # 1. Limpiar eventos pasados (no los de confianza 100 futura)
+        # 1. Limpiar eventos pasados y posibles filas heredadas sin tilde que duplican evento
         cursor.execute("DELETE FROM eventos WHERE fecha < ?", (hoy_str,))
+        cursor.execute("DELETE FROM eventos WHERE evento = 'Presentacion Resultados'")
 
         # Company name cache
         companies_rows = cursor.execute(

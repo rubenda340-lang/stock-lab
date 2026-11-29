@@ -1436,7 +1436,7 @@ def show():
             if _p is not None and not pd.isna(_p) and float(_p) > 0:
                 _pf = float(_p)
                 _val_act += _acc * _pf
-                _coste_g += float(_pos.get('coste_total') or (_acc * _pf))
+                _coste_g += float(_pos.get('coste_total') or (_acc * _pf)) + float(_pos.get('comisiones') or 0.0)
                 _pos_con_precio += 1
 
                 if _var is not None and not pd.isna(_var) and float(_var) != -100:
