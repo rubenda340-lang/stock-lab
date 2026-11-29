@@ -138,13 +138,18 @@ def _inyectar_estilos_auth() -> None:
         <style>
             /* Contenedor editorial a pantalla completa (Flexbox sticky footer + anclaje superior fijo sin saltos) */
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
-                max-width: 1420px !important;
+                max-width: 1400px !important;
                 margin: 0 auto !important;
                 min-height: 100dvh !important;
                 display: flex !important;
                 flex-direction: column !important;
-                padding: clamp(2.0rem, 9vh, 6.2rem) clamp(1.5rem, 4vw, 3.5rem) 1.35rem !important;
+                padding: clamp(1.1rem, 3.0vh, 2.1rem) clamp(1.5rem, 4.2vw, 3.5rem) 1.25rem !important;
                 box-sizing: border-box !important;
+            }
+            @media (min-height: 900px) {
+                section[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
+                    padding-top: clamp(3.4rem, 7.0vh, 5.0rem) !important;
+                }
             }
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > div[data-testid="stVerticalBlock"],
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > div > div[data-testid="stVerticalBlock"] {
@@ -156,10 +161,16 @@ def _inyectar_estilos_auth() -> None:
             section[data-testid="stMain"] [data-testid="stVerticalBlock"] > :has(.st-key-sl_auth_footer_wrap),
             section[data-testid="stMain"] .st-key-sl_auth_footer_wrap {
                 margin-top: auto !important;
-                padding-top: 2rem !important;
+                padding-top: 1.5rem !important;
             }
 
-            /* Fondo ambiental sutil con cuadrícula fintech panorámica */
+            /* Fondo ambiental profundo con halos suaves y cuadrícula fintech ultradelicada */
+            section[data-testid="stMain"]::before {
+                background-image:
+                    radial-gradient(ellipse 56% 480px at 16% 14%, rgba(56, 189, 248, 0.115), transparent 72%),
+                    radial-gradient(ellipse 46% 460px at 82% 28%, rgba(99, 102, 241, 0.105), transparent 70%),
+                    radial-gradient(ellipse 40% 300px at 50% 96%, rgba(14, 165, 233, 0.055), transparent 70%) !important;
+            }
             section[data-testid="stMain"]::after {
                 content: "";
                 position: fixed;
@@ -167,113 +178,151 @@ def _inyectar_estilos_auth() -> None:
                 pointer-events: none;
                 z-index: 0;
                 background-image:
-                    linear-gradient(rgba(148, 163, 184, 0.035) 1px, transparent 1px),
-                    linear-gradient(90deg, rgba(148, 163, 184, 0.035) 1px, transparent 1px);
-                background-size: 46px 46px;
-                mask-image: radial-gradient(ellipse 88% 78% at 50% 42%, #000 18%, transparent 88%);
+                    linear-gradient(rgba(148, 163, 184, 0.028) 1px, transparent 1px),
+                    linear-gradient(90deg, rgba(148, 163, 184, 0.028) 1px, transparent 1px);
+                background-size: 52px 52px;
+                mask-image: radial-gradient(ellipse 84% 74% at 50% 42%, #000 12%, transparent 86%);
             }
 
             /* ── Columna Izquierda: Identidad Institucional ────────────── */
+            .sl-brand-row {
+                display: flex;
+                align-items: center;
+                flex-wrap: wrap;
+                gap: 14px 18px;
+                margin-top: 6px;
+                margin-bottom: 24px;
+            }
             .sl-brand-lockup {
                 display: inline-flex;
                 align-items: center;
                 gap: 14px;
-                margin-top: 6px;
-                margin-bottom: 18px;
             }
             .sl-brand-mark {
                 width: 44px;
                 height: 44px;
-                border-radius: 12px;
-                border: 1px solid rgba(56, 189, 248, 0.45);
+                border-radius: 13px;
+                border: 1px solid rgba(125, 211, 252, 0.42);
                 background:
                     linear-gradient(#7dd3fc, #38bdf8) 10px 24px / 5px 9px no-repeat,
                     linear-gradient(#a5f3fc, #38bdf8) 19px 17px / 5px 16px no-repeat,
-                    linear-gradient(#d8fff8, #67e8f9) 28px 10px / 5px 23px no-repeat,
-                    linear-gradient(145deg, #1b3b4e, #0e1e31);
-                box-shadow: 0 0 24px -4px rgba(56, 189, 248, 0.48), inset 0 1px 0 rgba(255,255,255,0.20);
+                    linear-gradient(#e0f7ff, #67e8f9) 28px 10px / 5px 23px no-repeat,
+                    linear-gradient(145deg, #173449, #0c1a2c);
+                box-shadow:
+                    0 0 28px -6px rgba(56, 189, 248, 0.50),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.22);
                 flex-shrink: 0;
             }
             .sl-brand-name {
                 font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-                font-size: 1.65rem;
+                font-size: 1.68rem;
                 font-weight: 800;
                 letter-spacing: -0.045em;
-                line-height: 1.05;
-                color: #f8fafc;
+                line-height: 1.04;
+                background: linear-gradient(180deg, #ffffff 25%, #d6e4f5 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
             }
             .sl-brand-sub {
                 font-family: 'Inter', sans-serif;
                 font-size: 0.60rem;
-                font-weight: 700;
-                letter-spacing: 0.22em;
-                color: #7c90ad;
+                font-weight: 650;
+                letter-spacing: 0.20em;
+                color: #7c92b0;
                 text-transform: uppercase;
                 margin-top: 4px;
+            }
+            .sl-market-pill {
+                display: inline-flex;
+                align-items: center;
+                gap: 7px;
+                padding: 5px 12px;
+                border-radius: 999px;
+                background: rgba(15, 23, 42, 0.55);
+                border: 1px solid rgba(148, 163, 184, 0.16);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05);
+                font-family: 'Inter', sans-serif;
+                font-size: 0.71rem;
+                font-weight: 500;
+                color: #a9bbd4;
+                letter-spacing: -0.005em;
+            }
+            .sl-market-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: #34d399;
+                box-shadow: 0 0 8px rgba(52, 211, 153, 0.80);
+                flex-shrink: 0;
             }
 
             .sl-hero-headline {
                 font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-                font-size: clamp(2.2rem, 3.2vw, 3.05rem);
+                font-size: clamp(2.25rem, 3.25vw, 3.18rem);
                 font-weight: 800;
-                line-height: 1.11;
-                letter-spacing: -0.04em;
+                line-height: 1.09;
+                letter-spacing: -0.042em;
                 color: #f8fafc;
-                margin: 0 0 16px 0;
+                margin: 0 0 18px 0;
             }
             .sl-hero-accent {
                 display: block;
-                background: linear-gradient(95deg, #7dd3fc 0%, #38bdf8 48%, #818cf8 100%);
+                background: linear-gradient(96deg, #bae6fd 0%, #38bdf8 46%, #818cf8 100%);
                 -webkit-background-clip: text;
                 -webkit-text-fill-color: transparent;
                 background-clip: text;
             }
             .sl-hero-copy {
                 font-family: 'Inter', sans-serif;
-                font-size: 0.98rem;
-                line-height: 1.62;
-                color: #94a3b8;
-                margin: 0 0 24px 0;
-                max-width: 660px;
+                font-size: 1.00rem;
+                font-weight: 400;
+                line-height: 1.65;
+                color: #9cb0c9;
+                margin: 0 0 28px 0;
+                max-width: 640px;
             }
 
-            /* Cuadrícula 2x2 simétrica con iconos SVG de trazo fino */
+            /* Cuadrícula 2x2 refinada con iconos SVG sutiles */
             .sl-feat-grid {
                 display: grid;
                 grid-template-columns: repeat(2, minmax(0, 1fr));
-                gap: 14px;
-                margin-bottom: 22px;
+                gap: 15px;
+                margin-bottom: 24px;
             }
             @media (max-width: 640px) {
                 .sl-feat-grid { grid-template-columns: 1fr; }
             }
             .sl-feat-card {
-                background: linear-gradient(155deg, rgba(20, 31, 50, 0.72), rgba(10, 16, 28, 0.92));
-                border: 1px solid rgba(148, 163, 184, 0.12);
-                border-radius: 13px;
-                padding: 17px 18px;
-                min-height: 104px;
+                background: linear-gradient(160deg, rgba(19, 30, 49, 0.64) 0%, rgba(10, 16, 28, 0.86) 100%);
+                border: 1px solid rgba(148, 163, 184, 0.11);
+                border-radius: 15px;
+                padding: 18px 20px;
+                min-height: 112px;
                 display: flex;
                 flex-direction: column;
                 justify-content: flex-start;
                 position: relative;
                 overflow: hidden;
-                transition: border-color 200ms ease, transform 200ms ease;
+                box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.055);
+                transition: border-color 220ms cubic-bezier(0.22, 1, 0.36, 1), transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 220ms ease, box-shadow 220ms ease;
             }
             .sl-feat-card:hover {
-                border-color: rgba(56, 189, 248, 0.30);
-                transform: translateY(-1px);
+                border-color: rgba(56, 189, 248, 0.28);
+                background: linear-gradient(160deg, rgba(23, 36, 58, 0.78) 0%, rgba(12, 19, 33, 0.92) 100%);
+                box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.58), 0 0 24px -14px rgba(56, 189, 248, 0.30), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+                transform: translateY(-2px);
             }
             .sl-feat-head {
                 display: flex;
                 align-items: center;
-                gap: 9px;
-                margin-bottom: 6px;
+                gap: 10px;
+                margin-bottom: 8px;
             }
             .sl-feat-icon {
-                width: 26px;
-                height: 26px;
-                border-radius: 7px;
+                width: 28px;
+                height: 28px;
+                border-radius: 8px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
@@ -281,135 +330,170 @@ def _inyectar_estilos_auth() -> None:
             }
             .sl-feat-title {
                 font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-                font-size: 0.84rem;
+                font-size: 0.87rem;
                 font-weight: 700;
                 color: #f1f5f9;
                 letter-spacing: -0.015em;
             }
             .sl-feat-desc {
                 font-family: 'Inter', sans-serif;
-                font-size: 0.76rem;
-                color: #94a3b8;
-                line-height: 1.48;
+                font-size: 0.795rem;
+                color: #93a7c2;
+                line-height: 1.54;
             }
 
-            /* Barra horizontal de métricas de confianza (simétrica) */
+            /* Barra horizontal de métricas de confianza (cápsula sutil con divisores) */
             .sl-metrics-bar {
                 display: grid;
                 grid-template-columns: repeat(3, minmax(0, 1fr));
-                gap: 12px;
-                padding-top: 18px;
-                border-top: 1px solid rgba(148, 163, 184, 0.12);
+                gap: 0;
+                padding: 16px 20px;
+                border-radius: 15px;
+                background: linear-gradient(180deg, rgba(15, 23, 42, 0.52) 0%, rgba(10, 16, 28, 0.72) 100%);
+                border: 1px solid rgba(148, 163, 184, 0.11);
+                box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.045);
             }
             .sl-metric-item {
                 display: flex;
                 flex-direction: column;
-                gap: 2px;
+                gap: 3px;
+                padding: 0 14px;
+            }
+            .sl-metric-item:first-child {
+                padding-left: 2px;
+            }
+            .sl-metric-item + .sl-metric-item {
+                border-left: 1px solid rgba(148, 163, 184, 0.11);
             }
             .sl-metric-val {
                 font-family: 'JetBrains Mono', monospace;
-                font-size: 1.05rem;
+                font-size: 1.18rem;
                 font-weight: 700;
-                color: #e2e8f0;
-                letter-spacing: -0.02em;
+                color: #f1f5f9;
+                letter-spacing: -0.03em;
             }
             .sl-metric-lbl {
                 font-family: 'Inter', sans-serif;
-                font-size: 0.71rem;
-                color: #64748b;
+                font-size: 0.73rem;
+                color: #7d92ae;
+                line-height: 1.35;
             }
 
-            /* ── Columna Derecha: Tarjeta Glassmorphic de Acceso ───────── */
+            /* ── Columna Derecha: Tarjeta Glassmorphic Premium de Acceso ── */
             .st-key-sl_auth_card {
-                background: linear-gradient(165deg, rgba(20, 31, 50, 0.92) 0%, rgba(10, 15, 27, 0.98) 100%) !important;
-                border: 1px solid rgba(148, 163, 184, 0.18) !important;
-                border-radius: 18px !important;
-                padding: 24px 26px 22px 26px !important;
-                min-height: 430px !important;
-                box-shadow: 0 22px 54px -14px rgba(0, 0, 0, 0.68), 0 0 38px -16px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+                max-width: 472px !important;
+                width: 100% !important;
+                margin-left: auto !important;
+                background:
+                    radial-gradient(ellipse 82% 130px at 50% -12%, rgba(56, 189, 248, 0.10), transparent 72%),
+                    linear-gradient(168deg, rgba(19, 29, 48, 0.88) 0%, rgba(10, 15, 27, 0.96) 100%) !important;
+                backdrop-filter: blur(20px) !important;
+                -webkit-backdrop-filter: blur(20px) !important;
+                border: 1px solid rgba(148, 163, 184, 0.16) !important;
+                border-radius: 22px !important;
+                padding: 24px 28px 20px 28px !important;
+                min-height: 410px !important;
+                box-shadow:
+                    0 28px 64px -18px rgba(0, 0, 0, 0.72),
+                    0 0 42px -18px rgba(56, 189, 248, 0.22),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.09) !important;
                 position: relative !important;
+                overflow: hidden !important;
             }
             .st-key-sl_auth_card::before {
                 content: "";
                 position: absolute;
                 top: 0;
-                left: 16%;
-                right: 16%;
-                height: 1.5px;
-                background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent);
+                left: 14%;
+                right: 14%;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.75), rgba(129, 140, 248, 0.55), transparent);
                 pointer-events: none;
             }
             .sl-card-title {
                 font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
-                font-size: 1.22rem;
-                font-weight: 700;
+                font-size: 1.32rem;
+                font-weight: 750;
                 color: #f8fafc;
-                letter-spacing: -0.025em;
+                letter-spacing: -0.03em;
                 margin-bottom: 4px;
             }
             .sl-card-sub {
                 font-family: 'Inter', sans-serif;
-                font-size: 0.81rem;
-                color: #94a3b8;
-                line-height: 1.45;
+                font-size: 0.84rem;
+                color: #93a7c2;
+                line-height: 1.48;
                 margin-bottom: 18px;
             }
 
-            /* Botón Google Obsidian-Glass (elegante, sin fogonazo blanco) */
+            /* Botón Google satinado (suave, táctil y ligero) */
             .sl-google-btn {
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 gap: 10px;
                 width: 100%;
-                height: 44px;
+                height: 45px;
                 padding: 0 16px;
-                border-radius: 11px;
-                background: rgba(255, 255, 255, 0.06);
+                border-radius: 12px;
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.085) 0%, rgba(255, 255, 255, 0.045) 100%);
                 color: #f8fafc !important;
                 text-decoration: none !important;
                 font-family: 'Inter', sans-serif;
-                font-weight: 600;
-                font-size: 0.86rem;
+                font-weight: 550;
+                font-size: 0.88rem;
                 letter-spacing: -0.01em;
-                border: 1px solid rgba(148, 163, 184, 0.24);
-                box-shadow: 0 4px 14px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-                transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease, border-color 160ms ease;
-                margin-bottom: 14px;
+                border: 1px solid rgba(255, 255, 255, 0.14);
+                box-shadow:
+                    0 2px 10px rgba(0, 0, 0, 0.24),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.11);
+                transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background 180ms ease, border-color 180ms ease;
+                margin-bottom: 12px;
             }
             .sl-google-btn:hover {
                 transform: translateY(-1px);
-                background: rgba(255, 255, 255, 0.11);
-                border-color: rgba(56, 189, 248, 0.48);
-                box-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), 0 0 18px -6px rgba(56, 189, 248, 0.35);
+                background: linear-gradient(180deg, rgba(255, 255, 255, 0.13) 0%, rgba(255, 255, 255, 0.075) 100%);
+                border-color: rgba(125, 211, 252, 0.42);
+                box-shadow:
+                    0 8px 22px -6px rgba(0, 0, 0, 0.42),
+                    0 0 20px -8px rgba(56, 189, 248, 0.35),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.16);
+            }
+            .sl-google-btn:active {
+                transform: translateY(0) scale(0.992);
             }
             .sl-auth-or {
                 display: flex;
                 align-items: center;
                 gap: 12px;
-                color: #64748b;
-                font-size: 0.68rem;
-                font-weight: 600;
-                text-transform: uppercase;
-                letter-spacing: 0.10em;
+                color: #7084a1;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.72rem;
+                font-weight: 500;
+                letter-spacing: 0.02em;
                 margin: 12px 0 14px 0;
             }
-            .sl-auth-or::before, .sl-auth-or::after {
+            .sl-auth-or::before {
                 content: "";
                 flex: 1;
                 height: 1px;
-                background: rgba(148, 163, 184, 0.22);
+                background: linear-gradient(90deg, rgba(148, 163, 184, 0.05), rgba(148, 163, 184, 0.24));
+            }
+            .sl-auth-or::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: linear-gradient(90deg, rgba(148, 163, 184, 0.24), rgba(148, 163, 184, 0.05));
             }
 
-            /* Pestañas encapsuladas simétricas dentro de la tarjeta */
+            /* Selector segmentado tipo cápsula (suave, limpio, sin bordes residuales al cambiar) */
             .st-key-sl_auth_card .stTabs [data-baseweb="tab-list"] {
-                background: rgba(8, 12, 21, 0.88) !important;
-                border: 1px solid rgba(148, 163, 184, 0.14) !important;
-                border-radius: 11px !important;
+                background: rgba(6, 10, 19, 0.72) !important;
+                border: 1px solid rgba(148, 163, 184, 0.11) !important;
+                border-radius: 12px !important;
                 padding: 4px !important;
                 gap: 4px !important;
-            }
-            .st-key-sl_auth_card .stTabs [data-baseweb="tab-list"] {
+                box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.40) !important;
                 overflow: visible !important;
             }
             .st-key-sl_auth_card .stTabs button[aria-label*="Scroll tabs"] {
@@ -419,89 +503,322 @@ def _inyectar_estilos_auth() -> None:
                 flex: 1 1 0 !important;
                 min-width: 0 !important;
                 justify-content: center !important;
-                border-radius: 8px !important;
-                font-size: clamp(0.70rem, 0.88vw, 0.78rem) !important;
-                font-weight: 600 !important;
-                padding: 7px 2px !important;
-                color: #94a3b8 !important;
+                border-radius: 9px !important;
+                border: 1px solid transparent !important;
+                outline: none !important;
+                box-shadow: none !important;
+                font-family: 'Inter', sans-serif !important;
+                font-size: clamp(0.74rem, 0.88vw, 0.81rem) !important;
+                font-weight: 550 !important;
+                letter-spacing: -0.01em !important;
+                padding: 8px 4px !important;
+                color: #879ab6 !important;
                 white-space: nowrap !important;
+                transition: color 120ms ease, background 140ms ease !important;
             }
-            .st-key-sl_auth_card .stTabs [data-baseweb="tab"]:hover {
+            .st-key-sl_auth_card .stTabs [data-baseweb="tab"] p {
+                font-size: inherit !important;
+                font-weight: inherit !important;
+                margin: 0 !important;
+            }
+            .st-key-sl_auth_card .stTabs [data-baseweb="tab"]:focus,
+            .st-key-sl_auth_card .stTabs [data-baseweb="tab"]:focus-visible {
+                outline: none !important;
+                box-shadow: none !important;
+            }
+            .st-key-sl_auth_card .stTabs [data-baseweb="tab"][aria-selected="false"] {
+                background: transparent !important;
+                border-color: transparent !important;
+                box-shadow: none !important;
+                color: #879ab6 !important;
+            }
+            .st-key-sl_auth_card .stTabs [data-baseweb="tab"][aria-selected="false"]:hover {
                 color: #e2e8f0 !important;
+                background: rgba(255, 255, 255, 0.04) !important;
+                border-color: transparent !important;
             }
             .st-key-sl_auth_card .stTabs [data-baseweb="tab"][aria-selected="true"] {
-                background: linear-gradient(135deg, rgba(56, 189, 248, 0.20), rgba(99, 102, 241, 0.14)) !important;
-                border: 1px solid rgba(56, 189, 248, 0.42) !important;
-                color: #e0f6ff !important;
-                box-shadow: 0 0 14px -6px rgba(56, 189, 248, 0.45) !important;
+                background: linear-gradient(180deg, rgba(32, 48, 76, 0.94) 0%, rgba(21, 33, 54, 0.96) 100%) !important;
+                border: 1px solid rgba(148, 163, 184, 0.24) !important;
+                color: #f8fafc !important;
+                font-weight: 600 !important;
+                box-shadow:
+                    0 3px 10px -2px rgba(0, 0, 0, 0.42),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.13) !important;
             }
             .st-key-sl_auth_card .stTabs [data-baseweb="tab-highlight"],
             .st-key-sl_auth_card .stTabs [data-baseweb="tab-border"] {
                 display: none !important;
             }
+            .st-key-sl_auth_card .stTabs [data-baseweb="tab-panel"] {
+                padding-top: 8px !important;
+            }
 
-            /* Formulario e inputs integrados */
+            /* ── Campos de texto ultraligeros y unificados (BaseWeb sin costuras) ── */
             .st-key-sl_auth_card div[data-testid="stForm"] {
                 background: transparent !important;
                 border: none !important;
-                padding: 6px 0 0 0 !important;
+                padding: 2px 0 0 0 !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stForm"] [data-testid="stVerticalBlock"] {
+                gap: 0.72rem !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stTextInput"] {
+                margin-bottom: 0 !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stTextInput"] label {
+                margin-bottom: 4px !important;
+                min-height: 0 !important;
             }
             .st-key-sl_auth_card div[data-testid="stTextInput"] label p {
-                font-size: 0.69rem !important;
-                font-weight: 700 !important;
-                letter-spacing: 0.08em !important;
-                color: #94a3b8 !important;
+                font-family: 'Inter', sans-serif !important;
+                font-size: 0.79rem !important;
+                font-weight: 500 !important;
+                letter-spacing: -0.005em !important;
+                color: #cbd5e1 !important;
+                text-transform: none !important;
+            }
+            /* Contenedor exterior único (envuelve input + icono ojo sin bordes dobles) */
+            .st-key-sl_auth_card div[data-testid="stTextInput"] [data-baseweb="input"] {
+                background: rgba(7, 12, 22, 0.74) !important;
+                border: 1px solid rgba(148, 163, 184, 0.17) !important;
+                border-radius: 12px !important;
+                min-height: 44px !important;
+                height: 44px !important;
+                padding: 0 4px !important;
+                box-shadow:
+                    inset 0 1px 2px rgba(0, 0, 0, 0.34),
+                    0 1px 0 rgba(255, 255, 255, 0.03) !important;
+                transition: border-color 200ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease, box-shadow 200ms cubic-bezier(0.22, 1, 0.36, 1) !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stTextInput"] [data-baseweb="input"]:hover {
+                border-color: rgba(148, 163, 184, 0.32) !important;
+                background: rgba(10, 17, 30, 0.86) !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stTextInput"] [data-baseweb="input"]:focus-within {
+                border-color: rgba(56, 189, 248, 0.68) !important;
+                background: rgba(9, 15, 28, 0.96) !important;
+                box-shadow:
+                    0 0 0 3.5px rgba(56, 189, 248, 0.13),
+                    0 6px 18px -6px rgba(56, 189, 248, 0.24),
+                    inset 0 1px 2px rgba(0, 0, 0, 0.25) !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stTextInput"] [data-baseweb="base-input"] {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
             }
             .st-key-sl_auth_card div[data-testid="stTextInput"] input {
-                background: #0a101d !important;
-                border: 1px solid rgba(148, 163, 184, 0.18) !important;
-                border-radius: 10px !important;
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                outline: none !important;
+                height: 42px !important;
+                padding: 0 12px !important;
+                font-family: 'Inter', sans-serif !important;
+                font-size: 0.90rem !important;
+                font-weight: 450 !important;
                 color: #f8fafc !important;
-                height: 44px !important;
-                font-size: 0.88rem !important;
+                caret-color: #38bdf8 !important;
             }
             .st-key-sl_auth_card div[data-testid="stTextInput"] input::placeholder {
-                color: #64748b !important;
+                color: #556985 !important;
+                font-weight: 400 !important;
             }
-            .st-key-sl_auth_card div[data-testid="stTextInput"] input:focus {
-                border-color: rgba(56, 189, 248, 0.60) !important;
-                box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14) !important;
+            .st-key-sl_auth_card div[data-testid="stTextInput"] input:-webkit-autofill,
+            .st-key-sl_auth_card div[data-testid="stTextInput"] input:-webkit-autofill:hover,
+            .st-key-sl_auth_card div[data-testid="stTextInput"] input:-webkit-autofill:focus {
+                -webkit-text-fill-color: #f8fafc !important;
+                -webkit-box-shadow: 0 0 0 1000px #0a1120 inset !important;
+                transition: background-color 9999s ease-in-out 0s !important;
             }
-            .st-key-sl_auth_card div[data-testid="stCheckbox"] label p {
-                font-size: 0.77rem !important;
-                color: #94a3b8 !important;
-                text-transform: none !important;
-                letter-spacing: 0 !important;
-                line-height: 1.45 !important;
+            /* Icono ojo de contraseña integrado suavemente sin caja separada */
+            .st-key-sl_auth_card div[data-testid="stTextInput"] [data-baseweb="input"] button {
+                background: transparent !important;
+                border: none !important;
+                box-shadow: none !important;
+                color: #6b7f9d !important;
+                padding: 0 10px !important;
+                transition: color 180ms ease !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stTextInput"] [data-baseweb="input"] button:hover {
+                color: #cbd5e1 !important;
+                background: transparent !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stTextInput"] [data-baseweb="input"] button svg {
+                width: 17px !important;
+                height: 17px !important;
+                fill: currentColor !important;
+            }
+            /* Oculta el aviso flotante "Press Enter to submit form" dentro de los inputs */
+            .st-key-sl_auth_card div[data-testid="InputInstructions"] {
+                display: none !important;
             }
 
-            /* Botón primario Obsidian Neon armonizado */
+            /* Checkbox refinado */
+            .st-key-sl_auth_card div[data-testid="stCheckbox"] {
+                margin: 2px 0 2px 0 !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stCheckbox"] label {
+                align-items: flex-start !important;
+                gap: 10px !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stCheckbox"] label p {
+                font-family: 'Inter', sans-serif !important;
+                font-size: 0.78rem !important;
+                color: #93a7c2 !important;
+                text-transform: none !important;
+                letter-spacing: 0 !important;
+                line-height: 1.46 !important;
+            }
+
+            /* Nota explicativa suave para Enlace directo */
+            .sl-magic-note {
+                font-family: 'Inter', sans-serif;
+                font-size: 0.80rem;
+                line-height: 1.52;
+                color: #95a9c4;
+                background: rgba(56, 189, 248, 0.06);
+                border: 1px solid rgba(56, 189, 248, 0.16);
+                border-radius: 11px;
+                padding: 10px 13px;
+                margin-bottom: 10px;
+            }
+
+            /* Botón primario sedoso de alto contraste (azul oceánico-índigo sereno y elegante) */
+            .st-key-sl_auth_card div[data-testid="stFormSubmitButton"] {
+                margin-top: 4px !important;
+            }
             .st-key-sl_auth_card div[data-testid="stFormSubmitButton"] button,
-            .st-key-sl_auth_card button[kind="primary"] {
-                background: linear-gradient(135deg, rgba(56, 189, 248, 0.30), rgba(99, 102, 241, 0.26)) !important;
-                border: 1px solid rgba(56, 189, 248, 0.58) !important;
-                color: #f0f9ff !important;
+            .st-key-sl_auth_card button[kind="primary"],
+            .st-key-sl_auth_card button[data-testid="stBaseButton-primary"],
+            .st-key-sl_auth_card button[data-testid="stBaseButton-primaryFormSubmit"] {
+                background: linear-gradient(135deg, #0284c7 0%, #2563eb 54%, #4f46e5 100%) !important;
+                border: 1px solid rgba(186, 230, 253, 0.26) !important;
+                color: #ffffff !important;
                 font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-                font-weight: 700 !important;
-                font-size: 0.88rem !important;
-                height: 44px !important;
-                border-radius: 10px !important;
-                box-shadow: 0 6px 20px -6px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.16) !important;
-                transition: all 180ms ease !important;
+                font-weight: 650 !important;
+                font-size: 0.90rem !important;
+                letter-spacing: -0.012em !important;
+                height: 45px !important;
+                border-radius: 12px !important;
+                box-shadow:
+                    0 2px 6px rgba(0, 0, 0, 0.34),
+                    0 10px 26px -8px rgba(37, 99, 235, 0.52),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.24) !important;
+                transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, filter 180ms ease, border-color 180ms ease !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stFormSubmitButton"] button p,
+            .st-key-sl_auth_card button[kind="primary"] p {
+                font-family: inherit !important;
+                font-weight: inherit !important;
+                font-size: inherit !important;
+                color: #ffffff !important;
             }
             .st-key-sl_auth_card div[data-testid="stFormSubmitButton"] button:hover,
-            .st-key-sl_auth_card button[kind="primary"]:hover {
-                background: linear-gradient(135deg, rgba(56, 189, 248, 0.42), rgba(99, 102, 241, 0.36)) !important;
-                border-color: rgba(125, 211, 252, 0.88) !important;
-                color: #ffffff !important;
+            .st-key-sl_auth_card button[kind="primary"]:hover,
+            .st-key-sl_auth_card button[data-testid="stBaseButton-primary"]:hover,
+            .st-key-sl_auth_card button[data-testid="stBaseButton-primaryFormSubmit"]:hover {
+                filter: brightness(1.09) !important;
+                border-color: rgba(186, 230, 253, 0.48) !important;
+                box-shadow:
+                    0 4px 12px rgba(0, 0, 0, 0.38),
+                    0 14px 32px -8px rgba(56, 189, 248, 0.56),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.32) !important;
                 transform: translateY(-1px) !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stFormSubmitButton"] button:active,
+            .st-key-sl_auth_card button[kind="primary"]:active {
+                transform: translateY(0) scale(0.992) !important;
+                filter: brightness(0.98) !important;
+            }
+
+            /* Expander ultraligero "¿Problemas para acceder?" (discreto, sin salto de color al abrir) */
+            .st-key-sl_auth_card div[data-testid="stExpander"] {
+                margin-top: 4px !important;
+                background: transparent !important;
+                border: none !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stExpander"] details {
+                background: rgba(255, 255, 255, 0.02) !important;
+                border: 1px solid rgba(148, 163, 184, 0.11) !important;
+                border-radius: 12px !important;
+                transition: border-color 180ms ease, background 180ms ease !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stExpander"] details:hover,
+            .st-key-sl_auth_card div[data-testid="stExpander"] details[open] {
+                background: rgba(11, 18, 32, 0.62) !important;
+                border-color: rgba(148, 163, 184, 0.22) !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stExpander"] summary,
+            .st-key-sl_auth_card div[data-testid="stExpander"] summary:focus,
+            .st-key-sl_auth_card div[data-testid="stExpander"] summary:focus-visible,
+            .st-key-sl_auth_card div[data-testid="stExpander"] details[open] > summary {
+                padding: 10px 14px !important;
+                background: transparent !important;
+                outline: none !important;
+                box-shadow: none !important;
+                color: #8da2bf !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stExpander"] summary:hover {
+                background: rgba(255, 255, 255, 0.025) !important;
+                color: #e2e8f0 !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stExpander"] details[open] > summary {
+                color: #cbd5e1 !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stExpander"] summary p {
+                font-family: 'Inter', sans-serif !important;
+                font-size: 0.80rem !important;
+                font-weight: 500 !important;
+                color: inherit !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stExpander"] [data-testid="stExpanderDetails"] {
+                padding: 2px 14px 12px 14px !important;
+            }
+            /* Botones secundarios dentro del expander o recuperación */
+            .st-key-sl_auth_card div[data-testid="stButton"] button:not([kind="primary"]) {
+                background: rgba(255, 255, 255, 0.045) !important;
+                border: 1px solid rgba(148, 163, 184, 0.18) !important;
+                border-radius: 10px !important;
+                height: 38px !important;
+                color: #cbd5e1 !important;
+                font-family: 'Inter', sans-serif !important;
+                font-size: 0.78rem !important;
+                font-weight: 550 !important;
+                transition: background 180ms ease, border-color 180ms ease, color 180ms ease !important;
+            }
+            .st-key-sl_auth_card div[data-testid="stButton"] button:not([kind="primary"]):hover {
+                background: rgba(255, 255, 255, 0.09) !important;
+                border-color: rgba(56, 189, 248, 0.38) !important;
+                color: #ffffff !important;
+            }
+
+            /* Alertas integradas con bordes suaves */
+            .st-key-sl_auth_card div[data-testid="stAlert"] {
+                border-radius: 12px !important;
+                font-size: 0.82rem !important;
+            }
+
+            /* Sello discreto de privacidad al pie de la tarjeta */
+            .sl-card-trust {
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 7px;
+                margin-top: 10px;
+                padding-top: 11px;
+                border-top: 1px solid rgba(148, 163, 184, 0.09);
+                font-family: 'Inter', sans-serif;
+                font-size: 0.72rem;
+                color: #6b7f9d;
             }
 
             /* Pie institucional simétrico anclado abajo */
             .sl-auth-footer {
                 margin-top: 0;
                 padding-top: 1.05rem;
-                border-top: 1px solid rgba(148, 163, 184, 0.12);
+                border-top: 1px solid rgba(148, 163, 184, 0.11);
                 display: flex;
                 justify-content: space-between;
                 align-items: center;
@@ -509,7 +826,7 @@ def _inyectar_estilos_auth() -> None:
                 gap: 8px 20px;
                 font-family: 'Inter', sans-serif;
                 font-size: 0.72rem;
-                color: #64748b;
+                color: #667a96;
             }
         </style>
         """
@@ -519,75 +836,80 @@ def _inyectar_estilos_auth() -> None:
 def _render_panel_marca() -> None:
     _render_html(
         """
-        <div class="sl-brand-lockup">
-            <div class="sl-brand-mark"></div>
-            <div>
-                <div class="sl-brand-name">StockLab</div>
-                <div class="sl-brand-sub">INVESTMENT TERMINAL</div>
+        <div class="sl-brand-row">
+            <div class="sl-brand-lockup">
+                <div class="sl-brand-mark"></div>
+                <div>
+                    <div class="sl-brand-name">StockLab</div>
+                    <div class="sl-brand-sub">TERMINAL DE INVERSIÓN</div>
+                </div>
+            </div>
+            <div class="sl-market-pill">
+                <span class="sl-market-dot"></span>
+                <span>Bolsa Española · IBEX 35</span>
             </div>
         </div>
         <div class="sl-hero-headline">
-            Inversión bursátil,
+            Tu inversión en bolsa,
             <span class="sl-hero-accent">con claridad y control.</span>
         </div>
         <p class="sl-hero-copy">
-            Centraliza tu cartera real y simulada, sigue tus objetivos en el mercado español
-            y recibe alertas automáticas por correo en tus niveles clave.
+            Gestiona tu cartera real o practica sin riesgo en modo simulado, analiza la bolsa española y recibe avisos por correo en tus precios objetivo.
         </p>
         <div class="sl-feat-grid">
             <div class="sl-feat-card">
                 <div class="sl-feat-head">
-                    <span class="sl-feat-icon" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.28);color:#38bdf8;">
+                    <span class="sl-feat-icon" style="background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.26);color:#38bdf8;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/></svg>
                     </span>
                     <span class="sl-feat-title">Cartera Real y Simulada</span>
                 </div>
                 <div class="sl-feat-desc">
-                    Evolución diaria del patrimonio, plusvalía latente y realizada, liquidez y control de comisiones.
+                    Controla tus ganancias, dividendos, comisiones y dinero disponible, o prueba estrategias sin riesgo en modo simulado.
                 </div>
             </div>
             <div class="sl-feat-card">
                 <div class="sl-feat-head">
-                    <span class="sl-feat-icon" style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.28);color:#34d399;">
+                    <span class="sl-feat-icon" style="background:rgba(52,211,153,0.12);border:1px solid rgba(52,211,153,0.26);color:#34d399;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg>
                     </span>
-                    <span class="sl-feat-title">Radar Watchlist</span>
+                    <span class="sl-feat-title">Lista de Seguimiento</span>
                 </div>
                 <div class="sl-feat-desc">
-                    Precios objetivo en caída o ruptura con cálculo exacto de distancia y seguimiento personalizado.
+                    Guarda las empresas que te interesan, marca el precio al que quieres entrar o salir y ve cuánto falta en tiempo real.
                 </div>
             </div>
             <div class="sl-feat-card">
                 <div class="sl-feat-head">
-                    <span class="sl-feat-icon" style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.28);color:#fbbf24;">
+                    <span class="sl-feat-icon" style="background:rgba(251,191,36,0.12);border:1px solid rgba(251,191,36,0.26);color:#fbbf24;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
                     </span>
                     <span class="sl-feat-title">Alertas por Correo</span>
                 </div>
                 <div class="sl-feat-desc">
-                    Notificaciones automáticas cuando un objetivo se cumple o una posición supera tu umbral.
+                    Recibe un aviso automático en tu correo cuando una acción alcance tu precio o tenga una subida o caída fuerte.
                 </div>
             </div>
             <div class="sl-feat-card">
                 <div class="sl-feat-head">
-                    <span class="sl-feat-icon" style="background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.28);color:#a78bfa;">
+                    <span class="sl-feat-icon" style="background:rgba(167,139,250,0.12);border:1px solid rgba(167,139,250,0.26);color:#a78bfa;">
                         <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
                     </span>
-                    <span class="sl-feat-title">Ranking BME e IA</span>
+                    <span class="sl-feat-title">Ranking y Asistente IA</span>
                 </div>
                 <div class="sl-feat-desc">
-                    Valoración fundamental calibrada, indicadores técnicos reales y asistente privado de análisis.
+                    Compara de un vistazo la salud financiera de 116 empresas españolas y resuelve cualquier duda con un asistente IA.
                 </div>
             </div>
         </div>
         <div class="sl-metrics-bar">
             <div class="sl-metric-item">
                 <span class="sl-metric-val">116</span>
-                <span class="sl-metric-lbl">Cotizadas BME · IBEX 35</span>
+                <span class="sl-metric-lbl">IBEX 35 y Bolsa Española</span>
             </div>
             <div class="sl-metric-item">
                 <span class="sl-metric-val">24/7</span>
-                <span class="sl-metric-lbl">Vigilancia automática</span>
+                <span class="sl-metric-lbl">Seguimiento automático</span>
             </div>
             <div class="sl-metric-item">
                 <span class="sl-metric-val">100%</span>
@@ -605,8 +927,8 @@ def _render_recovery_card(recovery_token: str) -> None:
         unsafe_allow_html=True,
     )
     with st.form("sl_form_new_password"):
-        p1 = st.text_input("NUEVA CONTRASEÑA (MÍN. 8 CARACTERES)", type="password", key="rec_new_p1")
-        p2 = st.text_input("REPETIR NUEVA CONTRASEÑA", type="password", key="rec_new_p2")
+        p1 = st.text_input("Nueva contraseña (mín. 8 caracteres)", type="password", placeholder="Mínimo 8 caracteres", key="rec_new_p1")
+        p2 = st.text_input("Repetir nueva contraseña", type="password", placeholder="Repite tu nueva contraseña", key="rec_new_p2")
         sub = st.form_submit_button("Guardar nueva contraseña", type="primary", use_container_width=True)
 
     if sub:
@@ -631,8 +953,8 @@ def show_auth_gate() -> None:
     _procesar_callback_oauth()
     _inyectar_estilos_auth()
 
-    # Alineación superior fija: la columna izquierda nunca salta al desplegar Crear Cuenta / Enlace Directo
-    col_left, _, col_right = st.columns([1.20, 0.08, 0.92], vertical_alignment="top")
+    # Alineación superior fija: la columna izquierda nunca salta al desplegar Crear cuenta / Enlace directo
+    col_left, _, col_right = st.columns([1.22, 0.10, 0.88], vertical_alignment="top")
 
     with col_left:
         _render_panel_marca()
@@ -651,8 +973,8 @@ def show_auth_gate() -> None:
                 _render_recovery_card(rec_tok)
             else:
                 st.markdown(
-                    '<div class="sl-card-title">Inicia sesión</div>'
-                    '<div class="sl-card-sub">Accede a tu espacio privado con Google o con tu correo electrónico.</div>',
+                    '<div class="sl-card-title">Accede a StockLab</div>'
+                    '<div class="sl-card-sub">Entra con Google o con tu correo electrónico.</div>',
                     unsafe_allow_html=True,
                 )
 
@@ -669,16 +991,16 @@ def show_auth_gate() -> None:
                             </svg>
                             Continuar con Google
                         </a>
-                        <div class="sl-auth-or">o continúa con tu correo</div>
+                        <div class="sl-auth-or">o con tu correo</div>
                         """
                     )
 
-                tab_login, tab_signup, tab_magic = st.tabs(["Iniciar Sesión", "Crear Cuenta", "Enlace Directo"])
+                tab_login, tab_signup, tab_magic = st.tabs(["Iniciar sesión", "Crear cuenta", "Enlace directo"])
 
                 with tab_login:
                     with st.form("sl_form_login", clear_on_submit=False):
-                        email_in = st.text_input("CORREO ELECTRÓNICO", placeholder="nombre@correo.com", key="auth_login_email")
-                        pwd_in = st.text_input("CONTRASEÑA", type="password", placeholder="Introduce tu contraseña", key="auth_login_pwd")
+                        email_in = st.text_input("Correo electrónico", placeholder="nombre@correo.com", key="auth_login_email")
+                        pwd_in = st.text_input("Contraseña", type="password", placeholder="Introduce tu contraseña", key="auth_login_pwd")
                         submit_login = st.form_submit_button("Entrar en StockLab", type="primary", use_container_width=True)
 
                     if submit_login:
@@ -691,7 +1013,7 @@ def show_auth_gate() -> None:
 
                     _help_open = bool(st.session_state.get("_auth_help_open", False))
                     with st.expander("¿Problemas para acceder?", expanded=_help_open):
-                        email_help = st.text_input("CORREO ASOCIADO A TU CUENTA", placeholder="nombre@correo.com", key="auth_help_email")
+                        email_help = st.text_input("Correo de tu cuenta", placeholder="nombre@correo.com", key="auth_help_email")
                         c_h1, c_h2 = st.columns(2)
                         help_res = None
                         with c_h1:
@@ -715,10 +1037,10 @@ def show_auth_gate() -> None:
 
                 with tab_signup:
                     with st.form("sl_form_signup", clear_on_submit=False):
-                        name_up = st.text_input("NOMBRE", placeholder="Tu nombre", key="auth_up_name")
-                        email_up = st.text_input("CORREO ELECTRÓNICO", placeholder="nombre@correo.com", key="auth_up_email")
-                        pwd_up1 = st.text_input("CONTRASEÑA (MÍN. 8 CARACTERES)", type="password", placeholder="Mínimo 8 caracteres", key="auth_up_pwd1")
-                        pwd_up2 = st.text_input("REPETIR CONTRASEÑA", type="password", placeholder="Repite tu contraseña", key="auth_up_pwd2")
+                        name_up = st.text_input("Nombre", placeholder="Tu nombre", key="auth_up_name")
+                        email_up = st.text_input("Correo electrónico", placeholder="nombre@correo.com", key="auth_up_email")
+                        pwd_up1 = st.text_input("Contraseña (mín. 8 caracteres)", type="password", placeholder="Mínimo 8 caracteres", key="auth_up_pwd1")
+                        pwd_up2 = st.text_input("Repetir contraseña", type="password", placeholder="Repite tu contraseña", key="auth_up_pwd2")
                         acepta_aviso = st.checkbox(
                             "Entiendo que StockLab es una herramienta informativa y no ofrece asesoramiento financiero.",
                             value=False,
@@ -742,9 +1064,15 @@ def show_auth_gate() -> None:
                                 st.error(msg_u)
 
                 with tab_magic:
-                    st.caption("Te enviaremos un enlace de acceso directo a tu correo para entrar en un clic, sin contraseña.")
+                    _render_html(
+                        """
+                        <div class="sl-magic-note">
+                            Te enviaremos un enlace personal a tu correo para entrar en un clic, sin necesidad de contraseña.
+                        </div>
+                        """
+                    )
                     with st.form("sl_form_magic", clear_on_submit=False):
-                        email_mag = st.text_input("CORREO ELECTRÓNICO", placeholder="nombre@correo.com", key="auth_magic_email")
+                        email_mag = st.text_input("Correo electrónico", placeholder="nombre@correo.com", key="auth_magic_email")
                         submit_mag = st.form_submit_button("Enviar enlace de acceso", type="primary", use_container_width=True)
 
                     if submit_mag:
@@ -754,6 +1082,15 @@ def show_auth_gate() -> None:
                             st.success(msg_m)
                         else:
                             st.error(msg_m)
+
+                _render_html(
+                    """
+                    <div class="sl-card-trust">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+                        <span>Acceso cifrado · Tus datos y carteras son privados</span>
+                    </div>
+                    """
+                )
 
     with st.container(key="sl_auth_footer_wrap"):
         _render_html(
