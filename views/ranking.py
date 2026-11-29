@@ -2250,7 +2250,7 @@ def obtener_empresas_ranking_procesadas():
         resumen = generar_resumen_fundamental_v7(info_fundamentales)
         var_num = float(variacion) if (variacion is not None and not np.isnan(variacion)) else 0.0
         if precio_actual > 0:
-            precio_fmt = f"{precio_actual:.4f} €" if precio_actual < 0.1 else f"{precio_actual:.2f} €"
+            precio_fmt = f"{precio_actual:.4f} €" if precio_actual < 1.0 else f"{precio_actual:.2f} €"
         else:
             precio_fmt = "N/A"
 
@@ -2431,7 +2431,7 @@ def show():
                     "Score_Final": e["score"],
                     "Calidad": e["calidad"],
                     "Oportunidad": e["oportunidad"],
-                    "Precio_EUR": round(float(e.get("precio_num") or 0.0), 4),
+                    "Precio_EUR": round(float(e["precio_num"]), 4) if float(e.get("precio_num") or 0.0) > 0 else "",
                     "Var_Diaria_Pct": round(float(e.get("var") or 0.0), 2),
                     "Div_Yield_Pct": round(float(e.get("div_yield_pct") or 0.0), 2),
                     "Cobertura": f"{e.get('cobertura_n', 0)}/{e.get('cobertura_total', 9)} ({e.get('cobertura_nivel', 'N/A')})",
@@ -2453,9 +2453,10 @@ def show():
 
     # Determinar líderes de sesión sobre el conjunto filtrado (coherente con los KPIs)
     candidatos_validos = [e for e in empresas_filtradas if e.get("var") is not None and not np.isnan(e.get("var", np.nan))]
-    fallback_emp = {'nombre': 'Sin datos', 'ticker': '-', 'var': 0.0}
-    top_ganador = max(candidatos_validos, key=lambda x: x["var"]) if candidatos_validos else fallback_emp
-    top_perdedor = min(candidatos_validos, key=lambda x: x["var"]) if candidatos_validos else fallback_emp
+    positivos_validos = [e for e in candidatos_validos if float(e["var"]) > 0]
+    negativos_validos = [e for e in candidatos_validos if float(e["var"]) < 0]
+    top_ganador = max(positivos_validos, key=lambda x: x["var"]) if positivos_validos else None
+    top_perdedor = min(negativos_validos, key=lambda x: x["var"]) if negativos_validos else None
 
     # ═══════════════════════════════════════════════════════════════════
     # 🧠 CÁLCULO INTELIGENTE DE CAMBIO DE POSICIONES (COHERENTE POR CRITERIO)
@@ -2585,6 +2586,17 @@ def show():
     st.html(kpis_html)
 
     # ── LÍDERES DE SESIÓN (Twin Terminal Movers) ───────────────────────
+    _bull_name_html = (
+        f"{top_ganador['nombre']} <span class=\"mover-ticker\">{top_ganador['ticker']}</span>"
+        if top_ganador else "Sin subidas en la selección"
+    )
+    _bull_pct_html = f"{top_ganador['var']:+.2f}%" if top_ganador else "—"
+    _bear_name_html = (
+        f"{top_perdedor['nombre']} <span class=\"mover-ticker\">{top_perdedor['ticker']}</span>"
+        if top_perdedor else "Sin descensos en la selección"
+    )
+    _bear_pct_html = f"{top_perdedor['var']:+.2f}%" if top_perdedor else "—"
+
     movers_html = f"""
     <div class="movers-row">
         <div class="mover-card bull">
@@ -2592,20 +2604,20 @@ def show():
                 <span class="mover-badge-icon">▲</span>
                 <div class="mover-info">
                     <span class="mover-tag">Líder Alcista de la Sesión</span>
-                    <span class="mover-name">{top_ganador['nombre']} <span class="mover-ticker">{top_ganador['ticker']}</span></span>
+                    <span class="mover-name">{_bull_name_html}</span>
                 </div>
             </div>
-            <span class="mover-pct">{top_ganador['var']:+.2f}%</span>
+            <span class="mover-pct">{_bull_pct_html}</span>
         </div>
         <div class="mover-card bear">
             <div class="mover-left">
                 <span class="mover-badge-icon">▼</span>
                 <div class="mover-info">
                     <span class="mover-tag">Líder Bajista de la Sesión</span>
-                    <span class="mover-name">{top_perdedor['nombre']} <span class="mover-ticker">{top_perdedor['ticker']}</span></span>
+                    <span class="mover-name">{_bear_name_html}</span>
                 </div>
             </div>
-            <span class="mover-pct">{top_perdedor['var']:+.2f}%</span>
+            <span class="mover-pct">{_bear_pct_html}</span>
         </div>
     </div>
     """

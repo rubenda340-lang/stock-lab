@@ -213,10 +213,19 @@ def _obtener_precios_actuales(df_watchlist: pd.DataFrame) -> pd.DataFrame:
     return df_result
 
 
+def _fmt_precio_wl(valor, suffix: str = " €") -> str:
+    """Formatea un precio adaptando decimales (4 dec para penny stocks < 1 €)."""
+    v = _to_float(valor, positivo=False)
+    if v is None:
+        return "—"
+    dec = 4 if 0 < abs(v) < 1.0 else 2
+    return f"{v:.{dec}f}{suffix}"
+
+
 def _obtener_contexto_integrado() -> tuple[dict, set]:
     """
-    Lee en local (0 llamadas de red):
-    - mapa_calidad: {TICKER_UPPER: score_calidad_v85} desde `ranking_estado`
+    Lee en memoria / local (0 llamadas extra de red):
+    - mapa_calidad: {TICKER_UPPER: score_calidad_v85} desde `ranking_estado` o Ranking precalentado
     - tickers_cartera: conjunto de tickers con posición abierta en SIMULADA o REAL
     """
     mapa_calidad = {}
@@ -225,6 +234,17 @@ def _obtener_contexto_integrado() -> tuple[dict, set]:
         mapa_calidad = {str(r["tk"]): float(r["score"]) for r in rows if r.get("score") is not None}
     except Exception:
         mapa_calidad = {}
+
+    if not mapa_calidad:
+        try:
+            from views.ranking import obtener_empresas_ranking_procesadas
+            for emp in obtener_empresas_ranking_procesadas() or []:
+                tk = str(emp.get("ticker") or "").strip().upper()
+                cal = emp.get("calidad")
+                if tk and cal is not None:
+                    mapa_calidad[tk] = float(cal)
+        except Exception:
+            pass
 
     tickers_cartera = set()
     for tipo_c in ("SIMULADA", "REAL"):
@@ -249,24 +269,26 @@ def _validar_coherencia_objetivo(precio_actual, objetivo, tipo_objetivo: str) ->
     if p_act is None or p_obj is None:
         return None, None
 
+    p_act_s = _fmt_precio_wl(p_act)
+    p_obj_s = _fmt_precio_wl(p_obj)
     if tipo_objetivo == "COMPRA_EN_CAIDA":
         if p_obj >= p_act:
             return (
-                f"En «Compra en caída» el objetivo suele ser inferior al precio actual ({p_act:.2f} €). "
-                f"Con {p_obj:.2f} € se marcará inmediatamente como Objetivo Alcanzado.",
+                f"En «Compra en caída» el objetivo suele ser inferior al precio actual ({p_act_s}). "
+                f"Con {p_obj_s} se marcará inmediatamente como Objetivo Alcanzado.",
                 None,
             )
         dist = ((p_act - p_obj) / p_act) * 100.0
-        return None, f"Distancia actual: -{dist:.1f}% (bajando desde {p_act:.2f} € hasta {p_obj:.2f} €)"
+        return None, f"Distancia actual: -{dist:.1f}% (bajando desde {p_act_s} hasta {p_obj_s})"
     else:
         if p_obj <= p_act:
             return (
-                f"En «Compra por ruptura» el objetivo suele ser superior al precio actual ({p_act:.2f} €). "
-                f"Con {p_obj:.2f} € se marcará inmediatamente como Objetivo Alcanzado.",
+                f"En «Compra por ruptura» el objetivo suele ser superior al precio actual ({p_act_s}). "
+                f"Con {p_obj_s} se marcará inmediatamente como Objetivo Alcanzado.",
                 None,
             )
         dist = ((p_obj - p_act) / p_obj) * 100.0
-        return None, f"Distancia actual: +{dist:.1f}% (subiendo desde {p_act:.2f} € hasta {p_obj:.2f} €)"
+        return None, f"Distancia actual: +{dist:.1f}% (subiendo desde {p_act_s} hasta {p_obj_s})"
 
 
 def _limpiar_modal_wl():
@@ -306,16 +328,17 @@ def _dialog_editar_watchlist():
     tipo_orig = item.get("tipo_objetivo") or "COMPRA_EN_CAIDA"
     motivo_orig = item.get("motivo") or ""
 
-    p_act_txt = f"{p_act:.2f} €" if p_act is not None else "N/A"
-    p_add_txt = f"{p_add:.2f} €" if p_add is not None else "N/A"
+    p_act_txt = _fmt_precio_wl(p_act) if p_act is not None else "N/A"
+    p_add_txt = _fmt_precio_wl(p_add) if p_add is not None else "N/A"
     st.info(f"**{tk} - {nombre}** · Cotización actual: **{p_act_txt}** · Añadida a: **{p_add_txt}**")
 
+    _es_penny_ed = (p_act is not None and p_act < 1.0) or (0 < p_obj_orig < 1.0)
     nuevo_obj = st.number_input(
         "PRECIO OBJETIVO (€ · 0 PARA SIN OBJETIVO)",
         min_value=0.0,
         value=float(round(p_obj_orig, 4)),
-        step=0.25,
-        format="%.2f",
+        step=0.0001 if _es_penny_ed else 0.05,
+        format="%.4f" if _es_penny_ed else "%.2f",
         key=f"wl_edit_obj_{tk}",
     )
 
@@ -554,10 +577,10 @@ def _render_tarjeta_empresa(
     else:
         var_dia_str, var_dia_color = "—", "#64748b"
 
-    # ── Precios formateados (protegidos contra None/NaN) ─────────────────
-    precio_str = f"{precio_actual:.2f} €" if precio_actual is not None else "—"
-    objetivo_str = f"{objetivo:.2f} €" if objetivo is not None else "—"
-    precio_adicion_str = f"{precio_adicion:.2f} &#8364;" if precio_adicion is not None else "—"
+    # ── Precios formateados (4 decimales automáticos para penny stocks < 1 €) ──
+    precio_str = _fmt_precio_wl(precio_actual) if precio_actual is not None else "—"
+    objetivo_str = _fmt_precio_wl(objetivo) if objetivo is not None else "—"
+    precio_adicion_str = _fmt_precio_wl(precio_adicion, suffix=" &#8364;") if precio_adicion is not None else "—"
 
     # ── Barra de progreso ────────────────────────────────────────────────
     progreso = _calcular_progreso_objetivo(precio_actual, precio_adicion, objetivo, tipo_obj)
@@ -1296,22 +1319,32 @@ def show():
             col_f1, col_f2 = st.columns([2, 1])
             with col_f1:
                 seleccion = st.selectbox("SELECCIONA UNA EMPRESA", options=opciones, index=None, placeholder="Buscar ticker o nombre...")
-            with col_f2:
-                precio_obj_input = st.number_input("PRECIO OBJETIVO (OPCIONAL)", min_value=0.0, step=0.5, format="%.2f")
 
-            # Mostrar cotización actual en vivo al seleccionar empresa para no fijar objetivos a ciegas
+            # Obtener cotización en vivo antes del input de objetivo para adaptar decimales en penny stocks
             precio_live_sel = None
+            var_live_sel = None
             if seleccion:
                 tk_preview = seleccion.split(" - ")[0].strip().upper()
                 try:
                     d_prev = market_data.get_stock_data(tk_preview) or {}
                     precio_live_sel = _to_float(d_prev.get("precio_actual"), positivo=True)
                     var_live_sel = _to_float(d_prev.get("variacion_diaria"))
-                    if precio_live_sel is not None:
-                        var_s = f" ({var_live_sel:+.2f}% hoy)" if var_live_sel is not None else ""
-                        st.caption(f"Cotización actual de **{tk_preview}**: **{precio_live_sel:.2f} €**{var_s}")
                 except Exception:
                     precio_live_sel = None
+
+            _es_penny_add = precio_live_sel is not None and precio_live_sel < 1.0
+            with col_f2:
+                precio_obj_input = st.number_input(
+                    "PRECIO OBJETIVO (OPCIONAL)",
+                    min_value=0.0,
+                    step=0.0001 if _es_penny_add else 0.10,
+                    format="%.4f" if _es_penny_add else "%.2f",
+                )
+
+            if seleccion and precio_live_sel is not None:
+                tk_preview = seleccion.split(" - ")[0].strip().upper()
+                var_s = f" ({var_live_sel:+.2f}% hoy)" if var_live_sel is not None else ""
+                st.caption(f"Cotización actual de **{tk_preview}**: **{_fmt_precio_wl(precio_live_sel)}**{var_s}")
 
             motivo_opciones = ["Esperar corrección", "Seguimiento de dividendos", "Ruptura técnica", "Noticias positivas", "Otro..."]
             motivo_sel = st.selectbox("MOTIVO DE SEGUIMIENTO", options=motivo_opciones)

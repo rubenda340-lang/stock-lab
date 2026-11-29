@@ -1146,8 +1146,19 @@ DIVIDER_HTML = '<div class="grad-divider"></div>'
 
 
 def _formatear_moneda(valor: float) -> str:
-    """Formatea un valor como moneda en euros."""
+    """Formatea un valor monetario total en euros (2 decimales)."""
     return f"{valor:,.2f} €"
+
+
+def _formatear_precio(valor: float) -> str:
+    """Formatea un precio unitario adaptando decimales (4 dec para penny stocks < 1 €)."""
+    try:
+        vf = float(valor)
+    except (TypeError, ValueError):
+        return "—"
+    if 0 < abs(vf) < 1.0:
+        return f"{vf:,.4f} €"
+    return f"{vf:,.2f} €"
 
 
 def _formatear_pct(valor: float) -> str:
@@ -2038,7 +2049,7 @@ def _renderizar_cards_posiciones():
             if bar_pct < 5.0 and precio_valido and abs(ganancia_pct) > 0:
                 bar_pct = 5.0  # mínimo visible
 
-            precio_actual_str = _formatear_moneda(precio_actual) if precio_valido else "—"
+            precio_actual_str = _formatear_precio(precio_actual) if precio_valido else "—"
             rent_str = f"{signo}{ganancia_pct:.2f}%" if precio_valido else "—"
 
             # Sector pill
@@ -2066,7 +2077,7 @@ def _renderizar_cards_posiciones():
                     </div>
                     <div>
                         <div class="pos-field-label">P. Medio</div>
-                        <div class="pos-field-value">{_formatear_moneda(pos['precio_medio'])}</div>
+                        <div class="pos-field-value">{_formatear_precio(pos['precio_medio'])}</div>
                     </div>
                     <div>
                         <div class="pos-field-label">P. Actual</div>
@@ -2074,7 +2085,7 @@ def _renderizar_cards_posiciones():
                     </div>
                     <div>
                         <div class="pos-field-label">P. Equilibrio</div>
-                        <div class="pos-field-value">{_formatear_moneda(precio_break_even)}</div>
+                        <div class="pos-field-value">{_formatear_precio(precio_break_even)}</div>
                     </div>
                     <div>
                         <div class="pos-field-label">Rentabilidad</div>
@@ -2296,11 +2307,11 @@ def _dialog_nueva_operacion():
         # Precargar precio de mercado real al seleccionar una empresa
         # (usa precio_operacion_input solo si sigue seleccionada la empresa precomprada)
         _tk_pre_cmp = st.session_state.get("compra_preseleccionada")
-        if es_precompra and ticker_actual_dlg == _tk_pre_cmp and float(st.session_state.get('precio_operacion_input') or 0.0) > 0.01:
+        if es_precompra and ticker_actual_dlg == _tk_pre_cmp and float(st.session_state.get('precio_operacion_input') or 0.0) >= 0.0001:
             precio_default = float(st.session_state['precio_operacion_input'])
         else:
             p_mkt = float(_obtener_precio_actual(ticker_actual_dlg) or 0.0)
-            precio_default = p_mkt if p_mkt > 0.01 else 0.01
+            precio_default = p_mkt if p_mkt >= 0.0001 else 0.01
 
         col1, col2, col3 = st.columns(3)
 
@@ -2308,7 +2319,8 @@ def _dialog_nueva_operacion():
             cantidad = st.number_input("Cantidad", min_value=0.01, value=1.00, step=0.01, format="%.2f", key=f"dlg_cantidad_{tk_c_key}")
 
         with col2:
-            precio = st.number_input("Precio (€)", min_value=0.01, value=round(float(precio_default), 4), step=0.01, format="%.4f", key=f"dlg_precio_{tk_c_key}")
+            _step_pc = 0.0001 if precio_default < 1.0 else 0.01
+            precio = st.number_input("Precio (€)", min_value=0.0001, value=round(float(precio_default), 4), step=_step_pc, format="%.4f", key=f"dlg_precio_{tk_c_key}")
 
         with col3:
             comision = st.number_input("Comisión (€)", min_value=0.0, value=0.0, step=0.01, format="%.2f", key=f"dlg_comision_{tk_c_key}")
@@ -2354,10 +2366,11 @@ def _dialog_nueva_operacion():
                 cantidad = st.number_input("Cantidad", min_value=0.01, max_value=max_acc, value=min(1.0, max_acc), step=0.01, format="%.4f", key=f"dlg_cantidad_venta_{tk_v_key}")
 
             with col2:
-                precio_def_v = _obtener_precio_actual(pos_v_sel['ticker']) or float(pos_v_sel.get('precio_medio', 0.01))
-                if precio_def_v <= 0.01:
-                    precio_def_v = 0.01
-                precio = st.number_input("Precio (€)", min_value=0.01, value=float(precio_def_v), step=0.01, format="%.2f", key=f"dlg_precio_venta_{tk_v_key}")
+                precio_def_v = float(_obtener_precio_actual(pos_v_sel['ticker']) or pos_v_sel.get('precio_medio') or 0.01)
+                if precio_def_v < 0.0001:
+                    precio_def_v = 0.0001
+                _step_pv = 0.0001 if precio_def_v < 1.0 else 0.01
+                precio = st.number_input("Precio (€)", min_value=0.0001, value=round(precio_def_v, 4), step=_step_pv, format="%.4f", key=f"dlg_precio_venta_{tk_v_key}")
 
             with col3:
                 comision = st.number_input("Comisión (€)", min_value=0.0, step=0.01, format="%.2f", key=f"dlg_comision_venta_{tk_v_key}")
@@ -2603,7 +2616,7 @@ def _renderizar_historial_colapsable():
                 'Ticker': op.get('ticker') or '—',
                 'Empresa': op.get('empresa_nombre') or '—',
                 'Cantidad': f"{op['cantidad']:.2f}" if (op.get('cantidad') or 0) > 0 else '—',
-                'Precio': _formatear_moneda(op['precio_unitario']) if (op.get('precio_unitario') or 0) > 0 else '—',
+                'Precio': _formatear_precio(op['precio_unitario']) if (op.get('precio_unitario') or 0) > 0 else '—',
                 'Importe': _formatear_moneda(op.get('importe_total', 0)),
                 'Comisión': _formatear_moneda(op['comision']),
                 'Notas': notas_raw or '—'
@@ -2825,10 +2838,11 @@ def _renderizar_modal_venta():
             fecha_venta = st.date_input("Fecha de Venta", value=date.today(), max_value=date.today())
 
         with col2:
-            precio_default = st.session_state.get('precio_operacion_input', float(datos_venta.get('precio_actual', 0.01)))
-            if precio_default <= 0.01:
-                precio_default = 0.01
-            precio_venta = st.number_input("Precio de Venta (€)", min_value=0.01, value=float(precio_default), step=0.01, format="%.4f")
+            precio_default = float(st.session_state.get('precio_operacion_input', float(datos_venta.get('precio_actual', 0.01))) or 0.01)
+            if precio_default < 0.0001:
+                precio_default = 0.0001
+            _step_mv = 0.0001 if precio_default < 1.0 else 0.01
+            precio_venta = st.number_input("Precio de Venta (€)", min_value=0.0001, value=round(precio_default, 4), step=_step_mv, format="%.4f")
             comision_venta = st.number_input("Comisión (€)", min_value=0.0, value=0.0, step=0.01, format="%.2f")
             notas_venta = st.text_area("Notas (opcional)", placeholder="Motivo de la venta...", height=80)
 
@@ -2891,7 +2905,7 @@ def _renderizar_modal_edicion():
 
     if len(ops_list) > 1:
         etiquetas_ops = [
-            f"#{o['id']} · {o['fecha']} · {o['tipo']} · {float(o['cantidad']):.2f} acc @ {_formatear_moneda(float(o['precio_unitario']))}"
+            f"#{o['id']} · {o['fecha']} · {o['tipo']} · {float(o['cantidad']):.2f} acc @ {_formatear_precio(float(o['precio_unitario']))}"
             for o in ops_list
         ]
         sel_idx = st.selectbox(
@@ -2920,7 +2934,9 @@ def _renderizar_modal_edicion():
                 nueva_cantidad = st.number_input("Cantidad", min_value=0.01, value=max(0.01, float(op.get('cantidad') or 0.01)), step=0.01, format="%.4f")
 
             with col2:
-                nuevo_precio = st.number_input("Precio Unitario (€)", min_value=0.01, value=max(0.01, float(op.get('precio_unitario') or 0.01)), step=0.01, format="%.4f")
+                _p_orig_ed = max(0.0001, float(op.get('precio_unitario') or 0.0001))
+                _step_ed = 0.0001 if _p_orig_ed < 1.0 else 0.01
+                nuevo_precio = st.number_input("Precio Unitario (€)", min_value=0.0001, value=round(_p_orig_ed, 4), step=_step_ed, format="%.4f")
                 nueva_comision = st.number_input("Comisión (€)", min_value=0.0, value=max(0.0, float(op.get('comision') or 0.0)), step=0.01, format="%.2f")
                 nuevas_notas = st.text_area("Notas", value=notas_limpias, height=80)
             nuevo_importe = round(float(nueva_cantidad) * float(nuevo_precio), 2)
@@ -3011,7 +3027,7 @@ def _renderizar_confirmacion_eliminacion():
     if tipo_op in ('COMPRA', 'VENTA'):
         detalle_del = (
             f"**{tipo_op}** de **{float(op.get('cantidad') or 0.0):.4f}** acciones de **{op.get('ticker')}** "
-            f"el **{op.get('fecha')}** a **{_formatear_moneda(float(op.get('precio_unitario') or 0.0))}**"
+            f"el **{op.get('fecha')}** a **{_formatear_precio(float(op.get('precio_unitario') or 0.0))}**"
         )
     else:
         detalle_del = (

@@ -295,6 +295,27 @@ def _sobrecompra(ctx: Dict) -> Dict:
     }
 
 
+def _fmt_precio_ae(val) -> str:
+    """Formatea un precio limpio sin floats largos (4 dec para penny stocks < 1 €)."""
+    if val is None or pd.isna(val):
+        return "—"
+    vf = float(val)
+    dec = 4 if 0 < abs(vf) < 1.0 else 2
+    return f"{vf:,.{dec}f}"
+
+
+def _fmt_num_ae(val, dec: int = 2, signed: bool = False) -> str:
+    """Formatea un número redondeado sin -0.00 ni floats IEEE-754 crudos."""
+    if val is None or pd.isna(val):
+        return "—"
+    vf = float(val)
+    if abs(vf) < (0.5 * (10 ** -dec)):
+        vf = 0.0
+    if signed:
+        return f"{vf:+,.{dec}f}"
+    return f"{vf:,.{dec}f}"
+
+
 def _senales(ctx: Dict, tipo: str) -> Dict:
     radar = ctx.get("radar")
     if _radar_invalido(radar):
@@ -307,11 +328,11 @@ def _senales(ctx: Dict, tipo: str) -> Dict:
                 "df": None}
     df = pd.DataFrame({
         "Empresa": sel["empresa"].values,
-        "Precio (€)": sel["precio"].round(2).values,
-        "Est. 1D (%)": sel["pct_1D"].values,
-        "Est. 1S (%)": sel["pct_1S"].values,
-        "Est. 1M (%)": sel["pct_1M"].values,
-        "Confianza (%)": sel["conf_1S"].values,
+        "Precio (€)": [_fmt_precio_ae(v) for v in sel["precio"].values],
+        "Est. 1D (%)": [_fmt_num_ae(v, 2, signed=True) for v in sel["pct_1D"].values],
+        "Est. 1S (%)": [_fmt_num_ae(v, 2, signed=True) for v in sel["pct_1S"].values],
+        "Est. 1M (%)": [_fmt_num_ae(v, 2, signed=True) for v in sel["pct_1M"].values],
+        "Confianza (%)": [_fmt_num_ae(v, 0) for v in sel["conf_1S"].values],
     })
     return {
         "titulo": f"Señales {tipo.lower()}s a 1 semana",
@@ -599,10 +620,10 @@ def _comparar(t1: str, t2: str, ctx: Dict) -> Dict:
     df = pd.DataFrame({
         "Métrica": ["Precio (€)", "Var. día (%)", "RSI", "Mom. 20d (%)",
                     "Señal 1S", "Est. 1S (%)", "Señal 1M", "Est. 1M (%)"],
-        n1: [r1["precio"], r1["var_dia"], r1["rsi"], r1["mom20"],
-             r1["senal_1S"], r1["pct_1S"], r1["senal_1M"], r1["pct_1M"]],
-        n2: [r2["precio"], r2["var_dia"], r2["rsi"], r2["mom20"],
-             r2["senal_1S"], r2["pct_1S"], r2["senal_1M"], r2["pct_1M"]],
+        n1: [_fmt_precio_ae(r1["precio"]), _fmt_num_ae(r1["var_dia"], 2, signed=True), _fmt_num_ae(r1["rsi"], 1), _fmt_num_ae(r1["mom20"], 2, signed=True),
+             r1["senal_1S"], _fmt_num_ae(r1["pct_1S"], 2, signed=True), r1["senal_1M"], _fmt_num_ae(r1["pct_1M"], 2, signed=True)],
+        n2: [_fmt_precio_ae(r2["precio"]), _fmt_num_ae(r2["var_dia"], 2, signed=True), _fmt_num_ae(r2["rsi"], 1), _fmt_num_ae(r2["mom20"], 2, signed=True),
+             r2["senal_1S"], _fmt_num_ae(r2["pct_1S"], 2, signed=True), r2["senal_1M"], _fmt_num_ae(r2["pct_1M"], 2, signed=True)],
     })
     ganador = n1 if r1["score_1S"] >= r2["score_1S"] else n2
     return {
@@ -832,7 +853,7 @@ def _resumen_sector(sector_query: str, ctx: Dict) -> Dict:
         out.append({
             "Empresa": f["nombre"],
             "Sector": f["sector"],
-            "Precio (€)": round(float(r["precio"]), 2) if r is not None else None,
+            "Precio (€)": _fmt_precio_ae(r["precio"]) if r is not None else "—",
             "Var. día (%)": round(float(r["var_dia"]), 2) if r is not None else None,
             "Mom. 20d (%)": round(float(r["mom20"]), 1) if r is not None else None,
             "PER": _f_num(d.get("trailingPE")),
@@ -972,8 +993,15 @@ def _mi_cartera(ctx: Dict, tipo: Optional[str] = None) -> Dict:
             precio_actual, senal = float(pos["precio_medio"]), "—"
         valor = pos["acciones"] * precio_actual
         pnl_pct = ((precio_actual / pos["precio_medio"]) - 1.0) * 100.0 if pos["precio_medio"] else 0.0
-        filas.append((pos["nombre"], round(pos["acciones"], 2), round(pos["precio_medio"], 2),
-                      round(precio_actual, 2), round(valor, 2), round(pnl_pct, 2), senal))
+        filas.append((
+            pos["nombre"],
+            _fmt_num_ae(pos["acciones"], 2),
+            _fmt_precio_ae(pos["precio_medio"]),
+            _fmt_precio_ae(precio_actual),
+            _fmt_num_ae(valor, 2),
+            _fmt_num_ae(pnl_pct, 2, signed=True),
+            senal,
+        ))
     df = pd.DataFrame(filas, columns=["Empresa", "Acciones", "P. medio (€)", "P. actual (€)",
                                       "Valor (€)", "P&L (%)", "Señal 1S"])
     return {
@@ -1009,8 +1037,15 @@ def _mi_watchlist(ctx: Dict) -> Dict:
             precio, var_dia, senal = float(r["precio"]), r["var_dia"], r["senal_1S"]
         else:
             precio, var_dia, senal = base, None, "—"
-        desde = round(((precio / base) - 1.0) * 100.0, 2) if base > 0 else None
-        filas.append((nombre, round(precio, 2), var_dia, desde, senal, (w["motivo"] or "")[:60]))
+        desde = ((precio / base) - 1.0) * 100.0 if base > 0 else None
+        filas.append((
+            nombre,
+            _fmt_precio_ae(precio),
+            _fmt_num_ae(var_dia, 2, signed=True),
+            _fmt_num_ae(desde, 2, signed=True),
+            senal,
+            (w["motivo"] or "")[:60],
+        ))
     df = pd.DataFrame(filas, columns=["Empresa", "Precio (€)", "Var. día (%)",
                                       "Desde alta (%)", "Señal 1S", "Motivo"])
     return {

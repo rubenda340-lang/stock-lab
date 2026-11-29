@@ -2358,13 +2358,13 @@ def _render_tabla_html(df: pd.DataFrame, max_height: int = 480,
                 pass
 
         # Variación / tendencia con icono o signo
-        if "📈" in s or (s.startswith("+") and "%" in s):
+        if "📈" in s or (s.startswith("+") and ("%" in s or "%" in col_l)):
             return f'<span class="ia-mono-val ia-val-pos">{_html.escape(s)}</span>'
-        if "📉" in s or (s.startswith("-") and "%" in s):
+        if "📉" in s or (s.startswith("-") and ("%" in s or "%" in col_l)):
             return f'<span class="ia-mono-val ia-val-neg">{_html.escape(s)}</span>'
 
         # Valores monetarios o numéricos clave
-        if col_l in ["precio", "price"]:
+        if col_l in ["precio", "price"] or "precio" in col_l:
             return f'<span class="ia-mono-val" style="color:#f1f5f9; font-weight:600;">{_html.escape(s)}</span>'
         if col_l == "score":
             try:
@@ -2380,7 +2380,8 @@ def _render_tabla_html(df: pd.DataFrame, max_height: int = 480,
         if col_l in ["empresa", "nombre"]:
             return f'<span class="ia-company-name">{_html.escape(s)}</span>'
 
-        if "€" in s or "%" in s or s.replace(".", "", 1).replace("-", "", 1).isdigit():
+        _s_num = s.replace(",", "").replace("+", "", 1).replace("-", "", 1).replace(".", "", 1)
+        if "€" in s or "%" in s or (_s_num and _s_num.isdigit()):
             return f'<span class="ia-mono-val">{_html.escape(s)}</span>'
 
         return _html.escape(s)
@@ -3078,13 +3079,21 @@ def _seccion_radar(radar: pd.DataFrame, tickers: tuple, nombres: tuple,
             if pd.isna(v):
                 return "—"
             vf = float(v)
-            return f"{vf:.4f} €" if 0 < abs(vf) < 0.10 else f"{vf:.2f} €"
+            return f"{vf:.4f} €" if 0 < abs(vf) < 1.0 else f"{vf:.2f} €"
+
+        def _fmt_pct_radar(v) -> str:
+            if pd.isna(v):
+                return "—"
+            vf = float(v)
+            if abs(vf) < 0.005:
+                vf = 0.0
+            return f"{vf:+.2f}%"
 
         disp = pd.DataFrame({
             "Empresa": df["empresa"],
             "Precio": df["precio"].map(_fmt_precio_radar),
             "RSI": df["rsi"].map(lambda v: f"{v:.0f}" if pd.notna(v) else "—"),
-            "Proyección (Exp.)": df[f"pct_{hz_key}"].map(lambda v: f"{v:+.2f}%" if pd.notna(v) else "—"),
+            "Proyección (Exp.)": df[f"pct_{hz_key}"].map(_fmt_pct_radar),
             "Predicción (Exp.)": [f"{_senal_icon(s)} {s}" for s in df[f"senal_{hz_key}"]],
         })
 
@@ -3702,7 +3711,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
             <span>Evaluacion C-10/C-11 (MEDIDO) &middot; {et_c10}:</span>
             <span>Acierto en 3 clases &mdash; Precio: <b style="color:#38bdf8;">{tasa_p_c10:.2f}%</b> vs Ret. Total (c/div): <b style="color:#34d399;">{tasa_rt_c10:.2f}%</b>{c11_part} (Ref. siempre lateral: {lat_c10_txt})</span>
             <span>Acierto de signo (ALC/BAJ, n={nd_c10}) &mdash; Precio: <b>{sig_p_txt}</b> &middot; Ret. Total: <b>{sig_rt_txt}</b>{sig_ap_txt} (Ref. azar: 50.0% &middot; Subidas: {sub_c10_txt})</span>
-            <span class="tag-badge tag-cyan">Ajuste por dividendo: {n_div_c10} senales</span>
+            <span class="tag-badge tag-cyan">Ajuste por dividendo: {n_div_c10} señales</span>
         </div>
         """
         st.html(c10_strip_html)
@@ -4085,8 +4094,15 @@ def _render_panel_descriptivo(
     f_min = str(closes.index.min())[:10] if not closes.empty else "2020-10-02"
     f_max = str(closes.index.max())[:10] if not closes.empty else "2026-10-02"
 
-    if tickers_disponibles and st.session_state.get("ia_desc_ticker_select") not in tickers_disponibles:
-        st.session_state["ia_desc_ticker_select"] = tickers_disponibles[0]
+    if tickers_disponibles:
+        _persisted_tk = st.session_state.get("_ia_desc_ticker_persist")
+        if st.session_state.get("ia_desc_ticker_select") not in tickers_disponibles:
+            st.session_state["ia_desc_ticker_select"] = (
+                _persisted_tk if _persisted_tk in tickers_disponibles else tickers_disponibles[0]
+            )
+
+    def _guardar_ticker_panel_ia():
+        st.session_state["_ia_desc_ticker_persist"] = st.session_state.get("ia_desc_ticker_select")
 
     c_sel, c_meta, c_btn = st.columns([1.3, 2.6, 0.72], vertical_alignment="bottom")
     with c_sel:
@@ -4095,7 +4111,10 @@ def _render_panel_descriptivo(
             tickers_disponibles,
             format_func=formato_opcion,
             key="ia_desc_ticker_select",
+            on_change=_guardar_ticker_panel_ia,
         )
+        if ticker_sel:
+            st.session_state["_ia_desc_ticker_persist"] = ticker_sel
     with c_meta:
         if ticker_sel:
             es_ibex_act = ticker_sel in ibex_set
@@ -4893,7 +4912,7 @@ def _render_auditoria_metodologia() -> None:
                     <span class="tag-badge tag-cyan">N = 0 EVALUADAS</span>
                 </div>
                 <div class="ia-audit-desc">
-                    Comparativa entre Regla v1 (umbrales fijos) y Regla v2 (umbral escalado por volatilidad k * sigma * sqrt(dias)) por terciles de volatilidad pendiente de senales evaluadas.
+                    Comparativa entre Regla v1 (umbrales fijos) y Regla v2 (umbral escalado por volatilidad k * sigma * sqrt(dias)) por terciles de volatilidad pendiente de señales evaluadas.
                 </div>
             </div>
         """

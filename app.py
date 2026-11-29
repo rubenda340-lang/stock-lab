@@ -814,12 +814,12 @@ else:
 with st.container(key="topbar_nav"):
     cols = st.columns([2.2, 1, 1, 1, 1, 1, 1, 2.2], vertical_alignment="center")
     
-    # Columna 0: Logo StockLab + INVESTMENT TERMINAL
+    # Columna 0: Logo StockLab + TERMINAL DE INVERSIÓN
     with cols[0]:
         st.markdown(
             '<div class="stocklab-logo-container">'
             '<div class="stocklab-logo-title">StockLab</div>'
-            '<div class="stocklab-logo-subtitle">INVESTMENT TERMINAL</div>'
+            '<div class="stocklab-logo-subtitle">TERMINAL DE INVERSIÓN</div>'
             '</div>',
             unsafe_allow_html=True,
         )

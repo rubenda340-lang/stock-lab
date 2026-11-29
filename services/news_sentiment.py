@@ -66,6 +66,8 @@ _POSITIVOS_EN = [
 _NEGATIVOS_EN = [
     "loss", "losses", "fall", "falls", "drop", "drops", "plunge", "slump",
     "cut", "cuts", "downgrade", "fine", "lawsuit", "crisis", "bankruptcy",
+    "insolvency", "insolvent", "restructuring", "liquidation", "delisting",
+    "suspended", "suspension", "collapse", "crash",
     "layoff", "layoffs", "warning", "debt", "default", "fraud", "probe",
     "miss", "misses", "weak", "decline", "selloff",
 ]
@@ -205,7 +207,15 @@ def _yfinance_news(ticker: str, max_items: int) -> List[Dict]:
         try:
             fecha = parsedate_to_datetime(fecha_raw).strftime("%d/%m/%Y")
         except Exception:
-            fecha = str(fecha_raw)[:10]
+            try:
+                from datetime import datetime as _dt_iso
+                fecha = _dt_iso.fromisoformat(str(fecha_raw).replace("Z", "+00:00")).strftime("%d/%m/%Y")
+            except Exception:
+                s_raw = str(fecha_raw)[:10]
+                if len(s_raw) == 10 and s_raw[4] == "-" and s_raw[7] == "-":
+                    fecha = f"{s_raw[8:10]}/{s_raw[5:7]}/{s_raw[0:4]}"
+                else:
+                    fecha = s_raw
         link = (contenido.get("canonicalUrl", {}) or {}).get("url", "")
         sentimiento, score = clasificar_sentimiento(titulo)
         noticias.append({

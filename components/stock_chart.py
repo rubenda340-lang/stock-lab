@@ -115,6 +115,24 @@ def render_stock_chart(
         st.info("No hay datos suficientes para mostrar el gráfico.")
         return
 
+    # Localizar abreviaturas de meses en inglés → español (evita '02 Jan', 'Aug', 'Dec' en nube)
+    _MESES_EN_ES = (
+        ("Jan", "Ene"),
+        ("Apr", "Abr"),
+        ("Aug", "Ago"),
+        ("Dec", "Dic"),
+    )
+    def _loc_es(txt: str) -> str:
+        s = str(txt)
+        for en, es in _MESES_EN_ES:
+            if en in s:
+                s = s.replace(en, es)
+        return s
+
+    labels = [_loc_es(lbl) for lbl in labels]
+    if tick_labels_map is not None:
+        tick_labels_map = {_loc_es(k): _loc_es(v) for k, v in tick_labels_map.items()}
+
     # ── Tick labels automáticos ───────────────────────────────────────────
     if tick_labels_map is None:
         n_ticks = 5
@@ -509,7 +527,8 @@ const chart = new Chart(ctx, {{
   options: {{
     responsive: true,
     maintainAspectRatio: false,
-    animation: {{ duration: 400, easing: 'easeInOutQuart' }},
+    layout: {{ padding: {{ right: 10 }} }},
+    animation: {{ duration: 150, easing: 'easeOutCubic' }},
     interaction: {{
       mode: 'index',
       intersect: false,

@@ -1048,19 +1048,22 @@ def show():
 
     if datos_variacion:
         df_completo = pd.DataFrame(datos_variacion)
-        top_ganadoras   = df_completo.sort_values("variacion", ascending=False).head(3)
-        top_perdedoras  = df_completo.sort_values("variacion", ascending=True).head(3)
+        top_ganadoras   = df_completo[df_completo["variacion"] > 0].sort_values("variacion", ascending=False).head(3)
+        top_perdedoras  = df_completo[df_completo["variacion"] < 0].sort_values("variacion", ascending=True).head(3)
         top_oportunidad = df_completo.sort_values("score_oportunidad", ascending=False).head(3) if "score_oportunidad" in df_completo.columns else pd.DataFrame()
         top_calidad     = df_completo.sort_values("score_calidad", ascending=False).head(3) if "score_calidad" in df_completo.columns else pd.DataFrame()
 
+        _empty_row_pos = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en positivo hoy</div>"
+        _empty_row_neg = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en negativo hoy</div>"
+
         with col_c1:
             st.markdown(
-                _build_top_card("🚀", "Top Ganadoras",  _rows(top_ganadoras,  'variacion')),
+                _build_top_card("🚀", "Top Ganadoras", _rows(top_ganadoras, 'variacion') if not top_ganadoras.empty else _empty_row_pos),
                 unsafe_allow_html=True,
             )
         with col_c2:
             st.markdown(
-                _build_top_card("🔻", "Top Perdedoras", _rows(top_perdedoras, 'variacion')),
+                _build_top_card("🔻", "Top Perdedoras", _rows(top_perdedoras, 'variacion') if not top_perdedoras.empty else _empty_row_neg),
                 unsafe_allow_html=True,
             )
         with col_c3:
@@ -1230,6 +1233,7 @@ def show():
                 color_delta = "#34d399" if variacion_ibex >= 0 else "#f87171"
                 bg_delta    = "rgba(52,211,153,0.12)" if variacion_ibex >= 0 else "rgba(248,113,113,0.12)"
                 signo_delta = "+" if variacion_ibex >= 0 else ""
+                precio_ibex_es = f"{precio_actual_ibex:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
                 with col_graf_info:
                     st.markdown(
                         f"""
@@ -1239,7 +1243,7 @@ def show():
                position:relative; top:1px;'>IBEX 35</span>
   <span style='font-family:JetBrains Mono,monospace; font-weight:700; font-size:1.35rem;
                color:#ffffff; letter-spacing:-0.5px; white-space:nowrap;'
-  >{precio_actual_ibex:,.2f}</span>
+  >{precio_ibex_es}</span>
   <span style='font-family:Inter,sans-serif; font-weight:500; font-size:0.85rem;
                color:#64748b; white-space:nowrap; position:relative; top:1px;'>pts</span>
   <span style='font-family:JetBrains Mono,monospace; font-weight:700; font-size:0.88rem;

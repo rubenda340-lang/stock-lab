@@ -348,10 +348,11 @@ def _mostrar_grafico_historico(ticker, df, periodo_seleccionado, extra_series=No
 def _fetch_info_yahoo(ticker):
     """
     Descarga info desde Yahoo Finance y enriquece con fast_info.
+    Usa la sesión curl_cffi nativa de yfinance (evita rate-limits 429 en la nube).
     Lanza excepción si la respuesta está vacía para que @st.cache_data
     NO almacene resultados fallidos (Streamlit no cachea excepciones).
     """
-    t = yf.Ticker(ticker, session=_yf_session)
+    t = yf.Ticker(ticker)
     info = t.info
 
     # Validar que la respuesta contiene datos mínimos de mercado
@@ -649,7 +650,7 @@ def _mostrar_ficha(empresa):
         except Exception:
             pass
     rango_52 = (
-        f"{_fmt_price(low_52, suffix=curr_symbol)} – {_fmt_price(high_52, suffix=curr_symbol)}"
+        f"{_fmt_price(low_52)} – {_fmt_price(high_52)} {curr_symbol}"
         if (low_52 is not None and high_52 is not None and low_52 > 0 and high_52 > 0)
         else "N/A"
     )
@@ -685,7 +686,7 @@ def _mostrar_ficha(empresa):
         f"  </div>"
         f"  <div class='metric-mini-card'>"
         f"    <span class='metric-mini-label'>52 Semanas</span>"
-        f"    <span class='metric-mini-value' style='white-space:nowrap;font-size:clamp(0.74rem,0.90vw,0.94rem);'>{rango_52}</span>"
+        f"    <span class='metric-mini-value' style='white-space:normal;line-height:1.25;font-size:clamp(0.72rem,0.92vw,0.94rem);'>{rango_52}</span>"
         f"  </div>"
         f"  <div class='metric-mini-card'>"
         f"    <span class='metric-mini-label'>ROE</span>"
@@ -714,7 +715,7 @@ def _mostrar_ficha(empresa):
                             p_obj_w = r_wl.get("precio_objetivo")
                             est_w = "Compra en caída" if r_wl.get("tipo_objetivo") == "COMPRA_EN_CAIDA" else "Compra por ruptura"
                             mot_w = _html.escape(str(r_wl.get("motivo") or "Sin motivo"))
-                            obj_txt_w = f"{float(p_obj_w):.2f} € ({est_w})" if (p_obj_w is not None and not pd.isna(p_obj_w) and float(p_obj_w) > 0) else "Sin objetivo"
+                            obj_txt_w = f"{_fmt_price(p_obj_w, suffix=' €')} ({est_w})" if (p_obj_w is not None and not pd.isna(p_obj_w) and float(p_obj_w) > 0) else "Sin objetivo"
                             wl_det_html = (
                                 f"<div style='font-size:0.78rem;color:#94a3b8;margin-bottom:10px;line-height:1.45;'>"
                                 f"<b>Objetivo:</b> {obj_txt_w}<br><b>Motivo:</b> <i>{mot_w}</i></div>"
@@ -941,6 +942,16 @@ def _mostrar_ficha(empresa):
                             df = df_grafico
                     except Exception:
                         pass # Si falla, seguimos con datos históricos puros
+                elif periodo_seleccionado == "5D" and not es_fallback_diario:
+                    # Alinear último punto intradía 5D con el cierre oficial de subasta (coherente con 1D/1M/6M/YTD/5Y)
+                    try:
+                        _cache_key_5d = f"_datos_mercado_{empresa['ticker']}"
+                        _dm_5d = st.session_state.get(_cache_key_5d) or market_data.get_stock_data(empresa['ticker']) or {}
+                        _p_cierre_5d = _dm_5d.get('precio_actual')
+                        if _p_cierre_5d is not None and float(_p_cierre_5d) > 0:
+                            df.iloc[-1, df.columns.get_loc('Close')] = float(_p_cierre_5d)
+                    except Exception:
+                        pass
 
                 precio_actual_calc = float(df['Close'].iloc[-1])
                 if periodo_seleccionado == "1D":
