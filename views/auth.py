@@ -136,11 +136,27 @@ def _inyectar_estilos_auth() -> None:
     _render_html(
         """
         <style>
-            /* Contenedor editorial amplio (ocupa ~80% en monitores panorámicos sin estirar el formulario) */
+            /* Contenedor editorial a pantalla completa (Flexbox sticky footer + anclaje superior fijo sin saltos) */
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
                 max-width: 1420px !important;
                 margin: 0 auto !important;
-                padding: clamp(1.5rem, 4.5vh, 3.4rem) clamp(1.5rem, 4vw, 3.5rem) 1.8rem !important;
+                min-height: 100dvh !important;
+                display: flex !important;
+                flex-direction: column !important;
+                padding: clamp(2.0rem, 9vh, 6.2rem) clamp(1.5rem, 4vw, 3.5rem) 1.35rem !important;
+                box-sizing: border-box !important;
+            }
+            section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > div[data-testid="stVerticalBlock"],
+            section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > div > div[data-testid="stVerticalBlock"] {
+                flex: 1 1 auto !important;
+                display: flex !important;
+                flex-direction: column !important;
+            }
+            /* Ancla el pie institucional al borde inferior en pantallas grandes sin solapar nunca en pantallas bajas */
+            section[data-testid="stMain"] [data-testid="stVerticalBlock"] > :has(.st-key-sl_auth_footer_wrap),
+            section[data-testid="stMain"] .st-key-sl_auth_footer_wrap {
+                margin-top: auto !important;
+                padding-top: 2rem !important;
             }
 
             /* Fondo ambiental sutil con cuadrícula fintech panorámica */
@@ -162,6 +178,7 @@ def _inyectar_estilos_auth() -> None:
                 display: inline-flex;
                 align-items: center;
                 gap: 14px;
+                margin-top: 6px;
                 margin-bottom: 18px;
             }
             .sl-brand-mark {
@@ -480,10 +497,10 @@ def _inyectar_estilos_auth() -> None:
                 transform: translateY(-1px) !important;
             }
 
-            /* Pie institucional simétrico */
+            /* Pie institucional simétrico anclado abajo */
             .sl-auth-footer {
-                margin-top: 1.8rem;
-                padding-top: 1rem;
+                margin-top: 0;
+                padding-top: 1.05rem;
                 border-top: 1px solid rgba(148, 163, 184, 0.12);
                 display: flex;
                 justify-content: space-between;
@@ -614,7 +631,8 @@ def show_auth_gate() -> None:
     _procesar_callback_oauth()
     _inyectar_estilos_auth()
 
-    col_left, _, col_right = st.columns([1.20, 0.08, 0.92], vertical_alignment="center")
+    # Alineación superior fija: la columna izquierda nunca salta al desplegar Crear Cuenta / Enlace Directo
+    col_left, _, col_right = st.columns([1.20, 0.08, 0.92], vertical_alignment="top")
 
     with col_left:
         _render_panel_marca()
@@ -737,11 +755,12 @@ def show_auth_gate() -> None:
                         else:
                             st.error(msg_m)
 
-    _render_html(
-        """
-        <div class="sl-auth-footer">
-            <span>StockLab · Plataforma independiente de análisis y seguimiento bursátil</span>
-            <span>Contenido estrictamente informativo; no constituye asesoramiento financiero ni recomendación de inversión.</span>
-        </div>
-        """
-    )
+    with st.container(key="sl_auth_footer_wrap"):
+        _render_html(
+            """
+            <div class="sl-auth-footer">
+                <span>StockLab · Plataforma independiente de análisis y seguimiento bursátil</span>
+                <span>Contenido estrictamente informativo; no constituye asesoramiento financiero ni recomendación de inversión.</span>
+            </div>
+            """
+        )
