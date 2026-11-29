@@ -68,11 +68,36 @@ def get_app_public_url() -> str:
     return _leer_config("APP_PUBLIC_URL", "http://localhost:8501").rstrip("/")
 
 
+def get_google_client_id() -> str:
+    return _leer_config("GOOGLE_CLIENT_ID")
+
+
+def get_google_client_secret() -> str:
+    return _leer_config("GOOGLE_CLIENT_SECRET")
+
+
 def is_cloud_auth_enabled() -> bool:
     """True si Supabase Auth + PostgreSQL multiusuario están configurados."""
     url = get_supabase_url()
     anon = get_supabase_anon_key()
     return bool(url.startswith("https://") and len(anon) >= 20)
+
+
+def is_direct_google_oauth_enabled() -> bool:
+    """
+    True si GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET están configurados,
+    habilitando Google OAuth directo contra APP_PUBLIC_URL + Supabase `grant_type=id_token`
+    (muestra tu URL pública en la pantalla de Google en lugar de `<ref>.supabase.co`).
+    """
+    cid = get_google_client_id()
+    csec = get_google_client_secret()
+    app_url = get_app_public_url()
+    return bool(
+        is_cloud_auth_enabled()
+        and len(cid) >= 20
+        and len(csec) >= 10
+        and app_url.startswith(("https://", "http://"))
+    )
 
 
 def _traducir_error_auth(resp_json: Any, fallback: str) -> str:
@@ -424,8 +449,13 @@ try:
     @_st_auth.cache_resource
     def _get_pkce_store() -> dict[str, tuple[str, float]]:
         return {}
+
+    @_st_auth.cache_resource
+    def _get_google_oauth_store() -> dict[str, tuple[str, str, str, float]]:
+        return {}
 except Exception:
     _FALLBACK_PKCE_STORE: dict[str, tuple[str, float]] = {}
+    _FALLBACK_GOOGLE_STORE: dict[str, tuple[str, str, str, float]] = {}
 
     def _check_google_provider_cached(base_url: str, anon_key: str) -> bool:
         return _fetch_google_provider(base_url, anon_key)
@@ -433,23 +463,86 @@ except Exception:
     def _get_pkce_store() -> dict[str, tuple[str, float]]:
         return _FALLBACK_PKCE_STORE
 
+    def _get_google_oauth_store() -> dict[str, tuple[str, str, str, float]]:
+        return _FALLBACK_GOOGLE_STORE
 
-def _limpiar_pkce_expirados(store: dict[str, tuple[str, float]]) -> None:
+
+def _limpiar_pkce_expirados(store: dict[str, Any]) -> None:
     ahora = time.time()
-    expirados = [k for k, (_, exp) in list(store.items()) if exp < ahora]
+    expirados = [k for k, vals in list(store.items()) if vals[-1] < ahora]
     for k in expirados:
         store.pop(k, None)
+
+
+def _build_direct_google_oauth_url() -> str:
+    """
+    Construye una URL de autorización directa contra Google OAuth 2.0 (PKCE S256 + Nonce SHA-256)
+    con `redirect_uri = APP_PUBLIC_URL`. Al volver el usuario, el backend intercambia el código
+    por un `id_token` y abre sesión en Supabase vía `POST /auth/v1/token?grant_type=id_token`.
+    """
+    store = _get_google_oauth_store()
+    _limpiar_pkce_expirados(store)
+
+    redirect_uri = get_app_public_url()
+    state = None
+    verifier = None
+    raw_nonce = None
+    try:
+        import streamlit as st
+        st_prev = st.session_state.get("_sl_google_direct_state")
+        if st_prev and st_prev in store:
+            prev_ver, prev_nonce, prev_redir, prev_exp = store[st_prev]
+            if prev_redir == redirect_uri and prev_exp > time.time() + 60:
+                state = st_prev
+                verifier = prev_ver
+                raw_nonce = prev_nonce
+    except Exception:
+        pass
+
+    if not state or not verifier or not raw_nonce:
+        state = f"slg_{secrets.token_urlsafe(18)}"
+        verifier = secrets.token_urlsafe(48)
+        raw_nonce = secrets.token_urlsafe(32)
+        store[state] = (verifier, raw_nonce, redirect_uri, time.time() + 600)
+        try:
+            import streamlit as st
+            st.session_state["_sl_google_direct_state"] = state
+        except Exception:
+            pass
+
+    challenge = base64.urlsafe_b64encode(
+        hashlib.sha256(verifier.encode("ascii")).digest()
+    ).rstrip(b"=").decode("ascii")
+    # Supabase GoTrue valida nonce OIDC comparando sha256(raw_nonce) en hexadecimal minúsculas
+    nonce_hash = hashlib.sha256(raw_nonce.encode("utf-8")).hexdigest()
+
+    params = urlencode({
+        "client_id": get_google_client_id(),
+        "redirect_uri": redirect_uri,
+        "response_type": "code",
+        "scope": "openid email profile",
+        "state": state,
+        "nonce": nonce_hash,
+        "code_challenge": challenge,
+        "code_challenge_method": "S256",
+        "prompt": "select_account",
+    })
+    return f"https://accounts.google.com/o/oauth2/v2/auth?{params}"
 
 
 def get_google_oauth_url() -> str:
     """
     Construye la URL de autorización OAuth de Google con PKCE S256 (RFC 7636).
-    Usa `?oauth_s=...` + `?code=...` (compatible con el iframe de Streamlit Cloud
-    sin exponer tokens en la URL ni depender de fragmentos #hash).
+    Si GOOGLE_CLIENT_ID y GOOGLE_CLIENT_SECRET están configurados, usa Google OAuth directo
+    contra APP_PUBLIC_URL (muestra `stocklab-terminal.streamlit.app` en Google en vez de supabase.co);
+    en caso contrario mantiene el fallback automático contra Supabase `/auth/v1/authorize`.
     """
     base = get_supabase_url()
     if not base or not is_google_oauth_enabled():
         return ""
+
+    if is_direct_google_oauth_enabled():
+        return _build_direct_google_oauth_url()
 
     store = _get_pkce_store()
     _limpiar_pkce_expirados(store)
@@ -488,6 +581,82 @@ def get_google_oauth_url() -> str:
         "code_challenge_method": "s256",
     })
     return f"{base}/auth/v1/authorize?{params}"
+
+
+def complete_google_direct_oauth(auth_code: str, state: str) -> tuple[bool, str]:
+    """
+    Completa el acceso directo con Google:
+      1) Valida el parámetro `state` anti-CSRF (un solo uso) y recupera PKCE verifier + nonce.
+      2) Intercambia `code` en `https://oauth2.googleapis.com/token` por un `id_token` firmado.
+      3) Entrega el `id_token` + `nonce` original a Supabase (`/auth/v1/token?grant_type=id_token`).
+    """
+    if not is_direct_google_oauth_enabled() or not auth_code or not state:
+        return False, "Parámetros de autorización con Google incompletos."
+
+    store = _get_google_oauth_store()
+    _limpiar_pkce_expirados(store)
+
+    entry = store.pop(state, None)
+    try:
+        import streamlit as st
+        if st.session_state.get("_sl_google_direct_state") == state:
+            st.session_state.pop("_sl_google_direct_state", None)
+    except Exception:
+        pass
+
+    if not entry:
+        return False, "La solicitud de acceso con Google ha expirado. Vuelve a pulsar «Continuar con Google»."
+
+    verifier, raw_nonce, redirect_uri, _exp = entry
+
+    try:
+        g_resp = requests.post(
+            "https://oauth2.googleapis.com/token",
+            data={
+                "code": auth_code,
+                "client_id": get_google_client_id(),
+                "client_secret": get_google_client_secret(),
+                "redirect_uri": redirect_uri,
+                "grant_type": "authorization_code",
+                "code_verifier": verifier,
+            },
+            timeout=_HTTP_TIMEOUT,
+        )
+        g_data = g_resp.json() if g_resp.content else {}
+    except requests.RequestException:
+        return False, "Error de conexión al validar el acceso con Google."
+
+    if g_resp.status_code != 200 or not g_data.get("id_token"):
+        err_code = str(g_data.get("error") or "").lower()
+        if err_code == "redirect_uri_mismatch":
+            return False, "La URL de retorno no está autorizada todavía en Google Cloud OAuth."
+        return False, _traducir_error_auth(g_data, "No se pudo completar el acceso con Google.")
+
+    id_token = str(g_data["id_token"])
+
+    try:
+        sb_resp = requests.post(
+            f"{get_supabase_url()}/auth/v1/token?grant_type=id_token",
+            headers=_auth_headers(),
+            json={
+                "provider": "google",
+                "id_token": id_token,
+                "nonce": raw_nonce,
+            },
+            timeout=_HTTP_TIMEOUT,
+        )
+        sb_data = sb_resp.json() if sb_resp.content else {}
+    except requests.RequestException:
+        return False, "Error de conexión al abrir tu sesión en StockLab."
+
+    if sb_resp.status_code == 200:
+        sesion = _construir_sesion_usuario(sb_data)
+        if sesion:
+            _guardar_sesion_en_estado(sesion)
+            return True, "Sesión iniciada con Google."
+        return False, "Respuesta de sesión incompleta tras validar con Google."
+
+    return False, _traducir_error_auth(sb_data, "No se pudo abrir sesión con tu cuenta de Google.")
 
 
 def complete_oauth_from_pkce_code(auth_code: str, state_id: str = "") -> tuple[bool, str]:

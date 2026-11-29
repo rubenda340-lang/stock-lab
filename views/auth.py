@@ -14,6 +14,7 @@ from __future__ import annotations
 import html as _html
 import streamlit as st
 from services.auth_service import (
+    complete_google_direct_oauth,
     complete_oauth_from_pkce_code,
     complete_oauth_from_tokens,
     get_google_oauth_url,
@@ -28,24 +29,40 @@ from services.auth_service import (
 
 def _procesar_callback_oauth() -> None:
     """
-    Procesa los callbacks de retorno desde Supabase Auth:
-      1) PKCE S256 (`?code=...`): Google OAuth o enlaces PKCE.
-      2) Flujo de recuperación de contraseña (`auth_type=recovery` + `auth_at`).
-      3) Fallback implícito (`?auth_at=...` / `#access_token=...`) para Magic Link o enlaces de email.
+    Procesa los callbacks de retorno OAuth (Google directo o Supabase Auth):
+      1) Google OAuth directo (`?code=...&state=slg_...`) → intercambia por `id_token` en Supabase.
+      2) PKCE S256 de Supabase (`?code=...`): fallback OAuth o enlaces PKCE.
+      3) Flujo de recuperación de contraseña (`auth_type=recovery` + `auth_at`).
+      4) Fallback implícito (`?auth_at=...` / `#access_token=...`) para Magic Link o enlaces de email.
     """
     qp = st.query_params
 
-    # 1. Callback PKCE (compatible con iframe de Streamlit Community Cloud)
+    # 1. Callback OAuth con código de autorización (Google directo o Supabase PKCE)
     pkce_code = qp.get("code")
-    oauth_s = qp.get("oauth_s") or ""
+    oauth_state = str(qp.get("state") or "")
+    oauth_s = str(qp.get("oauth_s") or "")
     if pkce_code:
         try:
-            for k in ("code", "oauth_s", "error", "error_description"):
+            for k in (
+                "code",
+                "state",
+                "oauth_s",
+                "scope",
+                "authuser",
+                "prompt",
+                "hd",
+                "error",
+                "error_description",
+                "error_code",
+            ):
                 if k in st.query_params:
                     del st.query_params[k]
         except Exception:
             pass
-        ok, msg = complete_oauth_from_pkce_code(str(pkce_code), str(oauth_s))
+        if oauth_state.startswith("slg_"):
+            ok, msg = complete_google_direct_oauth(str(pkce_code), oauth_state)
+        else:
+            ok, msg = complete_oauth_from_pkce_code(str(pkce_code), oauth_s)
         if ok:
             st.rerun()
         else:
@@ -56,12 +73,15 @@ def _procesar_callback_oauth() -> None:
     oauth_err = qp.get("error_description") or qp.get("error")
     if oauth_err:
         try:
-            for k in ("error", "error_description", "error_code", "oauth_s"):
+            for k in ("error", "error_description", "error_code", "state", "oauth_s", "scope", "authuser", "prompt", "hd"):
                 if k in st.query_params:
                     del st.query_params[k]
         except Exception:
             pass
-        st.session_state["_auth_flash_error"] = f"Error de acceso: {oauth_err}"
+        if str(oauth_err).strip().lower() == "access_denied":
+            st.session_state["_auth_flash_error"] = "Has cancelado el inicio de sesión con Google."
+        else:
+            st.session_state["_auth_flash_error"] = f"Error de acceso: {oauth_err}"
         return
 
     # 2. Callback de tokens (Magic Link, confirmación o recuperación de contraseña)
