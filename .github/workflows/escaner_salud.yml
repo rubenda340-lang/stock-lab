@@ -1,0 +1,100 @@
+name: StockLab · Escáner Unificado de Salud
+
+on:
+  schedule:
+    # 07:30 UTC = 08:30 CET (invierno) / 09:30 CEST (verano), lunes a viernes
+    # Escáner completo (6 bloques) + parte semanal automático los lunes
+    - cron: "30 7 * * 1-5"
+    # 15:30 UTC = 16:30 CET (invierno) / 17:30 CEST (verano), lunes a viernes
+    # Chequeo ligero en vivo (Web Chromium + Supabase + IBEX/muestra)
+    - cron: "30 15 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "Nivel del escáner"
+        type: choice
+        options:
+          - full
+          - light
+        default: "full"
+      force_email:
+        description: "Enviar informe por correo aunque todo esté en verde"
+        type: boolean
+        default: true
+      to_email:
+        description: "Correo destino opcional (vacío = usa tu perfil en Supabase)"
+        required: false
+        default: ""
+
+concurrency:
+  group: stocklab-health-audit
+  cancel-in-progress: false
+
+jobs:
+  health-audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout StockLab
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias de StockLab y Playwright
+        run: |
+          pip install -r requirements.txt
+          pip install playwright
+
+      - name: Caché de navegador Chromium (Playwright)
+        id: pw-cache
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-chromium-${{ hashFiles('.github/workflows/escaner_salud.yml') }}
+
+      - name: Instalar Chromium para comprobación real de la web
+        run: playwright install --with-deps chromium
+
+      - name: Ejecutar escáner unificado de salud
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_FROM_EMAIL: ${{ secrets.ALERT_FROM_EMAIL }}
+          APP_PUBLIC_URL: ${{ secrets.APP_PUBLIC_URL }}
+          HEALTH_AUDIT_TO_EMAIL: ${{ secrets.HEALTH_AUDIT_TO_EMAIL }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_MODE: ${{ github.event.inputs.mode }}
+          INPUT_FORCE_EMAIL: ${{ github.event.inputs.force_email }}
+          INPUT_TO_EMAIL: ${{ github.event.inputs.to_email }}
+        run: |
+          MODE="full"
+          POLICY="auto"
+
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$EVENT_SCHEDULE" = "30 15 * * 1-5" ]; then
+              MODE="light"
+            fi
+          elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            MODE="${INPUT_MODE:-full}"
+            if [ "$INPUT_FORCE_EMAIL" = "true" ]; then
+              POLICY="always"
+            fi
+          fi
+
+          ARGS=(--mode "$MODE" --email-policy "$POLICY")
+          if [ -n "$INPUT_TO_EMAIL" ]; then
+            ARGS+=(--to-email "$INPUT_TO_EMAIL")
+          fi
+
+          python scripts/health_audit.py "${ARGS[@]}"
