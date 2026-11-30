@@ -5,9 +5,12 @@ on:
     # 07:30 UTC = 08:30 CET (invierno) / 09:30 CEST (verano), lunes a viernes
     # Escáner completo (6 bloques) + parte semanal automático los lunes
     - cron: "30 7 * * 1-5"
-    # 15:30 UTC = 16:30 CET (invierno) / 17:30 CEST (verano), lunes a viernes
+    # 07:30 UTC = 08:30 CET (invierno) / 09:30 CEST (verano), sábados y domingos
+    # Chequeo ligero en vivo para cubrir también el fin de semana (sin hibernación)
+    - cron: "30 7 * * 0,6"
+    # 15:30 UTC = 16:30 CET (invierno) / 17:30 CEST (verano), todos los días (lunes a domingo)
     # Chequeo ligero en vivo (Web Chromium + Supabase + IBEX/muestra)
-    - cron: "30 15 * * 1-5"
+    - cron: "30 15 * * *"
   workflow_dispatch:
     inputs:
       mode:
@@ -82,7 +85,7 @@ jobs:
           POLICY="auto"
 
           if [ "$EVENT_NAME" = "schedule" ]; then
-            if [ "$EVENT_SCHEDULE" = "30 15 * * 1-5" ]; then
+            if [ "$EVENT_SCHEDULE" != "30 7 * * 1-5" ]; then
               MODE="light"
             fi
           elif [ "$EVENT_NAME" = "workflow_dispatch" ]; then
