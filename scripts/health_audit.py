@@ -151,6 +151,36 @@ def check_web_live(app_url: str, skip_browser: bool = False) -> CheckResult:
     return _check_web_http_fallback(url, t0, skip_browser=skip_browser)
 
 
+def _inspeccionar_frames_playwright(page: Any) -> tuple[str, bool, bool, int]:
+    """
+    Lee el texto visible y selectores clave en la página principal y TODOS los iframes.
+    Imprescindible en Streamlit Community Cloud, donde la app real corre dentro de
+    `<iframe title="streamlitApp">` mientras el <body> exterior tiene 0 caracteres.
+    """
+    textos: list[str] = []
+    has_st_exception = False
+    has_st_app_container = False
+    frames = list(page.frames)
+    for frame in frames:
+        try:
+            txt = frame.locator("body").inner_text(timeout=2000) or ""
+            if txt.strip():
+                textos.append(txt.strip())
+        except Exception:
+            pass
+        try:
+            if frame.locator('[data-testid="stException"]').count() > 0:
+                has_st_exception = True
+        except Exception:
+            pass
+        try:
+            if frame.locator('[data-testid="stAppViewContainer"]').count() > 0:
+                has_st_app_container = True
+        except Exception:
+            pass
+    return "\n".join(textos), has_st_exception, has_st_app_container, len(frames)
+
+
 def _check_web_playwright(url: str, sync_playwright: Any, t0: float) -> CheckResult:
     detalles: list[str] = []
     console_errors: list[str] = []
@@ -160,6 +190,11 @@ def _check_web_playwright(url: str, sync_playwright: Any, t0: float) -> CheckRes
             context = browser.new_context(
                 viewport={"width": 1440, "height": 900},
                 locale="es-ES",
+                user_agent=(
+                    "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
+                    "AppleWebKit/537.36 (KHTML, like Gecko) "
+                    "Chrome/131.0.0.0 Safari/537.36"
+                ),
             )
             page = context.new_page()
 
@@ -176,28 +211,23 @@ def _check_web_playwright(url: str, sync_playwright: Any, t0: float) -> CheckRes
             http_status = resp.status if resp is not None else 0
             final_url = page.url
 
-            # Esperar a que Streamlit monte la interfaz (hasta 28 s)
+            # Esperar a que Streamlit (y su iframe en Streamlit Cloud) monten la interfaz (hasta 45 s)
             body_text = ""
             has_st_exception = False
+            has_st_container = False
+            n_frames = 1
             sleeping = False
             app_ready = False
-            deadline = time.perf_counter() + 28.0
+            deadline = time.perf_counter() + 45.0
 
             while time.perf_counter() < deadline:
-                try:
-                    body_text = page.inner_text("body") or ""
-                except Exception:
-                    body_text = ""
+                body_text, has_st_exception, has_st_container, n_frames = _inspeccionar_frames_playwright(page)
                 low = body_text.lower()
 
                 if "has gone to sleep" in low or "get this app back up" in low:
                     sleeping = True
                     break
 
-                try:
-                    has_st_exception = page.locator('[data-testid="stException"]').count() > 0
-                except Exception:
-                    has_st_exception = False
                 if has_st_exception or "traceback (most recent call last):" in low:
                     break
 
@@ -215,11 +245,7 @@ def _check_web_playwright(url: str, sync_playwright: Any, t0: float) -> CheckRes
                     app_ready = True
                     # Breve estabilización WebSocket (2 s)
                     page.wait_for_timeout(2000)
-                    try:
-                        has_st_exception = page.locator('[data-testid="stException"]').count() > 0
-                        body_text = page.inner_text("body") or body_text
-                    except Exception:
-                        pass
+                    body_text, has_st_exception, has_st_container, n_frames = _inspeccionar_frames_playwright(page)
                     break
 
                 page.wait_for_timeout(1000)
@@ -227,7 +253,9 @@ def _check_web_playwright(url: str, sync_playwright: Any, t0: float) -> CheckRes
             browser.close()
 
         dur = round(time.perf_counter() - t0, 2)
-        detalles.append(f"URL comprobada: {final_url} (HTTP {http_status}, carga en {dur:.1f} s)")
+        detalles.append(
+            f"URL comprobada: {final_url} (HTTP {http_status}, carga en {dur:.1f} s, {n_frames} frame(s))"
+        )
 
         if http_status >= 400 or http_status == 0:
             return CheckResult(
@@ -266,7 +294,10 @@ def _check_web_playwright(url: str, sync_playwright: Any, t0: float) -> CheckRes
             )
 
         if not app_ready or len(body_text.strip()) < 30:
-            detalles.append(f"Texto renderizado insuficiente ({len(body_text.strip())} caracteres).")
+            detalles.append(
+                f"Texto renderizado insuficiente ({len(body_text.strip())} caracteres, "
+                f"stAppViewContainer={has_st_container})."
+            )
             return CheckResult(
                 id="web_live",
                 bloque="Web en Vivo",
@@ -280,7 +311,7 @@ def _check_web_playwright(url: str, sync_playwright: Any, t0: float) -> CheckRes
         if console_errors:
             detalles.append(f"Errores de consola JS detectados ({len(console_errors)}): {console_errors[0]}")
 
-        if dur > 28.0:
+        if dur > 35.0:
             return CheckResult(
                 id="web_live",
                 bloque="Web en Vivo",
@@ -291,7 +322,9 @@ def _check_web_playwright(url: str, sync_playwright: Any, t0: float) -> CheckRes
                 duracion_s=dur,
             )
 
-        detalles.append("Interfaz de StockLab y sesión WebSocket verificadas sin errores visibles.")
+        detalles.append(
+            f"Interfaz de StockLab y sesión WebSocket verificadas sin errores visibles ({len(body_text.strip())} caracteres)."
+        )
         return CheckResult(
             id="web_live",
             bloque="Web en Vivo",
