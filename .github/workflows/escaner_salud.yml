@@ -6,11 +6,14 @@ on:
     # Escáner completo (6 bloques) + parte semanal automático los lunes
     - cron: "30 7 * * 1-5"
     # 07:30 UTC = 08:30 CET (invierno) / 09:30 CEST (verano), sábados y domingos
-    # Chequeo ligero en vivo para cubrir también el fin de semana (sin hibernación)
+    # Chequeo ligero en vivo (ciclo cada 8h también el fin de semana)
     - cron: "30 7 * * 0,6"
-    # 15:30 UTC = 16:30 CET (invierno) / 17:30 CEST (verano), todos los días (lunes a domingo)
+    # 15:30 UTC = 16:30 CET (invierno) / 17:30 CEST (verano), todos los días (L-D)
     # Chequeo ligero en vivo (Web Chromium + Supabase + IBEX/muestra)
     - cron: "30 15 * * *"
+    # 23:30 UTC = 00:30 CET (invierno) / 01:30 CEST (verano), todos los días (L-D)
+    # 3.ª pasada nocturna en vivo para mantener intervalo fijo de 8h (< límite 12h)
+    - cron: "30 23 * * *"
   workflow_dispatch:
     inputs:
       mode:
