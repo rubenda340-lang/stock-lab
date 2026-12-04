@@ -1,0 +1,47 @@
+services:
+  stocklab:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: stocklab-app
+    restart: unless-stopped
+    env_file:
+      - .env
+    environment:
+      - TZ=Europe/Madrid
+    volumes:
+      - stocklab_cache:/app/data_cache
+    expose:
+      - "8501"
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  caddy:
+    image: caddy:2-alpine
+    container_name: stocklab-caddy
+    restart: unless-stopped
+    depends_on:
+      - stocklab
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      - STOCKLAB_DOMAIN=${STOCKLAB_DOMAIN:-:80}
+    volumes:
+      - ./deploy/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  stocklab_cache:
+  caddy_data:
+  caddy_config:
