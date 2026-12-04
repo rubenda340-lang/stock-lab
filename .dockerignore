@@ -1,6 +1,7 @@
 .git
 .github
 .gitignore
+.gitattributes
 .env
 .env.*
 !.env.example
@@ -10,10 +11,13 @@ __pycache__
 *.db-wal
 *.db-shm
 *.log
+*.md
 venv
 .venv
 tests
+scripts
+deploy
 assets/marketing
-deploy/*.md
+docker-compose.yml
 *.png
 *.jpg
