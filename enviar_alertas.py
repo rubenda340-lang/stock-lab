@@ -593,7 +593,7 @@ def main() -> int:
 
     sb_url = _env("SUPABASE_URL").rstrip("/")
     sb_key = _env("SUPABASE_SERVICE_ROLE_KEY")
-    app_url = _env("APP_PUBLIC_URL", "https://stocklab-terminal.streamlit.app")
+    app_url = _env("APP_PUBLIC_URL", "https://stocklab-333684633934.europe-southwest1.run.app")
     modo_mail, mail_cfg = _resolver_transporte()
 
     if modo_mail == "smtp":

@@ -136,7 +136,7 @@ def _sb_get(base_url: str, service_key: str, table: str, params: dict[str, Any])
 
 def check_web_live(app_url: str, skip_browser: bool = False) -> CheckResult:
     t0 = time.perf_counter()
-    url = (app_url or "https://stocklab-terminal.streamlit.app").strip()
+    url = (app_url or "https://stocklab-333684633934.europe-southwest1.run.app").strip()
 
     playwright_sync = None
     if not skip_browser:
@@ -1176,7 +1176,7 @@ def main() -> int:
 
     email_policy = "never" if args.dry_run else args.email_policy
     ahora_mad = dt.datetime.now(_MADRID_TZ)
-    _default_prod_url = "https://stocklab-terminal.streamlit.app"
+    _default_prod_url = "https://stocklab-333684633934.europe-southwest1.run.app"
     _raw_url = (args.url or _env("HEALTH_AUDIT_URL") or _env("APP_PUBLIC_URL") or _default_prod_url).strip()
     # Si en .env local APP_PUBLIC_URL apunta a localhost y no se pasó --url explícito, auditar la web en producción
     if not args.url and any(h in _raw_url.lower() for h in ("localhost", "127.0.0.1")):
