@@ -1131,8 +1131,9 @@ def _debe_enviar_correo(policy: str, estado: str, ahora_mad: dt.datetime, mode: 
         return True, "incidencia crítica detectada (FAIL)"
     if estado == "WARN":
         return True, "aviso operativo detectado (WARN)"
-    # Lunes por la mañana en modo completo -> parte semanal de control + actualizaciones
-    if mode == "full" and ahora_mad.weekday() == 0 and ahora_mad.hour < 13:
+    # Lunes en modo completo -> parte semanal de control + actualizaciones
+    # (sin restricción horaria < 13h, porque GitHub Actions puede retrasar el cron varias horas)
+    if mode == "full" and ahora_mad.weekday() == 0:
         return True, "parte semanal automático de los lunes (todo OK)"
     return False, "todo OK (modo silencioso entre semana; parte semanal los lunes)"
 

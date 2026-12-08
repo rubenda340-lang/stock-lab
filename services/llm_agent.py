@@ -172,8 +172,16 @@ def marcar_cuota_agotada(modelo: str, motivo: str = "Google 429 Quota Exceeded")
         print(f"[llm_agent] Advertencia al marcar cuota agotada: {e}")
 
 
+def _es_error_facturacion_clave(err_str: str) -> bool:
+    """True si Google devuelve HTTP 402 / créditos de prepago agotados en la API key."""
+    s = (err_str or "").lower()
+    return "402" in s or "prepayment credits" in s or "billing" in s
+
+
 def _es_429(err_str: str) -> bool:
-    """True si el error es un 429/rate-limit de Google (cualquier tipo)."""
+    """True si el error es un 429/rate-limit de Google (excluyendo 402 de facturación)."""
+    if _es_error_facturacion_clave(err_str):
+        return False
     s = (err_str or "").lower()
     return ("429" in s or "resource_exhausted" in s
             or "quota exceeded" in s or "quotavalue" in s)
@@ -944,6 +952,14 @@ def responder(pregunta: str, ctx: Dict, modelo_elegido: str = DEFAULT_MODELO) ->
                 + f"\n\n> ⚠️ *La cuota diaria de Google para **{modelo_elegido}** ha sido alcanzada (se reinicia a las 09:00 AM). "
                 f"Esta respuesta ha sido generada por el motor local de StockLab. "
                 f"{_texto_alternativos_md(modelo_elegido)}*"
+            )
+        elif _es_error_facturacion_clave(str(e)):
+            resp["modelo"] = "Motor Local (Clave IA)"
+            resp["texto"] = (
+                resp["texto"]
+                + "\n\n> 🔑 *La clave `STOCKLAB_GEMINI_API_KEY` configurada devolvió un aviso de "
+                "prepago/facturación en Google AI Studio (HTTP 402). Mientras se actualiza por una "
+                "clave gratuita de AI Studio, responde el motor local de StockLab.*"
             )
         elif _es_429(str(e)):
             # 429 transitorio (límite por minuto): no bloqueamos el modelo,
