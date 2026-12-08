@@ -1090,7 +1090,7 @@ def _render_email_html(
     </div>
     <p style="margin-top:22px;padding-top:12px;border-top:1px solid #1e293b;font-size:11px;color:#64748b;line-height:1.5;">
       Informe generado automáticamente por <b>StockLab · Escáner Unificado de Salud</b> (GitHub Actions · 0 €/mes).
-      Los días laborables solo se envía correo si hay avisos/incidencias, más un parte completo de control los lunes.
+      Parte diario automático de control y disponibilidad de tu terminal.
     </p>
   </div>
 </body>
@@ -1247,7 +1247,7 @@ def main() -> int:
             prefijo = {
                 "FAIL": "Incidencia detectada",
                 "WARN": "Aviso de salud",
-                "OK": "Parte semanal de control (Todo OK)",
+                "OK": "Parte diario de control (Todo OK)",
             }[estado]
             subject = f"StockLab · {prefijo} ({ahora_mad.strftime('%d/%m/%Y')})"
             html_body = _render_email_html(resultados, ahora_mad, args.mode, app_url, run_url=run_url)
