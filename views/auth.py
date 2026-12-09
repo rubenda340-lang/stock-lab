@@ -971,6 +971,8 @@ def _render_recovery_card(recovery_token: str) -> None:
 def show_auth_gate() -> None:
     """Renderiza la portada y puerta de acceso obligatoria antes de cargar el terminal StockLab."""
     _procesar_callback_oauth()
+    from services.auth_service import sync_auth_cookie
+    sync_auth_cookie()
     _inyectar_estilos_auth()
 
     # Alineación superior fija: la columna izquierda nunca salta al desplegar Crear cuenta / Enlace directo

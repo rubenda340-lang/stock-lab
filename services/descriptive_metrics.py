@@ -285,10 +285,20 @@ def calcular_metricas_liquidez(
         vol_eur_20d = np.nan
         vol_eur_60d = np.nan
 
-    # Clasificación de tercil de liquidez
-    if volumenes_mercado_medios is not None and not np.isnan(vol_eur_60d):
-        q1 = volumenes_mercado_medios.quantile(0.333)
-        q2 = volumenes_mercado_medios.quantile(0.666)
+    # Clasificación de tercil de liquidez (excluyendo índices '^' y valores nulos/cero)
+    vm_clean = None
+    if volumenes_mercado_medios is not None:
+        vm_clean = volumenes_mercado_medios.copy()
+        try:
+            vm_clean = vm_clean[[not str(idx).startswith("^") for idx in vm_clean.index]]
+        except Exception:
+            pass
+        vm_clean = pd.to_numeric(vm_clean, errors="coerce").dropna()
+        vm_clean = vm_clean[vm_clean > 0]
+
+    if vm_clean is not None and len(vm_clean) >= 10 and not np.isnan(vol_eur_60d):
+        q1 = float(vm_clean.quantile(0.333))
+        q2 = float(vm_clean.quantile(0.666))
         if vol_eur_60d >= q2:
             tercil = "Tercil Alto (Alta Liquidez)"
             alerta_open = False

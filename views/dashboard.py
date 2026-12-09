@@ -1130,23 +1130,26 @@ def show():
             df_ibex = df_ibex.dropna(subset=['Close'])
 
             if not df_ibex.empty:
-                # Lectura única de datos de mercado para 1D y alineación de subasta de cierre en 5D
+                # Lectura única de datos de mercado para alinear el último cierre en todos los periodos
                 datos_mercado_ibex = None
-                if periodo_ibex in ("1D", "5D"):
-                    try:
-                        datos_mercado_ibex = market_data.get_stock_data("^IBEX") or {}
-                    except Exception:
-                        datos_mercado_ibex = {}
+                try:
+                    datos_mercado_ibex = market_data.get_stock_data("^IBEX") or {}
+                except Exception:
+                    datos_mercado_ibex = {}
 
-                if periodo_ibex == "5D" and datos_mercado_ibex:
+                if periodo_ibex != "1D" and datos_mercado_ibex:
                     try:
                         precio_cierre_of = datos_mercado_ibex.get("precio_actual")
                         if precio_cierre_of is not None and float(precio_cierre_of) > 0:
-                            last_ts_5d = df_ibex.index[-1]
-                            p_last_5d = float(df_ibex["Close"].iloc[-1])
-                            if abs(float(precio_cierre_of) - p_last_5d) > 0.01:
-                                idx_close_5d = last_ts_5d + pd.Timedelta(minutes=5)
-                                fila_cierre_5d = pd.DataFrame(
+                            last_ts_p = df_ibex.index[-1]
+                            p_last_p = float(df_ibex["Close"].iloc[-1])
+                            if abs(float(precio_cierre_of) - p_last_p) > 0.01:
+                                if periodo_ibex == "5D":
+                                    idx_close_p = last_ts_p + pd.Timedelta(minutes=5)
+                                else:
+                                    # Si la barra diaria de Yahoo aún no ha volcado la última sesión, añadir punto al cierre más reciente
+                                    idx_close_p = last_ts_p + pd.Timedelta(days=1)
+                                fila_cierre_p = pd.DataFrame(
                                     {
                                         "Open": [float(precio_cierre_of)],
                                         "High": [float(precio_cierre_of)],
@@ -1154,9 +1157,9 @@ def show():
                                         "Close": [float(precio_cierre_of)],
                                         "Volume": [0],
                                     },
-                                    index=[idx_close_5d],
+                                    index=[idx_close_p],
                                 )
-                                df_ibex = pd.concat([df_ibex, fila_cierre_5d]).sort_index()
+                                df_ibex = pd.concat([df_ibex, fila_cierre_p]).sort_index()
                     except Exception:
                         pass
 
@@ -1335,10 +1338,38 @@ def show():
     # El Dashboard NO calcula alertas. Delega completamente en alert_engine.py
     # usando siempre el universo completo (datos_universo) para no perder activos
     # cuando el usuario filtra Pulso del Mercado por IBEX 35 o Mercado Continuo.
+    # Alinear precios vivos de posiciones abiertas con Mi Cartera (evita desfase nocturno cierre vs intradía)
+    _precios_pos_vivos = {}
+    for _pos_a in (posiciones_abiertas or []):
+        _tk_a = str(_pos_a.get('ticker', '')).strip().upper()
+        if not _tk_a or _tk_a in _precios_pos_vivos:
+            continue
+        try:
+            _live_a = market_data.get_stock_data(_tk_a) or {}
+            _pa = _live_a.get('precio_actual')
+            if _pa is not None and not pd.isna(_pa) and float(_pa) > 0:
+                _precios_pos_vivos[_tk_a] = (float(_pa), _live_a.get('variacion_diaria'))
+        except Exception:
+            pass
+
+    _datos_para_alertas = datos_universo
+    if _precios_pos_vivos and datos_universo:
+        _datos_para_alertas = []
+        for _d in datos_universo:
+            _tk_d = str(_d.get('ticker', '')).strip().upper()
+            if _tk_d in _precios_pos_vivos:
+                _d_copy = dict(_d)
+                _d_copy['precio'] = _precios_pos_vivos[_tk_d][0]
+                if _precios_pos_vivos[_tk_d][1] is not None:
+                    _d_copy['variacion'] = _precios_pos_vivos[_tk_d][1]
+                _datos_para_alertas.append(_d_copy)
+            else:
+                _datos_para_alertas.append(_d)
+
     alertas = obtener_alertas(
         df_watchlist=df_watchlist,
         posiciones_abiertas=posiciones_abiertas,
-        datos_variacion=datos_universo,
+        datos_variacion=_datos_para_alertas,
         empresas_rows=empresas_rows,
         eventos_db=eventos_db,
         origen_cartera=_cartera_origen_alerta,
@@ -1420,7 +1451,9 @@ def show():
 
             _p = None
             _var = None
-            if ticker_k in dict_variacion:
+            if ticker_k in _precios_pos_vivos:
+                _p, _var = _precios_pos_vivos[ticker_k]
+            elif ticker_k in dict_variacion:
                 _row = dict_variacion[ticker_k]
                 _p = _row.get('precio')
                 _var = _row.get('variacion')
@@ -1607,7 +1640,7 @@ def show():
                 f'<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;margin-bottom:3px;">'
                 f'{rent_html}'
                 f'<span style="background:{_bg_r};color:{_clr_r};font-family:\'Inter\',sans-serif;'
-                f'font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;white-space:nowrap;">total</span>'
+                f'font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;white-space:nowrap;">abiertas</span>'
                 f'</div>'
                 f'<div style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
                 f'color:{_clr_h};margin-bottom:2px;">'

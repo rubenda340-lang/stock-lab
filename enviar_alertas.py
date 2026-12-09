@@ -187,6 +187,11 @@ def _calcular_posiciones_abiertas_usuario(ops: list[dict]) -> list[dict]:
     return abiertas
 
 
+def _fmt_precio_alerta(val: float) -> str:
+    """Formatea precios con 4 decimales para acciones < 1 € (penny stocks) y 2 para el resto."""
+    return f"{val:.4f} €" if 0 < abs(val) < 1.0 else f"{val:.2f} €"
+
+
 def _evaluar_alertas_usuario(
     pref: dict,
     wl_rows: list[dict],
@@ -218,7 +223,7 @@ def _evaluar_alertas_usuario(
                         "bloque": "Watchlist",
                         "nivel": "positiva",
                         "titulo": f"{tk} ha superado tu objetivo de ruptura",
-                        "detalle": f"Cotiza a {precio_act:.2f} € ({var_hoy:+.2f}% hoy), por encima de tu objetivo de {obj:.2f} €.",
+                        "detalle": f"Cotiza a {_fmt_precio_alerta(precio_act)} ({var_hoy:+.2f}% hoy), por encima de tu objetivo de {_fmt_precio_alerta(obj)}.",
                     })
                 elif pref.get("avisar_wl_cerca"):
                     dist = ((obj - precio_act) / obj) * 100.0
@@ -229,7 +234,7 @@ def _evaluar_alertas_usuario(
                             "bloque": "Watchlist",
                             "nivel": "aviso",
                             "titulo": f"{tk} está a {dist:.1f}% de romper tu objetivo",
-                            "detalle": f"Precio actual: {precio_act:.2f} € | Objetivo ruptura: {obj:.2f} €.",
+                            "detalle": f"Precio actual: {_fmt_precio_alerta(precio_act)} | Objetivo ruptura: {_fmt_precio_alerta(obj)}.",
                         })
             else:
                 if precio_act <= obj and pref.get("avisar_wl_alcanzado"):
@@ -239,7 +244,7 @@ def _evaluar_alertas_usuario(
                         "bloque": "Watchlist",
                         "nivel": "positiva",
                         "titulo": f"{tk} ha alcanzado tu precio objetivo de entrada",
-                        "detalle": f"Cotiza a {precio_act:.2f} € ({var_hoy:+.2f}% hoy), en o por debajo de tu objetivo de {obj:.2f} €.",
+                        "detalle": f"Cotiza a {_fmt_precio_alerta(precio_act)} ({var_hoy:+.2f}% hoy), en o por debajo de tu objetivo de {_fmt_precio_alerta(obj)}.",
                     })
                 elif pref.get("avisar_wl_cerca"):
                     dist = ((precio_act - obj) / precio_act) * 100.0
@@ -250,7 +255,7 @@ def _evaluar_alertas_usuario(
                             "bloque": "Watchlist",
                             "nivel": "aviso",
                             "titulo": f"{tk} se acerca a tu objetivo ({dist:.1f}%)",
-                            "detalle": f"Precio actual: {precio_act:.2f} € | Objetivo entrada: {obj:.2f} €.",
+                            "detalle": f"Precio actual: {_fmt_precio_alerta(precio_act)} | Objetivo entrada: {_fmt_precio_alerta(obj)}.",
                         })
 
     # ── 2. Cartera Real / Simulada ───────────────────────────────────────
@@ -305,7 +310,7 @@ def _evaluar_alertas_usuario(
                     "bloque": etq_modo,
                     "nivel": "positiva" if var_hoy >= 0 else "critica",
                     "titulo": f"{pos['nombre']} ({tk}) {dir_txt} {var_hoy:+.2f}% hoy",
-                    "detalle": f"Movimiento intradía superior a tu aviso de ±{u_intra:.1f}%. Precio actual: {precio_act:.2f} €.",
+                    "detalle": f"Movimiento intradía superior a tu aviso de ±{u_intra:.1f}%. Precio actual: {_fmt_precio_alerta(precio_act)}.",
                 })
 
     return avisos

@@ -742,6 +742,7 @@ from services.auth_service import (
     get_current_user as _get_auth_user,
     is_cloud_auth_enabled as _is_cloud_auth,
     is_cloud_user_authenticated as _is_cloud_authed,
+    sync_auth_cookie as _sync_auth_cookie,
 )
 
 if _is_cloud_auth() and not _is_cloud_authed():
@@ -958,6 +959,7 @@ st.markdown(
     """,
     unsafe_allow_html=True,
 )
+_sync_auth_cookie()
 
 # 7. Armonización Final Global — Tipografía, Superficies, Controles y Separadores (6 Áreas)
 st.markdown("""

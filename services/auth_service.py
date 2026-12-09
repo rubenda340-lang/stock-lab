@@ -27,6 +27,8 @@ from dotenv import load_dotenv
 load_dotenv()
 
 _SESSION_USER_KEY = "_sl_auth_user"
+_COOKIE_RT_NAME = "sl_rt"
+_COOKIE_MAX_AGE_S = 60 * 60 * 24 * 7  # 7 días
 _HTTP_TIMEOUT = 12
 
 _ERR_MAP_ES = {
@@ -164,14 +166,110 @@ def _guardar_sesion_en_estado(user_dict: dict) -> None:
     try:
         import streamlit as st
         st.session_state[_SESSION_USER_KEY] = user_dict
+        rt = str(user_dict.get("refresh_token") or "").strip()
+        if rt:
+            st.session_state["_sl_pending_cookie_rt"] = rt
+        st.session_state.pop("_sl_clear_cookie", None)
+        st.session_state.pop("_sl_logged_out", None)
+    except Exception:
+        pass
+
+
+def _intentar_restaurar_desde_cookie() -> Optional[dict]:
+    """
+    Restaura automáticamente la sesión tras pulsar F5 leyendo la cookie `sl_rt`
+    mediante `st.context.cookies` (nativo en Streamlit) y rotando el refresh_token
+    en Supabase Auth. No intenta restaurar si hay un callback OAuth en curso o
+    si el usuario acaba de cerrar sesión explícitamente.
+    """
+    try:
+        import streamlit as st
+        if st.session_state.get("_sl_logged_out") or st.session_state.get("_sl_cookie_restore_tried"):
+            return None
+        # No interferir con callbacks OAuth / Magic Link / Recovery entrantes
+        qp = st.query_params
+        if any(k in qp for k in ("code", "auth_at", "error", "error_description")):
+            return None
+        st.session_state["_sl_cookie_restore_tried"] = True
+
+        cookies = getattr(getattr(st, "context", None), "cookies", None)
+        if not cookies:
+            return None
+        rt = str(cookies.get(_COOKIE_RT_NAME) or "").strip()
+        if not rt or len(rt) < 10:
+            return None
+
+        ok, refreshed = _refresh_session(rt)
+        if ok and refreshed:
+            _guardar_sesion_en_estado(refreshed)
+            return refreshed
+
+        # Token expirado o revocado: marcar limpieza de cookie en el navegador
+        st.session_state["_sl_clear_cookie"] = True
+    except Exception:
+        pass
+    return None
+
+
+def sync_auth_cookie() -> None:
+    """
+    Sincroniza la cookie `sl_rt` en el navegador (mismo origen, SameSite=Lax, Secure en HTTPS)
+    únicamente cuando la sesión acaba de iniciarse/rotarse o cuando se ha cerrado sesión.
+    """
+    if not is_cloud_auth_enabled():
+        return
+    try:
+        import json as _json
+        import streamlit as st
+        import streamlit.components.v1 as components
+
+        if st.session_state.pop("_sl_clear_cookie", False):
+            st.session_state.pop("_sl_pending_cookie_rt", None)
+            st.session_state.pop("_sl_synced_cookie_rt", None)
+            components.html(
+                f"""
+                <script>
+                (function() {{
+                    try {{
+                        const doc = (window.parent || window).document;
+                        const sec = ((window.parent || window).location.protocol === "https:") ? "; Secure" : "";
+                        doc.cookie = "{_COOKIE_RT_NAME}=; path=/; max-age=0; SameSite=Lax" + sec;
+                    }} catch (e) {{}}
+                }})();
+                </script>
+                """,
+                height=0,
+            )
+            return
+
+        pending_rt = str(st.session_state.get("_sl_pending_cookie_rt") or "").strip()
+        synced_rt = str(st.session_state.get("_sl_synced_cookie_rt") or "").strip()
+        if pending_rt and pending_rt != synced_rt:
+            rt_js = _json.dumps(pending_rt)
+            components.html(
+                f"""
+                <script>
+                (function() {{
+                    try {{
+                        const win = window.parent || window;
+                        const sec = (win.location.protocol === "https:") ? "; Secure" : "";
+                        win.document.cookie = "{_COOKIE_RT_NAME}=" + encodeURIComponent({rt_js})
+                            + "; path=/; max-age={_COOKIE_MAX_AGE_S}; SameSite=Lax" + sec;
+                    }} catch (e) {{}}
+                }})();
+                </script>
+                """,
+                height=0,
+            )
+            st.session_state["_sl_synced_cookie_rt"] = pending_rt
     except Exception:
         pass
 
 
 def get_current_user() -> Optional[dict]:
     """
-    Devuelve el usuario autenticado actual (con renovación automática de JWT)
-    o None si no hay sesión iniciada.
+    Devuelve el usuario autenticado actual (con restauración automática tras F5 y
+    renovación automática de JWT) o None si no hay sesión iniciada.
     """
     if not is_cloud_auth_enabled():
         return None
@@ -182,7 +280,9 @@ def get_current_user() -> Optional[dict]:
         return None
 
     if not isinstance(user, dict) or not user.get("id") or not user.get("access_token"):
-        return None
+        user = _intentar_restaurar_desde_cookie()
+        if not isinstance(user, dict) or not user.get("id") or not user.get("access_token"):
+            return None
 
     # Refrescar automáticamente si faltan menos de 3 minutos para expirar
     expires_at = int(user.get("expires_at") or 0)
@@ -751,6 +851,8 @@ def sign_out() -> None:
                 pass
         for k in (
             _SESSION_USER_KEY,
+            "_sl_pending_cookie_rt",
+            "_sl_synced_cookie_rt",
             "ia_chat_hist",
             "ia_gemini_hist",
             "ia_ultimo_ticker",
@@ -763,6 +865,8 @@ def sign_out() -> None:
             "eliminacion_activa",
         ):
             st.session_state.pop(k, None)
+        st.session_state["_sl_logged_out"] = True
+        st.session_state["_sl_clear_cookie"] = True
     except Exception:
         pass
 

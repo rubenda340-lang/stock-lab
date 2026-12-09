@@ -86,11 +86,20 @@ def _ia_obtener_pendientes(horizonte: str = "Todos", solo_vigentes: bool = True,
 
 @st.cache_data(ttl=3600, show_spinner=False)
 def _ia_vol_eur_mercado():
-    """Precalcula el volumen medio en euros (60d) del universo para el tercil de liquidez."""
+    """Precalcula el volumen medio en euros (60d) de acciones BME (excluyendo índices ^IBEX)."""
     closes, _, _, vols = cargar_datos_cache_historico()
     if closes.empty or vols.empty:
         return None
-    return (closes * vols).rolling(60).mean().iloc[-1]
+    cols_eq = [c for c in closes.columns if not str(c).startswith("^")]
+    if not cols_eq:
+        return None
+    c_eq = closes[cols_eq]
+    v_eq = vols.reindex(columns=cols_eq)
+    vol_eur = (c_eq * v_eq).tail(90).apply(
+        lambda s: float(s.dropna().tail(60).mean()) if s.notna().sum() >= 10 else np.nan
+    )
+    vol_eur = vol_eur.dropna()
+    return vol_eur[vol_eur > 0]
 
 
 def _limpiar_caches_ia_pred() -> None:

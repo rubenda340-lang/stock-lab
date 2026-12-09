@@ -87,6 +87,11 @@ def _alerta(
 # GENERADORES POR FUENTE
 # ────────────────────────────────────────────────────────────────────────────
 
+def _fmt_p(val: float) -> str:
+    """Formatea precios con 4 decimales para acciones < 1 € y 2 para el resto."""
+    return f"{val:.4f}€" if 0 < abs(val) < 1.0 else f"{val:.2f}€"
+
+
 def _alertas_watchlist(df_watchlist, precios_dict: dict) -> list[dict]:
     """
     Genera alertas de Watchlist respetando el tipo_objetivo
@@ -139,8 +144,8 @@ def _alertas_watchlist(df_watchlist, precios_dict: dict) -> list[dict]:
                     ticker=ticker,
                     empresa=empresa,
                     mensaje=(
-                        f"Ha caído hasta {precio_actual_f:.2f}€ alcanzando tu precio objetivo "
-                        f"de {precio_obj_f:.2f}€. Posible oportunidad de compra."
+                        f"Ha caído hasta {_fmt_p(precio_actual_f)} alcanzando tu precio objetivo "
+                        f"de {_fmt_p(precio_obj_f)}. Posible oportunidad de compra."
                     ),
                     color="#10b981",
                     bg="rgba(16,185,129,0.08)",
@@ -158,7 +163,7 @@ def _alertas_watchlist(df_watchlist, precios_dict: dict) -> list[dict]:
                         empresa=empresa,
                         mensaje=(
                             f"Está a solo {distancia_pct:.1f}% de tu precio objetivo "
-                            f"de {precio_obj_f:.2f}€ (Actual: {precio_actual_f:.2f}€)."
+                            f"de {_fmt_p(precio_obj_f)} (Actual: {_fmt_p(precio_actual_f)})."
                         ),
                         color="#f59e0b",
                         bg="rgba(245,158,11,0.06)",
@@ -176,8 +181,8 @@ def _alertas_watchlist(df_watchlist, precios_dict: dict) -> list[dict]:
                     ticker=ticker,
                     empresa=empresa,
                     mensaje=(
-                        f"Ha superado {precio_actual_f:.2f}€ confirmando la ruptura de tu "
-                        f"objetivo de {precio_obj_f:.2f}€."
+                        f"Ha superado {_fmt_p(precio_actual_f)} confirmando la ruptura de tu "
+                        f"objetivo de {_fmt_p(precio_obj_f)}."
                     ),
                     color="#10b981",
                     bg="rgba(16,185,129,0.08)",
@@ -195,7 +200,7 @@ def _alertas_watchlist(df_watchlist, precios_dict: dict) -> list[dict]:
                         empresa=empresa,
                         mensaje=(
                             f"Está a solo {distancia_pct:.1f}% de romper tu objetivo "
-                            f"de {precio_obj_f:.2f}€ (Actual: {precio_actual_f:.2f}€)."
+                            f"de {_fmt_p(precio_obj_f)} (Actual: {_fmt_p(precio_actual_f)})."
                         ),
                         color="#f59e0b",
                         bg="rgba(245,158,11,0.06)",
@@ -224,8 +229,8 @@ def _alertas_cartera(
         ticker    = str(pos.get("ticker", "")).strip()
         ticker_k  = ticker.upper()
         empresa   = pos.get("nombre", ticker.replace(".MC", ""))
-        acciones  = pos.get("acciones", 0)
-        coste_pos = pos.get("coste_total", 0)
+        acciones  = float(pos.get("acciones") or 0)
+        coste_pos = float(pos.get("coste_total") or 0) + float(pos.get("comisiones") or 0)
 
         precio_act = precios_dict.get(ticker_k)
         if precio_act is None or coste_pos <= 0 or acciones <= 0:
