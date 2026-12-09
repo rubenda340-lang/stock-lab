@@ -848,6 +848,142 @@ def _inyectar_estilos_auth() -> None:
                 font-size: 0.72rem;
                 color: #667a96;
             }
+
+            /* Cabecera de marca compacta exclusiva para móvil (oculta en escritorio) */
+            .sl-mobile-brand-bar {
+                display: none;
+            }
+            .sl-mobile-brand-mark {
+                width: 32px;
+                height: 32px;
+                border-radius: 9px;
+                border: 1px solid rgba(125, 211, 252, 0.42);
+                background:
+                    linear-gradient(#7dd3fc, #38bdf8) 7px 17px / 4px 7px no-repeat,
+                    linear-gradient(#a5f3fc, #38bdf8) 14px 12px / 4px 12px no-repeat,
+                    linear-gradient(#e0f7ff, #67e8f9) 21px 7px / 4px 17px no-repeat,
+                    linear-gradient(145deg, #173449, #0c1a2c);
+                box-shadow:
+                    0 0 18px -4px rgba(56, 189, 248, 0.46),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.20);
+                flex-shrink: 0;
+            }
+            .sl-mobile-brand-name {
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+                font-size: 1.18rem;
+                font-weight: 800;
+                letter-spacing: -0.045em;
+                line-height: 1.05;
+                background: linear-gradient(180deg, #ffffff 25%, #d6e4f5 100%);
+                -webkit-background-clip: text;
+                -webkit-text-fill-color: transparent;
+                background-clip: text;
+            }
+            .sl-mobile-brand-sub {
+                font-family: 'Inter', sans-serif;
+                font-size: 0.49rem;
+                font-weight: 650;
+                letter-spacing: 0.16em;
+                color: #7c92b0;
+                text-transform: uppercase;
+                margin-top: 2px;
+            }
+
+            /* Ajustes exclusivamente móviles (<= 768px): 0 impacto en escritorio */
+            @media (max-width: 768px) {
+                section[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
+                    padding: 0.9rem 0.9rem 1.25rem !important;
+                }
+                /* Invierte solo el contenedor principal para mostrar el acceso primero en móvil */
+                section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) {
+                    flex-direction: column-reverse !important;
+                    gap: 1.35rem !important;
+                }
+                section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) > [data-testid="stColumn"] {
+                    width: 100% !important;
+                    flex: 1 1 100% !important;
+                    min-width: 100% !important;
+                }
+                section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) > [data-testid="stColumn"]:nth-child(2) {
+                    display: none !important;
+                }
+                .sl-mobile-brand-bar {
+                    display: flex !important;
+                    align-items: center;
+                    justify-content: space-between;
+                    gap: 10px;
+                    padding-bottom: 13px;
+                    margin-bottom: 13px;
+                    border-bottom: 1px solid rgba(148, 163, 184, 0.12);
+                }
+                .sl-mobile-brand-bar .sl-brand-lockup {
+                    gap: 10px;
+                }
+                .sl-mobile-brand-bar .sl-market-pill {
+                    padding: 4px 9px;
+                    font-size: 0.65rem;
+                    gap: 5px;
+                    white-space: nowrap;
+                }
+                .st-key-sl_auth_card {
+                    max-width: 100% !important;
+                    margin-left: 0 !important;
+                    margin-right: 0 !important;
+                    padding: 18px 18px 16px 18px !important;
+                    border-radius: 18px !important;
+                    min-height: 0 !important;
+                }
+                .sl-card-title {
+                    font-size: 1.20rem;
+                }
+                .sl-card-sub {
+                    font-size: 0.80rem;
+                    margin-bottom: 14px;
+                }
+                .st-key-sl_auth_card .stTabs [data-baseweb="tab"] {
+                    font-size: 0.72rem !important;
+                    padding: 7px 3px !important;
+                }
+                /* En móvil, el bloque informativo queda debajo sin repetir el logotipo */
+                .sl-brand-row {
+                    display: none !important;
+                }
+                .sl-hero-headline {
+                    font-size: 1.65rem !important;
+                    margin-bottom: 10px !important;
+                }
+                .sl-hero-copy {
+                    font-size: 0.88rem !important;
+                    margin-bottom: 16px !important;
+                }
+                .sl-feat-grid {
+                    grid-template-columns: 1fr !important;
+                    gap: 11px !important;
+                    margin-bottom: 16px !important;
+                }
+                .sl-feat-card {
+                    padding: 14px 16px !important;
+                    min-height: 0 !important;
+                }
+                .sl-metrics-bar {
+                    padding: 13px 10px !important;
+                }
+                .sl-metric-item {
+                    padding: 0 8px !important;
+                }
+                .sl-metric-val {
+                    font-size: 1.02rem !important;
+                }
+                .sl-metric-lbl {
+                    font-size: 0.67rem !important;
+                }
+                .sl-auth-footer {
+                    flex-direction: column;
+                    align-items: flex-start;
+                    gap: 6px;
+                    font-size: 0.69rem;
+                }
+            }
         </style>
         """
     )
@@ -995,6 +1131,16 @@ def show_auth_gate() -> None:
                 _render_recovery_card(rec_tok)
             else:
                 st.markdown(
+                    '<div class="sl-mobile-brand-bar">'
+                    '<div class="sl-brand-lockup">'
+                    '<div class="sl-mobile-brand-mark"></div>'
+                    '<div>'
+                    '<div class="sl-mobile-brand-name">StockLab</div>'
+                    '<div class="sl-mobile-brand-sub">TERMINAL DE INVERSIÓN</div>'
+                    '</div>'
+                    '</div>'
+                    '<div class="sl-market-pill"><span class="sl-market-dot"></span><span>BME · IBEX 35</span></div>'
+                    '</div>'
                     '<div class="sl-card-title">Accede a StockLab</div>'
                     '<div class="sl-card-sub">Entra con Google o con tu correo electrónico.</div>',
                     unsafe_allow_html=True,

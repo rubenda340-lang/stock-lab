@@ -252,19 +252,6 @@ st.markdown("""
         .stocklab-logo-title { font-size: 1.18rem; }
         .stocklab-logo-subtitle { font-size: .48rem; letter-spacing: .12em; }
     }
-    @media (max-width: 780px) {
-        :root { --sl-nav-height: 92px; }
-        .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
-            grid-template-columns: minmax(68px, 1fr) repeat(3, minmax(0, 1fr));
-            gap: 3px !important;
-        }
-        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:first-child { grid-row: span 2; }
-        .st-key-topbar_nav .st-key-topbar_btn_cuenta { max-width: none !important; margin-left: 0 !important; }
-        .stocklab-logo-container { padding-left: 0; }
-        .stocklab-logo-container::before { display: none; }
-        .stocklab-logo-title { font-size: 1.06rem; }
-        .stocklab-logo-subtitle { font-size: .44rem; letter-spacing: .05em; }
-    }
 
     /* La barra comparte los mismos estados en las seis vistas. */
     section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button {
@@ -330,6 +317,110 @@ st.markdown("""
         border-color: rgba(56, 189, 248, 0.54) !important;
         background: rgba(56, 189, 248, 0.10) !important;
         color: #ffffff !important;
+    }
+
+    /* Ajustes exclusivamente móviles (<= 780px): 0 impacto en escritorio */
+    @media (max-width: 780px) {
+        :root {
+            --sl-nav-height: 126px;
+            --sl-gutter: 0.85rem;
+        }
+        .st-key-topbar_nav {
+            height: auto !important;
+            min-height: var(--sl-nav-height) !important;
+            padding: 8px 12px 9px !important;
+            align-items: stretch !important;
+        }
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
+            grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+            grid-template-rows: auto auto auto !important;
+            row-gap: 5px !important;
+            column-gap: 5px !important;
+            align-items: center !important;
+        }
+        /* Fila 1: Marca (izq, 2 cols) + Botón de cuenta (der, 1 col) */
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(1) {
+            grid-column: 1 / 3 !important;
+            grid-row: 1 !important;
+            padding-bottom: 3px !important;
+        }
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(8) {
+            grid-column: 3 / 4 !important;
+            grid-row: 1 !important;
+            padding-bottom: 3px !important;
+        }
+        /* Fila 2: Dashboard · Empresas · Watchlist */
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(2) { grid-column: 1 !important; grid-row: 2 !important; }
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(3) { grid-column: 2 !important; grid-row: 2 !important; }
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(4) { grid-column: 3 !important; grid-row: 2 !important; }
+        /* Fila 3: Ranking · Mi Cartera · IA */
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(5) { grid-column: 1 !important; grid-row: 3 !important; }
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(6) { grid-column: 2 !important; grid-row: 3 !important; }
+        .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(7) { grid-column: 3 !important; grid-row: 3 !important; }
+
+        .st-key-topbar_nav .st-key-topbar_btn_cuenta {
+            max-width: 100% !important;
+            margin-left: auto !important;
+        }
+        section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button {
+            height: 32px !important;
+            min-height: 32px !important;
+            padding: 0 6px !important;
+            border-radius: 8px !important;
+            background: rgba(15, 23, 42, 0.44) !important;
+            border-color: rgba(148, 163, 184, 0.11) !important;
+            overflow: hidden !important;
+        }
+        section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button:is([kind="primary"], [data-testid="baseButton-primary"]) {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.15)) !important;
+            border-color: rgba(56, 189, 248, 0.50) !important;
+            overflow: visible !important;
+        }
+        section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button > div {
+            min-width: 0 !important;
+            max-width: 100% !important;
+            overflow: hidden !important;
+        }
+        section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button :is(p, span) {
+            font-size: 0.74rem !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            max-width: 100% !important;
+        }
+        section[data-testid="stMain"] .st-key-topbar_nav .st-key-topbar_btn_cuenta div[data-testid="stButton"] button {
+            height: 30px !important;
+            min-height: 30px !important;
+            padding: 0 8px !important;
+            background: rgba(15, 23, 42, 0.80) !important;
+            border-color: rgba(148, 163, 184, 0.28) !important;
+        }
+        .stocklab-logo-container {
+            height: 30px;
+            padding-left: 36px;
+        }
+        .stocklab-logo-container::before {
+            display: block;
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background:
+                linear-gradient(#7dd3fc, #38bdf8) 6px 15px / 3px 6px no-repeat,
+                linear-gradient(#a5f3fc, #38bdf8) 12px 10px / 3px 11px no-repeat,
+                linear-gradient(#d8fff8, #67e8f9) 18px 6px / 3px 15px no-repeat,
+                linear-gradient(145deg, #1b3b4e, #0e1e31);
+        }
+        .stocklab-logo-title {
+            font-size: 1.08rem;
+        }
+        .stocklab-logo-subtitle {
+            font-size: .46rem;
+            letter-spacing: .12em;
+            margin-top: 2px;
+        }
+        .topbar-spacer {
+            height: calc(var(--sl-nav-height) - 2.2rem) !important;
+            min-height: calc(var(--sl-nav-height) - 2.2rem) !important;
+        }
     }
 
     section[data-testid="stMain"] {
