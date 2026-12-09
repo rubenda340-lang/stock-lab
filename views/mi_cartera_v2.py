@@ -330,11 +330,22 @@ STYLES = """
         section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-btn_filtro_1m) {
             display: grid !important;
             grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
-            gap: 5px !important;
+            gap: 6px !important;
+        }
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-btn_filtro_1m) > [data-testid="stColumn"] {
+            width: 100% !important;
+            min-width: 0 !important;
+            max-width: none !important;
         }
         section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-btn_filtro_1m) button {
-            padding: 6px 2px !important;
+            width: 100% !important;
+            padding: 0 4px !important;
+            height: 34px !important;
             min-height: 34px !important;
+            white-space: nowrap !important;
+        }
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-btn_filtro_1m) button p {
+            white-space: nowrap !important;
             font-size: 0.74rem !important;
         }
     }
