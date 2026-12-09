@@ -896,13 +896,18 @@ def _inyectar_estilos_auth() -> None:
                 }
                 /* Invierte solo el contenedor principal para mostrar el acceso primero en móvil */
                 section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) {
+                    display: flex !important;
                     flex-direction: column-reverse !important;
+                    flex-wrap: nowrap !important;
                     gap: 1.35rem !important;
+                    width: 100% !important;
                 }
                 section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) > [data-testid="stColumn"] {
                     width: 100% !important;
-                    flex: 1 1 100% !important;
-                    min-width: 100% !important;
+                    max-width: 100% !important;
+                    min-width: 0 !important;
+                    flex: none !important;
+                    height: auto !important;
                 }
                 section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) > [data-testid="stColumn"]:nth-child(2) {
                     display: none !important;
