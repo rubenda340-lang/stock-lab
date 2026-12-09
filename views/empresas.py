@@ -993,7 +993,7 @@ def _mostrar_ficha(empresa):
 
     color_delta = "#34d399" if (variacion_hdr or 0) >= 0 else "#f87171"
     signo_delta = "+" if (variacion_hdr or 0) >= 0 else ""
-    separador = "<span style='color:rgba(100,116,139,0.3); font-weight:300; margin:0 6px;'>│</span>"
+    separador = "<span class='emp-hdr-sep'>&nbsp;&nbsp;<span style='color:rgba(100,116,139,0.3); font-weight:300; margin:0 6px;'>│</span>&nbsp;&nbsp;</span>"
     str_precio = (_fmt_price(precio_hdr, suffix=f" {moneda_hdr}", use_comma=True)
                  if precio_hdr is not None else "—")
     str_delta  = f"{signo_delta}{variacion_hdr:.2f}%" if variacion_hdr is not None else ""
@@ -1022,24 +1022,24 @@ def _mostrar_ficha(empresa):
     col_precio_hdr, col_periodo_hdr = st.columns([3.6, 2.2], vertical_alignment="center")
     with col_precio_hdr:
         st.markdown(
-            f"<div style='display:flex; align-items:center; gap:6px; padding:2px 0; flex-wrap:wrap;'>"
+            f"<div class='emp-market-strip' style='display:flex; align-items:center; gap:6px; padding:2px 0; flex-wrap:wrap;'>"
             f"<span style='font-family:Inter,sans-serif; font-weight:600; font-size:1.05rem; "
             f"color:#94a3b8; white-space:nowrap; letter-spacing:0.3px;'>Datos de Mercado</span>"
-            f"&nbsp;&nbsp;{separador}&nbsp;&nbsp;"
+            f"{separador}"
             f"<span style='font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.25rem; "
             f"color:#f1f5f9; white-space:nowrap;'>{str_precio}</span>"
-            f"&nbsp;&nbsp;{separador}&nbsp;&nbsp;"
+            f"{separador}"
             f"<span style='font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.05rem; "
             f"color:{color_delta}; white-space:nowrap;'>{str_delta}</span>"
-            f"&nbsp;&nbsp;{separador}&nbsp;&nbsp;"
+            f"{separador}"
             f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
             f"  <span style='color:#34d399; font-weight:700;'>▲</span> Máx: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_high}</span>"
             f"</span>"
-            f"&nbsp;&nbsp;{separador}&nbsp;&nbsp;"
+            f"{separador}"
             f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
             f"  <span style='color:#f87171; font-weight:700;'>▼</span> Mín: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_low}</span>"
             f"</span>"
-            f"&nbsp;&nbsp;{separador}&nbsp;&nbsp;"
+            f"{separador}"
             f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
             f"  Vol: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_vol}</span>"
             f"</span>"
@@ -2045,6 +2045,9 @@ def show():
         div[data-testid="stMetric"] { padding: 16px 14px !important; }
         div[data-testid="stMetric"] div[data-testid="stMetricValue"] { font-size: 1.2rem !important; }
         .empresa-header-card { padding: 16px 16px !important; }
+        .emp-hdr-sep { display: none !important; }
+        .emp-market-strip { gap: 6px 12px !important; }
+        .metric-mini-value { font-size: 0.96rem !important; white-space: nowrap !important; }
     }
 
     /* ═══════════════════════════════════════════════════════════════════

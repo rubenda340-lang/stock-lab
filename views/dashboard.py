@@ -704,8 +704,20 @@ def show():
         section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.dash-panel) {
             row-gap: 14px !important;
         }
-        .dash-panel {
-            margin-bottom: 4px !important;
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.dash-panel) [data-testid="stMarkdownContainer"] {
+            margin-bottom: 0 !important;
+        }
+        section[data-testid="stMain"] .dash-panel {
+            margin-bottom: 0 !important;
+        }
+        .dash-hdr-sep {
+            display: none !important;
+        }
+        .dash-hdr-sub {
+            display: block !important;
+            width: 100% !important;
+            margin-left: 0 !important;
+            margin-top: 2px !important;
         }
     }
 
@@ -1727,8 +1739,8 @@ def show():
         with col_al_hdr:
             st.markdown(
                 f'<div class="sl-section-title" style="margin-bottom:0;">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
-                f'<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
-                f'│ &nbsp;Atención inmediata y niveles clave</span></div>',
+                f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+                f'<span class="dash-hdr-sep">│ &nbsp;</span>Atención inmediata y niveles clave</span></div>',
                 unsafe_allow_html=True,
             )
         with col_al_fil:
@@ -1744,8 +1756,8 @@ def show():
     else:
         st.markdown(
             f'<div class="sl-section-title">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
-            f'<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
-            f'│ &nbsp;Atención inmediata y niveles clave</span></div>',
+            f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+            f'<span class="dash-hdr-sep">│ &nbsp;</span>Atención inmediata y niveles clave</span></div>',
             unsafe_allow_html=True,
         )
 
@@ -1813,8 +1825,8 @@ def show():
     badge_ev_txt = f"{cant_ev} {'evento corporativo' if cant_ev == 1 else 'eventos corporativos'}"
     st.markdown(
         f'<div class="sl-section-title">Próximos Eventos <span class="active-counter-badge">[ {badge_ev_txt} ]</span> '
-        f'<span style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
-        f'│ &nbsp;Calendario corporativo táctico</span></div>',
+        f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+        f'<span class="dash-hdr-sep">│ &nbsp;</span>Calendario corporativo táctico</span></div>',
         unsafe_allow_html=True
     )
 

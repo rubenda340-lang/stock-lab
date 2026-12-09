@@ -320,6 +320,23 @@ STYLES = """
         .status-sep {
             display: none !important;
         }
+        .insights-strip {
+            gap: 5px 12px !important;
+            padding: 8px 12px !important;
+        }
+        .insight-sep {
+            display: none !important;
+        }
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-btn_filtro_1m) {
+            display: grid !important;
+            grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+            gap: 5px !important;
+        }
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-btn_filtro_1m) button {
+            padding: 6px 2px !important;
+            min-height: 34px !important;
+            font-size: 0.74rem !important;
+        }
     }
 
     /* --- INSIGHTS STRIP — Positions summary inline --- */

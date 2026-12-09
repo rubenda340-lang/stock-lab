@@ -2403,6 +2403,14 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
     .ia-stat-chip {
         min-width: 130px !important;
     }
+    /* Evita recorte de 'DESCRIPTIVO' en las KPI cards de Auditoría en móvil */
+    .ia-audit-hero-row .ia-hist-kpi-card {
+        padding: 14px 12px !important;
+    }
+    .ia-audit-hero-row .ia-hist-kpi-value {
+        font-size: 1.04rem !important;
+        letter-spacing: -0.02em !important;
+    }
     div[data-testid="stDialog"] > div,
     div[data-testid="stDialog"] div[role="dialog"],
     div[data-baseweb="modal"] > div:last-child {
