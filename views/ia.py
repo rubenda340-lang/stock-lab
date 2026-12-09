@@ -2242,6 +2242,77 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
     color: #e0f2fe !important;
     transform: translateY(-1px);
 }
+
+/* Ajustes exclusivamente móviles (<= 780px): 0 impacto en escritorio */
+@media (max-width: 780px) {
+    .ia-usage-wrap {
+        padding: 10px 12px !important;
+    }
+    .ia-usage-meta {
+        flex-wrap: wrap !important;
+        gap: 6px 8px !important;
+    }
+    .ia-usage-left {
+        flex-wrap: wrap !important;
+        gap: 6px !important;
+    }
+    .ia-usage-right {
+        width: 100% !important;
+        justify-content: space-between !important;
+        gap: 8px !important;
+    }
+    .ia-desc-meta-strip {
+        flex-wrap: wrap !important;
+        overflow: visible !important;
+        gap: 5px 8px !important;
+    }
+    .ia-desc-meta-text {
+        white-space: normal !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        line-height: 1.35 !important;
+    }
+    .ia-range-card {
+        padding: 14px 14px !important;
+    }
+    .ia-range-labels {
+        display: grid !important;
+        grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+        gap: 8px !important;
+        align-items: start !important;
+    }
+    .ia-range-labels > .ia-range-bound:nth-child(2) {
+        grid-column: 1 / -1 !important;
+        order: 3 !important;
+        align-items: center !important;
+        margin-top: 2px !important;
+    }
+    .ia-range-val {
+        font-size: 0.96rem !important;
+        white-space: nowrap !important;
+    }
+    .ia-range-footer {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 4px !important;
+    }
+    div[data-testid="stDialog"] > div,
+    div[data-testid="stDialog"] div[role="dialog"],
+    div[data-baseweb="modal"] > div:last-child {
+        width: 94vw !important;
+        max-width: 94vw !important;
+        padding: 16px 14px !important;
+        border-radius: 14px !important;
+    }
+    div[data-testid="stDialog"] > div > div[role="dialog"],
+    div[data-testid="stDialog"] div[role="dialog"] > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        padding: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+    }
+}
 </style>
         """,
         unsafe_allow_html=True,

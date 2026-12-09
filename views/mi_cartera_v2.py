@@ -312,6 +312,16 @@ STYLES = """
     
     .status-sep { color: #1e293b; margin: 0 16px; font-size: 0.75rem; }
 
+    @media (max-width: 780px) {
+        .status-strip {
+            gap: 6px 14px !important;
+            padding: 9px 12px !important;
+        }
+        .status-sep {
+            display: none !important;
+        }
+    }
+
     /* --- INSIGHTS STRIP — Positions summary inline --- */
     .insights-strip {
         display: flex;

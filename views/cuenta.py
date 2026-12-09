@@ -99,6 +99,28 @@ def mostrar_modal_cuenta() -> None:
                 font-weight: 500 !important;
                 color: #e2e8f0 !important;
             }
+            @media (max-width: 780px) {
+                div[data-testid="stDialog"] > div,
+                div[data-testid="stDialog"] div[role="dialog"],
+                div[data-baseweb="modal"] > div:last-child {
+                    width: 94vw !important;
+                    max-width: 94vw !important;
+                    padding: 16px 14px !important;
+                    border-radius: 14px !important;
+                    overflow-x: hidden !important;
+                }
+                div[data-testid="stDialog"] > div > div[role="dialog"],
+                div[data-testid="stDialog"] div[role="dialog"] > div {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    padding: 0 !important;
+                    border: none !important;
+                    box-shadow: none !important;
+                }
+                div[data-testid="stDialog"] div[data-testid="stForm"] {
+                    padding: 14px 12px !important;
+                }
+            }
         </style>
         """,
         unsafe_allow_html=True,

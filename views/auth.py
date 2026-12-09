@@ -966,16 +966,18 @@ def _inyectar_estilos_auth() -> None:
                     min-height: 0 !important;
                 }
                 .sl-metrics-bar {
-                    padding: 13px 10px !important;
+                    padding: 12px 8px !important;
                 }
                 .sl-metric-item {
-                    padding: 0 8px !important;
+                    padding: 0 5px !important;
                 }
                 .sl-metric-val {
-                    font-size: 1.02rem !important;
+                    font-size: 1.00rem !important;
                 }
                 .sl-metric-lbl {
-                    font-size: 0.67rem !important;
+                    font-size: 0.63rem !important;
+                    word-break: normal !important;
+                    overflow-wrap: normal !important;
                 }
                 .sl-auth-footer {
                     flex-direction: column;
