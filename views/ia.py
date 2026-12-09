@@ -2245,6 +2245,20 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
 
 /* Ajustes exclusivamente móviles (<= 780px): 0 impacto en escritorio */
 @media (max-width: 780px) {
+    /* Pestañas del área IA alineadas al inicio para no recortar 'Análisis' por la izquierda */
+    .stTabs [data-baseweb="tab-list"] {
+        justify-content: flex-start !important;
+        max-width: 100% !important;
+        gap: 4px !important;
+        padding: 4px !important;
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .stTabs [data-baseweb="tab"] {
+        padding: 8px 12px !important;
+        font-size: 0.78rem !important;
+        flex-shrink: 0 !important;
+    }
     .ia-usage-wrap {
         padding: 10px 12px !important;
     }
@@ -2272,6 +2286,21 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
         text-overflow: clip !important;
         line-height: 1.35 !important;
     }
+    /* Régimen descriptivo de volatilidad: evita que el texto se apile y que la pastilla se recorte */
+    .ia-regime-strip {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 6px !important;
+        margin-top: 2px !important;
+        margin-bottom: 18px !important;
+    }
+    .ia-regime-strip .tag-badge {
+        white-space: normal !important;
+        line-height: 1.38 !important;
+        max-width: 100% !important;
+        text-align: left !important;
+        word-break: break-word !important;
+    }
     .ia-range-card {
         padding: 14px 14px !important;
     }
@@ -2295,6 +2324,84 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
         flex-direction: column !important;
         align-items: flex-start !important;
         gap: 4px !important;
+    }
+    /* Tablas HTML de IA (Laboratorio y Auditoría): ancho natural con scroll táctil, cero solapes */
+    .ia-table-scroll {
+        overflow-x: auto !important;
+        -webkit-overflow-scrolling: touch !important;
+    }
+    table.ia-custom-table,
+    section[data-testid="stMain"] table.ia-custom-table {
+        table-layout: auto !important;
+        width: max-content !important;
+        min-width: 100% !important;
+        font-size: 0.78rem !important;
+    }
+    table.ia-custom-table col {
+        width: auto !important;
+    }
+    table.ia-custom-table thead th,
+    table.ia-custom-table tbody td {
+        width: auto !important;
+        min-width: 0 !important;
+        max-width: none !important;
+        white-space: nowrap !important;
+        overflow: visible !important;
+        text-overflow: clip !important;
+        padding: 9px 11px !important;
+    }
+    table.ia-custom-table tbody td.ia-cell-wrap {
+        white-space: normal !important;
+        min-width: 190px !important;
+    }
+    .ia-desc-table-wrap {
+        -webkit-overflow-scrolling: touch !important;
+    }
+    .ia-desc-table {
+        min-width: 420px !important;
+        font-size: 0.76rem !important;
+    }
+    /* Tarjetas de Auditoría ([C-09], [C-13], etc.): título legible en ancho completo + pastilla debajo */
+    .ia-audit-card {
+        padding: 16px 15px !important;
+    }
+    .ia-audit-head {
+        flex-direction: column !important;
+        align-items: flex-start !important;
+        gap: 8px !important;
+    }
+    .ia-audit-title-wrap {
+        align-items: flex-start !important;
+        gap: 8px !important;
+        width: 100% !important;
+    }
+    .ia-audit-icon {
+        font-size: 0.92rem !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        padding-top: 2px !important;
+    }
+    .ia-audit-title {
+        font-size: 0.90rem !important;
+        line-height: 1.35 !important;
+        min-width: 0 !important;
+        flex: 1 !important;
+    }
+    .ia-audit-head .tag-badge,
+    .ia-audit-card .tag-badge {
+        white-space: normal !important;
+        max-width: 100% !important;
+        line-height: 1.35 !important;
+        text-align: left !important;
+        word-break: break-word !important;
+    }
+    .ia-audit-highlight {
+        font-size: 0.70rem !important;
+        padding: 8px 10px !important;
+        overflow-wrap: anywhere !important;
+    }
+    .ia-stat-chip {
+        min-width: 130px !important;
     }
     div[data-testid="stDialog"] > div,
     div[data-testid="stDialog"] div[role="dialog"],

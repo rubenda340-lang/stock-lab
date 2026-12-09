@@ -2044,6 +2044,7 @@ def show():
     @media (max-width: 768px) {
         div[data-testid="stMetric"] { padding: 16px 14px !important; }
         div[data-testid="stMetric"] div[data-testid="stMetricValue"] { font-size: 1.2rem !important; }
+        .empresa-header-card { padding: 16px 16px !important; }
     }
 
     /* ═══════════════════════════════════════════════════════════════════

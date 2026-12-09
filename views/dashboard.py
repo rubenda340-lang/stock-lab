@@ -701,6 +701,12 @@ def show():
         div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
             font-size: 1.2rem !important;
         }
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.dash-panel) {
+            row-gap: 14px !important;
+        }
+        .dash-panel {
+            margin-bottom: 4px !important;
+        }
     }
 
     /* Las listas y el monitor usan la misma superficie glassmorphic que los indicadores. */

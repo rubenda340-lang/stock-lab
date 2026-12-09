@@ -421,6 +421,14 @@ st.markdown("""
             height: calc(var(--sl-nav-height) - 2.2rem) !important;
             min-height: calc(var(--sl-nav-height) - 2.2rem) !important;
         }
+        /* Separación vertical limpia cuando las columnas se apilan en móvil */
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:not(.st-key-topbar_nav [data-testid="stHorizontalBlock"]) {
+            row-gap: 14px !important;
+        }
+        /* Evita que pestañas con scroll horizontal recorten la primera opción a la izquierda */
+        [data-testid="stMain"] .stTabs [data-baseweb="tab-list"] {
+            justify-content: flex-start !important;
+        }
     }
 
     section[data-testid="stMain"] {

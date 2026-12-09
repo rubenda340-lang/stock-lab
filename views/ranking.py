@@ -1924,6 +1924,15 @@ CSS_RANKING = """
         .kpi-row, .insp-empty-grid, .ratio-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .movers-row { grid-template-columns: minmax(0, 1fr); }
     }
+    @media (max-width: 780px) {
+        .cmp-shell {
+            overflow-x: auto !important;
+            -webkit-overflow-scrolling: touch !important;
+        }
+        table.cmp-table {
+            min-width: 480px !important;
+        }
+    }
     @media (max-width: 540px) {
         .sub-grid, .score-grid { grid-template-columns: minmax(0, 1fr); }
         .insp-panel { margin: 12px; padding: 14px; }
