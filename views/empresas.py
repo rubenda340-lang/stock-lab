@@ -735,106 +735,121 @@ def _mostrar_ficha(empresa):
                     else:
                         st.error("No se pudo eliminar de la Watchlist")
         else:
+            from services.auth_service import exit_guest_mode as _exit_guest_emp, is_guest_mode as _is_guest_emp
             # Usar popover para mostrar el formulario al hacer clic (claves aisladas por ticker)
             with st.popover("Añadir a Watchlist", width="stretch"):
-                st.markdown(
-                    f"<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:1.05rem;font-weight:700;color:#f8fafc;margin-bottom:8px;'>"
-                    f"Añadir a Watchlist</div>"
-                    f"<div style='font-family:JetBrains Mono,monospace;font-size:0.85rem;color:#38bdf8;margin-bottom:14px;'>"
-                    f"{ticker} <span style='font-family:Inter,sans-serif;color:#94a3b8;'>· {_html.escape(str(nombre_empresa))}</span></div>",
-                    unsafe_allow_html=True
-                )
-
-                # Opciones predefinidas de motivo
-                motivos_predefinidos = [
-                    "Esperar corrección para entrar",
-                    "Seguimiento de dividendos",
-                    "Ruptura de resistencia técnica",
-                    "Noticias positivas recientes",
-                    "Recomendación de analistas",
-                    "Otro motivo..."
-                ]
-
-                motivo_seleccionado = st.selectbox(
-                    "MOTIVO DE SEGUIMIENTO",
-                    options=motivos_predefinidos,
-                    index=None,
-                    placeholder="Selecciona un motivo...",
-                    key=f"wl_motivo_{ticker}",
-                )
-
-                # Campo personalizado si selecciona "Otro motivo..."
-                motivo_personalizado = ""
-                if motivo_seleccionado == "Otro motivo...":
-                    motivo_personalizado = st.text_input(
-                        "ESPECIFICA EL MOTIVO",
-                        placeholder="Ej: Valor infravalorado, crecimiento esperado...",
-                        key=f"wl_otro_{ticker}",
+                if _is_guest_emp():
+                    st.markdown(
+                        "<div style='padding:10px 6px 8px 6px;text-align:center;'>"
+                        "<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-weight:700;font-size:0.95rem;color:#f8fafc;margin-bottom:6px;'>"
+                        "Función privada · Requiere cuenta</div>"
+                        "<div style='font-family:Inter,sans-serif;font-size:0.80rem;color:#9cb0c9;line-height:1.5;margin-bottom:10px;'>"
+                        "Inicia sesión o crea una cuenta gratuita para guardar empresas en tu Watchlist y recibir avisos automáticos por correo.</div>"
+                        "</div>",
+                        unsafe_allow_html=True,
+                    )
+                    if st.button("Iniciar sesión o crear cuenta", key=f"wl_guest_cta_{ticker}", type="primary", use_container_width=True):
+                        _exit_guest_emp()
+                        st.rerun()
+                else:
+                    st.markdown(
+                        f"<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:1.05rem;font-weight:700;color:#f8fafc;margin-bottom:8px;'>"
+                        f"Añadir a Watchlist</div>"
+                        f"<div style='font-family:JetBrains Mono,monospace;font-size:0.85rem;color:#38bdf8;margin-bottom:14px;'>"
+                        f"{ticker} <span style='font-family:Inter,sans-serif;color:#94a3b8;'>· {_html.escape(str(nombre_empresa))}</span></div>",
+                        unsafe_allow_html=True
                     )
 
-                # Precio objetivo opcional
-                precio_objetivo_input = st.number_input(
-                    "PRECIO OBJETIVO (OPCIONAL)",
-                    min_value=0.0,
-                    step=0.5,
-                    format="%.2f",
-                    help="Precio objetivo de entrada para activar alertas",
-                    key=f"wl_obj_{ticker}",
-                )
+                    # Opciones predefinidas de motivo
+                    motivos_predefinidos = [
+                        "Esperar corrección para entrar",
+                        "Seguimiento de dividendos",
+                        "Ruptura de resistencia técnica",
+                        "Noticias positivas recientes",
+                        "Recomendación de analistas",
+                        "Otro motivo..."
+                    ]
 
-                # Selector de Estrategia de Objetivo
-                tipo_estrat_label = st.radio(
-                    "ESTRATEGIA DE OBJETIVO",
-                    ["📉 Comprar cuando BAJE hasta este precio", "📈 Comprar cuando SUBA (Ruptura)"],
-                    format_func=lambda x: x.replace("📉 ", "").replace("📈 ", ""),
-                    index=0,
-                    horizontal=True,
-                    key=f"wl_estrat_{ticker}",
-                )
-                tipo_estrat = "COMPRA_EN_CAIDA" if "BAJE" in tipo_estrat_label else "COMPRA_EN_RUPTURA"
-
-                # Aviso de coherencia estrategia vs precio actual
-                _p_ref_wl = (datos_mercado_base or {}).get("precio_actual")
-                if _p_ref_wl and precio_objetivo_input > 0:
-                    try:
-                        from views.watchlist import _validar_coherencia_objetivo
-                        _av_wl, _dist_wl = _validar_coherencia_objetivo(_p_ref_wl, precio_objetivo_input, tipo_estrat)
-                        if _av_wl:
-                            st.warning(_av_wl)
-                        elif _dist_wl:
-                            st.caption(_dist_wl)
-                    except Exception:
-                        pass
-
-                # Botón de confirmación
-                if st.button("Confirmar Adición", key=f"wl_confirm_{ticker}", type="primary", width="stretch"):
-                    motivo_final = (
-                        motivo_personalizado.strip()
-                        if motivo_seleccionado == "Otro motivo..."
-                        else (motivo_seleccionado or "").strip()
+                    motivo_seleccionado = st.selectbox(
+                        "MOTIVO DE SEGUIMIENTO",
+                        options=motivos_predefinidos,
+                        index=None,
+                        placeholder="Selecciona un motivo...",
+                        key=f"wl_motivo_{ticker}",
                     )
-                    if motivo_final:
-                        ticker_final = ticker.split(" - ")[0].strip()
-                        val_objetivo = precio_objetivo_input if precio_objetivo_input > 0 else None
 
+                    # Campo personalizado si selecciona "Otro motivo..."
+                    motivo_personalizado = ""
+                    if motivo_seleccionado == "Otro motivo...":
+                        motivo_personalizado = st.text_input(
+                            "ESPECIFICA EL MOTIVO",
+                            placeholder="Ej: Valor infravalorado, crecimiento esperado...",
+                            key=f"wl_otro_{ticker}",
+                        )
+
+                    # Precio objetivo opcional
+                    precio_objetivo_input = st.number_input(
+                        "PRECIO OBJETIVO (OPCIONAL)",
+                        min_value=0.0,
+                        step=0.5,
+                        format="%.2f",
+                        help="Precio objetivo de entrada para activar alertas",
+                        key=f"wl_obj_{ticker}",
+                    )
+
+                    # Selector de Estrategia de Objetivo
+                    tipo_estrat_label = st.radio(
+                        "ESTRATEGIA DE OBJETIVO",
+                        ["📉 Comprar cuando BAJE hasta este precio", "📈 Comprar cuando SUBA (Ruptura)"],
+                        format_func=lambda x: x.replace("📉 ", "").replace("📈 ", ""),
+                        index=0,
+                        horizontal=True,
+                        key=f"wl_estrat_{ticker}",
+                    )
+                    tipo_estrat = "COMPRA_EN_CAIDA" if "BAJE" in tipo_estrat_label else "COMPRA_EN_RUPTURA"
+
+                    # Aviso de coherencia estrategia vs precio actual
+                    _p_ref_wl = (datos_mercado_base or {}).get("precio_actual")
+                    if _p_ref_wl and precio_objetivo_input > 0:
                         try:
-                            datos_mercado = datos_mercado_base or market_data.get_stock_data(ticker_final)
-                            precio_actual = datos_mercado.get('precio_actual')
+                            from views.watchlist import _validar_coherencia_objetivo
+                            _av_wl, _dist_wl = _validar_coherencia_objetivo(_p_ref_wl, precio_objetivo_input, tipo_estrat)
+                            if _av_wl:
+                                st.warning(_av_wl)
+                            elif _dist_wl:
+                                st.caption(_dist_wl)
+                        except Exception:
+                            pass
 
-                            if precio_actual:
-                                if agregar_a_watchlist(ticker_final, precio_actual, motivo_final, val_objetivo, tipo_estrat):
-                                    st.success(f"{ticker_final} añadido a la watchlist")
-                                    st.rerun()
+                    # Botón de confirmación
+                    if st.button("Confirmar Adición", key=f"wl_confirm_{ticker}", type="primary", width="stretch"):
+                        motivo_final = (
+                            motivo_personalizado.strip()
+                            if motivo_seleccionado == "Otro motivo..."
+                            else (motivo_seleccionado or "").strip()
+                        )
+                        if motivo_final:
+                            ticker_final = ticker.split(" - ")[0].strip()
+                            val_objetivo = precio_objetivo_input if precio_objetivo_input > 0 else None
+
+                            try:
+                                datos_mercado = datos_mercado_base or market_data.get_stock_data(ticker_final)
+                                precio_actual = datos_mercado.get('precio_actual')
+
+                                if precio_actual:
+                                    if agregar_a_watchlist(ticker_final, precio_actual, motivo_final, val_objetivo, tipo_estrat):
+                                        st.success(f"{ticker_final} añadido a la watchlist")
+                                        st.rerun()
+                                    else:
+                                        st.error("Error al guardar en la base de datos")
                                 else:
-                                    st.error("Error al guardar en la base de datos")
-                            else:
-                                st.warning("No se pudo obtener el precio actual. Intenta de nuevo.")
-                        except Exception as e:
-                            st.error(f"Error técnico: {e}")
-                    elif motivo_seleccionado == "Otro motivo...":
-                        st.warning("Por favor, especifica un motivo personalizado")
-                    else:
-                        st.warning("Por favor, selecciona un motivo")
+                                    st.warning("No se pudo obtener el precio actual. Intenta de nuevo.")
+                            except Exception as e:
+                                st.error(f"Error técnico: {e}")
+                        elif motivo_seleccionado == "Otro motivo...":
+                            st.warning("Por favor, especifica un motivo personalizado")
+                        else:
+                            st.warning("Por favor, selecciona un motivo")
 
     with col_btn_cartera:
         if st.button("Añadir a Cartera", key=f"btn_cartera_{ticker}", width="stretch"):

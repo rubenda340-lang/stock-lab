@@ -9,9 +9,11 @@ import streamlit as st
 from database import guardar_preferencias_alertas, obtener_preferencias_alertas
 from services.auth_service import (
     delete_all_user_data,
+    exit_guest_mode,
     get_current_user,
     is_cloud_auth_enabled,
     is_cloud_user_authenticated,
+    is_guest_mode,
     send_password_reset,
     sign_out,
 )
@@ -20,10 +22,19 @@ from services.auth_service import (
 @st.dialog("Mi Cuenta y Alertas", width="large")
 def mostrar_modal_cuenta() -> None:
     """Diálogo centrado para gestionar perfil, avisos por correo y privacidad RGPD."""
+    en_invitado = is_guest_mode()
     en_nube = is_cloud_auth_enabled() and is_cloud_user_authenticated()
     user = get_current_user() if en_nube else None
 
-    if en_nube and user:
+    if en_invitado:
+        nombre_u = "Modo Invitado"
+        email_u = "Exploración sin registro · Sin correo vinculado"
+        badge_modo = (
+            '<span style="padding:3px 9px;border-radius:999px;font-size:0.70rem;font-weight:700;'
+            'background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.34);color:#7dd3fc;">'
+            'Solo Exploración</span>'
+        )
+    elif en_nube and user:
         nombre_u = _html.escape(str(user.get("name") or "Usuario"))
         email_u = _html.escape(str(user.get("email") or ""))
         prov_u = _html.escape(str(user.get("provider") or "email").capitalize())
@@ -196,6 +207,57 @@ def mostrar_modal_cuenta() -> None:
     )
 
     # ── Configuración de Alertas Automáticas por Correo ──────────────────
+    if en_invitado:
+        st.markdown(
+            """
+            <div style="position:relative;min-height:235px;border-radius:14px;overflow:hidden;border:1px solid rgba(148,163,184,0.16);
+                        background:rgba(8,13,24,0.86);margin-bottom:16px;display:flex;align-items:center;justify-content:center;">
+                <div style="position:absolute;inset:0;padding:18px 20px;opacity:0.20;filter:blur(2px);pointer-events:none;user-select:none;">
+                    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;color:#f8fafc;margin-bottom:6px;">
+                        Alertas Automáticas por Correo
+                    </div>
+                    <div style="font-size:0.80rem;color:#94a3b8;margin-bottom:14px;">
+                        Horario bursátil BME (L–V, 09:00–17:45) · Resumen diario al cierre (18:35)
+                    </div>
+                    <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
+                        <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);background:rgba(15,23,42,0.7);font-size:0.78rem;color:#cbd5e1;">
+                            ☑ Radar Watchlist · Precio objetivo
+                        </div>
+                        <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);background:rgba(15,23,42,0.7);font-size:0.78rem;color:#cbd5e1;">
+                            ☑ Seguimiento de Cartera Real y Simulada
+                        </div>
+                    </div>
+                </div>
+                <div style="position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
+                            text-align:center;padding:22px 18px;background:linear-gradient(180deg,rgba(7,11,21,0.68),rgba(7,11,21,0.88));">
+                    <div style="width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
+                                background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.38);color:#7dd3fc;margin-bottom:10px;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="3" y="11" width="18" height="11" rx="2"/>
+                            <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+                        </svg>
+                    </div>
+                    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:750;font-size:0.98rem;color:#f8fafc;margin-bottom:5px;">
+                        Alertas por correo y espacio privado bloqueados
+                    </div>
+                    <div style="font-family:'Inter',sans-serif;font-size:0.80rem;color:#9cb0c9;line-height:1.5;max-width:440px;">
+                        Para activar avisos automáticos a tu correo electrónico, guardar tu Watchlist, gestionar tu Cartera y usar el Chat IA, inicia sesión o crea una cuenta gratuita.
+                    </div>
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True,
+        )
+        col_gi1, col_gi2 = st.columns([1.6, 1.0], gap="small")
+        with col_gi1:
+            if st.button("Iniciar sesión o crear cuenta gratis", key="cuenta_guest_login_btn", type="primary", use_container_width=True):
+                exit_guest_mode()
+                st.rerun()
+        with col_gi2:
+            if st.button("Seguir como invitado", key="cuenta_guest_close_btn", use_container_width=True):
+                st.rerun()
+        return
+
     st.markdown("##### Alertas Automáticas por Correo")
     st.caption(
         "Horario bursátil BME (L–V, 09:00–17:45). Agrupamos los avisos por ciclo con un máximo "

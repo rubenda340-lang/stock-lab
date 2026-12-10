@@ -11,6 +11,7 @@ from .connection import get_connection
 from services.auth_service import (
     get_current_user,
     is_cloud_user_authenticated,
+    is_guest_mode,
     supabase_rest,
 )
 
@@ -21,7 +22,7 @@ def agregar_a_watchlist(ticker: str, precio_actual: float, motivo: str = "", pre
     preservando su fecha_adicion y precio_adicion originales para no perder el histórico.
     """
     ticker_norm = str(ticker or "").strip().upper()
-    if not ticker_norm:
+    if not ticker_norm or is_guest_mode():
         return False
 
     if is_cloud_user_authenticated():
@@ -115,7 +116,7 @@ def actualizar_watchlist(ticker: str, precio_objetivo: float = None, tipo_objeti
     preservando intactos su fecha_adicion y precio_adicion originales.
     """
     ticker_norm = str(ticker or "").strip().upper()
-    if not ticker_norm:
+    if not ticker_norm or is_guest_mode():
         return False
 
     if is_cloud_user_authenticated():
@@ -158,7 +159,7 @@ def eliminar_de_watchlist(ticker: str):
     Elimina una empresa de la watchlist (insensible a mayúsculas/espacios).
     """
     ticker_norm = str(ticker or "").strip().upper()
-    if not ticker_norm:
+    if not ticker_norm or is_guest_mode():
         return False
 
     if is_cloud_user_authenticated():
@@ -188,6 +189,12 @@ def obtener_watchlist() -> pd.DataFrame:
     """
     Obtiene todas las empresas de la watchlist como DataFrame.
     """
+    if is_guest_mode():
+        return pd.DataFrame(columns=[
+            "ticker", "fecha_adicion", "precio_adicion",
+            "precio_objetivo", "motivo", "tipo_objetivo",
+        ])
+
     if is_cloud_user_authenticated():
         user = get_current_user()
         ok, rows = supabase_rest(
@@ -233,7 +240,7 @@ def existe_en_watchlist(ticker: str) -> bool:
     Verifica si un ticker ya está en la watchlist (insensible a mayúsculas/espacios).
     """
     ticker_norm = str(ticker or "").strip().upper()
-    if not ticker_norm:
+    if not ticker_norm or is_guest_mode():
         return False
 
     if is_cloud_user_authenticated():

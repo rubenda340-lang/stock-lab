@@ -17,6 +17,7 @@ from typing import Any
 from services.auth_service import (
     get_current_user,
     is_cloud_user_authenticated,
+    is_guest_mode,
     supabase_rest,
 )
 
@@ -72,6 +73,8 @@ def _normalizar_prefs(raw: dict | None, email_default: str = "") -> dict[str, An
 
 def obtener_preferencias_alertas() -> dict[str, Any]:
     """Devuelve las preferencias de alertas por correo del usuario actual."""
+    if is_guest_mode():
+        return _normalizar_prefs({"email_activo": False})
     if is_cloud_user_authenticated():
         user = get_current_user()
         uid = user["id"]
@@ -95,6 +98,8 @@ def obtener_preferencias_alertas() -> dict[str, Any]:
 
 def guardar_preferencias_alertas(prefs: dict[str, Any]) -> tuple[bool, str]:
     """Guarda las preferencias de alertas del usuario actual."""
+    if is_guest_mode():
+        return False, "Inicia sesión o crea una cuenta gratuita para activar las alertas por correo."
     if is_cloud_user_authenticated():
         user = get_current_user()
         uid = user["id"]

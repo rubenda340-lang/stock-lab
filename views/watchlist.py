@@ -1302,6 +1302,22 @@ def show():
     </div>
     """)
 
+    from services.auth_service import is_guest_mode
+    if is_guest_mode():
+        from views.guest_ui import render_guest_lock_card
+        render_guest_lock_card(
+            titulo="Tu Radar Watchlist privado",
+            descripcion="Guarda las empresas españolas que te interesan, marca tus precios objetivo de entrada o ruptura y vigila cuánto falta en tiempo real.",
+            beneficios=[
+                "Seguimiento privado sincronizado en tu cuenta",
+                "Precios objetivo por caída o ruptura técnica",
+                "Alertas automáticas a tu correo al alcanzar nivel",
+            ],
+            key="watchlist",
+            nota_pie="Puedes seguir explorando libremente Dashboard, Empresas, Ranking y el Panel Cuantitativo de IA.",
+        )
+        return
+
     # Modal centrado de edición (si hay activo seleccionado para editar)
     if "wl_editar_item" in st.session_state:
         _dialog_editar_watchlist()

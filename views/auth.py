@@ -17,6 +17,7 @@ from services.auth_service import (
     complete_google_direct_oauth,
     complete_oauth_from_pkce_code,
     complete_oauth_from_tokens,
+    enter_guest_mode,
     get_google_oauth_url,
     resend_confirmation_email,
     send_magic_link,
@@ -821,6 +822,46 @@ def _inyectar_estilos_auth() -> None:
             }
 
             /* Sello discreto de privacidad al pie de la tarjeta */
+            .sl-guest-divider {
+                display: flex;
+                align-items: center;
+                gap: 10px;
+                color: #647896;
+                font-family: 'Inter', sans-serif;
+                font-size: 0.70rem;
+                font-weight: 500;
+                letter-spacing: 0.02em;
+                margin: 10px 0 8px 0;
+            }
+            .sl-guest-divider::before {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: linear-gradient(90deg, rgba(148, 163, 184, 0.04), rgba(148, 163, 184, 0.20));
+            }
+            .sl-guest-divider::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: linear-gradient(90deg, rgba(148, 163, 184, 0.20), rgba(148, 163, 184, 0.04));
+            }
+            .st-key-sl_auth_card .st-key-sl_auth_guest_btn button {
+                background: rgba(15, 23, 42, 0.56) !important;
+                border: 1px solid rgba(148, 163, 184, 0.22) !important;
+                border-radius: 11px !important;
+                height: 40px !important;
+                color: #cbd5e1 !important;
+                font-family: 'Inter', sans-serif !important;
+                font-size: 0.82rem !important;
+                font-weight: 550 !important;
+                transition: background 180ms ease, border-color 180ms ease, color 180ms ease, box-shadow 180ms ease !important;
+            }
+            .st-key-sl_auth_card .st-key-sl_auth_guest_btn button:hover {
+                background: rgba(56, 189, 248, 0.10) !important;
+                border-color: rgba(56, 189, 248, 0.45) !important;
+                color: #f0f9ff !important;
+                box-shadow: 0 0 18px -8px rgba(56, 189, 248, 0.45) !important;
+            }
             .sl-card-trust {
                 display: flex;
                 align-items: center;
@@ -1303,6 +1344,15 @@ def show_auth_gate() -> None:
                             st.success(msg_m)
                         else:
                             st.error(msg_m)
+
+                _render_html('<div class="sl-guest-divider">o explora sin registro</div>')
+                if st.button(
+                    "Continuar como invitado",
+                    key="sl_auth_guest_btn",
+                    use_container_width=True,
+                ):
+                    enter_guest_mode()
+                    st.rerun()
 
                 _render_html(
                     """

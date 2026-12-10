@@ -841,10 +841,11 @@ from services.auth_service import (
     get_current_user as _get_auth_user,
     is_cloud_auth_enabled as _is_cloud_auth,
     is_cloud_user_authenticated as _is_cloud_authed,
+    is_guest_mode as _is_guest_mode,
     sync_auth_cookie as _sync_auth_cookie,
 )
 
-if _is_cloud_auth() and not _is_cloud_authed():
+if _is_cloud_auth() and not _is_cloud_authed() and not _is_guest_mode():
     from views.auth import show_auth_gate
     show_auth_gate()
     st.stop()
@@ -941,11 +942,14 @@ with st.container(key="topbar_nav"):
     # Columna 7: Acceso compacto a Mi Cuenta y Alertas (alineado a la derecha sin columnas anidadas)
     with cols[7]:
         _u_top = _get_auth_user()
-        _lbl_cuenta = (
-            (_u_top.get("name", "").split()[0][:12] if _u_top and _u_top.get("name") else "Mi Cuenta")
-            if _u_top
-            else "Cuenta"
-        )
+        if _is_guest_mode():
+            _lbl_cuenta = "Invitado"
+        else:
+            _lbl_cuenta = (
+                (_u_top.get("name", "").split()[0][:12] if _u_top and _u_top.get("name") else "Mi Cuenta")
+                if _u_top
+                else "Cuenta"
+            )
         if st.button(_lbl_cuenta, key="topbar_btn_cuenta", use_container_width=True, type="secondary"):
             st.session_state["mostrar_modal_cuenta"] = True
 

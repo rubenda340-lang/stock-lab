@@ -2768,6 +2768,22 @@ def show():
     """
     st.html(cabecera_html)
 
+    from services.auth_service import is_guest_mode
+    if is_guest_mode():
+        from views.guest_ui import render_guest_lock_card
+        render_guest_lock_card(
+            titulo="Tu Cartera Real y Simulada privada",
+            descripcion="Gestiona tus inversiones reales o practica estrategias sin riesgo en modo simulado con seguimiento de rentabilidad, liquidez, comisiones y dividendos.",
+            beneficios=[
+                "Cartera Real y Simulada 100% independientes y privadas",
+                "Evolución patrimonial, plusvalías y desglose sectorial",
+                "Avisos automáticos por correo ante subidas o caídas clave",
+            ],
+            key="cartera",
+            nota_pie="Tus operaciones solo son visibles para ti dentro de tu cuenta gratuita.",
+        )
+        return
+
     # 1. Selector de Cartera (Arriba del todo)
     _renderizar_pestanas_superiores()
 

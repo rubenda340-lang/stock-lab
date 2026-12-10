@@ -18,6 +18,7 @@ from services.auth_service import (
     get_current_user,
     get_current_user_id,
     is_cloud_user_authenticated,
+    is_guest_mode,
     supabase_rest,
 )
 
@@ -37,6 +38,8 @@ def _cargar_ops_cartera_raw(tipo_cartera: Optional[str] = None) -> list[dict]:
     Carga operaciones de cartera desde Supabase (aisladas por RLS para el usuario actual)
     en modo nube, o desde SQLite en modo local, con el mismo esquema de diccionario.
     """
+    if is_guest_mode():
+        return []
     if is_cloud_user_authenticated():
         user = get_current_user()
         params = {
@@ -228,6 +231,8 @@ def agregar_operacion(
     Returns:
         True si se insertó correctamente, False en caso de error
     """
+    if is_guest_mode():
+        return False
     if fecha is None:
         fecha = datetime.now().strftime("%Y-%m-%d")
     
@@ -847,6 +852,9 @@ def actualizar_operacion(operacion_id: int, **kwargs) -> bool:
     campos_permitidos = ['cantidad', 'precio_unitario', 'importe_total',
                         'comision', 'fecha', 'notas', 'tipo']
 
+    if is_guest_mode():
+        return False
+
     if is_cloud_user_authenticated():
         user = get_current_user()
         todas_ops = _cargar_ops_cartera_raw()
@@ -1031,6 +1039,9 @@ def eliminar_operacion(operacion_id: int) -> bool:
     Elimina una operación de la cartera validando previamente la consistencia
     del libro (sin ventas huérfanas ni liquidez negativa resultante).
     """
+    if is_guest_mode():
+        return False
+
     if is_cloud_user_authenticated():
         user = get_current_user()
         todas_ops = _cargar_ops_cartera_raw()

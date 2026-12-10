@@ -3017,6 +3017,10 @@ def show():
                             st.rerun()
                     else:
                         if st.button("Añadir a Watchlist", key=f"btn_obs_{emp_sel['ticker']}", use_container_width=True):
+                            from services.auth_service import is_guest_mode as _is_guest_rnk
+                            if _is_guest_rnk():
+                                st.session_state["menu_activo"] = "Watchlist"
+                                st.rerun()
                             precio_float = float(emp_sel.get("precio_num") or 0.0)
                             if precio_float <= 0:
                                 try:

@@ -27,6 +27,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 _SESSION_USER_KEY = "_sl_auth_user"
+_SESSION_GUEST_KEY = "_sl_guest_mode"
 _COOKIE_RT_NAME = "sl_rt"
 _COOKIE_MAX_AGE_S = 60 * 60 * 24 * 7  # 7 días
 _HTTP_TIMEOUT = 12
@@ -171,6 +172,7 @@ def _guardar_sesion_en_estado(user_dict: dict) -> None:
             st.session_state["_sl_pending_cookie_rt"] = rt
         st.session_state.pop("_sl_clear_cookie", None)
         st.session_state.pop("_sl_logged_out", None)
+        st.session_state.pop(_SESSION_GUEST_KEY, None)
     except Exception:
         pass
 
@@ -304,11 +306,55 @@ def is_cloud_user_authenticated() -> bool:
     return get_current_user() is not None
 
 
+def is_guest_mode() -> bool:
+    """Devuelve True si el visitante navega en modo invitado (sin cuenta en la nube)."""
+    if not is_cloud_auth_enabled():
+        return False
+    if is_cloud_user_authenticated():
+        return False
+    try:
+        import streamlit as st
+        return bool(st.session_state.get(_SESSION_GUEST_KEY, False))
+    except Exception:
+        return False
+
+
+def enter_guest_mode() -> None:
+    """Activa la sesión efímera de exploración como invitado sin escribir en Supabase."""
+    try:
+        import streamlit as st
+        st.session_state[_SESSION_GUEST_KEY] = True
+        st.session_state.pop("_sl_logged_out", None)
+        st.session_state.pop("_sl_last_view_sig", None)
+        st.session_state["menu_activo"] = "Dashboard"
+    except Exception:
+        pass
+
+
+def exit_guest_mode() -> None:
+    """Sale del modo invitado y regresa a la pantalla de acceso/registro."""
+    try:
+        import streamlit as st
+        for k in (
+            _SESSION_GUEST_KEY,
+            "_sl_auth_scrolled_top",
+            "_sl_last_view_sig",
+            "mostrar_modal_cuenta",
+            "compra_preseleccionada",
+            "accion_activa",
+        ):
+            st.session_state.pop(k, None)
+    except Exception:
+        pass
+
+
 def get_current_user_id() -> str:
-    """Devuelve el UUID del usuario en modo nube, o 'local' en modo SQLite local."""
+    """Devuelve el UUID del usuario en modo nube, 'guest' en modo invitado, o 'local' en SQLite."""
     user = get_current_user()
     if user and user.get("id"):
         return str(user["id"])
+    if is_guest_mode():
+        return "guest"
     return "local"
 
 

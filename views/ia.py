@@ -2939,6 +2939,23 @@ def _seccion_agente(ctx: dict) -> None:
         unsafe_allow_html=True,
     )
 
+    from services.auth_service import is_guest_mode
+    if is_guest_mode():
+        from views.guest_ui import render_guest_lock_card
+        render_guest_lock_card(
+            titulo="Asistente conversacional con Gemini",
+            descripcion="Pregunta en lenguaje natural sobre ratios, dividendos, noticias, comparativas o el estado de tu cartera. Inicia sesión gratis para desbloquear el chat con IA.",
+            beneficios=[
+                "Consultas en tiempo real sobre las 116 empresas BME",
+                "Análisis personalizado de tu Watchlist y tu Cartera",
+                "Cuota diaria gratuita incluida con tu cuenta",
+            ],
+            key="ia_chat",
+            compacto=True,
+            nota_pie="El Panel Cuantitativo, el Laboratorio experimental y la Auditoría de abajo están 100% abiertos para invitados.",
+        )
+        return
+
     # ── Estado del modelo seleccionado ───────────────────────────────
     st.session_state.setdefault("ia_modelo_sel", llm_agent.get_default_modelo())
     if st.session_state["ia_modelo_sel"] not in llm_agent.MODELOS_DISPONIBLES:

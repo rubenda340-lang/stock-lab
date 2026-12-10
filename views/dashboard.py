@@ -1667,12 +1667,21 @@ def show():
                 f'{len(posiciones_abiertas)} abiertas · {liquidez_cartera:,.2f}€ liq.</div>'
             )
         else:
-            _cuerpo_cart = (
-                f'<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                f'color:var(--sl-text-secondary);margin-bottom:4px;">Sin posiciones abiertas</div>'
-                f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.74rem;'
-                f'color:#94a3b8;">Liquidez: {liquidez_cartera:,.2f} €</div>'
-            )
+            from services.auth_service import is_guest_mode as _is_guest_dash
+            if _is_guest_dash():
+                _cuerpo_cart = (
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                    'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+                    'color:var(--sl-text-muted);">Inicia sesión para gestionar tu cartera</div>'
+                )
+            else:
+                _cuerpo_cart = (
+                    f'<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                    f'color:var(--sl-text-secondary);margin-bottom:4px;">Sin posiciones abiertas</div>'
+                    f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.74rem;'
+                    f'color:#94a3b8;">Liquidez: {liquidez_cartera:,.2f} €</div>'
+                )
         st.markdown(_mini_card("💼", f"Mi Cartera · {_cartera_etq}", _cuerpo_cart), unsafe_allow_html=True)
 
     # — Tarjeta Watchlist ──────────────────────────────────────────────────────
@@ -1702,10 +1711,19 @@ def show():
                     'color:var(--sl-text-muted);">Sin precios objetivo definidos</div>'
                 )
         else:
-            _cuerpo_wl = (
-                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                'color:var(--sl-text-secondary);">Watchlist vacía</div>'
-            )
+            from services.auth_service import is_guest_mode as _is_guest_dash_wl
+            if _is_guest_dash_wl():
+                _cuerpo_wl = (
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                    'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+                    'color:var(--sl-text-muted);">Guarda precios objetivo y alertas</div>'
+                )
+            else:
+                _cuerpo_wl = (
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                    'color:var(--sl-text-secondary);">Watchlist vacía</div>'
+                )
         st.markdown(_mini_card("⭐", "Watchlist", _cuerpo_wl), unsafe_allow_html=True)
 
     # ═══════════════════════════════════════════════════════════════════════════
