@@ -144,21 +144,33 @@ def _inyectar_estilos_guest_lock() -> None:
                 max-width: 340px !important;
                 margin: 0 auto 12px auto !important;
             }
-            div[class*="st-key-sl_guest_cta_"] button {
+            section[data-testid="stMain"] div[class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button,
+            section[data-testid="stMain"] div[class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button[kind="primary"],
+            section[data-testid="stMain"] div[data-testid="stElementContainer"][class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button[kind="primary"] {
                 height: 44px !important;
+                min-height: 44px !important;
+                padding: 0 20px !important;
                 border-radius: 12px !important;
                 background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 52%, #6366f1 100%) !important;
+                background-size: 100% 100% !important;
                 border: 1px solid rgba(125, 211, 252, 0.55) !important;
                 color: #ffffff !important;
                 font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
                 font-size: 0.88rem !important;
                 font-weight: 700 !important;
+                letter-spacing: -0.01em !important;
                 box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
                 transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease !important;
+                animation: none !important;
             }
-            div[class*="st-key-sl_guest_cta_"] button:hover {
+            section[data-testid="stMain"] div[class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button:hover,
+            section[data-testid="stMain"] div[class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button[kind="primary"]:hover,
+            section[data-testid="stMain"] div[data-testid="stElementContainer"][class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button[kind="primary"]:hover {
+                background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 52%, #6366f1 100%) !important;
+                border-color: rgba(186, 230, 253, 0.72) !important;
+                color: #ffffff !important;
                 transform: translateY(-1px) !important;
-                filter: brightness(1.06) !important;
+                filter: brightness(1.05) !important;
                 box-shadow: 0 14px 30px -8px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
             }
             @media (max-width: 780px) {

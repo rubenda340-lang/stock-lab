@@ -762,14 +762,17 @@ st.markdown("""
         pointer-events: all !important;
     }
 
-    /* 4. Caja Flotante Central del Terminal — Glassmorphic con sutil borde neón */
+    /* 4. Caja Flotante Central del Terminal — Glassmorphic con emblema StockLab centrado en el anillo */
     div[data-testid="stSpinner"] > div {
         display: flex !important;
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
         gap: 0 !important;
-        background: linear-gradient(155deg, rgba(22, 34, 54, 0.95) 0%, rgba(12, 19, 32, 0.98) 100%) !important;
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231b3b4e'/%3E%3Cstop offset='100%25' stop-color='%230e1e31'/%3E%3C/linearGradient%3E%3ClinearGradient id='b1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a5f3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d8fff8'/%3E%3Cstop offset='100%25' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0.75' y='0.75' width='34.5' height='34.5' rx='9.5' fill='url(%23bg)' stroke='%2338bdf8' stroke-opacity='0.48' stroke-width='1.2'/%3E%3Crect x='8.5' y='20' width='4' height='7.5' rx='1.4' fill='url(%23b1)'/%3E%3Crect x='16' y='14' width='4' height='13.5' rx='1.4' fill='url(%23b2)'/%3E%3Crect x='23.5' y='8' width='4' height='19.5' rx='1.4' fill='url(%23b3)'/%3E%3C/svg%3E") center 48px / 34px 34px no-repeat,
+            linear-gradient(155deg, rgba(22, 34, 54, 0.95) 0%, rgba(12, 19, 32, 0.98) 100%) !important;
+        background-origin: padding-box !important;
         border: 1px solid rgba(56, 189, 248, 0.28) !important;
         border-radius: 18px !important;
         padding: 34px 36px !important;
@@ -797,18 +800,19 @@ st.markdown("""
         padding: 0 !important;
     }
 
-    /* 5. Anillo Giratorio Satinado (Sky + Indigo Neon) */
+    /* 5. Anillo Giratorio Satinado (Sky + Indigo Neon) rodeando el logo de StockLab */
     div[data-testid="stSpinner"] > div::before {
         content: '' !important;
         display: block !important;
-        width: 46px !important;
-        height: 46px !important;
+        width: 62px !important;
+        height: 62px !important;
+        box-sizing: border-box !important;
         border-radius: 50% !important;
         border: 2.5px solid rgba(148, 163, 184, 0.14) !important;
         border-top: 2.5px solid #38bdf8 !important;
         border-right: 2.5px solid #818cf8 !important;
-        box-shadow: 0 0 18px rgba(56, 189, 248, 0.30) !important;
-        animation: sl-terminal-spin 0.8s cubic-bezier(0.5, 0.15, 0.45, 0.85) infinite !important;
+        box-shadow: 0 0 22px rgba(56, 189, 248, 0.28) !important;
+        animation: sl-terminal-spin 0.85s cubic-bezier(0.5, 0.15, 0.45, 0.85) infinite !important;
         margin: 0 auto 18px auto !important;
         order: -2 !important;
     }

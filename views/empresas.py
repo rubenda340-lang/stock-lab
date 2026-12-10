@@ -1876,7 +1876,7 @@ def show():
         display: flex !important;
         flex-direction: column !important;
         align-items: stretch !important;
-        justify-content: center !important;
+        justify-content: flex-start !important;
         text-align: left !important;
         background: var(--sl-surface-glass) !important;
         border: 1px solid var(--sl-border-default) !important;
@@ -1907,23 +1907,32 @@ def show():
         right: 8% !important;
         opacity: 1 !important;
     }
-    .stTabs [class*="st-key-btn_"] button > div,
+    .stTabs [class*="st-key-btn_"] button > *:not(p),
+    .stTabs [class*="st-key-btn_"] button > *:not(p) > *:not(p),
     .stTabs [class*="st-key-btn_"] button [data-testid="stMarkdownContainer"] {
         width: 100% !important;
         max-width: 100% !important;
+        min-width: 0 !important;
+        flex: 1 1 100% !important;
+        align-self: stretch !important;
         display: block !important;
         text-align: left !important;
+        box-sizing: border-box !important;
     }
     .stTabs [class*="st-key-btn_"] button p {
         width: 100% !important;
+        max-width: 100% !important;
         text-align: left !important;
         margin: 0 !important;
         line-height: 1.4 !important;
+        box-sizing: border-box !important;
     }
     .stTabs [class*="st-key-btn_"] button p:first-child {
         display: flex !important;
-        justify-content: space-between !important;
+        justify-content: flex-start !important;
         align-items: center !important;
+        width: 100% !important;
+        padding-right: 78px !important;
         gap: 8px !important;
     }
     .stTabs [class*="st-key-btn_"] button p:first-child strong {
@@ -1932,7 +1941,11 @@ def show():
         font-variant-numeric: tabular-nums;
     }
     .stTabs [class*="st-key-btn_"] button p:first-child span:last-child:not(:has(strong)) {
-        margin-left: auto;
+        position: absolute !important;
+        top: 17.5px !important;
+        right: 22px !important;
+        margin: 0 !important;
+        flex-shrink: 0 !important;
         padding: 2px 8px;
         border-radius: 999px;
         background: var(--sl-warn-soft);
@@ -1941,6 +1954,7 @@ def show():
         font: 700 0.67rem/1.4 var(--sl-font-body);
         letter-spacing: 0.04em;
         white-space: nowrap;
+        pointer-events: none;
     }
     .stTabs [class*="st-key-btn_"] button p:nth-child(2) {
         margin: 7px 0 3px !important;
@@ -2055,6 +2069,17 @@ def show():
         font-family: 'Inter', sans-serif !important;
     }
 
+    div[data-testid="stPopover"] [class*="st-key-wl_guest_cta_"] div[data-testid="stButton"] button,
+    div[data-testid="stPopover"] [class*="st-key-wl_guest_cta_"] div[data-testid="stButton"] button[kind="primary"] {
+        background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 52%, #6366f1 100%) !important;
+        border: 1px solid rgba(125, 211, 252, 0.55) !important;
+        color: #ffffff !important;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        font-weight: 700 !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+    }
+
     /* ── Responsive ──────────────────────────────────────────────────── */
     @media (max-width: 768px) {
         div[data-testid="stMetric"] { padding: 16px 14px !important; }
@@ -2069,6 +2094,13 @@ def show():
         }
         section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.emp-market-strip) [data-testid="stMarkdownContainer"] {
             margin-bottom: 0 !important;
+        }
+        div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
+        div[data-testid="stElementContainer"]:has(div[data-testid="stSegmentedControl"]),
+        div[data-testid="stSegmentedControl"],
+        div[data-testid="stButtonGroup"] {
+            justify-content: flex-start !important;
+            margin-left: 0 !important;
         }
         .metric-mini-value { font-size: 0.96rem !important; white-space: nowrap !important; }
     }

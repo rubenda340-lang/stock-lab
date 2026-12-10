@@ -719,6 +719,23 @@ def show():
             margin-left: 0 !important;
             margin-top: 2px !important;
         }
+        /* En móvil, alinear a la izquierda la barra de rangos (1D..5Y) y filtros de alertas */
+        .st-key-periodo_ibex_dashboard,
+        .st-key-dash_filtro_alertas,
+        div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
+        div[data-testid="stElementContainer"]:has(div[data-testid="stSegmentedControl"]),
+        div[data-testid="stSegmentedControl"] {
+            justify-content: flex-start !important;
+        }
+        .st-key-periodo_ibex_dashboard > div,
+        .st-key-dash_filtro_alertas > div,
+        div[data-testid="stButtonGroup"],
+        div[data-testid="stSegmentedControl"] > div,
+        div[data-testid="stSegmentedControl"] [data-baseweb="button-group"] {
+            justify-content: flex-start !important;
+            margin-left: 0 !important;
+            margin-right: auto !important;
+        }
     }
 
     /* Las listas y el monitor usan la misma superficie glassmorphic que los indicadores. */

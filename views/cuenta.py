@@ -110,6 +110,23 @@ def mostrar_modal_cuenta() -> None:
                 font-weight: 500 !important;
                 color: #e2e8f0 !important;
             }
+            div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button,
+            div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button[kind="primary"] {
+                background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 52%, #6366f1 100%) !important;
+                border: 1px solid rgba(125, 211, 252, 0.55) !important;
+                color: #ffffff !important;
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+                font-weight: 700 !important;
+                border-radius: 12px !important;
+                box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+            }
+            div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button:hover,
+            div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button[kind="primary"]:hover {
+                background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 52%, #6366f1 100%) !important;
+                border-color: rgba(186, 230, 253, 0.72) !important;
+                color: #ffffff !important;
+                box-shadow: 0 14px 30px -8px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+            }
             @media (max-width: 780px) {
                 div[data-testid="stDialog"],
                 div[data-testid="stDialog"] > div[data-baseweb="modal"] {
