@@ -165,7 +165,7 @@ st.markdown("""
     }
     .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
         display: grid !important;
-        grid-template-columns: minmax(145px, 1.65fr) minmax(78px, 1.0fr) minmax(74px, 0.96fr) minmax(74px, 0.96fr) minmax(68px, 0.90fr) minmax(82px, 1.05fr) minmax(44px, 0.60fr) minmax(110px, 1.25fr);
+        grid-template-columns: minmax(145px, 1.65fr) minmax(78px, 1.0fr) minmax(74px, 0.96fr) minmax(68px, 0.90fr) minmax(74px, 0.96fr) minmax(82px, 1.05fr) minmax(44px, 0.60fr) minmax(110px, 1.25fr);
         gap: 6px !important;
         align-items: center !important;
         width: 100%;
@@ -241,7 +241,7 @@ st.markdown("""
     }
     @media (max-width: 1120px) {
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
-            grid-template-columns: minmax(128px, 1.35fr) minmax(72px, 1.0fr) minmax(68px, 0.94fr) minmax(68px, 0.94fr) minmax(62px, 0.88fr) minmax(76px, 1.04fr) minmax(38px, 0.55fr) minmax(86px, 0.95fr);
+            grid-template-columns: minmax(128px, 1.35fr) minmax(72px, 1.0fr) minmax(68px, 0.94fr) minmax(62px, 0.88fr) minmax(68px, 0.94fr) minmax(76px, 1.04fr) minmax(38px, 0.55fr) minmax(86px, 0.95fr);
             gap: 4px !important;
         }
         section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button {
@@ -349,11 +349,11 @@ st.markdown("""
             grid-row: 1 !important;
             padding-bottom: 3px !important;
         }
-        /* Fila 2: Dashboard · Empresas · Watchlist */
+        /* Fila 2: Dashboard · Empresas · Ranking */
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(2) { grid-column: 1 !important; grid-row: 2 !important; }
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(3) { grid-column: 2 !important; grid-row: 2 !important; }
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(4) { grid-column: 3 !important; grid-row: 2 !important; }
-        /* Fila 3: Ranking · Mi Cartera · IA */
+        /* Fila 3: Watchlist · Mi Cartera · IA */
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(5) { grid-column: 1 !important; grid-row: 3 !important; }
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(6) { grid-column: 2 !important; grid-row: 3 !important; }
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] > div:nth-child(7) { grid-column: 3 !important; grid-row: 3 !important; }
@@ -737,14 +737,17 @@ st.markdown("""
         100% { transform: rotate(360deg); }
     }
 
-    /* 3. Overlay Fullscreen para st.spinner */
+    /* 3. Overlay Fullscreen para st.spinner (centrado óptico exacto en X e Y con 100dvh) */
     div[data-testid="stSpinner"] {
         position: fixed !important;
         inset: 0 !important;
         top: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
         left: 0 !important;
         width: 100vw !important;
-        height: 100vh !important;
+        height: 100dvh !important;
+        min-height: 100dvh !important;
         background: rgba(11, 15, 23, 0.84) !important;
         backdrop-filter: blur(16px) !important;
         -webkit-backdrop-filter: blur(16px) !important;
@@ -754,7 +757,8 @@ st.markdown("""
         align-items: center !important;
         justify-content: center !important;
         margin: 0 !important;
-        padding: 0 !important;
+        padding: 0 16px 3dvh 16px !important;
+        box-sizing: border-box !important;
         pointer-events: all !important;
     }
 
@@ -764,14 +768,16 @@ st.markdown("""
         flex-direction: column !important;
         align-items: center !important;
         justify-content: center !important;
+        gap: 0 !important;
         background: linear-gradient(155deg, rgba(22, 34, 54, 0.95) 0%, rgba(12, 19, 32, 0.98) 100%) !important;
         border: 1px solid rgba(56, 189, 248, 0.28) !important;
         border-radius: 18px !important;
-        padding: 36px 44px !important;
+        padding: 34px 36px !important;
         max-width: 440px !important;
-        width: 90% !important;
+        width: 100% !important;
         text-align: center !important;
         position: relative !important;
+        box-sizing: border-box !important;
         box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65), 0 0 36px -10px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     }
 
@@ -824,7 +830,8 @@ st.markdown("""
     /* 7. Tipografía Contextual Dinámica */
     div[data-testid="stSpinner"] > div > *,
     div[data-testid="stSpinner"] > div span,
-    div[data-testid="stSpinner"] > div div {
+    div[data-testid="stSpinner"] > div div,
+    div[data-testid="stSpinner"] > div p {
         font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
         color: #e2e8f0 !important;
         font-size: 0.94rem !important;
@@ -832,6 +839,7 @@ st.markdown("""
         letter-spacing: -0.01em !important;
         line-height: 1.5 !important;
         margin: 0 !important;
+        padding: 0 !important;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -867,8 +875,8 @@ if "_ecosistema_precargado" not in st.session_state:
 opciones_menu = {
     "Dashboard": dashboard,
     "Empresas": empresas,
-    "Watchlist": watchlist,
     "Ranking": ranking,
+    "Watchlist": watchlist,
     "Mi Cartera": mi_cartera,
     "IA": ia
 }

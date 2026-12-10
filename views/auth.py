@@ -412,7 +412,7 @@ def _inyectar_estilos_auth() -> None:
                 -webkit-backdrop-filter: blur(20px) !important;
                 border: 1px solid rgba(148, 163, 184, 0.16) !important;
                 border-radius: 22px !important;
-                padding: 24px 28px 20px 28px !important;
+                padding: 24px 28px 14px 28px !important;
                 min-height: 410px !important;
                 box-shadow:
                     0 28px 64px -18px rgba(0, 0, 0, 0.72),
@@ -862,16 +862,20 @@ def _inyectar_estilos_auth() -> None:
                 color: #f0f9ff !important;
                 box-shadow: 0 0 18px -8px rgba(56, 189, 248, 0.45) !important;
             }
+            .st-key-sl_auth_card [data-testid="stMarkdownContainer"]:has(.sl-card-trust) {
+                margin-bottom: 0 !important;
+            }
             .sl-card-trust {
                 display: flex;
                 align-items: center;
                 justify-content: center;
                 gap: 7px;
                 margin-top: 10px;
-                padding-top: 11px;
+                padding: 14px 0 0 0;
                 border-top: 1px solid rgba(148, 163, 184, 0.09);
                 font-family: 'Inter', sans-serif;
                 font-size: 0.72rem;
+                line-height: 1.25;
                 color: #6b7f9d;
             }
 
@@ -980,7 +984,7 @@ def _inyectar_estilos_auth() -> None:
                     max-width: 100% !important;
                     margin-left: 0 !important;
                     margin-right: 0 !important;
-                    padding: 18px 18px 16px 18px !important;
+                    padding: 18px 18px 14px 18px !important;
                     border-radius: 18px !important;
                     min-height: 0 !important;
                 }
