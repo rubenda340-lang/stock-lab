@@ -2046,7 +2046,15 @@ def show():
         div[data-testid="stMetric"] div[data-testid="stMetricValue"] { font-size: 1.2rem !important; }
         .empresa-header-card { padding: 16px 16px !important; }
         .emp-hdr-sep { display: none !important; }
-        .emp-market-strip { gap: 6px 12px !important; }
+        .emp-market-strip { row-gap: 8px !important; column-gap: 12px !important; padding: 6px 0 8px 0 !important; }
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.emp-market-strip) {
+            row-gap: 14px !important;
+            margin-top: 8px !important;
+            margin-bottom: 14px !important;
+        }
+        section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.emp-market-strip) [data-testid="stMarkdownContainer"] {
+            margin-bottom: 0 !important;
+        }
         .metric-mini-value { font-size: 0.96rem !important; white-space: nowrap !important; }
     }
 

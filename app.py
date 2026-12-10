@@ -1042,9 +1042,54 @@ st.html("""
 """, unsafe_allow_javascript=True)
 
 # 6. Renderizar de forma dinámica la sección seleccionada (con aislamiento estricto de DOM por vista)
+st.session_state.pop("_sl_auth_scrolled_top", None)
 if st.session_state["menu_activo"] in opciones_menu:
     with st.container(key=f"stocklab_page_{st.session_state['menu_activo']}"):
         opciones_menu[st.session_state["menu_activo"]].show()
+
+# 6a. Regla global segura de inicio arriba (scroll-to-top) en cambios de área o ficha de empresa
+_menu_sig = st.session_state.get("menu_activo")
+_emp_sig = (
+    st.session_state.get("selector_global_empresas", "--- Seleccione una empresa ---")
+    if _menu_sig == "Empresas"
+    else None
+)
+_vista_sig_actual = (_menu_sig, _emp_sig)
+if st.session_state.get("_sl_last_view_sig") != _vista_sig_actual:
+    st.session_state["_sl_last_view_sig"] = _vista_sig_actual
+    import time as _sl_time
+    _scroll_nonce = _sl_time.time_ns()
+    st.html(
+        f"""
+        <script>
+        /* sl-scroll-top-{_scroll_nonce} */
+        (function() {{
+            function resetTop() {{
+                try {{ window.scrollTo({{ top: 0, left: 0, behavior: 'instant' }}); }} catch (e) {{ window.scrollTo(0, 0); }}
+                if (document.documentElement) document.documentElement.scrollTop = 0;
+                if (document.body) document.body.scrollTop = 0;
+                var sels = [
+                    'section[data-testid="stMain"]',
+                    'div[data-testid="stAppViewContainer"]',
+                    'div[data-testid="stApp"]',
+                    '.main'
+                ];
+                for (var i = 0; i < sels.length; i++) {{
+                    var el = document.querySelector(sels[i]);
+                    if (el && el.scrollTop > 0) {{
+                        try {{ el.scrollTo({{ top: 0, left: 0, behavior: 'instant' }}); }} catch (e) {{ el.scrollTop = 0; }}
+                    }}
+                }}
+            }}
+            resetTop();
+            requestAnimationFrame(resetTop);
+            setTimeout(resetTop, 80);
+            setTimeout(resetTop, 220);
+        }})();
+        </script>
+        """,
+        unsafe_allow_javascript=True,
+    )
 
 # 6b. Pie institucional discreto — Aviso informativo y de responsabilidad
 st.markdown(

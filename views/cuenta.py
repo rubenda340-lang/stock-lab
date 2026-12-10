@@ -100,25 +100,75 @@ def mostrar_modal_cuenta() -> None:
                 color: #e2e8f0 !important;
             }
             @media (max-width: 780px) {
-                div[data-testid="stDialog"] > div,
-                div[data-testid="stDialog"] div[role="dialog"],
-                div[data-baseweb="modal"] > div:last-child {
-                    width: 94vw !important;
-                    max-width: 94vw !important;
-                    padding: 16px 14px !important;
-                    border-radius: 14px !important;
-                    overflow-x: hidden !important;
+                div[data-testid="stDialog"],
+                div[data-testid="stDialog"] > div[data-baseweb="modal"] {
+                    position: fixed !important;
+                    inset: 0 !important;
+                    width: 100vw !important;
+                    max-width: 100vw !important;
+                    height: 100dvh !important;
+                    margin: 0 !important;
+                    padding: 12px !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                    background: rgba(3, 6, 14, 0.80) !important;
+                    backdrop-filter: blur(6px) !important;
+                    -webkit-backdrop-filter: blur(6px) !important;
+                    box-sizing: border-box !important;
+                    z-index: 999999 !important;
                 }
-                div[data-testid="stDialog"] > div > div[role="dialog"],
+                div[data-testid="stDialog"] div[data-baseweb="modal"] > div {
+                    width: 100% !important;
+                    max-width: 100% !important;
+                    margin: 0 !important;
+                    padding: 0 !important;
+                    background: transparent !important;
+                    border: none !important;
+                    box-shadow: none !important;
+                    display: flex !important;
+                    align-items: center !important;
+                    justify-content: center !important;
+                }
+                div[data-testid="stDialog"] div[role="dialog"] {
+                    position: relative !important;
+                    width: 100% !important;
+                    max-width: 460px !important;
+                    max-height: calc(100dvh - 24px) !important;
+                    margin: 0 auto !important;
+                    padding: 18px 16px 20px 16px !important;
+                    background: #0d121c !important;
+                    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+                    border-radius: 16px !important;
+                    box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88) !important;
+                    overflow-y: auto !important;
+                    overflow-x: hidden !important;
+                    box-sizing: border-box !important;
+                }
                 div[data-testid="stDialog"] div[role="dialog"] > div {
                     width: 100% !important;
                     max-width: 100% !important;
                     padding: 0 !important;
-                    border: none !important;
-                    box-shadow: none !important;
+                    margin: 0 !important;
+                    box-sizing: border-box !important;
+                }
+                div[data-testid="stDialog"] div[role="dialog"] > div:first-child {
+                    padding: 0 40px 10px 0 !important;
+                }
+                div[data-testid="stDialog"] button[aria-label="Close"] {
+                    position: absolute !important;
+                    top: 14px !important;
+                    right: 14px !important;
+                    width: 32px !important;
+                    height: 32px !important;
+                    z-index: 10 !important;
                 }
                 div[data-testid="stDialog"] div[data-testid="stForm"] {
-                    padding: 14px 12px !important;
+                    padding: 14px 14px !important;
+                    box-sizing: border-box !important;
+                }
+                div[data-testid="stDialog"] [data-testid="stHorizontalBlock"] {
+                    row-gap: 10px !important;
                 }
             }
         </style>

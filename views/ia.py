@@ -2411,21 +2411,50 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
         font-size: 1.04rem !important;
         letter-spacing: -0.02em !important;
     }
-    div[data-testid="stDialog"] > div,
-    div[data-testid="stDialog"] div[role="dialog"],
-    div[data-baseweb="modal"] > div:last-child {
-        width: 94vw !important;
-        max-width: 94vw !important;
-        padding: 16px 14px !important;
-        border-radius: 14px !important;
+    div[data-testid="stDialog"],
+    div[data-testid="stDialog"] > div[data-baseweb="modal"] {
+        position: fixed !important;
+        inset: 0 !important;
+        width: 100vw !important;
+        max-width: 100vw !important;
+        height: 100dvh !important;
+        margin: 0 !important;
+        padding: 12px !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        box-sizing: border-box !important;
     }
-    div[data-testid="stDialog"] > div > div[role="dialog"],
+    div[data-testid="stDialog"] div[data-baseweb="modal"] > div {
+        width: 100% !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+    div[data-testid="stDialog"] div[role="dialog"] {
+        width: 100% !important;
+        max-width: 460px !important;
+        max-height: calc(100dvh - 24px) !important;
+        margin: 0 auto !important;
+        padding: 18px 16px 20px 16px !important;
+        border-radius: 16px !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+        box-sizing: border-box !important;
+    }
     div[data-testid="stDialog"] div[role="dialog"] > div {
         width: 100% !important;
         max-width: 100% !important;
         padding: 0 !important;
         border: none !important;
         box-shadow: none !important;
+        box-sizing: border-box !important;
     }
 }
 </style>

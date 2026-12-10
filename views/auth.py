@@ -899,7 +899,7 @@ def _inyectar_estilos_auth() -> None:
                     display: flex !important;
                     flex-direction: column-reverse !important;
                     flex-wrap: nowrap !important;
-                    gap: 1.35rem !important;
+                    gap: 2.35rem !important;
                     width: 100% !important;
                 }
                 section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) > [data-testid="stColumn"] {
@@ -908,6 +908,11 @@ def _inyectar_estilos_auth() -> None:
                     min-width: 0 !important;
                     flex: none !important;
                     height: auto !important;
+                }
+                /* Bloque informativo separado visualmente como sección independiente debajo del acceso */
+                section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) > [data-testid="stColumn"]:nth-child(1) {
+                    padding-top: 2rem !important;
+                    border-top: 1px solid rgba(148, 163, 184, 0.16) !important;
                 }
                 section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) > [data-testid="stColumn"]:nth-child(2) {
                     display: none !important;
@@ -955,7 +960,17 @@ def _inyectar_estilos_auth() -> None:
                 }
                 .sl-hero-headline {
                     font-size: 1.65rem !important;
-                    margin-bottom: 10px !important;
+                    margin-bottom: 12px !important;
+                }
+                .sl-hero-headline::before {
+                    content: "QUÉ OFRECE STOCKLAB";
+                    display: block;
+                    font-family: 'Inter', sans-serif;
+                    font-size: 0.66rem;
+                    font-weight: 700;
+                    letter-spacing: 0.18em;
+                    color: #38bdf8;
+                    margin-bottom: 10px;
                 }
                 .sl-hero-copy {
                     font-size: 0.88rem !important;
@@ -1117,6 +1132,37 @@ def show_auth_gate() -> None:
     from services.auth_service import sync_auth_cookie
     sync_auth_cookie()
     _inyectar_estilos_auth()
+
+    st.session_state.pop("_sl_last_view_sig", None)
+    if not st.session_state.get("_sl_auth_scrolled_top"):
+        st.session_state["_sl_auth_scrolled_top"] = True
+        import time as _sl_time
+        _nonce = _sl_time.time_ns()
+        st.html(
+            f"""
+            <script>
+            /* sl-auth-top-{_nonce} */
+            (function() {{
+                function resetTop() {{
+                    try {{ window.scrollTo({{ top: 0, left: 0, behavior: 'instant' }}); }} catch (e) {{ window.scrollTo(0, 0); }}
+                    if (document.documentElement) document.documentElement.scrollTop = 0;
+                    if (document.body) document.body.scrollTop = 0;
+                    var sels = ['section[data-testid="stMain"]', 'div[data-testid="stAppViewContainer"]', 'div[data-testid="stApp"]'];
+                    for (var i = 0; i < sels.length; i++) {{
+                        var el = document.querySelector(sels[i]);
+                        if (el && el.scrollTop > 0) {{
+                            try {{ el.scrollTo({{ top: 0, left: 0, behavior: 'instant' }}); }} catch (e) {{ el.scrollTop = 0; }}
+                        }}
+                    }}
+                }}
+                resetTop();
+                requestAnimationFrame(resetTop);
+                setTimeout(resetTop, 100);
+            }})();
+            </script>
+            """,
+            unsafe_allow_javascript=True,
+        )
 
     # Alineación superior fija: la columna izquierda nunca salta al desplegar Crear cuenta / Enlace directo
     col_left, _, col_right = st.columns([1.22, 0.10, 0.88], vertical_alignment="top")
