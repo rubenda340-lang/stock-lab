@@ -1113,7 +1113,7 @@ st.markdown(
     <div style="margin-top:3.2rem;padding-top:1.1rem;border-top:1px solid rgba(148,163,184,0.10);
                 display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
                 font-family:'Inter',sans-serif;font-size:0.72rem;color:#64748b;letter-spacing:0.01em;">
-        <span>StockLab · Plataforma de seguimiento y análisis bursátil</span>
+        <span>StockLab · Plataforma de seguimiento y análisis bursátil · <a href="/app/static/privacidad.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Política de Privacidad</a> · <a href="/app/static/condiciones.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Condiciones de Uso</a></span>
         <span>Aviso informativo: los datos, métricas y señales no constituyen asesoramiento financiero ni recomendación de inversión.</span>
     </div>
     """,

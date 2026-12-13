@@ -1371,7 +1371,7 @@ def show_auth_gate() -> None:
         _render_html(
             """
             <div class="sl-auth-footer">
-                <span>StockLab · Plataforma independiente de análisis y seguimiento bursátil</span>
+                <span>StockLab · Plataforma independiente de análisis y seguimiento bursátil · <a href="/app/static/privacidad.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Privacidad</a> · <a href="/app/static/condiciones.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Condiciones</a></span>
                 <span>Contenido estrictamente informativo; no constituye asesoramiento financiero ni recomendación de inversión.</span>
             </div>
             """
