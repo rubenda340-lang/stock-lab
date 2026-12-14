@@ -25,17 +25,28 @@ from __future__ import annotations
 import html as _html
 import os
 import re
+import shutil
 import time
+from pathlib import Path
 from typing import Any
 
 import streamlit as st
 
+_DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-8214309501209879"
 _OWNER_AD_FREE_EMAILS = {"rubenda340@gmail.com"}
 _BOT_OR_QA_DOMAINS = ("@stocklab.test", "@example.com", "@example.invalid", "@localhost")
 _BOT_OR_QA_PREFIXES = ("agente.", "robot.", "qa_stocklab")
 _PROFILE_CACHE_TTL_S = 300.0
-_CLIENT_ID_RE = re.compile(r"^ca-pub-\d{10,20}$")
+_CLIENT_ID_RE = re.compile(r"^ca-pub-(\d{10,20})$")
 _SLOT_ID_RE = re.compile(r"^\d{6,16}$")
+_META_MARKER_RE = re.compile(
+    r'\s*<meta\s+name="google-adsense-account"\s+content="[^"]*"\s*/?>',
+    re.IGNORECASE,
+)
+_SCRIPT_MARKER_RE = re.compile(
+    r'\s*<!-- sl-adsense-verify-start -->.*?<!-- sl-adsense-verify-end -->',
+    re.DOTALL,
+)
 
 
 def _env(key: str, default: str = "") -> str:
@@ -211,3 +222,72 @@ def render_banner_adsense_discreto() -> None:
         """,
         unsafe_allow_javascript=True,
     )
+
+
+def _inject_adsense_head_tags(html_path: Path, client_id: str, include_script: bool = False) -> None:
+    if not html_path.exists():
+        return
+    try:
+        raw = html_path.read_text(encoding="utf-8")
+        cleaned = _META_MARKER_RE.sub("", raw)
+        cleaned = _SCRIPT_MARKER_RE.sub("", cleaned)
+
+        injection = f'\n  <meta name="google-adsense-account" content="{client_id}" />'
+        if include_script:
+            injection += (
+                "\n  <!-- sl-adsense-verify-start -->\n"
+                f'  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client_id}" '
+                'crossorigin="anonymous"></script>\n'
+                "  <!-- sl-adsense-verify-end -->"
+            )
+
+        if "</head>" in cleaned:
+            updated = cleaned.replace("</head>", f"{injection}\n</head>", 1)
+            if updated != raw:
+                html_path.write_text(updated, encoding="utf-8")
+    except Exception as exc:
+        print(f"[MONETIZATION BOOTSTRAP WARN] No se pudo actualizar {html_path}: {exc}")
+
+
+def bootstrap_archivos_raiz_y_meta() -> int:
+    """
+    Copia `ads.txt`, `robots.txt` y `sitemap.xml` al directorio estático raíz de Streamlit
+    (servidos en /, /ads.txt, /robots.txt, /sitemap.xml) e inyecta `<meta name="google-adsense-account">`
+    en `index.html`, `inicio.html` y `guia-bolsa-espanola.html`.
+    Seguro en build Docker y en arranque de contenedor (nunca falla fatalmente).
+    """
+    app_root = Path(__file__).resolve().parent.parent
+    app_static = app_root / "static"
+
+    try:
+        st_static = Path(st.__file__).resolve().parent / "static"
+    except Exception as exc:
+        print(f"[MONETIZATION BOOTSTRAP WARN] Streamlit static dir no localizado: {exc}")
+        return 0
+
+    for fname in ("robots.txt", "sitemap.xml", "ads.txt"):
+        src = app_static / fname
+        if src.exists() and st_static.is_dir():
+            try:
+                shutil.copyfile(src, st_static / fname)
+            except Exception as exc:
+                print(f"[MONETIZATION BOOTSTRAP WARN] No se pudo copiar {fname}: {exc}")
+
+    client_id = (_env("ADSENSE_CLIENT_ID") or _DEFAULT_ADSENSE_CLIENT_ID).strip()
+    m = _CLIENT_ID_RE.match(client_id)
+    if m:
+        pub_num = m.group(1)
+        ads_txt_content = f"google.com, pub-{pub_num}, DIRECT, f08c47fec0942fa0\n"
+        for target in (st_static / "ads.txt", app_static / "ads.txt"):
+            try:
+                target.write_text(ads_txt_content, encoding="utf-8")
+            except Exception as exc:
+                print(f"[MONETIZATION BOOTSTRAP WARN] No se pudo escribir {target}: {exc}")
+
+        verify_script = _env("ADSENSE_VERIFY_SCRIPT").lower() in ("1", "true", "yes", "on")
+        _inject_adsense_head_tags(st_static / "index.html", client_id, include_script=False)
+        for static_page in ("inicio.html", "guia-bolsa-espanola.html"):
+            _inject_adsense_head_tags(app_static / static_page, client_id, include_script=verify_script)
+        print(f"[MONETIZATION BOOTSTRAP OK] ads.txt/robots.txt/sitemap.xml + meta pub-{pub_num} listos (verify_script={verify_script})")
+
+    return 0

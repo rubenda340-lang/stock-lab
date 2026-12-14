@@ -23,8 +23,8 @@ st.set_page_config(
 def inicializar_base_datos():
     """Inicializa la base de datos y sincroniza archivos raíz (ads.txt/robots.txt/meta AdSense) una sola vez."""
     try:
-        from scripts.bootstrap_monetization import main as _bootstrap_monetization
-        _bootstrap_monetization()
+        from services.monetization import bootstrap_archivos_raiz_y_meta
+        bootstrap_archivos_raiz_y_meta()
     except Exception:
         pass
     init_db()
