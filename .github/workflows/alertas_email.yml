@@ -2,9 +2,10 @@ name: StockLab · Alertas por Correo (BME)
 
 on:
   schedule:
-    # Cada 20 min de lunes a viernes entre 07:00 y 17:00 UTC
-    # (cubre horario BME 09:00-17:45 Madrid todo el año; el script filtra la hora exacta)
-    - cron: "*/20 7-17 * * 1-5"
+    # Minutos fuera de hora punta (:17 y :47) de lunes a viernes (08:00-16:59 UTC)
+    # para reducir el throttling de GitHub Actions; el script filtra apertura BME (>= 09:00 Madrid).
+    # Nota: se recomienda disparar también vía Google Cloud Scheduler (3 jobs gratis) para precisión exacta.
+    - cron: "17,47 8-16 * * 1-5"
   workflow_dispatch:
     inputs:
       dry_run:

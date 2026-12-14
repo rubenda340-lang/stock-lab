@@ -76,11 +76,15 @@ def _env(clave: str, default: str = "") -> str:
 
 
 def _en_horario_bme(ahora: dt.datetime) -> bool:
-    """True si es lunes-viernes entre 09:00 y 17:45 hora de Madrid."""
+    """
+    True si es lunes-viernes a partir de la apertura BME (09:00 Madrid).
+    Se mantiene abierto hasta las 23:59 en días laborables para que, si un cron
+    externo (p. ej. GitHub Actions) se retrasa tras el cierre, las alertas del día
+    con precio de cierre no se descarten en silencio (alertas_enviadas_log evita duplicados).
+    """
     if ahora.weekday() >= 5:
         return False
-    hm = (ahora.hour, ahora.minute)
-    return (9, 0) <= hm <= (17, 45)
+    return (ahora.hour, ahora.minute) >= (9, 0)
 
 
 def _sb_admin_headers(service_key: str) -> dict[str, str]:

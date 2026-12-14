@@ -420,7 +420,7 @@ def check_supabase(sb_url: str, sb_key: str) -> CheckResult:
         )
 
     tablas = [
-        ("profiles", {"select": "id,email"}),
+        ("profiles", {"select": "id"}),
         ("watchlist", {"select": "user_id"}),
         ("cartera", {"select": "id"}),
         ("preferencias_alertas", {"select": "user_id,email_activo"}),
@@ -428,19 +428,12 @@ def check_supabase(sb_url: str, sb_key: str) -> CheckResult:
     ]
     conteos: dict[str, int] = {}
     errores: list[str] = []
-    admin_email_detectado = ""
     alertas_activas = 0
 
     for tabla, params in tablas:
         try:
             rows = _sb_get(sb_url, sb_key, tabla, params)
             conteos[tabla] = len(rows)
-            if tabla == "profiles" and rows and not admin_email_detectado:
-                for r in rows:
-                    em = str(r.get("email") or "").strip()
-                    if "@" in em:
-                        admin_email_detectado = em
-                        break
             if tabla == "preferencias_alertas":
                 alertas_activas = sum(1 for r in rows if r.get("email_activo"))
         except Exception as exc:
@@ -475,7 +468,7 @@ def check_supabase(sb_url: str, sb_key: str) -> CheckResult:
         resumen=f"Supabase operativo ({dur * 1000:.0f} ms, {conteos.get('profiles', 0)} usuario(s), 5/5 tablas OK).",
         detalles=detalles,
         duracion_s=dur,
-        extra={"admin_email": admin_email_detectado, "counts": conteos},
+        extra={"counts": conteos},
     )
 
 
@@ -1138,21 +1131,23 @@ def _debe_enviar_correo(policy: str, estado: str, ahora_mad: dt.datetime, mode: 
     return False, "todo OK (modo silencioso entre semana; parte semanal los lunes)"
 
 
+# Destinatario único y exclusivo del parte diario de salud (administrador de StockLab)
+_ADMIN_HEALTH_EMAIL = "rubenda340@gmail.com"
+
+
 def _resolver_destinatario(
     cli_to: str,
     sb_result: CheckResult | None,
     mail_cfg: dict[str, Any],
 ) -> str:
-    candidatos = [
-        cli_to.strip(),
-        _env("HEALTH_AUDIT_TO_EMAIL"),
-        str((sb_result.extra or {}).get("admin_email") or "").strip() if sb_result else "",
-        str(mail_cfg.get("user") or "").strip(),
-    ]
-    for c in candidatos:
-        if c and "@" in c:
-            return c
-    return ""
+    """Devuelve exclusivamente el correo del administrador (rubenda340@gmail.com)."""
+    solicitado = (cli_to or "").strip().lower()
+    if solicitado and solicitado != _ADMIN_HEALTH_EMAIL:
+        print(
+            f"[SECURITY] Destinatario '{solicitado}' ignorado: el escáner diario "
+            f"de salud solo puede enviarse a {_ADMIN_HEALTH_EMAIL}."
+        )
+    return _ADMIN_HEALTH_EMAIL
 
 
 def main() -> int:

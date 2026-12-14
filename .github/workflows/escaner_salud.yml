@@ -15,13 +15,9 @@ on:
           - light
         default: "full"
       force_email:
-        description: "Enviar informe por correo aunque todo esté en verde"
+        description: "Enviar informe por correo aunque todo esté en verde (solo a rubenda340@gmail.com)"
         type: boolean
         default: true
-      to_email:
-        description: "Correo destino opcional (vacío = usa tu perfil en Supabase)"
-        required: false
-        default: ""
 
 concurrency:
   group: stocklab-health-audit
@@ -68,12 +64,10 @@ jobs:
           RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
           ALERT_FROM_EMAIL: ${{ secrets.ALERT_FROM_EMAIL }}
           APP_PUBLIC_URL: ${{ secrets.APP_PUBLIC_URL }}
-          HEALTH_AUDIT_TO_EMAIL: ${{ secrets.HEALTH_AUDIT_TO_EMAIL }}
           EVENT_NAME: ${{ github.event_name }}
           EVENT_SCHEDULE: ${{ github.event.schedule }}
           INPUT_MODE: ${{ github.event.inputs.mode }}
           INPUT_FORCE_EMAIL: ${{ github.event.inputs.force_email }}
-          INPUT_TO_EMAIL: ${{ github.event.inputs.to_email }}
         run: |
           MODE="full"
           POLICY="auto"
@@ -89,8 +83,5 @@ jobs:
           fi
 
           ARGS=(--mode "$MODE" --email-policy "$POLICY")
-          if [ -n "$INPUT_TO_EMAIL" ]; then
-            ARGS+=(--to-email "$INPUT_TO_EMAIL")
-          fi
 
           python scripts/health_audit.py "${ARGS[@]}"
