@@ -164,7 +164,7 @@ def _inyectar_estilos_auth() -> None:
                 min-height: 100dvh !important;
                 display: flex !important;
                 flex-direction: column !important;
-                padding: clamp(1.1rem, 3.0vh, 2.1rem) clamp(1.5rem, 4.2vw, 3.5rem) 1.25rem !important;
+                padding: clamp(1.1rem, 3.0vh, 2.1rem) clamp(1.5rem, 4.2vw, 3.5rem) clamp(2.6rem, 5.5vh, 4.2rem) !important;
                 box-sizing: border-box !important;
             }
             @media (min-height: 900px) {
@@ -879,10 +879,10 @@ def _inyectar_estilos_auth() -> None:
                 color: #6b7f9d;
             }
 
-            /* Pie institucional simétrico anclado abajo */
+            /* Pie institucional simétrico con aire cómodo respecto al borde inferior */
             .sl-auth-footer {
                 margin-top: 0;
-                padding-top: 1.05rem;
+                padding: 1.05rem 0 0.35rem 0;
                 border-top: 1px solid rgba(148, 163, 184, 0.11);
                 display: flex;
                 justify-content: space-between;
