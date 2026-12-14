@@ -2450,14 +2450,12 @@ def show():
                 for i, e in enumerate(empresas_filtradas)
             ])
             csv_bytes = df_export.to_csv(index=False).encode("utf-8-sig")
-            st.download_button(
+            from components.csv_download import render_csv_download_button
+            render_csv_download_button(
                 label=f"Exportar CSV ({len(empresas_filtradas)})",
                 data=csv_bytes,
                 file_name="stocklab_ranking.csv",
-                mime="text/csv",
-                use_container_width=True,
                 disabled=(len(empresas_filtradas) == 0),
-                key="ranking_btn_download_csv",
             )
 
     # Determinar líderes de sesión sobre el conjunto filtrado (coherente con los KPIs)

@@ -1533,14 +1533,12 @@ def show():
                 }
                 for _, r in df_view.iterrows()
             ]).to_csv(index=False).encode("utf-8-sig")
-            st.download_button(
+            from components.csv_download import render_csv_download_button
+            render_csv_download_button(
                 label=f"Exportar CSV ({len(df_view)})",
                 data=csv_wl,
                 file_name="stocklab_watchlist.csv",
-                mime="text/csv",
-                use_container_width=True,
                 disabled=(len(df_view) == 0),
-                key="wl_btn_download_csv",
             )
 
     # ── 6. TARJETAS PREMIUM ──────────────────────────────────────────────

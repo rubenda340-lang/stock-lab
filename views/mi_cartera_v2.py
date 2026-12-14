@@ -2732,13 +2732,11 @@ def _renderizar_historial_colapsable():
                 }
                 for o in operaciones
             ]).to_csv(index=False).encode("utf-8-sig")
-            st.download_button(
+            from components.csv_download import render_csv_download_button
+            render_csv_download_button(
                 label=f"Exportar CSV ({len(operaciones)})",
                 data=csv_hist,
                 file_name=f"stocklab_cartera_{tipo_cartera.lower()}.csv",
-                mime="text/csv",
-                use_container_width=True,
-                key=f"btn_hist_csv_{tipo_cartera}",
             )
 
 
