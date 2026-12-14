@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Allow: /app/static/
+
+User-agent: Mediapartners-Google
+Allow: /
+
+Sitemap: https://stock-lab.app/sitemap.xml

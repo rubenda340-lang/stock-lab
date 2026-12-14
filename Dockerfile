@@ -22,10 +22,12 @@ RUN pip install --upgrade pip && pip install -r /app/requirements.txt
 COPY . /app
 RUN python -m compileall -q app.py market_data.py views services database components utils
 
-# Usuario sin privilegios con permisos de escritura en /app (SQLite caché y data_cache)
+# Usuario sin privilegios con permisos de escritura en /app y static raíz de Streamlit (ads.txt/robots.txt)
 RUN useradd -m -u 1000 stocklab \
     && mkdir -p /app/data_cache \
-    && chown -R stocklab:stocklab /app
+    && chown -R stocklab:stocklab /app \
+    && ST_STATIC_DIR="$(python -c 'import os, streamlit; print(os.path.join(os.path.dirname(streamlit.__file__), "static"))')" \
+    && chown -R stocklab:stocklab "$ST_STATIC_DIR"
 
 USER stocklab
 
@@ -34,4 +36,4 @@ EXPOSE 8080 8501
 HEALTHCHECK --interval=30s --timeout=8s --start-period=40s --retries=3 \
     CMD sh -c 'curl -fsS "http://127.0.0.1:${PORT:-8501}/_stcore/health" || exit 1'
 
-CMD ["sh", "-c", "exec streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-8501} --server.headless=true --server.enableWebsocketCompression=true"]
+CMD ["sh", "-c", "python scripts/bootstrap_monetization.py || true; exec streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-8501} --server.headless=true --server.enableWebsocketCompression=true"]

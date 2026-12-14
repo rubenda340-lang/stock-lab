@@ -1,0 +1,1 @@
+# StockLab ads.txt — se genera automáticamente al configurar ADSENSE_CLIENT_ID en Cloud Run

@@ -204,6 +204,19 @@ def mostrar_modal_cuenta() -> None:
         unsafe_allow_html=True,
     )
 
+    badge_adfree = ""
+    if en_nube and user:
+        try:
+            from services.monetization import usuario_sin_anuncios
+            if usuario_sin_anuncios():
+                badge_adfree = (
+                    '<span style="font-size:0.70rem;font-weight:700;color:#6ee7b7;'
+                    'background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.34);'
+                    'border-radius:999px;padding:3px 9px;white-space:nowrap;">Sin anuncios</span>'
+                )
+        except Exception:
+            pass
+
     st.markdown(
         f"""
         <div style="padding:14px 16px;border-radius:12px;background:rgba(15,23,42,0.75);
@@ -217,7 +230,10 @@ def mostrar_modal_cuenta() -> None:
                     {email_u}
                 </div>
             </div>
-            {badge_modo}
+            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
+                {badge_adfree}
+                {badge_modo}
+            </div>
         </div>
         """,
         unsafe_allow_html=True,

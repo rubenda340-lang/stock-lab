@@ -1120,13 +1120,30 @@ if st.session_state.get("_sl_last_view_sig") != _vista_sig_actual:
         unsafe_allow_javascript=True,
     )
 
-# 6b. Pie institucional discreto — Aviso informativo y de responsabilidad
+# 6b. Bloque publicitario discreto (solo si AdSense está activo y la cuenta NO tiene sin_anuncios=True)
+try:
+    from services.monetization import (
+        obtener_url_apoyo as _obtener_url_apoyo,
+        render_banner_adsense_discreto as _render_banner_adsense,
+    )
+    _render_banner_adsense()
+    _url_apoyo = _obtener_url_apoyo()
+except Exception:
+    _url_apoyo = ""
+
+_link_apoyo_footer = (
+    f' · <a href="{_url_apoyo}" target="_blank" rel="noopener" style="color:#fbbf24;text-decoration:none;font-weight:600;">Apoyar StockLab</a>'
+    if _url_apoyo
+    else ""
+)
+
+# 6c. Pie institucional discreto — Aviso informativo y de responsabilidad
 st.markdown(
-    """
+    f"""
     <div style="margin-top:3.2rem;padding-top:1.1rem;border-top:1px solid rgba(148,163,184,0.10);
                 display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
                 font-family:'Inter',sans-serif;font-size:0.72rem;color:#64748b;letter-spacing:0.01em;">
-        <span>StockLab · Plataforma de seguimiento y análisis bursátil · <a href="/app/static/privacidad.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Política de Privacidad</a> · <a href="/app/static/condiciones.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Condiciones de Uso</a></span>
+        <span>StockLab · Plataforma de seguimiento y análisis bursátil · <a href="/app/static/guia-bolsa-espanola.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Guía Bolsa y Brókers</a> · <a href="/app/static/privacidad.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Política de Privacidad</a> · <a href="/app/static/condiciones.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Condiciones de Uso</a>{_link_apoyo_footer}</span>
         <span>Aviso informativo: los datos, métricas y señales no constituyen asesoramiento financiero ni recomendación de inversión.</span>
     </div>
     """,
