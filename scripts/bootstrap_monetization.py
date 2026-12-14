@@ -25,6 +25,7 @@ import re
 import shutil
 from pathlib import Path
 
+_DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-8214309501209879"
 _CLIENT_ID_RE = re.compile(r"^ca-pub-(\d{10,20})$")
 _META_MARKER_RE = re.compile(
     r'\s*<meta\s+name="google-adsense-account"\s+content="[^"]*"\s*/?>',
@@ -81,8 +82,8 @@ def main() -> int:
             except Exception as exc:
                 print(f"[BOOTSTRAP MONETIZATION WARN] No se pudo copiar {fname}: {exc}")
 
-    # 2. Si ADSENSE_CLIENT_ID está configurado, generar ads.txt oficial e inyectar meta tag
-    client_id = (os.getenv("ADSENSE_CLIENT_ID") or "").strip()
+    # 2. Generar ads.txt oficial e inyectar meta tag (usa ADSENSE_CLIENT_ID o el ID público oficial)
+    client_id = (os.getenv("ADSENSE_CLIENT_ID") or _DEFAULT_ADSENSE_CLIENT_ID).strip()
     m = _CLIENT_ID_RE.match(client_id)
     if m:
         pub_num = m.group(1)

@@ -21,7 +21,12 @@ st.set_page_config(
 # 2. Inicializar la base de datos automáticamente con caché (solo una vez por sesión)
 @st.cache_resource
 def inicializar_base_datos():
-    """Inicializa la base de datos una única vez y mantiene la conexión en caché."""
+    """Inicializa la base de datos y sincroniza archivos raíz (ads.txt/robots.txt/meta AdSense) una sola vez."""
+    try:
+        from scripts.bootstrap_monetization import main as _bootstrap_monetization
+        _bootstrap_monetization()
+    except Exception:
+        pass
     init_db()
     return True
 

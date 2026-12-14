@@ -18,9 +18,10 @@ WORKDIR /app
 COPY requirements.txt /app/requirements.txt
 RUN pip install --upgrade pip && pip install -r /app/requirements.txt
 
-# Copiar código de la aplicación y precompilar bytecode para arranque en frío rápido
+# Copiar código de la aplicación, hornear archivos raíz (ads.txt/robots.txt/sitemap.xml + meta AdSense) y precompilar bytecode
 COPY . /app
-RUN python -m compileall -q app.py market_data.py views services database components utils
+RUN python scripts/bootstrap_monetization.py \
+    && python -m compileall -q app.py market_data.py views services database components utils scripts
 
 # Usuario sin privilegios con permisos de escritura en /app y static raíz de Streamlit (ads.txt/robots.txt)
 RUN useradd -m -u 1000 stocklab \
