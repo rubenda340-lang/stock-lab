@@ -25,6 +25,10 @@ on:
         required: false
         default: ""
 
+concurrency:
+  group: stocklab-alertas-bme
+  cancel-in-progress: false
+
 jobs:
   alertas:
     runs-on: ubuntu-latest

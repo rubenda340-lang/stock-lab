@@ -50,6 +50,12 @@ def agregar_a_watchlist(ticker: str, precio_actual: float, motivo: str = "", pre
                 payload=payload,
                 prefer="return=minimal",
             )
+            if ok_u and precio_objetivo and float(precio_objetivo) > 0:
+                try:
+                    from services.instant_alerts import disparar_evaluacion_instantanea_usuario
+                    disparar_evaluacion_instantanea_usuario(user, solo_tickers=[ticker_norm])
+                except Exception:
+                    pass
             return ok_u
         payload_ins = {
             "user_id": uid,
@@ -61,6 +67,12 @@ def agregar_a_watchlist(ticker: str, precio_actual: float, motivo: str = "", pre
             "tipo_objetivo": tipo_objetivo,
         }
         ok_i, _ = supabase_rest("POST", "watchlist", payload=payload_ins, prefer="return=minimal")
+        if ok_i and precio_objetivo and float(precio_objetivo) > 0:
+            try:
+                from services.instant_alerts import disparar_evaluacion_instantanea_usuario
+                disparar_evaluacion_instantanea_usuario(user, solo_tickers=[ticker_norm])
+            except Exception:
+                pass
         return ok_i
 
     conn = get_connection()
@@ -132,6 +144,12 @@ def actualizar_watchlist(ticker: str, precio_objetivo: float = None, tipo_objeti
             },
             prefer="return=minimal",
         )
+        if ok and precio_objetivo and float(precio_objetivo) > 0:
+            try:
+                from services.instant_alerts import disparar_evaluacion_instantanea_usuario
+                disparar_evaluacion_instantanea_usuario(user, solo_tickers=[ticker_norm])
+            except Exception:
+                pass
         return ok
 
     conn = get_connection()

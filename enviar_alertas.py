@@ -341,7 +341,7 @@ def _contar_cuotas_hoy(sent_today: list[dict]) -> tuple[dict[str, int], int]:
             continue
         ts = str(row.get("enviado_at") or f"row-{idx}")
         global_batches.add((uid, ts))
-        if str(row.get("tipo_alerta") or "") != "resumen_diario":
+        if str(row.get("tipo_alerta") or "") not in ("resumen_diario", "test_manual"):
             user_alert_batches.setdefault(uid, set()).add(ts)
     user_counts = {u: len(b) for u, b in user_alert_batches.items()}
     return user_counts, len(global_batches)

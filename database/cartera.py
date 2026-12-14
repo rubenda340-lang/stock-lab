@@ -372,6 +372,12 @@ def agregar_operacion(
         ok, err = supabase_rest("POST", "cartera", payload=payload, prefer="return=minimal")
         if ok:
             _invalidar_cache_cartera()
+            if tipo_upper in ("COMPRA", "VENTA") and emp_info and emp_info.get("ticker"):
+                try:
+                    from services.instant_alerts import disparar_evaluacion_instantanea_usuario
+                    disparar_evaluacion_instantanea_usuario(user, solo_tickers=[emp_info["ticker"]])
+                except Exception:
+                    pass
             return True
         logger.error(f"Error al registrar operación en Supabase: {err}")
         try:

@@ -277,8 +277,8 @@ def mostrar_modal_cuenta() -> None:
 
     st.markdown("##### Alertas Automáticas por Correo")
     st.caption(
-        "Horario bursátil BME (L–V, 09:00–17:45). Agrupamos los avisos por ciclo con un máximo "
-        "de 6 correos de alerta al día por cuenta (+1 resumen diario opcional al cierre)."
+        "Comprobación instantánea al guardar tus reglas y seguimiento continuo en horario bursátil BME "
+        "(L–V, 09:00–17:45). Máximo 6 correos de alerta al día por cuenta (+1 resumen diario opcional al cierre)."
     )
 
     prefs = obtener_preferencias_alertas()
@@ -378,8 +378,33 @@ def mostrar_modal_cuenta() -> None:
         })
         if ok_p:
             st.success(msg_p)
+            if en_nube and user and email_activo:
+                try:
+                    from services.instant_alerts import disparar_evaluacion_instantanea_usuario
+                    disparar_evaluacion_instantanea_usuario(user)
+                except Exception:
+                    pass
         else:
             st.error(msg_p)
+
+    # ── Botón de comprobación instantánea de correo (máx. 1/día por cuenta) ─
+    if en_nube and user:
+        if st.button(
+            "Enviar correo de prueba ahora (máx. 1/día)",
+            key="cuenta_btn_test_email",
+            use_container_width=True,
+            disabled=not email_activo,
+        ):
+            from services.instant_alerts import enviar_correo_prueba_usuario
+            with st.spinner("Enviando correo de prueba..."):
+                ok_t, msg_t = enviar_correo_prueba_usuario(
+                    user,
+                    email_destino=email_dest or user.get("email", ""),
+                )
+            if ok_t:
+                st.success(msg_t)
+            else:
+                st.info(msg_t)
 
     # ── Acciones de cuenta y RGPD (solo cuando la sesión nube está activa) ─
     if en_nube and user:

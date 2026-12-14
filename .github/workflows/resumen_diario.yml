@@ -6,6 +6,10 @@ on:
     - cron: "35 17 * * 1-5"
   workflow_dispatch:
 
+concurrency:
+  group: stocklab-resumen-diario
+  cancel-in-progress: false
+
 jobs:
   resumen:
     runs-on: ubuntu-latest
