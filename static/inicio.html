@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>StockLab · Terminal de Análisis y Seguimiento Bursátil</title>
+  <meta name="description" content="StockLab es una plataforma web independiente de análisis bursátil, gestión de cartera real y simulada, lista de seguimiento con alertas por correo y panel cuantitativo para el IBEX 35 y la Bolsa Española (BME)." />
+  <link rel="icon" type="image/png" href="https://stock-lab.app/app/static/stocklab-logo-120.png" />
+  <style>
+    :root {
+      --bg: #080c15;
+      --surface: rgba(15, 23, 38, 0.88);
+      --border: rgba(148, 163, 184, 0.16);
+      --accent: #38bdf8;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --heading: #f8fafc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 420px at 50% -12%, rgba(56, 189, 248, 0.14), transparent 72%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 24px 16px 56px;
+    }
+    .wrap { max-width: 980px; margin: 0 auto; }
+    header.nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      padding-bottom: 18px;
+      margin-bottom: 34px;
+      border-bottom: 1px solid var(--border);
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--heading);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.45);
+    }
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.32rem;
+      letter-spacing: -0.03em;
+      display: block;
+      line-height: 1.05;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 0.62rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      font-size: 0.85rem;
+    }
+    .nav-links a {
+      color: #cbd5e1;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .nav-links a:hover { color: #7dd3fc; }
+    .cta-primary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 52%, #6366f1 100%);
+      border: 1px solid rgba(125, 211, 252, 0.55);
+      color: #ffffff !important;
+      font-weight: 700;
+      font-size: 0.92rem;
+      text-decoration: none;
+      box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55);
+    }
+    .cta-primary:hover { filter: brightness(1.06); }
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 38px 32px;
+      margin-bottom: 24px;
+      box-shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.72);
+    }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.10);
+      border: 1px solid rgba(52, 211, 153, 0.30);
+      color: #6ee7b7;
+      font-size: 0.74rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      margin: 0 0 12px;
+      font-size: 2.3rem;
+      line-height: 1.15;
+      color: var(--heading);
+      letter-spacing: -0.04em;
+    }
+    h1 span { color: #38bdf8; }
+    .lead {
+      font-size: 1.03rem;
+      color: #cbd5e1;
+      max-width: 740px;
+      margin: 0 0 24px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+    .cta-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 10px 18px;
+      border-radius: 11px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      background: rgba(15, 23, 42, 0.7);
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+    }
+    .cta-secondary:hover { border-color: rgba(56, 189, 248, 0.45); color: #7dd3fc; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px 20px;
+    }
+    .card h2 {
+      margin: 0 0 8px;
+      font-size: 1.04rem;
+      color: var(--heading);
+      letter-spacing: -0.02em;
+    }
+    .card p {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #9cb0c9;
+    }
+    .section {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px 28px;
+      margin-bottom: 24px;
+    }
+    .section h2 {
+      margin: 0 0 10px;
+      font-size: 1.2rem;
+      color: #7dd3fc;
+    }
+    .section p, .section li {
+      font-size: 0.92rem;
+      color: #cbd5e1;
+    }
+    .section ul { padding-left: 20px; margin: 8px 0 0; }
+    .section li { margin-bottom: 6px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+    }
+    .stat strong {
+      display: block;
+      font-size: 1.35rem;
+      color: var(--heading);
+    }
+    .stat span { font-size: 0.78rem; color: var(--muted); }
+    footer {
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.80rem;
+      color: var(--muted);
+    }
+    footer a { color: #7dd3fc; text-decoration: none; }
+    @media (max-width: 640px) {
+      .hero, .section { padding: 22px 18px; }
+      h1 { font-size: 1.65rem; }
+      .stats { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="https://stock-lab.app/app/static/inicio.html">
+        <img src="https://stock-lab.app/app/static/stocklab-logo-120.png" alt="Logotipo oficial de StockLab" />
+        <span>
+          <span class="brand-title">StockLab</span>
+          <span class="brand-sub">Terminal de Inversión</span>
+        </span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="https://stock-lab.app/app/static/privacidad.html">Política de Privacidad</a>
+        <a href="https://stock-lab.app/app/static/condiciones.html">Condiciones de Uso</a>
+        <a class="cta-primary" href="https://stock-lab.app">Abrir StockLab →</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="pill">● Bolsa Española · IBEX 35 y Mercado Continuo</div>
+        <h1>StockLab: <span>tu análisis bursátil con claridad y control</span></h1>
+        <p class="lead">
+          <strong>StockLab</strong> es una plataforma web independiente de seguimiento y análisis financiero
+          diseñada para inversores particulares. Permite analizar en tiempo real 116 empresas cotizadas de la
+          Bolsa Española (BME), comparar fundamentales, gestionar una cartera real o simulada y configurar alertas
+          automáticas por correo electrónico.
+        </p>
+        <div class="hero-actions">
+          <a class="cta-primary" href="https://stock-lab.app">Acceder a StockLab →</a>
+          <a class="cta-secondary" href="https://stock-lab.app/app/static/privacidad.html">Política de Privacidad</a>
+          <a class="cta-secondary" href="https://stock-lab.app/app/static/condiciones.html">Condiciones de Uso</a>
+        </div>
+        <div class="stats">
+          <div class="stat">
+            <strong>116 empresas</strong>
+            <span>Cobertura completa del IBEX 35 y Mercado Continuo (BME)</span>
+          </div>
+          <div class="stat">
+            <strong>Modo Invitado + Cuenta Privada</strong>
+            <span>Explora gratis sin registro o guarda tu espacio privado cifrado</span>
+          </div>
+          <div class="stat">
+            <strong>Alertas 24/7</strong>
+            <span>Avisos automáticos a tu correo en precios objetivo y cierres</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="grid" aria-label="Funcionalidades principales de StockLab">
+        <article class="card">
+          <h2>Dashboard y Pulso de Mercado</h2>
+          <p>Visión ejecutiva del IBEX 35, top ganadoras, top perdedoras, top calidad y top oportunidad en cada sesión bursátil.</p>
+        </article>
+        <article class="card">
+          <h2>Empresas y Ranking Cuantitativo</h2>
+          <p>Gráficos interactivos, indicadores técnicos (SMA 20/50, RSI, rango 52 semanas), fundamentales, noticias y ranking exportable en CSV.</p>
+        </article>
+        <article class="card">
+          <h2>Cartera Real y Simulada</h2>
+          <p>Registra operaciones reales o practica estrategias sin riesgo en modo simulado controlando liquidez, comisiones, dividendos y plusvalías.</p>
+        </article>
+        <article class="card">
+          <h2>Watchlist, Alertas e IA</h2>
+          <p>Guarda empresas con precios objetivo, recibe correos automáticos cuando se alcancen y consulta el panel cuantitativo y asistente IA.</p>
+        </article>
+      </section>
+
+      <section class="section">
+        <h2>Propósito de la aplicación y uso de datos de Google</h2>
+        <p>
+          El propósito de <strong>StockLab</strong> es ofrecer una herramienta informativa y educativa de análisis bursátil
+          y seguimiento personal de inversiones. Puedes explorar el Dashboard, el catálogo de 116 empresas, el Ranking y el
+          Panel Cuantitativo sin crear cuenta mediante el Modo Invitado.
+        </p>
+        <ul>
+          <li><strong>Inicio de sesión opcional con Google:</strong> solicitamos únicamente los permisos básicos de identidad (<code>openid</code>, <code>email</code> y <code>profile</code>) para identificar tu cuenta y mantener aislados tus datos privados (Watchlist, Cartera Real/Simulada y preferencias de alertas).</li>
+          <li><strong>Sin acceso a tus servicios de Google:</strong> StockLab nunca accede a tu correo de Gmail, Drive, calendario ni contactos, y nunca vende ni comparte tus datos con terceros.</li>
+          <li><strong>Control total y borrado RGPD:</strong> puedes consultar todos los detalles en nuestra <a href="https://stock-lab.app/app/static/privacidad.html" style="color:#7dd3fc;">Política de Privacidad</a> o eliminar todos tus datos en cualquier momento desde <em>Mi Cuenta y Alertas</em>.</li>
+        </ul>
+      </section>
+    </main>
+
+    <footer>
+      <span><strong>StockLab</strong> · Plataforma independiente de análisis y seguimiento bursátil · Contacto: <a href="mailto:rubenda340@gmail.com">rubenda340@gmail.com</a></span>
+      <span>
+        <a href="https://stock-lab.app/app/static/privacidad.html">Política de Privacidad</a> ·
+        <a href="https://stock-lab.app/app/static/condiciones.html">Condiciones de Uso</a> ·
+        <a href="https://stock-lab.app">Abrir StockLab</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>
