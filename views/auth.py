@@ -157,32 +157,28 @@ def _inyectar_estilos_auth() -> None:
     _render_html(
         """
         <style>
-            /* Contenedor editorial a pantalla completa (Flexbox sticky footer + anclaje superior fijo sin saltos) */
+            /* Contenedor editorial centrado verticalmente con pie integrado y aire equilibrado */
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
                 max-width: 1400px !important;
                 margin: 0 auto !important;
                 min-height: 100dvh !important;
                 display: flex !important;
                 flex-direction: column !important;
-                padding: clamp(1.1rem, 3.0vh, 2.1rem) clamp(1.5rem, 4.2vw, 3.5rem) clamp(2.6rem, 5.5vh, 4.2rem) !important;
+                justify-content: center !important;
+                padding: clamp(1.1rem, 2.6vh, 2.2rem) clamp(1.5rem, 4.2vw, 3.5rem) clamp(1.5rem, 3.2vh, 2.6rem) !important;
                 box-sizing: border-box !important;
-            }
-            @media (min-height: 900px) {
-                section[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
-                    padding-top: clamp(3.4rem, 7.0vh, 5.0rem) !important;
-                }
             }
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > div[data-testid="stVerticalBlock"],
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > div > div[data-testid="stVerticalBlock"] {
-                flex: 1 1 auto !important;
+                flex: 0 0 auto !important;
                 display: flex !important;
                 flex-direction: column !important;
             }
-            /* Ancla el pie institucional al borde inferior en pantallas grandes sin solapar nunca en pantallas bajas */
+            /* Pie institucional integrado con separación equilibrada bajo las tarjetas (nunca pegado al borde inferior) */
             section[data-testid="stMain"] [data-testid="stVerticalBlock"] > :has(.st-key-sl_auth_footer_wrap),
             section[data-testid="stMain"] .st-key-sl_auth_footer_wrap {
-                margin-top: auto !important;
-                padding-top: 1.5rem !important;
+                margin-top: clamp(1.1rem, 2.4vh, 2.2rem) !important;
+                padding-top: 0 !important;
             }
 
             /* Fondo ambiental profundo con halos suaves y cuadrícula fintech ultradelicada */
