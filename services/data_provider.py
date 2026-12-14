@@ -677,7 +677,13 @@ def get_price_batch(lista_tickers: tuple) -> pd.DataFrame:
     pd.DataFrame con MultiIndex de columnas (si hay múltiples tickers)
     o DataFrame simple (si hay un solo ticker).
     """
-    return descargar_price_batch(lista_tickers, PERIODO_PRECIOS)
+    df_res = descargar_price_batch(lista_tickers, PERIODO_PRECIOS)
+    try:
+        from services.live_refresh import marcar_actualizacion_precios
+        marcar_actualizacion_precios()
+    except Exception:
+        pass
+    return df_res
 
 
 # ═══════════════════════════════════════════════════════════════════

@@ -1068,6 +1068,11 @@ st.html("""
 # 6. Renderizar de forma dinámica la sección seleccionada (con aislamiento estricto de DOM por vista)
 st.session_state.pop("_sl_auth_scrolled_top", None)
 if st.session_state["menu_activo"] in opciones_menu:
+    try:
+        from services.live_refresh import render_barra_actualizacion_live
+        render_barra_actualizacion_live(st.session_state["menu_activo"])
+    except Exception:
+        pass
     with st.container(key=f"stocklab_page_{st.session_state['menu_activo']}"):
         opciones_menu[st.session_state["menu_activo"]].show()
 

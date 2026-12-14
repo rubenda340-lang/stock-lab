@@ -130,12 +130,12 @@ def obtener_variaciones_rapidas(mercado: str = None) -> list:
         return []
 
 
-@st.cache_data(ttl=1800, show_spinner=False)
+@st.cache_data(ttl=300, show_spinner=False)
 def obtener_datos_pulso_mercado(mercado: str = None) -> list:
     """
     Función COMPLETA: precio + variación + scores de calidad/oportunidad.
-    TTL 30 min — los scores fundamentales no cambian cada 5 minutos.
-    Usada por: Top Calidad y Top Oportunidad.
+    TTL 5 min alineado con cotizaciones (los fundamentales siguen cacheados 12 h en ranking.py).
+    Usada por: Pulso del Mercado (Ganadoras, Perdedoras, Oportunidad, Calidad).
     """
     try:
         if mercado:
