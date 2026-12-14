@@ -221,22 +221,17 @@ def render_guest_lock_card(
     list_block = f'<div class="sl-guest-lock-list">{items_html}</div>' if items_html else ""
     note_block = f'<div class="sl-guest-lock-note">{_html.escape(nota_pie)}</div>' if nota_pie else ""
 
+    extra_blocks = f"{list_block}{note_block}"
     st.markdown(
-        f"""
-        <div class="{cls}">
-            <div class="sl-guest-lock-icon">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="3" y="11" width="18" height="11" rx="2"/>
-                    <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
-                </svg>
-            </div>
-            <div><span class="sl-guest-lock-eyebrow">Modo Invitado · Requiere cuenta gratuita</span></div>
-            <div class="sl-guest-lock-title">{_html.escape(titulo)}</div>
-            <div class="sl-guest-lock-desc">{_html.escape(descripcion)}</div>
-            {list_block}
-            {note_block}
-        </div>
-        """,
+        f"""<div class="{cls}">
+<div class="sl-guest-lock-icon">
+<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+</div>
+<div><span class="sl-guest-lock-eyebrow">Modo Invitado · Requiere cuenta gratuita</span></div>
+<div class="sl-guest-lock-title">{_html.escape(titulo)}</div>
+<div class="sl-guest-lock-desc">{_html.escape(descripcion)}</div>
+{extra_blocks}
+</div>""",
         unsafe_allow_html=True,
     )
 

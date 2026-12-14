@@ -217,27 +217,19 @@ def mostrar_modal_cuenta() -> None:
         except Exception:
             pass
 
-    st.markdown(
-        f"""
-        <div style="padding:14px 16px;border-radius:12px;background:rgba(15,23,42,0.75);
-                    border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;
-                    align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">
-            <div>
-                <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:1.0rem;color:#f8fafc;">
-                    {nombre_u}
-                </div>
-                <div style="font-family:'Inter',sans-serif;font-size:0.80rem;color:#94a3b8;margin-top:2px;">
-                    {email_u}
-                </div>
-            </div>
-            <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">
-                {badge_adfree}
-                {badge_modo}
-            </div>
-        </div>
-        """,
-        unsafe_allow_html=True,
+    badges_html = f"{badge_adfree}{badge_modo}"
+    header_html = (
+        '<div style="padding:14px 16px;border-radius:12px;background:rgba(15,23,42,0.75);'
+        'border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;'
+        'align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">'
+        '<div>'
+        f'<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:700;font-size:1.0rem;color:#f8fafc;">{nombre_u}</div>'
+        f'<div style="font-family:\'Inter\',sans-serif;font-size:0.80rem;color:#94a3b8;margin-top:2px;">{email_u}</div>'
+        '</div>'
+        f'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">{badges_html}</div>'
+        '</div>'
     )
+    st.markdown(header_html, unsafe_allow_html=True)
 
     # ── Configuración de Alertas Automáticas por Correo ──────────────────
     if en_invitado:

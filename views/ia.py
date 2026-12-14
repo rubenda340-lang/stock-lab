@@ -2702,20 +2702,18 @@ def _render_chat_item(item: dict, is_last: bool = False, msg_idx: int = 0) -> No
         tools_html = ""
 
     st.markdown(
-        f"""
-        <div class="ia-modal-user-card">
-            <div class="ia-modal-user-tag">TÚ</div>
-            <div class="ia-modal-user-query">{_html.escape(q)}</div>
-        </div>
-        <div class="ia-modal-bot-card">
-            <div class="ia-modal-bot-head">
-                <div class="ia-modal-bot-title">{_html.escape(str(r.get('titulo', 'Respuesta')))}</div>
-                <span class="ia-modal-badge {badge_cls}">{_html.escape(str(m_tag))}</span>
-            </div>
-            {tools_html}
-            <div class="ia-modal-bot-text">{_md_a_html(r.get('texto', ''))}</div>
-        </div>
-        """,
+        f'<div class="ia-modal-user-card">'
+        f'<div class="ia-modal-user-tag">TÚ</div>'
+        f'<div class="ia-modal-user-query">{_html.escape(q)}</div>'
+        f'</div>'
+        f'<div class="ia-modal-bot-card">'
+        f'<div class="ia-modal-bot-head">'
+        f'<div class="ia-modal-bot-title">{_html.escape(str(r.get("titulo", "Respuesta")))}</div>'
+        f'<span class="ia-modal-badge {badge_cls}">{_html.escape(str(m_tag))}</span>'
+        f'</div>'
+        f'{tools_html}'
+        f'<div class="ia-modal-bot-text">{_md_a_html(r.get("texto", ""))}</div>'
+        f'</div>',
         unsafe_allow_html=True,
     )
 
