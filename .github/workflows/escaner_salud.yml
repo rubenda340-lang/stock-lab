@@ -1,10 +1,8 @@
 name: StockLab · Escáner Unificado de Salud
 
 on:
-  schedule:
-    # 07:17 UTC = 08:17 CET (invierno) / 09:17 CEST (verano), todos los días (lunes a domingo)
-    # Envía siempre el parte diario de salud de StockLab a rubenda340@gmail.com
-    - cron: "17 7 * * *"
+  # Programación puntual delegada a Google Cloud Scheduler (stocklab-escaner-salud,
+  # europe-west1, Europe/Madrid, 30 8 * * *) vía workflow_dispatch (solo a rubenda340@gmail.com).
   workflow_dispatch:
     inputs:
       mode:

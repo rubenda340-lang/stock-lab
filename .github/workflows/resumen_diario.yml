@@ -1,9 +1,8 @@
 name: StockLab · Resumen Diario al Cierre
 
 on:
-  schedule:
-    # 17:35 UTC = 18:35 CET (invierno) / 19:35 CEST (verano), lunes a viernes
-    - cron: "35 17 * * 1-5"
+  # Programación puntual delegada a Google Cloud Scheduler (stocklab-resumen-diario,
+  # europe-west1, Europe/Madrid, 35 18 * * 1-5) vía workflow_dispatch.
   workflow_dispatch:
 
 concurrency:
