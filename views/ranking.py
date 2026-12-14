@@ -35,17 +35,18 @@ def cargar_todos_los_fundamentales_en_paralelo(lista_tickers: list) -> dict:
     transitorios de Yahoo Finance en la nube (evita 0/9 o 0/8 congelados en caché).
     Los datos ausentes son None (nunca ficticios).
     """
-    def consultar_un_ticker(ticker: str, delay_s: float = 0.08):
+    def consultar_un_ticker(ticker: str, delay_s: float = 0.03):
         """Consulta individual usando la cascada de fuentes V7."""
         try:
-            time.sleep(delay_s)  # espaciado para evitar picos 429 en Yahoo Finance
+            if delay_s > 0:
+                time.sleep(delay_s)  # espaciado suave para evitar picos 429 en Yahoo Finance
             return ticker, fetch_fundamentals_uncached(ticker)
         except Exception:
             return ticker, {}
 
     dict_fundamentales = {}
-    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as executor:
-        futuros = {executor.submit(consultar_un_ticker, t, 0.08): t for t in lista_tickers}
+    with concurrent.futures.ThreadPoolExecutor(max_workers=10) as executor:
+        futuros = {executor.submit(consultar_un_ticker, t, 0.03): t for t in lista_tickers}
         for futuro in concurrent.futures.as_completed(futuros):
             try:
                 ticker, datos = futuro.result(timeout=25)
@@ -60,9 +61,9 @@ def cargar_todos_los_fundamentales_en_paralelo(lista_tickers: list) -> dict:
         or dict_fundamentales[t].get('_data_source') == 'fallback'
     ]
     if 0 < len(fallidos) <= 35:
-        time.sleep(0.8)
-        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as executor:
-            futuros_r = {executor.submit(consultar_un_ticker, t, 0.30): t for t in fallidos}
+        time.sleep(0.45)
+        with concurrent.futures.ThreadPoolExecutor(max_workers=4) as executor:
+            futuros_r = {executor.submit(consultar_un_ticker, t, 0.15): t for t in fallidos}
             for futuro in concurrent.futures.as_completed(futuros_r):
                 try:
                     ticker, datos = futuro.result(timeout=25)
@@ -2226,10 +2227,15 @@ def obtener_empresas_ranking_procesadas():
         info_fundamentales = diccionario_fundamentales.get(ticker, {})
         # Rescate automático cada 5 min si un ticker cotizado quedó en fallback (0/9 o 0/8)
         # por un rate-limit transitorio durante la precarga de 12 h
+        _tiene_precios_validos = (
+            df_ticker is not None
+            and not df_ticker.empty
+            and 'Close' in df_ticker.columns
+            and not df_ticker['Close'].dropna().empty
+        )
         if (
             (not info_fundamentales or info_fundamentales.get('_data_source') == 'fallback')
-            and df_ticker is not None
-            and not df_ticker.empty
+            and _tiene_precios_validos
             and _rescates_realizados < 8
         ):
             _rescates_realizados += 1

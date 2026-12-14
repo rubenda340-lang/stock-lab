@@ -25,6 +25,9 @@ LLM Agent: services/llm_agent.py · Tracking: database/predicciones.py
 """
 
 import os
+import threading
+import time
+from datetime import datetime as _dt_ia, time as _time_ia
 from typing import Dict, Optional
 
 import numpy as np
@@ -5289,18 +5292,77 @@ def _render_auditoria_metodologia() -> None:
     st.html(audit_html)
 
 
-def precargar_ia() -> None:
+_IA_CATCHUP_LOCK = threading.Lock()
+_IA_CATCHUP_LAST_TS: float = 0.0
+_IA_CATCHUP_LAST_BUCKET = None
+_IA_CATCHUP_TTL_S: float = 1800.0  # 30 min por ventana (cambia automáticamente al cruzar 18:30 CET)
+
+
+def _ia_catchup_bucket():
+    """Identifica la ventana de emisión actual (fecha Madrid, post-18:30 CET)."""
+    try:
+        from zoneinfo import ZoneInfo
+        ahora = _dt_ia.now(ZoneInfo("Europe/Madrid"))
+    except Exception:
+        ahora = _dt_ia.now()
+    return (ahora.date().isoformat(), ahora.time() >= _time_ia(18, 30))
+
+
+def _ejecutar_catch_up_con_cooldown(blocking: bool = False) -> None:
+    """
+    Ejecuta catch_up_emision() con guarda de concurrencia y cooldown de 30 min
+    (reiniciado al cruzar las 18:30 CET o cambiar de día).
+    Evita repetir descargas 2y sin caché de 117 tickers en cada F5 o clic a IA.
+    """
+    global _IA_CATCHUP_LAST_TS, _IA_CATCHUP_LAST_BUCKET
+    bucket = _ia_catchup_bucket()
+    now = time.monotonic()
+    if (
+        _IA_CATCHUP_LAST_BUCKET == bucket
+        and _IA_CATCHUP_LAST_TS > 0
+        and (now - _IA_CATCHUP_LAST_TS) < _IA_CATCHUP_TTL_S
+    ):
+        return
+
+    acquired = _IA_CATCHUP_LOCK.acquire(blocking=blocking)
+    if not acquired:
+        return  # Ya hay otro hilo ejecutando el catch-up en este momento
+    try:
+        now = time.monotonic()
+        bucket = _ia_catchup_bucket()
+        if (
+            _IA_CATCHUP_LAST_BUCKET == bucket
+            and _IA_CATCHUP_LAST_TS > 0
+            and (now - _IA_CATCHUP_LAST_TS) < _IA_CATCHUP_TTL_S
+        ):
+            return
+        from services.emision import catch_up_emision
+        res = catch_up_emision() or {}
+        if res.get("status") not in ("error", "error_descarga"):
+            _IA_CATCHUP_LAST_TS = time.monotonic()
+            _IA_CATCHUP_LAST_BUCKET = bucket
+            if int(res.get("insertadas") or 0) > 0 or int(res.get("resueltas") or 0) > 0:
+                _limpiar_caches_ia_pred()
+                try:
+                    _ia_obtener_resueltas("Todos", limite=250)
+                    _ia_obtener_pendientes("Todos", solo_vigentes=True, limite=1500)
+                except Exception:
+                    pass
+    except Exception:
+        pass
+    finally:
+        _IA_CATCHUP_LOCK.release()
+
+
+def precargar_ia(incluir_llm_uso: bool = True) -> None:
     """
     Precarga y calienta todas las cachés y datos del área de Inteligencia Artificial
     para que la navegación a la pestaña 'IA' sea instantánea (0 ms).
 
-    Ejecuta:
-      1. Cálculo y almacenamiento en caché (@st.cache_data) del Radar Predictivo.
-      2. Inicialización de la tabla de predicciones, resolución automática de vencidas
-         y registro de las señales emitidas hoy.
-      3. Lectura y cacheo en memoria de los fundamentales en disco para el Asistente.
-      4. Precarga de las métricas e historial de predicciones.
-      5. Precarga del estado y límites de uso del modelo de IA por defecto.
+    Orden optimizado (seguro tanto en hilo principal como en segundo plano):
+      1. Cachés rápidas de UI primero: Radar, fundamentales en disco, histórico e historial DB.
+      2. Catch-up de emisión diaria protegido por cooldown/ventana 18:30 CET.
+      3. Estado de uso LLM (solo cuando hay contexto de sesión de usuario).
     """
     try:
         empresas = query_all(
@@ -5313,20 +5375,12 @@ def precargar_ia() -> None:
         nombres = tuple(e["nombre"] for e in empresas)
         tilts = _cargar_tilts(tickers)
 
-        # 0. Catch-up de emisión si se perdió el inicio programado de las 18:35 CET
-        try:
-            from services.emision import catch_up_emision
-            catch_up_emision()
-        except Exception:
-            pass
-
         # 1. Radar predictivo multitemporal (cacheado con @st.cache_data 5 min)
-        radar = signal_engine.calcular_radar(tickers, nombres, tilts)
+        signal_engine.calcular_radar(tickers, nombres, tilts)
 
-        # 2. Tracking de predicciones: inicialización de tablas (emisión delegada en catch_up_emision)
+        # 2. Inicialización ligera de tablas de tracking
         try:
             db_pred.init_predicciones_table()
-            st.session_state["_ia_tracking_sincronizado"] = True
         except Exception:
             pass
 
@@ -5336,8 +5390,7 @@ def precargar_ia() -> None:
         except Exception:
             pass
 
-        # 4. Caché rápido de históricos y tablas ligeras del área IA
-        #    (evita el bucle sin caché de 5 horizontes × ~13s = ~66s en el arranque)
+        # 4. Caché de históricos y tablas ligeras del área IA
         try:
             cargar_datos_cache_historico()
             _ia_obtener_resueltas("Todos", limite=250)
@@ -5345,13 +5398,21 @@ def precargar_ia() -> None:
         except Exception:
             pass
 
-        # 5. Estado de uso diario del modelo LLM
-        try:
-            if llm_agent.disponible():
-                modelo_def = llm_agent.get_default_modelo()
-                llm_agent.obtener_uso_hoy(modelo_def)
-        except Exception:
-            pass
+        # 5. Catch-up de emisión (descarga 2y) tras calentar la UI, con cooldown 30 min / 18:30 CET
+        _ejecutar_catch_up_con_cooldown(blocking=False)
+
+        # 6. Marcar sincronización en sesión solo si estamos dentro de un ScriptRunContext activo
+        if incluir_llm_uso:
+            try:
+                st.session_state["_ia_tracking_sincronizado"] = True
+            except Exception:
+                pass
+            try:
+                if llm_agent.disponible():
+                    modelo_def = llm_agent.get_default_modelo()
+                    llm_agent.obtener_uso_hoy(modelo_def)
+            except Exception:
+                pass
 
     except Exception as e:
         print(f"[PREWARM IA ERROR] {e}")
@@ -5376,8 +5437,12 @@ def show() -> None:
     if not st.session_state.get("_ia_tracking_sincronizado"):
         try:
             db_pred.init_predicciones_table()
-            from services.emision import catch_up_emision
-            catch_up_emision()
+            threading.Thread(
+                target=_ejecutar_catch_up_con_cooldown,
+                kwargs={"blocking": False},
+                name="stocklab-ia-catchup",
+                daemon=True,
+            ).start()
             st.session_state["_ia_tracking_sincronizado"] = True
         except Exception:
             pass

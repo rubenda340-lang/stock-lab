@@ -863,15 +863,23 @@ if _is_cloud_auth() and not _is_cloud_authed() and not _is_guest_mode():
     st.stop()
 
 # 3b. Precarga Global Unificada del Ecosistema StockLab (StockLab Loading Terminal)
-#     Ejecuta una única vez por sesión para calentar todas las cachés en memoria
-#     (Dashboard, Empresas, Watchlist, Ranking, Mi Cartera e IA). Tras esto, la navegación es instantánea (0 ms).
+#     Si las cachés globales del servidor ya están calientes (< 4 min, p. ej. al pulsar F5
+#     o entrar un segundo usuario), evita mostrar la pantalla de espera completa y solo
+#     sincroniza en silencio los tickers propios del usuario actual.
 if "_ecosistema_precargado" not in st.session_state:
-    with st.spinner("Sincronizando datos de StockLab"):
-        try:
-            from services.prewarm import precargar_ecosistema_completo
-            precargar_ecosistema_completo()
-        except Exception as e:
-            print(f"[PREWARM ERROR] {e}")
+    try:
+        from services.prewarm import (
+            esta_ecosistema_caliente,
+            precargar_datos_usuario_actual,
+            precargar_ecosistema_completo,
+        )
+        if esta_ecosistema_caliente():
+            precargar_datos_usuario_actual()
+        else:
+            with st.spinner("Sincronizando datos de StockLab"):
+                precargar_ecosistema_completo()
+    except Exception as e:
+        print(f"[PREWARM ERROR] {e}")
     st.session_state["_ecosistema_precargado"] = True
     st.session_state["_eventos_sincronizados"] = True
 

@@ -15,6 +15,7 @@ Mecanismo de protección de frecuencia:
 import streamlit as st
 import os
 import time
+import threading
 import datetime as _dt
 import concurrent.futures
 import pandas as pd
@@ -25,6 +26,8 @@ from database import (
     query_all, obtener_watchlist,
     calcular_posiciones_abiertas_filtradas, get_connection,
 )
+
+_EVENT_SYNC_LOCK = threading.Lock()
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -50,7 +53,7 @@ _yf_session.headers.update({
 # Sincronización global de eventos corporativos
 # ═══════════════════════════════════════════════════════════════════
 
-def sincronizar_eventos_db(force=False):
+def sincronizar_eventos_db(force=False, extra_tickers=None):
     """
     Sincroniza la tabla 'eventos' de SQLite con fuentes de datos corporativos.
 
@@ -61,7 +64,18 @@ def sincronizar_eventos_db(force=False):
     Protección de frecuencia:
       - Fichero data/cache/last_event_sync.txt → 1 sync/día máximo.
       - Idempotencia vía UNIQUE(ticker, evento, fecha) ON CONFLICT REPLACE.
+      - `extra_tickers`: lista opcional preextraída en el hilo principal para permitir
+        ejecución paralela segura sin leer st.session_state desde hilos secundarios.
     """
+    if not _EVENT_SYNC_LOCK.acquire(blocking=False):
+        return
+    try:
+        _sincronizar_eventos_db_impl(force=force, extra_tickers=extra_tickers)
+    finally:
+        _EVENT_SYNC_LOCK.release()
+
+
+def _sincronizar_eventos_db_impl(force=False, extra_tickers=None):
     hoy = _dt.date.today()
     hoy_str = hoy.isoformat()
     cache_dir = "data/cache"
@@ -101,19 +115,23 @@ def sincronizar_eventos_db(force=False):
             pass
 
     # ── Gather tickers ───────────────────────────────────────────────────
-    try:
-        df_wl = obtener_watchlist()
-        wl_tickers = df_wl['ticker'].tolist() if not df_wl.empty else []
-    except Exception:
-        wl_tickers = []
-    try:
-        posiciones = calcular_posiciones_abiertas_filtradas("REAL")
-        port_tickers = [p['ticker'] for p in posiciones]
-    except Exception:
-        port_tickers = []
+    if extra_tickers is not None:
+        user_tickers = [str(t).strip().upper() for t in extra_tickers if t]
+    else:
+        try:
+            df_wl = obtener_watchlist()
+            wl_tickers = df_wl['ticker'].tolist() if not df_wl.empty else []
+        except Exception:
+            wl_tickers = []
+        try:
+            posiciones = calcular_posiciones_abiertas_filtradas("REAL")
+            port_tickers = [p['ticker'] for p in posiciones]
+        except Exception:
+            port_tickers = []
+        user_tickers = wl_tickers + port_tickers
 
     default_tickers = ["SAN.MC", "BBVA.MC", "REP.MC", "TEF.MC", "ITX.MC", "IBE.MC"]
-    tickers = list(set(wl_tickers + port_tickers + default_tickers))
+    tickers = list(set(user_tickers + default_tickers))
 
     conn = get_connection()
     try:

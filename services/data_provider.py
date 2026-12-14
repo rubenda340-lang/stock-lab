@@ -203,6 +203,12 @@ def _enriquecer_con_fast_info_dp(ticker_obj, d: Dict) -> Dict:
     clave ausentes. fast_info es un endpoint ligero de yfinance que a veces
     reporta datos que .info omite (ej: marketCap para FCC, Prisa, Deoleo).
     """
+    if (
+        d.get('marketCap') is not None
+        and d.get('currentPrice') is not None
+        and d.get('previousClose') is not None
+    ):
+        return d
     try:
         fi = ticker_obj.fast_info
         if d.get('marketCap') is None:
