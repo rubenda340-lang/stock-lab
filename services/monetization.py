@@ -33,6 +33,7 @@ from typing import Any
 import streamlit as st
 
 _DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-8214309501209879"
+_DEFAULT_IMPACT_VERIFICATION = "c1e6578a-bab7-4f5f-919a-60223353f45c"
 _OWNER_AD_FREE_EMAILS = {"rubenda340@gmail.com"}
 _BOT_OR_QA_DOMAINS = ("@stocklab.test", "@example.com", "@example.invalid", "@localhost")
 _BOT_OR_QA_PREFIXES = ("agente.", "robot.", "qa_stocklab")
@@ -41,6 +42,10 @@ _CLIENT_ID_RE = re.compile(r"^ca-pub-(\d{10,20})$")
 _SLOT_ID_RE = re.compile(r"^\d{6,16}$")
 _META_MARKER_RE = re.compile(
     r'\s*<meta\s+name="google-adsense-account"\s+content="[^"]*"\s*/?>',
+    re.IGNORECASE,
+)
+_IMPACT_MARKER_RE = re.compile(
+    r"""\s*<meta\s+name=['"]impact-site-verification['"]\s+(?:value|content)=['"][^'"]*['"]\s*/?>""",
     re.IGNORECASE,
 )
 _SCRIPT_MARKER_RE = re.compile(
@@ -224,15 +229,23 @@ def render_banner_adsense_discreto() -> None:
     )
 
 
-def _inject_adsense_head_tags(html_path: Path, client_id: str, include_script: bool = False) -> None:
+def _inject_adsense_head_tags(
+    html_path: Path,
+    client_id: str,
+    include_script: bool = False,
+    impact_token: str = "",
+) -> None:
     if not html_path.exists():
         return
     try:
         raw = html_path.read_text(encoding="utf-8")
         cleaned = _META_MARKER_RE.sub("", raw)
+        cleaned = _IMPACT_MARKER_RE.sub("", cleaned)
         cleaned = _SCRIPT_MARKER_RE.sub("", cleaned)
 
         injection = f'\n  <meta name="google-adsense-account" content="{client_id}" />'
+        if impact_token:
+            injection += f"\n  <meta name='impact-site-verification' value='{impact_token}'>"
         if include_script:
             injection += (
                 "\n  <!-- sl-adsense-verify-start -->\n"
@@ -285,9 +298,20 @@ def bootstrap_archivos_raiz_y_meta() -> int:
                 print(f"[MONETIZATION BOOTSTRAP WARN] No se pudo escribir {target}: {exc}")
 
         verify_script = _env("ADSENSE_VERIFY_SCRIPT").lower() in ("1", "true", "yes", "on")
-        _inject_adsense_head_tags(st_static / "index.html", client_id, include_script=False)
+        impact_token = (_env("IMPACT_SITE_VERIFICATION") or _DEFAULT_IMPACT_VERIFICATION).strip()
+        _inject_adsense_head_tags(
+            st_static / "index.html",
+            client_id,
+            include_script=False,
+            impact_token=impact_token,
+        )
         for static_page in ("inicio.html", "guia-bolsa-espanola.html"):
-            _inject_adsense_head_tags(app_static / static_page, client_id, include_script=verify_script)
-        print(f"[MONETIZATION BOOTSTRAP OK] ads.txt/robots.txt/sitemap.xml + meta pub-{pub_num} listos (verify_script={verify_script})")
+            _inject_adsense_head_tags(
+                app_static / static_page,
+                client_id,
+                include_script=verify_script,
+                impact_token=impact_token,
+            )
+        print(f"[MONETIZATION BOOTSTRAP OK] ads.txt/robots.txt/sitemap.xml + meta pub-{pub_num} + impact listos (verify_script={verify_script})")
 
     return 0
