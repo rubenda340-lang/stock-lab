@@ -1167,15 +1167,13 @@ def _mostrar_ficha(empresa):
             unsafe_allow_html=True,
         )
 
-    # ── Índice de Salud Fundamental (Motor A) ────────────────────────────────
+    # ── Índice de Salud Fundamental ──────────────────────────────────────────
     try:
         from views.ranking import _calcular_cobertura_fundamental
         _cov_emp = _calcular_cobertura_fundamental(info_scoring, sector_val)
-        _mod_badge = "Modelo Financiero" if _cov_emp["modelo_financiero"] else "Modelo Estándar"
         _cov_badge_txt = f"Datos: {_cov_emp['disponibles']}/{_cov_emp['total']} · {_cov_emp['nivel']}"
         _cov_col = "#34d399" if _cov_emp["nivel"] == "Alta" else ("#38bdf8" if _cov_emp["nivel"] == "Media" else "#fbbf24")
         _cov_pills_html = (
-            f' <span class="active-counter-badge" style="color:#cbd5e1;border-color:rgba(148,163,184,0.28);background:rgba(148,163,184,0.08);">{_mod_badge}</span>'
             f' <span class="active-counter-badge" style="color:{_cov_col};border-color:{_cov_col}44;background:{_cov_col}14;">{_cov_badge_txt}</span>'
         )
     except Exception:
@@ -1183,8 +1181,7 @@ def _mostrar_ficha(empresa):
 
     st.markdown('<div class="emp-divider"></div>', unsafe_allow_html=True)
     st.markdown(
-        '<div class="sl-section-title">Índice de Salud Fundamental '
-        '<span class="active-counter-badge">[ Motor A · 0-100 pts ]</span>'
+        '<div class="sl-section-title">Índice de Salud Fundamental'
         f'{_cov_pills_html}'
         '</div>',
         unsafe_allow_html=True
@@ -1203,21 +1200,28 @@ def _mostrar_ficha(empresa):
                 sector=sector_val,
             )
 
-            # Píldora coloreada por nivel de salud fundamental
+            # Resumen compacto integrado dentro de la cabecera global (sin caja redundante abajo)
+            resumen_txt = generar_resumen_fundamental(info_scoring) or "Evaluación global basada en 5 pilares fundamentales y técnicos"
+
+            # Tarjeta global simétrica: diagnóstico a la izquierda, puntuación luminosa a la derecha
             score_val = score_data['score_global']
             score_color = "#34d399" if score_val >= 70 else "#fbbf24" if score_val >= 45 else "#f87171"
+            score_tag = "Solidez Alta" if score_val >= 70 else ("Equilibrada" if score_val >= 45 else "Exigente")
             st.markdown(
-                f"<div class='score-global-pill' style='border-color:rgba(148,163,184,0.14);"
-                f" background:linear-gradient(135deg,{score_color}12, #111723 65%);"
+                f"<div class='score-global-pill' style='justify-content:space-between;flex-wrap:wrap;padding:18px 24px;"
+                f" border-color:rgba(148,163,184,0.16);background:linear-gradient(135deg,{score_color}12, #111723 62%);"
                 f" box-shadow: var(--sl-shadow-card);'>"
-                f"<div style='display:flex;align-items:center;gap:12px;'>"
+                f"<div style='display:flex;align-items:center;gap:14px;min-width:0;flex:1;'>"
                 f"<span style='width:10px;height:10px;border-radius:50%;background:{score_color};box-shadow:0 0 12px {score_color}99;flex-shrink:0;display:inline-block;'></span>"
-                f"<div>"
-                f"<div class='score-label'>Índice de Salud Fundamental StockLab</div>"
-                f"<div style='font-family:Inter,sans-serif;font-size:0.78rem;color:#94a3b8;'>Evaluación global del activo basada en 5 dimensiones estratégicas</div>"
+                f"<div style='min-width:0;'>"
+                f"<div style='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:4px;'>"
+                f"<span class='score-label' style='flex:none;'>Evaluación Global StockLab</span>"
+                f"<span style='font-size:0.68rem;font-weight:700;padding:2px 9px;border-radius:999px;color:{score_color};background:{score_color}18;border:1px solid {score_color}40;'>{score_tag}</span>"
+                f"</div>"
+                f"<div style='font-family:Inter,sans-serif;font-size:0.82rem;color:#cbd5e1;line-height:1.45;'>{resumen_txt}</div>"
                 f"</div>"
                 f"</div>"
-                f"<div style='display:flex;align-items:baseline;gap:6px;'>"
+                f"<div style='display:flex;align-items:baseline;gap:6px;flex-shrink:0;'>"
                 f"<span class='score-number' style='color:{score_color};font-variant-numeric:tabular-nums;'>{score_val:.0f}</span>"
                 f"<span class='score-denom'>/ 100 pts</span>"
                 f"</div>"
@@ -1225,7 +1229,7 @@ def _mostrar_ficha(empresa):
                 unsafe_allow_html=True
             )
 
-            # 5 Tarjetas Ejecutivas de Pilares Fundamentales (sin iconos decorativos)
+            # 5 Tarjetas Ejecutivas de Pilares Fundamentales con mayor respiro visual
             pilares = [
                 {"label": "Calidad Negocio", "val": score_data['calidad'], "max": 30, "color": "#34d399"},
                 {"label": "Valoración",       "val": score_data['val'],     "max": 25, "color": "#fbbf24"},
@@ -1239,16 +1243,16 @@ def _mostrar_ficha(empresa):
                 pct = min(100.0, max(0.0, (p['val'] / p['max']) * 100.0)) if p['max'] > 0 else 0
                 cards_html.append(
                     f'<div style="background:var(--sl-surface-glass);'
-                    f'border:1px solid var(--sl-border-default);border-radius:12px;padding:16px 14px;'
+                    f'border:1px solid var(--sl-border-default);border-radius:12px;padding:18px 16px;'
                     f'box-shadow:var(--sl-shadow-card);position:relative;overflow:hidden;'
-                    f'display:flex;flex-direction:column;justify-content:space-between;min-height:115px;">'
-                    f'<div style="display:flex;align-items:center;gap:7px;margin-bottom:8px;">'
+                    f'display:flex;flex-direction:column;justify-content:space-between;min-height:118px;">'
+                    f'<div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">'
                     f'<span style="width:6px;height:6px;border-radius:50%;background:{p["color"]};display:inline-block;flex-shrink:0;"></span>'
                     f'<span style="font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:600;'
                     f'color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;">{p["label"]}</span>'
                     f'</div>'
-                    f'<div style="display:flex;align-items:baseline;gap:4px;margin-bottom:8px;">'
-                    f'<span style="font-family:\'JetBrains Mono\',monospace;font-variant-numeric:tabular-nums;font-size:1.45rem;font-weight:700;'
+                    f'<div style="display:flex;align-items:baseline;gap:4px;margin-bottom:10px;">'
+                    f'<span style="font-family:\'JetBrains Mono\',monospace;font-variant-numeric:tabular-nums;font-size:1.50rem;font-weight:700;'
                     f'color:{p["color"]};line-height:1;">{p["val"]:.1f}</span>'
                     f'<span style="font-family:\'Inter\',sans-serif;font-size:0.75rem;color:#64748b;font-weight:500;">/{p["max"]} pts</span>'
                     f'</div>'
@@ -1259,75 +1263,94 @@ def _mostrar_ficha(empresa):
                 )
 
             st.markdown(
-                f'<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 145px), 1fr));gap:12px;margin:12px 0 16px 0;">'
+                f'<div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(min(100%, 155px), 1fr));gap:14px;margin:14px 0 6px 0;">'
                 + "".join(cards_html) +
                 '</div>',
                 unsafe_allow_html=True
             )
 
-            resumen_txt = generar_resumen_fundamental(info_scoring)
-            if resumen_txt:
-                st.markdown(
-                    f'<div style="background:var(--sl-surface-glass);'
-                    f'border:1px solid var(--sl-border-default);border-left:3px solid #38bdf8;border-radius:12px;'
-                    f'padding:14px 18px;margin-top:14px;font-family:\'Inter\',sans-serif;font-size:0.84rem;'
-                    f'color:#cbd5e1;line-height:1.55;box-shadow:var(--sl-shadow-card);">'
-                    f'<span style="color:#7dd3fc;font-weight:600;margin-right:6px;">Diagnóstico Fundamental:</span>'
-                    f'{resumen_txt}</div>',
-                    unsafe_allow_html=True
-                )
-
         except Exception as e:
             st.warning(f"No se pudieron calcular las métricas unificadas: {e}")
 
-    # ── Noticias Recientes y Sentimiento (gratuito, cacheado 30 min) ─────────
+    # ── Noticias Recientes y Sentimiento (protagonismo visual en tarjetas) ───
     st.markdown('<div class="emp-divider"></div>', unsafe_allow_html=True)
-    with st.expander(f"Noticias Recientes y Sentimiento ({len(noticias_empresa)})", expanded=False):
-        if not noticias_empresa:
-            st.info("No se han encontrado titulares recientes disponibles para esta compañía.")
-        else:
-            try:
-                from services.news_sentiment import resumen_sentimiento
-                sent_res = resumen_sentimiento(noticias_empresa)
-                sent_lbl = sent_res.get("etiqueta", "Mixto")
-                sent_col = "#34d399" if sent_lbl == "Favorable" else ("#f87171" if sent_lbl == "Desfavorable" else "#38bdf8")
+    _sent_hdr_html = ""
+    if noticias_empresa:
+        try:
+            from services.news_sentiment import resumen_sentimiento
+            sent_res = resumen_sentimiento(noticias_empresa)
+            sent_lbl = sent_res.get("etiqueta", "Mixto")
+            sent_col = "#34d399" if sent_lbl == "Favorable" else ("#f87171" if sent_lbl == "Desfavorable" else "#38bdf8")
+            _sent_hdr_html = (
+                f' <span style="display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 11px;'
+                f'border-radius:999px;font-family:\'Inter\',sans-serif;font-size:0.72rem;font-weight:700;'
+                f'background:{sent_col}16;border:1px solid {sent_col}44;color:{sent_col};">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:{sent_col};box-shadow:0 0 8px {sent_col}aa;display:inline-block;"></span>'
+                f'Sentimiento {_html.escape(str(sent_lbl))}</span>'
+                f' <span style="font-family:\'Inter\',sans-serif;font-size:0.74rem;font-weight:500;color:#94a3b8;margin-left:6px;">'
+                f'{sent_res.get("positivas", 0)} pos · {sent_res.get("neutrales", 0)} neu · {sent_res.get("negativas", 0)} neg</span>'
+            )
+        except Exception:
+            _sent_hdr_html = ""
+
+    st.markdown(
+        f'<div class="sl-section-title" style="flex-wrap:wrap;gap:6px;">Noticias Recientes y Sentimiento '
+        f'<span class="active-counter-badge">[ {len(noticias_empresa)} ]</span>'
+        f'{_sent_hdr_html}</div>',
+        unsafe_allow_html=True,
+    )
+
+    if not noticias_empresa:
+        st.markdown(
+            '<div style="padding:18px 20px;border-radius:12px;background:var(--sl-surface-glass);'
+            'border:1px solid var(--sl-border-default);color:#94a3b8;font-size:0.84rem;">'
+            'No se han encontrado titulares recientes disponibles para esta compañía.</div>',
+            unsafe_allow_html=True,
+        )
+    else:
+        def _build_news_card(n_item: dict) -> str:
+            tit = _html.escape(str(n_item.get("titulo") or "Sin titular"))
+            fuente = _html.escape(str(n_item.get("fuente") or "Fuente externa"))
+            fecha_n = _html.escape(str(n_item.get("fecha") or ""))
+            enlace = str(n_item.get("link") or n_item.get("enlace") or "").strip()
+            sent_n = str(n_item.get("sentimiento") or "Neutral")
+            c_s = "#34d399" if sent_n == "Positivo" else ("#f87171" if sent_n == "Negativo" else "#94a3b8")
+            has_link = enlace.startswith(("http://", "https://"))
+            tit_html = (
+                f"<a class='emp-news-link' href='{_html.escape(enlace)}' target='_blank' rel='noopener noreferrer'>{tit}</a>"
+                if has_link
+                else f"<span style='color:#f1f5f9;font-weight:600;'>{tit}</span>"
+            )
+            arrow_html = "<span style='color:#38bdf8;font-weight:700;'>↗</span>" if has_link else ""
+            return (
+                f"<div class='emp-news-card' style='border-top:2px solid {c_s}88;'>"
+                f"<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;'>"
+                f"<span style='font-size:0.68rem;font-weight:700;color:{c_s};padding:2px 9px;border-radius:999px;"
+                f"border:1px solid {c_s}44;background:{c_s}14;white-space:nowrap;'>{_html.escape(sent_n)}</span>"
+                f"<span style='font-family:JetBrains Mono,monospace;font-size:0.70rem;color:#64748b;white-space:nowrap;'>{fecha_n}</span>"
+                f"</div>"
+                f"<div style='font-family:Inter,sans-serif;font-size:0.86rem;line-height:1.5;flex:1;margin-bottom:12px;'>{tit_html}</div>"
+                f"<div style='display:flex;justify-content:space-between;align-items:center;font-size:0.73rem;color:#7c92b0;padding-top:8px;border-top:1px solid rgba(148,163,184,0.09);'>"
+                f"<span style='overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'>{fuente}</span>{arrow_html}"
+                f"</div></div>"
+            )
+
+        top_cards = "".join(_build_news_card(it) for it in noticias_empresa[:3])
+        st.markdown(
+            f"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:10px 0 8px 0;'>"
+            f"{top_cards}</div>",
+            unsafe_allow_html=True,
+        )
+
+        extras = noticias_empresa[3:6]
+        if extras:
+            with st.expander(f"Ver {len(extras)} {'noticia más' if len(extras) == 1 else 'noticias más'}", expanded=False):
+                extra_cards = "".join(_build_news_card(it) for it in extras)
                 st.markdown(
-                    f"<div style='display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;'>"
-                    f"<span style='padding:3px 10px;border-radius:999px;font-size:0.72rem;font-weight:700;"
-                    f"background:{sent_col}18;border:1px solid {sent_col}44;color:{sent_col};'>"
-                    f"Sentimiento: {_html.escape(str(sent_lbl))}</span>"
-                    f"<span style='font-size:0.78rem;color:#94a3b8;'>"
-                    f"{sent_res.get('positivas', 0)} positivas · {sent_res.get('neutrales', 0)} neutrales · {sent_res.get('negativas', 0)} negativas</span>"
-                    f"</div>",
+                    f"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:6px 0;'>"
+                    f"{extra_cards}</div>",
                     unsafe_allow_html=True,
                 )
-            except Exception:
-                pass
-
-            filas_news = []
-            for n_item in noticias_empresa[:6]:
-                tit = _html.escape(str(n_item.get("titulo") or "Sin titular"))
-                fuente = _html.escape(str(n_item.get("fuente") or "Fuente externa"))
-                fecha_n = _html.escape(str(n_item.get("fecha") or ""))
-                enlace = str(n_item.get("link") or n_item.get("enlace") or "").strip()
-                sent_n = str(n_item.get("sentimiento") or "Neutral")
-                c_s = "#34d399" if sent_n == "Positivo" else ("#f87171" if sent_n == "Negativo" else "#94a3b8")
-                tit_html = (
-                    f"<a href='{_html.escape(enlace)}' target='_blank' rel='noopener' "
-                    f"style='color:#e2e8f0;text-decoration:none;font-weight:600;'>{tit}</a>"
-                    if enlace.startswith(("http://", "https://"))
-                    else f"<span style='color:#e2e8f0;font-weight:600;'>{tit}</span>"
-                )
-                filas_news.append(
-                    f"<div style='padding:10px 14px;border-radius:10px;background:rgba(11,17,30,0.65);"
-                    f"border:1px solid rgba(148,163,184,0.10);margin-bottom:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;'>"
-                    f"<div style='font-size:0.84rem;line-height:1.45;'>{tit_html}"
-                    f"<div style='font-size:0.72rem;color:#64748b;margin-top:3px;'>{fuente}{(' · ' + fecha_n) if fecha_n else ''}</div></div>"
-                    f"<span style='font-size:0.68rem;font-weight:700;color:{c_s};padding:2px 8px;border-radius:999px;"
-                    f"border:1px solid {c_s}44;background:{c_s}14;white-space:nowrap;'>{_html.escape(sent_n)}</span>"
-                    f"</div>"
-                )
-            st.markdown("".join(filas_news), unsafe_allow_html=True)
 
 
 
@@ -2407,6 +2430,34 @@ def show():
         color: #64748b !important;
         align-self: flex-end !important;
         margin-bottom: 4px !important;
+    }
+
+    /* ── Tarjetas destacadas de Noticias y Sentimiento ───────────────── */
+    .emp-news-card {
+        background: var(--sl-surface-glass) !important;
+        border: 1px solid var(--sl-border-default) !important;
+        border-radius: 13px !important;
+        padding: 16px 18px !important;
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: space-between !important;
+        min-height: 152px !important;
+        box-shadow: var(--sl-shadow-card) !important;
+        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+    }
+    .emp-news-card:hover {
+        transform: translateY(-2px) !important;
+        border-color: rgba(56, 189, 248, 0.36) !important;
+        box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.72) !important;
+    }
+    .emp-news-link {
+        color: #f1f5f9 !important;
+        text-decoration: none !important;
+        font-weight: 600 !important;
+        transition: color 160ms ease !important;
+    }
+    .emp-news-link:hover {
+        color: #7dd3fc !important;
     }
 
     /* ── Metric Cards padding override ───────────────────────────────── */
