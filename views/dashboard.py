@@ -530,7 +530,6 @@ def show():
     /* Align segmented controls inside headers flush-right on a single crisp row (Streamlit 1.58 stButtonGroup) */
     .st-key-periodo_ibex_dashboard,
     .st-key-dash_filtro_alertas,
-    .st-key-dash_cartera_seg,
     div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
     div[data-testid="stElementContainer"]:has(div[data-testid="stSegmentedControl"]),
     div[data-testid="stSegmentedControl"] {
@@ -540,7 +539,6 @@ def show():
     }
     .st-key-periodo_ibex_dashboard > div,
     .st-key-dash_filtro_alertas > div,
-    .st-key-dash_cartera_seg > div,
     div[data-testid="stButtonGroup"],
     div[data-testid="stSegmentedControl"] > div,
     div[data-testid="stSegmentedControl"] [data-baseweb="button-group"] {
@@ -588,13 +586,11 @@ def show():
         box-shadow: 0 4px 16px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
     }
 
-    /* Alineación vertical exacta de cabeceras con filtro (Monitor Ejecutivo y Centro de Alertas) */
-    .st-key-dash_monitor_hdr_row,
+    /* Alineación vertical exacta de cabecera con filtro en Centro de Alertas */
     .st-key-dash_alertas_hdr_row {
         margin-top: 14px !important;
         margin-bottom: -4px !important;
     }
-    section[data-testid="stMain"] .st-key-dash_monitor_hdr_row .sl-section-title,
     section[data-testid="stMain"] .st-key-dash_alertas_hdr_row .sl-section-title {
         margin-top: 0 !important;
         margin-bottom: 0 !important;
@@ -754,10 +750,9 @@ def show():
             margin-left: 0 !important;
             margin-top: 2px !important;
         }
-        /* En móvil, alinear a la izquierda la barra de rangos (1D..5Y), selector Simulada/Real y filtros de alertas */
+        /* En móvil, alinear a la izquierda la barra de rangos (1D..5Y) y filtros de alertas */
         .st-key-periodo_ibex_dashboard,
         .st-key-dash_filtro_alertas,
-        .st-key-dash_cartera_seg,
         div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
         div[data-testid="stElementContainer"]:has(div[data-testid="stSegmentedControl"]),
         div[data-testid="stSegmentedControl"] {
@@ -765,7 +760,6 @@ def show():
         }
         .st-key-periodo_ibex_dashboard > div,
         .st-key-dash_filtro_alertas > div,
-        .st-key-dash_cartera_seg > div,
         div[data-testid="stButtonGroup"],
         div[data-testid="stSegmentedControl"] > div,
         div[data-testid="stSegmentedControl"] [data-baseweb="button-group"] {
@@ -773,7 +767,6 @@ def show():
             margin-left: 0 !important;
             margin-right: auto !important;
         }
-        .st-key-dash_monitor_hdr_row,
         .st-key-dash_alertas_hdr_row {
             margin-bottom: 4px !important;
         }
@@ -1057,19 +1050,6 @@ def show():
     if st.session_state.get("dashboard_mercado_sel") not in opciones_mercado and opciones_mercado:
         st.session_state["dashboard_mercado_sel"] = opciones_mercado[0]
 
-    # Sincronizar cartera activa con Mi Cartera (por defecto la que tenga posiciones, o SIMULADA)
-    if "tipo_cartera_activa" not in st.session_state:
-        try:
-            _pos_r_init = calcular_posiciones_abiertas_filtradas("REAL")
-            st.session_state["tipo_cartera_activa"] = "REAL" if _pos_r_init else "SIMULADA"
-        except Exception:
-            st.session_state["tipo_cartera_activa"] = "SIMULADA"
-
-    tipo_cartera_dash = st.session_state.get("tipo_cartera_activa", "SIMULADA")
-    if tipo_cartera_dash not in ("SIMULADA", "REAL"):
-        tipo_cartera_dash = "SIMULADA"
-        st.session_state["tipo_cartera_activa"] = "SIMULADA"
-
     # ── Cabecera institucional + Selector compacto de Mercado a la derecha ──
     with st.container(key="dash_header_row"):
         col_hdr_title, col_hdr_mkt = st.columns([4.1, 1.3], vertical_alignment="center")
@@ -1096,9 +1076,6 @@ def show():
                 mercado_sel = None
                 st.info("No hay mercados registrados todavía.")
 
-    _cartera_etq = "Simulada" if tipo_cartera_dash == "SIMULADA" else "Real"
-    _cartera_origen_alerta = f"Cartera {_cartera_etq}"
-
     mercado_base_db = mercado_sel or "BME"
     _mercado_subtitulo = {
         "BME": "Bolsas y Mercados Españoles",
@@ -1106,10 +1083,12 @@ def show():
 
     st.markdown("<div style='height:6px;'></div>", unsafe_allow_html=True)
 
-    # ── KPIs ─────────────────────────────────────────────────────────
+    # ── KPIs (visión unificada: Real + Simulada de un vistazo, sin selector extra) ──
     df_watchlist = pd.DataFrame()
-    posiciones_cartera = []
-    liquidez_cartera = 0.0
+    posiciones_real = []
+    posiciones_sim = []
+    liquidez_real = 0.0
+    liquidez_sim = 0.0
     if mercado_sel:
         try:
             if mercado_sel == "IBEX 35":
@@ -1126,24 +1105,23 @@ def show():
                     (mercado_sel,),
                 )
 
-            # Usar la nueva función de watchlist para obtener el conteo real
             df_watchlist = obtener_watchlist()
             total_watchlist = len(df_watchlist)
 
-            posiciones_cartera = calcular_posiciones_abiertas_filtradas(tipo_cartera_dash)
-            liquidez_cartera = float(calcular_liquidez_filtrada(tipo_cartera_dash) or 0.0)
-            total_cartera = len(posiciones_cartera)
+            posiciones_real = calcular_posiciones_abiertas_filtradas("REAL") or []
+            liquidez_real = float(calcular_liquidez_filtrada("REAL") or 0.0)
+            posiciones_sim = calcular_posiciones_abiertas_filtradas("SIMULADA") or []
+            liquidez_sim = float(calcular_liquidez_filtrada("SIMULADA") or 0.0)
+            total_cartera = len(posiciones_real) + len(posiciones_sim)
         except Exception as e:
             st.error(f"Error al obtener estadísticas: {e}")
             total_empresas = 0
             total_watchlist = 0
             total_cartera = 0
-            liquidez_cartera = 0.0
     else:
         total_empresas = 0
         total_watchlist = 0
         total_cartera = 0
-        liquidez_cartera = 0.0
 
     # ── Tarjetas métricas institucionales ─────────────────────────────
     st.markdown(f"""
@@ -1180,9 +1158,9 @@ def show():
           {total_cartera}
         </div>
         <div class="sl-kpi-label">
-          Posiciones ({_cartera_etq})
+          Posiciones Abiertas
         </div>
-        <div class="sl-kpi-caption">Liquidez: {liquidez_cartera:,.2f} €</div>
+        <div class="sl-kpi-caption">Real: {len(posiciones_real)} · Simulada: {len(posiciones_sim)}</div>
       </div>
     </div>
     """, unsafe_allow_html=True)
@@ -1528,8 +1506,8 @@ def show():
     # Los datos completos del mercado ya han sido sincronizados unificadamente
     # en la cabecera, alimentando alertas y widgets de resumen con datos reales.
 
-    # ── Datos adicionales ──────────────────────────────────────────────────────
-    posiciones_abiertas = posiciones_cartera
+    # ── Datos adicionales (ambas carteras vigiladas simultáneamente) ───────────
+    posiciones_todas = list(posiciones_real) + list(posiciones_sim)
 
     # Carga de empresas para resolución de nombres en alertas
     try:
@@ -1552,11 +1530,10 @@ def show():
 
     # ── Motor Central de Alertas ──────────────────────────────────────────────
     # El Dashboard NO calcula alertas. Delega completamente en alert_engine.py
-    # usando siempre el universo completo (datos_universo) para no perder activos
-    # cuando el usuario filtra Pulso del Mercado por IBEX 35 o Mercado Continuo.
+    # vigilando simultáneamente Cartera Real y Cartera Simulada.
     # Alinear precios vivos de posiciones abiertas con Mi Cartera (evita desfase nocturno cierre vs intradía)
     _precios_pos_vivos = {}
-    for _pos_a in (posiciones_abiertas or []):
+    for _pos_a in posiciones_todas:
         _tk_a = str(_pos_a.get('ticker', '')).strip().upper()
         if not _tk_a or _tk_a in _precios_pos_vivos:
             continue
@@ -1584,11 +1561,12 @@ def show():
 
     alertas = obtener_alertas(
         df_watchlist=df_watchlist,
-        posiciones_abiertas=posiciones_abiertas,
+        posiciones_abiertas=posiciones_real,
+        posiciones_simulada=posiciones_sim,
         datos_variacion=_datos_para_alertas,
         empresas_rows=empresas_rows,
         eventos_db=eventos_db,
-        origen_cartera=_cartera_origen_alerta,
+        origen_cartera="Cartera Real",
     )
 
     # Contadores derivados (para las tarjetas de resumen)
@@ -1643,28 +1621,28 @@ def show():
         'otro':         {'icono': ''},
     }
 
-    # ── Resumen de cartera para la fila ───────────────────────────────────────
-    _cartera_rent_pct = None
-    _cartera_pnl_hoy  = None
+    # ── Resumen unificado de Real y Simulada para la fila Monitor Ejecutivo ───
     dict_variacion = {
         str(d['ticker']).strip().upper(): d
         for d in (datos_universo or [])
         if d.get('ticker')
     }
 
-    if posiciones_abiertas:
+    def _calcular_resumen_cartera(pos_list):
+        rent_pct = None
+        pnl_hoy_val = None
+        if not pos_list:
+            return rent_pct, pnl_hoy_val
         _val_act = 0.0
         _coste_g = 0.0
         _pnl_hoy = 0.0
         _pos_con_precio = 0
         _pos_con_var = 0
-
-        for _pos in posiciones_abiertas:
+        for _pos in pos_list:
             ticker_k = str(_pos.get('ticker', '')).strip().upper()
             _acc = float(_pos.get('acciones') or 0)
             if _acc <= 0:
                 continue
-
             _p = None
             _var = None
             if ticker_k in _precios_pos_vivos:
@@ -1674,30 +1652,30 @@ def show():
                 _p = _row.get('precio')
                 _var = _row.get('variacion')
             else:
-                # Fallback individual si una posición no vino en el batch (p. ej. suspendida o fuera de mercado)
                 try:
                     _fb = market_data.get_stock_data(ticker_k) or {}
                     _p = _fb.get('precio_actual')
                     _var = _fb.get('variacion_diaria')
                 except Exception:
                     pass
-
             if _p is not None and not pd.isna(_p) and float(_p) > 0:
                 _pf = float(_p)
                 _val_act += _acc * _pf
                 _coste_g += float(_pos.get('coste_total') or (_acc * _pf)) + float(_pos.get('comisiones') or 0.0)
                 _pos_con_precio += 1
-
                 if _var is not None and not pd.isna(_var) and float(_var) != -100:
                     _vf = float(_var)
                     _p_ayer = _pf / (1 + _vf / 100.0)
                     _pnl_hoy += _acc * (_pf - _p_ayer)
                     _pos_con_var += 1
-
         if _pos_con_precio > 0 and _coste_g > 0:
-            _cartera_rent_pct = ((_val_act - _coste_g) / _coste_g) * 100
+            rent_pct = ((_val_act - _coste_g) / _coste_g) * 100
         if _pos_con_var > 0:
-            _cartera_pnl_hoy = _pnl_hoy
+            pnl_hoy_val = _pnl_hoy
+        return rent_pct, pnl_hoy_val
+
+    _rent_real, _pnl_real = _calcular_resumen_cartera(posiciones_real)
+    _rent_sim, _pnl_sim = _calcular_resumen_cartera(posiciones_sim)
 
     # ── Objetivos alcanzados en watchlist ─────────────────────────────────────
     # Se respeta el tipo_objetivo para no generar falsos positivos:
@@ -1730,31 +1708,10 @@ def show():
                             _wl_obj_alc += 1
 
     # ═══════════════════════════════════════════════════════════════════════════
-    # FILA DE RESUMEN — 4 tarjetas + selector compacto Simulada | Real a la derecha
+    # FILA DE RESUMEN — 4 tarjetas limpias (sin selector flotante)
     # ═══════════════════════════════════════════════════════════════════════════
     st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
-    from services.auth_service import is_guest_mode as _is_guest_mon
-    if _is_guest_mon():
-        st.markdown('<div class="sl-section-title">Monitor Ejecutivo de Posiciones y Alertas</div>', unsafe_allow_html=True)
-    else:
-        def _sync_cartera_dash_cb():
-            val_seg = st.session_state.get("dash_cartera_seg")
-            if val_seg in ("Simulada", "Real"):
-                st.session_state["tipo_cartera_activa"] = "SIMULADA" if val_seg == "Simulada" else "REAL"
-
-        st.session_state["dash_cartera_seg"] = "Simulada" if tipo_cartera_dash == "SIMULADA" else "Real"
-        with st.container(key="dash_monitor_hdr_row"):
-            col_mon_hdr, col_mon_cart = st.columns([3.8, 1.4], vertical_alignment="center")
-            with col_mon_hdr:
-                st.markdown('<div class="sl-section-title">Monitor Ejecutivo de Posiciones y Alertas</div>', unsafe_allow_html=True)
-            with col_mon_cart:
-                st.segmented_control(
-                    "Cartera activa",
-                    options=["Simulada", "Real"],
-                    key="dash_cartera_seg",
-                    on_change=_sync_cartera_dash_cb,
-                    label_visibility="collapsed",
-                )
+    st.markdown('<div class="sl-section-title">Monitor Ejecutivo de Posiciones y Alertas</div>', unsafe_allow_html=True)
 
     def _mini_card(emoji, titulo, cuerpo_html):
         return (
@@ -1852,56 +1809,77 @@ def show():
             _cuerpo_ev = "".join(_lineas_ev)
         st.markdown(_mini_card("📅", "Próximos Eventos", _cuerpo_ev), unsafe_allow_html=True)
 
-    # — Tarjeta Mi Cartera ─────────────────────────────────────────────────────
+    # — Tarjeta Mi Cartera (Real + Simulada de un vistazo) ────────────────────
     with _col_s3:
-        if posiciones_abiertas:
-            if _cartera_rent_pct is not None:
-                _sgn_r = "+" if _cartera_rent_pct >= 0 else ""
-                _clr_r = "#10b981" if _cartera_rent_pct >= 0 else "#ef4444"
-                _bg_r  = "rgba(16,185,129,0.10)" if _cartera_rent_pct >= 0 else "rgba(239,68,68,0.10)"
-                rent_html = f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:1.2rem;font-weight:800;color:{_clr_r};">{_sgn_r}{_cartera_rent_pct:.2f}%</span>'
-            else:
-                rent_html = f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:1.2rem;font-weight:800;color:#64748b;">--%</span>'
-                _clr_r = "#64748b"
-                _bg_r = "rgba(100,116,139,0.10)"
-                
-            if _cartera_pnl_hoy is not None:
-                _sgn_h = "+" if _cartera_pnl_hoy >= 0 else ""
-                _clr_h = "#10b981" if _cartera_pnl_hoy >= 0 else "#ef4444"
-                pnl_html = f'{_sgn_h}{_cartera_pnl_hoy:.2f}€ hoy'
-            else:
-                _clr_h = "#64748b"
-                pnl_html = '-- hoy'
-                
+        from services.auth_service import is_guest_mode as _is_guest_dash
+        if _is_guest_dash():
             _cuerpo_cart = (
-                f'<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;margin-bottom:3px;">'
-                f'{rent_html}'
-                f'<span style="background:{_bg_r};color:{_clr_r};font-family:\'Inter\',sans-serif;'
-                f'font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;white-space:nowrap;">abiertas</span>'
-                f'</div>'
-                f'<div style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
-                f'color:{_clr_h};margin-bottom:2px;">'
-                f'{pnl_html}</div>'
-                f'<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;color:var(--sl-text-secondary);">'
-                f'{len(posiciones_abiertas)} abiertas · {liquidez_cartera:,.2f}€ liq.</div>'
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+                'color:var(--sl-text-muted);">Inicia sesión para gestionar tu cartera</div>'
             )
         else:
-            from services.auth_service import is_guest_mode as _is_guest_dash
-            if _is_guest_dash():
-                _cuerpo_cart = (
-                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                    'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
-                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
-                    'color:var(--sl-text-muted);">Inicia sesión para gestionar tu cartera</div>'
+            def _fila_cartera_html(nombre, dot_color, pos_list, liq_val, rent_pct, pnl_hoy_val):
+                n_pos = len(pos_list)
+                if n_pos > 0:
+                    pos_txt = f"{n_pos} {'abierta' if n_pos == 1 else 'abiertas'}"
+                    if rent_pct is not None:
+                        sgn_r = "+" if rent_pct >= 0 else ""
+                        clr_r = "#34d399" if rent_pct >= 0 else "#f87171"
+                        top_right = (
+                            f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.84rem;'
+                            f'font-weight:700;color:{clr_r};">{sgn_r}{rent_pct:.2f}%</span>'
+                        )
+                    else:
+                        top_right = (
+                            f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.80rem;'
+                            f'font-weight:600;color:#cbd5e1;">{liq_val:,.2f} €</span>'
+                        )
+                    if pnl_hoy_val is not None:
+                        sgn_h = "+" if pnl_hoy_val >= 0 else ""
+                        clr_h = "#34d399" if pnl_hoy_val >= 0 else "#f87171"
+                        sub_right = (
+                            f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.69rem;'
+                            f'color:{clr_h};">{sgn_h}{pnl_hoy_val:.2f}€ hoy</span>'
+                        )
+                    else:
+                        sub_right = (
+                            f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.69rem;'
+                            f'color:#94a3b8;">{liq_val:,.2f}€ liq.</span>'
+                        )
+                else:
+                    pos_txt = "Sin posiciones"
+                    top_right = (
+                        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.80rem;'
+                        f'font-weight:600;color:#cbd5e1;">{liq_val:,.2f} €</span>'
+                    )
+                    sub_right = (
+                        '<span style="font-family:\'Inter\',sans-serif;font-size:0.68rem;'
+                        'color:#64748b;">Liquidez</span>'
+                    )
+                return (
+                    '<div style="padding:2px 0;">'
+                    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
+                    f'<span style="display:inline-flex;align-items:center;gap:6px;">'
+                    f'<span style="width:6px;height:6px;border-radius:50%;background:{dot_color};box-shadow:0 0 8px {dot_color}99;display:inline-block;flex-shrink:0;"></span>'
+                    f'<span style="font-family:\'Inter\',sans-serif;font-size:0.80rem;font-weight:700;color:#f1f5f9;">{nombre}</span>'
+                    '</span>'
+                    f'{top_right}'
+                    '</div>'
+                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;padding-left:12px;">'
+                    f'<span style="font-family:\'Inter\',sans-serif;font-size:0.70rem;color:var(--sl-text-muted);">{pos_txt}</span>'
+                    f'{sub_right}'
+                    '</div>'
+                    '</div>'
                 )
-            else:
-                _cuerpo_cart = (
-                    f'<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                    f'color:var(--sl-text-secondary);margin-bottom:4px;">Sin posiciones abiertas</div>'
-                    f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.74rem;'
-                    f'color:#94a3b8;">Liquidez: {liquidez_cartera:,.2f} €</div>'
-                )
-        st.markdown(_mini_card("💼", f"Mi Cartera · {_cartera_etq}", _cuerpo_cart), unsafe_allow_html=True)
+
+            _cuerpo_cart = (
+                _fila_cartera_html("Real", "#38bdf8", posiciones_real, liquidez_real, _rent_real, _pnl_real)
+                + "<div style='height:1px;background:rgba(255,255,255,0.06);margin:8px 0;'></div>"
+                + _fila_cartera_html("Simulada", "#a78bfa", posiciones_sim, liquidez_sim, _rent_sim, _pnl_sim)
+            )
+        st.markdown(_mini_card("💼", "Mi Cartera", _cuerpo_cart), unsafe_allow_html=True)
 
     # — Tarjeta Watchlist ──────────────────────────────────────────────────────
     with _col_s4:

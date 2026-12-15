@@ -712,11 +712,16 @@ def _alertas_eventos(eventos_db: list) -> list[dict]:
 def _deduplicar(alertas: list[dict]) -> list[dict]:
     """
     Elimina duplicados: si para el mismo (ticker, tipo) existen varias alertas,
-    conserva únicamente la de mayor prioridad.
+    conserva únicamente la de mayor prioridad. Para alertas de cartera conserva
+    separadas Cartera Real y Cartera Simulada.
     """
     mejor: dict[tuple, dict] = {}
     for a in alertas:
-        clave = (a["ticker"], a["tipo"])
+        origen = str(a.get("origen", "") or "")
+        if origen.startswith("Cartera "):
+            clave = (a["ticker"], a["tipo"], origen)
+        else:
+            clave = (a["ticker"], a["tipo"])
         if clave not in mejor or a["prioridad"] > mejor[clave]["prioridad"]:
             mejor[clave] = a
     return list(mejor.values())
@@ -738,6 +743,7 @@ def obtener_alertas(
     empresas_rows: list | None = None,
     eventos_db: list | None = None,
     origen_cartera: str = "Cartera Real",
+    posiciones_simulada: list | None = None,
 ) -> list[dict]:
     """
     Motor Central de Alertas — único punto de entrada para obtener alertas.
@@ -795,12 +801,11 @@ def obtener_alertas(
 
     todas.extend(_alertas_watchlist(df_watchlist, precios_dict_norm))
     todas.extend(_alertas_cartera(posiciones_abiertas or [], precios_dict_norm, origen=origen_cartera))
+    if posiciones_simulada:
+        todas.extend(_alertas_cartera(posiciones_simulada, precios_dict_norm, origen="Cartera Simulada"))
     todas.extend(_alertas_ranking(datos_variacion or [], df_watchlist, empresas_dict))
     todas.extend(_alertas_sistema(datos_variacion or []))
     todas.extend(_alertas_eventos(eventos_db or []))
-
-    # Cartera Simulada — RESERVADO PARA USO FUTURO
-    # todas.extend(_alertas_cartera_simulada(...))
 
     # ── 6. Deduplicar y ordenar ───────────────────────────────────────────────
     resultado = _ordenar(_deduplicar(todas))
