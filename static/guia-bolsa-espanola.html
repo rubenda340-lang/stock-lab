@@ -108,11 +108,22 @@
     .mini-card strong { color: var(--heading); display: block; margin-bottom: 5px; font-size: 0.94rem; }
     .mini-card p { margin: 0; font-size: 0.86rem; color: #9cb0c9; }
     .table-wrap { overflow-x: auto; margin-top: 14px; border-radius: 12px; border: 1px solid var(--border); }
-    table { width: 100%; border-collapse: collapse; min-width: 640px; font-size: 0.86rem; }
-    th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--border); }
+    table { width: 100%; border-collapse: collapse; min-width: 760px; font-size: 0.86rem; }
+    th, td { text-align: left; padding: 11px 13px; border-bottom: 1px solid var(--border); vertical-align: middle; }
     th { background: rgba(11, 17, 30, 0.9); color: #7dd3fc; font-weight: 700; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.05em; }
     td { color: #cbd5e1; }
     tr:last-child td { border-bottom: none; }
+    .broker-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      padding: 6px 12px; border-radius: 8px;
+      background: rgba(56, 189, 248, 0.11); border: 1px solid rgba(56, 189, 248, 0.34);
+      color: #7dd3fc !important; font-size: 0.78rem; font-weight: 650;
+      text-decoration: none; white-space: nowrap;
+      transition: background 160ms ease, border-color 160ms ease, color 160ms ease;
+    }
+    .broker-btn:hover {
+      background: rgba(56, 189, 248, 0.22); border-color: rgba(125, 211, 252, 0.65); color: #ffffff !important;
+    }
     .tag {
       display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; font-weight: 700;
       background: rgba(52, 211, 153, 0.12); color: #6ee7b7; border: 1px solid rgba(52, 211, 153, 0.28);
@@ -281,6 +292,7 @@
                 <th>Custodia</th>
                 <th>Fiscalidad España</th>
                 <th>Perfil habitual</th>
+                <th>Web oficial</th>
               </tr>
             </thead>
             <tbody>
@@ -291,6 +303,8 @@
                 <td>0 € (hasta 250k €)</td>
                 <td>Informa a Hacienda (sucursal ES)</td>
                 <td>Operaciones pequeñas/medianas en acciones al contado</td>
+                <!-- AFFILIATE_SLOT: xtb -->
+                <td><a class="broker-btn" data-broker="xtb" href="https://www.xtb.com/es" target="_blank" rel="nofollow noopener noreferrer">Ver XTB ↗</a></td>
               </tr>
               <tr>
                 <td><strong>Trade Republic</strong></td>
@@ -299,6 +313,8 @@
                 <td>0 €</td>
                 <td>Consultar retención / informe fiscal anual</td>
                 <td>Aportaciones periódicas y operativa sencilla móvil</td>
+                <!-- AFFILIATE_SLOT: traderepublic -->
+                <td><a class="broker-btn" data-broker="traderepublic" href="https://traderepublic.com/es-es" target="_blank" rel="nofollow noopener noreferrer">Ver Trade Republic ↗</a></td>
               </tr>
               <tr>
                 <td><strong>MyInvestor</strong></td>
@@ -307,6 +323,8 @@
                 <td>0 €</td>
                 <td>100 % automática con Hacienda</td>
                 <td>Inversores que combinan fondos indexados y acciones</td>
+                <!-- AFFILIATE_SLOT: myinvestor -->
+                <td><a class="broker-btn" data-broker="myinvestor" href="https://myinvestor.es/" target="_blank" rel="nofollow noopener noreferrer">Ver MyInvestor ↗</a></td>
               </tr>
               <tr>
                 <td><strong>DEGIRO</strong></td>
@@ -315,6 +333,8 @@
                 <td>0 €</td>
                 <td>Bróker extranjero (informe anual; modelo 720 si &gt; 50k €)</td>
                 <td>Amplio catálogo internacional en Europa y EE. UU.</td>
+                <!-- AFFILIATE_SLOT: degiro -->
+                <td><a class="broker-btn" data-broker="degiro" href="https://www.degiro.es/" target="_blank" rel="nofollow noopener noreferrer">Ver DEGIRO ↗</a></td>
               </tr>
               <tr>
                 <td><strong>Interactive Brokers</strong></td>
@@ -323,14 +343,18 @@
                 <td>0 €</td>
                 <td>Bróker extranjero (declaración manual en IRPF)</td>
                 <td>Inversores avanzados y carteras multidivisa</td>
+                <!-- AFFILIATE_SLOT: ibkr -->
+                <td><a class="broker-btn" data-broker="ibkr" href="https://www.interactivebrokers.ie/" target="_blank" rel="nofollow noopener noreferrer">Ver IBKR ↗</a></td>
               </tr>
               <tr>
                 <td><strong>Banca tradicional (Openbank, etc.)</strong></td>
                 <td>CNMV y Banco de España</td>
-                <td>~8 € – 15 € por orden*</td>
+                <td>Según tarifa vigente (~1 € promo a 15 € + cánones)*</td>
                 <td>Variable (0 € a comisión trimestral)</td>
                 <td>100 % automática con Hacienda</td>
-                <td>Operaciones grandes a largo plazo integradas en tu banco</td>
+                <td>Operaciones integradas directamente en tu banco español</td>
+                <!-- AFFILIATE_SLOT: openbank -->
+                <td><a class="broker-btn" data-broker="openbank" href="https://www.openbank.es/invertir" target="_blank" rel="nofollow noopener noreferrer">Ver Openbank ↗</a></td>
               </tr>
             </tbody>
           </table>
@@ -341,10 +365,11 @@
           1.000 M€ aplica el Impuesto sobre Transacciones Financieras (Tasa Tobin: 0,20 % en la compra).
         </p>
         <div class="notice">
-          <strong>Transparencia e independencia:</strong> StockLab es una plataforma independiente de análisis y seguimiento.
-          No somos un bróker ni prestamos asesoramiento financiero personalizado. En el futuro algunos enlaces externos a brókers
-          regulados podrían incluir acuerdos de afiliación que nos ayudan a cubrir el alojamiento y mantenimiento de la web sin
-          ningún coste adicional para ti.
+          <strong>Transparencia, independencia y aviso de riesgo:</strong> StockLab es una plataforma independiente de análisis y seguimiento.
+          No somos un bróker ni prestamos asesoramiento financiero personalizado; toda inversión en renta variable conlleva riesgo de pérdida
+          total o parcial del capital invertido. Los enlaces de esta tabla apuntan actualmente a las webs oficiales de cada entidad; en caso de
+          incorporar acuerdos de afiliación regulados, quedarán debidamente identificados (<code>sponsored</code>) para ayudar a cubrir el
+          alojamiento y mantenimiento de StockLab sin ningún coste adicional para ti.
         </div>
       </article>
 
