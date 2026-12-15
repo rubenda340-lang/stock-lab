@@ -157,16 +157,20 @@ def _inyectar_estilos_auth() -> None:
     _render_html(
         """
         <style>
-            /* Contenedor editorial centrado verticalmente con pie integrado y aire equilibrado */
+            /* Contenedor editorial centrado verticalmente con margin:auto seguro (nunca recorta arriba si hay scroll) */
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
                 max-width: 1400px !important;
                 margin: 0 auto !important;
                 min-height: 100dvh !important;
                 display: flex !important;
                 flex-direction: column !important;
-                justify-content: center !important;
-                padding: clamp(1.1rem, 2.6vh, 2.2rem) clamp(1.5rem, 4.2vw, 3.5rem) clamp(1.5rem, 3.2vh, 2.6rem) !important;
+                justify-content: flex-start !important;
+                padding: clamp(0.75rem, 2vh, 1.85rem) clamp(1.5rem, 4.2vw, 3.5rem) clamp(0.9rem, 2.2vh, 2rem) !important;
                 box-sizing: border-box !important;
+            }
+            section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > * {
+                margin-top: auto !important;
+                margin-bottom: auto !important;
             }
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > div[data-testid="stVerticalBlock"],
             section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > div > div[data-testid="stVerticalBlock"] {
@@ -174,10 +178,10 @@ def _inyectar_estilos_auth() -> None:
                 display: flex !important;
                 flex-direction: column !important;
             }
-            /* Pie institucional integrado con separación equilibrada bajo las tarjetas (nunca pegado al borde inferior) */
+            /* Pie institucional integrado con separación equilibrada bajo las tarjetas (visible sin scroll en 1440x900) */
             section[data-testid="stMain"] [data-testid="stVerticalBlock"] > :has(.st-key-sl_auth_footer_wrap),
             section[data-testid="stMain"] .st-key-sl_auth_footer_wrap {
-                margin-top: clamp(1.1rem, 2.4vh, 2.2rem) !important;
+                margin-top: clamp(0.75rem, 1.8vh, 1.65rem) !important;
                 padding-top: 0 !important;
             }
 
@@ -878,7 +882,7 @@ def _inyectar_estilos_auth() -> None:
             /* Pie institucional simétrico con aire cómodo respecto al borde inferior */
             .sl-auth-footer {
                 margin-top: 0;
-                padding: 1.05rem 0 0.35rem 0;
+                padding: 0.85rem 0 0.25rem 0;
                 border-top: 1px solid rgba(148, 163, 184, 0.11);
                 display: flex;
                 justify-content: space-between;
@@ -933,7 +937,13 @@ def _inyectar_estilos_auth() -> None:
             /* Ajustes exclusivamente móviles (<= 768px): 0 impacto en escritorio */
             @media (max-width: 768px) {
                 section[data-testid="stMain"] [data-testid="stMainBlockContainer"] {
+                    min-height: auto !important;
+                    justify-content: flex-start !important;
                     padding: 0.9rem 0.9rem 1.25rem !important;
+                }
+                section[data-testid="stMain"] [data-testid="stMainBlockContainer"] > * {
+                    margin-top: 0 !important;
+                    margin-bottom: 0 !important;
                 }
                 /* Invierte solo el contenedor principal para mostrar el acceso primero en móvil */
                 section[data-testid="stMain"] [data-testid="stHorizontalBlock"]:has(.st-key-sl_auth_card) {

@@ -178,6 +178,7 @@ def mostrar_modal_cuenta() -> None:
                     max-width: 100% !important;
                     padding: 0 !important;
                     margin: 0 !important;
+                    overflow-x: hidden !important;
                     box-sizing: border-box !important;
                 }
                 div[data-testid="stDialog"] div[role="dialog"] > div:first-child {
