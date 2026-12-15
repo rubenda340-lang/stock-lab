@@ -2130,7 +2130,13 @@ def show():
 
     /* ── Botones destacados en Ficha de Empresa (Watchlist sin flecha + Cartera) ── */
     .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"] svg,
-    .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"] svg {
+    .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"] [data-testid*="Icon"],
+    .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"] [data-testid*="Chevron"],
+    .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"] > span:not(:has(p)),
+    .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"] svg,
+    .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"] [data-testid*="Icon"],
+    .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"] [data-testid*="Chevron"],
+    .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"] > span:not(:has(p)) {
         display: none !important;
     }
     .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"] {
@@ -2604,24 +2610,30 @@ def show():
     # Validar y asegurar que el valor en session_state sea válido
     valor_actual = st.session_state.get("selector_global_empresas", "--- Seleccione una empresa ---")
     if valor_actual not in opciones:
-        # Si el valor no es válido (ej: empresa eliminada), resetear al default
         st.session_state["selector_global_empresas"] = "--- Seleccione una empresa ---"
         valor_actual = "--- Seleccione una empresa ---"
-    
-    seleccion_str = st.selectbox(
-        "SELECCIONA UNA EMPRESA PARA VER SU FICHA DETALLADA",
-        options=opciones,
-        key="selector_global_empresas"
-    )
 
-    # Control de Vistas: Ficha de detalle vs Catálogo
-    if seleccion_str != "--- Seleccione una empresa ---":
+    # Control de Vistas: dentro de la Ficha ocultamos el selector (ya existe "← Volver al Catálogo")
+    if valor_actual != "--- Seleccione una empresa ---":
         empresa_seleccionada = next(
-            (emp for emp in empresas if f"{emp['ticker']} - {emp['nombre']}" == seleccion_str),
+            (emp for emp in empresas if f"{emp['ticker']} - {emp['nombre']}" == valor_actual),
             None
         )
         if empresa_seleccionada:
-            st.markdown("<div style='height: 20px;'></div>", unsafe_allow_html=True)
             _mostrar_ficha(empresa_seleccionada)
-    else:
-        _mostrar_listado(empresas)
+            return
+
+    # En el Catálogo sí mostramos el buscador desplegable (con clave propia para no borrar selector_global_empresas)
+    def _on_catalog_select_cb():
+        chosen = st.session_state.get("_emp_catalog_search_box", "--- Seleccione una empresa ---")
+        if chosen and chosen != "--- Seleccione una empresa ---":
+            st.session_state["selector_global_empresas"] = chosen
+
+    st.session_state["_emp_catalog_search_box"] = "--- Seleccione una empresa ---"
+    st.selectbox(
+        "SELECCIONA UNA EMPRESA PARA VER SU FICHA DETALLADA",
+        options=opciones,
+        key="_emp_catalog_search_box",
+        on_change=_on_catalog_select_cb,
+    )
+    _mostrar_listado(empresas)
