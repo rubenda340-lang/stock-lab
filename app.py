@@ -667,12 +667,12 @@ st.markdown("""
     .sl-transition-badge {
         display: inline-flex !important;
         align-items: center !important;
-        gap: 10px !important;
-        padding: 9px 20px !important;
-        background: linear-gradient(145deg, rgba(19, 30, 48, 0.94), rgba(11, 17, 30, 0.96)) !important;
-        border: 1px solid rgba(56, 189, 248, 0.32) !important;
+        gap: 15px !important;
+        padding: 15px 30px !important;
+        background: linear-gradient(145deg, rgba(19, 30, 48, 0.95), rgba(11, 17, 30, 0.97)) !important;
+        border: 1px solid rgba(56, 189, 248, 0.36) !important;
         border-radius: 999px !important;
-        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.52), 0 0 24px -6px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), 0 0 36px -6px rgba(56, 189, 248, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
         backdrop-filter: blur(14px) !important;
         -webkit-backdrop-filter: blur(14px) !important;
         animation: sl-badge-pulse 0.36s var(--sl-ease) forwards !important;
@@ -683,37 +683,55 @@ st.markdown("""
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        width: 24px !important;
-        height: 24px !important;
+        width: 38px !important;
+        height: 38px !important;
         border-radius: 50% !important;
-        background: rgba(56, 189, 248, 0.14) !important;
-        border: 1px solid rgba(56, 189, 248, 0.38) !important;
-        box-shadow: 0 0 12px rgba(56, 189, 248, 0.30) !important;
+        background: rgba(56, 189, 248, 0.15) !important;
+        border: 1px solid rgba(56, 189, 248, 0.42) !important;
+        box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
+        flex-shrink: 0 !important;
     }
 
     .sl-transition-badge-text {
         display: flex !important;
         flex-direction: row !important;
         align-items: center !important;
-        gap: 8px !important;
+        gap: 11px !important;
         line-height: 1.2 !important;
     }
 
     .sl-badge-brand {
         font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-        font-size: 0.78rem !important;
+        font-size: 1.12rem !important;
         font-weight: 700 !important;
-        letter-spacing: -0.01em !important;
-        color: #f1f5f9 !important;
+        letter-spacing: -0.015em !important;
+        color: #f8fafc !important;
     }
 
     .sl-badge-status {
         font-family: 'JetBrains Mono', monospace !important;
-        font-size: 0.65rem !important;
-        font-weight: 500 !important;
-        letter-spacing: 0.08em !important;
+        font-size: 0.90rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.10em !important;
         color: #38bdf8 !important;
         text-transform: uppercase !important;
+    }
+
+    @media (max-width: 640px) {
+        .sl-transition-badge {
+            gap: 12px !important;
+            padding: 12px 22px !important;
+        }
+        .sl-transition-badge-icon {
+            width: 32px !important;
+            height: 32px !important;
+        }
+        .sl-badge-brand {
+            font-size: 0.98rem !important;
+        }
+        .sl-badge-status {
+            font-size: 0.78rem !important;
+        }
     }
 
     @keyframes sl-badge-pulse {
@@ -1021,7 +1039,7 @@ st.html("""
                 '<div class="sl-transition-beam"></div>' +
                 '<div class="sl-transition-badge">' +
                     '<div class="sl-transition-badge-icon">' +
-                        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
                             '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>' +
                         '</svg>' +
                     '</div>' +
@@ -1052,7 +1070,7 @@ if es_cambio_de_area:
         f'<div class="sl-transition-beam"></div>'
         f'<div class="sl-transition-badge">'
         f'<div class="sl-transition-badge-icon">'
-        f'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+        f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
         f'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>'
         f'</svg></div>'
         f'<div class="sl-transition-badge-text">'
