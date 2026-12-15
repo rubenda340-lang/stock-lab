@@ -1262,35 +1262,26 @@ def _mostrar_ficha(empresa):
         except Exception as e:
             st.warning(f"No se pudieron calcular las métricas unificadas: {e}")
 
-    # ── Noticias Recientes y Sentimiento (protagonismo visual en tarjetas) ───
+    # ── Noticias Recientes y Sentimiento (Termómetro + Feed unificado sin cajas anidadas) ──
     st.markdown('<div class="emp-divider"></div>', unsafe_allow_html=True)
-    _sent_hdr_html = ""
-    if noticias_empresa:
-        try:
-            from services.news_sentiment import resumen_sentimiento
-            sent_res = resumen_sentimiento(noticias_empresa)
-            sent_lbl = sent_res.get("etiqueta", "Mixto")
-            sent_col = "#34d399" if sent_lbl == "Favorable" else ("#f87171" if sent_lbl == "Desfavorable" else "#38bdf8")
-            _sent_hdr_html = (
-                f' <span style="display:inline-flex;align-items:center;gap:6px;margin-left:8px;padding:3px 11px;'
-                f'border-radius:999px;font-family:\'Inter\',sans-serif;font-size:0.72rem;font-weight:700;'
-                f'background:{sent_col}16;border:1px solid {sent_col}44;color:{sent_col};">'
-                f'<span style="width:6px;height:6px;border-radius:50%;background:{sent_col};box-shadow:0 0 8px {sent_col}aa;display:inline-block;"></span>'
-                f'Sentimiento {_html.escape(str(sent_lbl))}</span>'
-                f' <span style="font-family:\'Inter\',sans-serif;font-size:0.74rem;font-weight:500;color:#94a3b8;margin-left:6px;">'
-                f'{sent_res.get("positivas", 0)} pos · {sent_res.get("neutrales", 0)} neu · {sent_res.get("negativas", 0)} neg</span>'
-            )
-        except Exception:
-            _sent_hdr_html = ""
+
+    # Deduplicar titulares repetidos entre agregadores (p. ej. Yahoo Finanzas vs medio original)
+    noticias_unicas = []
+    _titulos_vistos = set()
+    for _n_raw in (noticias_empresa or []):
+        _t_norm = " ".join(str(_n_raw.get("titulo") or "").strip().lower().split())
+        if not _t_norm or _t_norm in _titulos_vistos:
+            continue
+        _titulos_vistos.add(_t_norm)
+        noticias_unicas.append(_n_raw)
 
     st.markdown(
-        f'<div class="sl-section-title" style="flex-wrap:wrap;gap:6px;">Noticias Recientes y Sentimiento '
-        f'<span class="active-counter-badge">[ {len(noticias_empresa)} ]</span>'
-        f'{_sent_hdr_html}</div>',
+        f'<div class="sl-section-title">Noticias Recientes y Sentimiento '
+        f'<span class="active-counter-badge">[ {len(noticias_unicas)} ]</span></div>',
         unsafe_allow_html=True,
     )
 
-    if not noticias_empresa:
+    if not noticias_unicas:
         st.markdown(
             '<div style="padding:18px 20px;border-radius:12px;background:var(--sl-surface-glass);'
             'border:1px solid var(--sl-border-default);color:#94a3b8;font-size:0.84rem;">'
@@ -1298,7 +1289,57 @@ def _mostrar_ficha(empresa):
             unsafe_allow_html=True,
         )
     else:
-        def _build_news_card(n_item: dict) -> str:
+        try:
+            from services.news_sentiment import resumen_sentimiento
+            sent_res = resumen_sentimiento(noticias_unicas)
+        except Exception:
+            sent_res = {"etiqueta": "Mixto", "positivas": 0, "neutrales": len(noticias_unicas), "negativas": 0}
+
+        sent_lbl = str(sent_res.get("etiqueta") or "Mixto")
+        n_pos = int(sent_res.get("positivas") or 0)
+        n_neu = int(sent_res.get("neutrales") or 0)
+        n_neg = int(sent_res.get("negativas") or 0)
+        n_tot = max(1, n_pos + n_neu + n_neg)
+        pct_pos = round(n_pos / n_tot * 100.0, 1)
+        pct_neu = round(n_neu / n_tot * 100.0, 1)
+        pct_neg = max(0.0, round(100.0 - pct_pos - pct_neu, 1))
+
+        sent_col = "#34d399" if sent_lbl == "Favorable" else ("#f87171" if sent_lbl == "Desfavorable" else "#38bdf8")
+        sent_desc = (
+            "Predominio de titulares constructivos recientes"
+            if sent_lbl == "Favorable"
+            else ("Predominio de titulares de cautela o presión" if sent_lbl == "Desfavorable" else "Balance equilibrado entre titulares recientes")
+        )
+
+        # Panel izquierdo: Termómetro visual de sentimiento
+        gauge_html = (
+            f"<div class='emp-sent-panel' style='--sent-accent:{sent_col};'>"
+            f"<div>"
+            f"<div style='font-family:Inter,sans-serif;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#7c92b0;margin-bottom:8px;'>Pulso Mediático</div>"
+            f"<div style='display:flex;align-items:center;gap:9px;margin-bottom:6px;'>"
+            f"<span style='width:9px;height:9px;border-radius:50%;background:{sent_col};box-shadow:0 0 12px {sent_col}bb;flex-shrink:0;display:inline-block;'></span>"
+            f"<span style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:1.32rem;font-weight:800;color:{sent_col};letter-spacing:-0.02em;'>{_html.escape(sent_lbl)}</span>"
+            f"</div>"
+            f"<div style='font-family:Inter,sans-serif;font-size:0.78rem;color:#94a3b8;line-height:1.45;margin-bottom:16px;'>{sent_desc}</div>"
+            f"</div>"
+            f"<div>"
+            f"<div style='display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(148,163,184,0.12);gap:2px;margin-bottom:14px;'>"
+            f"<div style='width:{pct_pos}%;background:#34d399;border-radius:999px;'></div>"
+            f"<div style='width:{pct_neu}%;background:#64748b;border-radius:999px;'></div>"
+            f"<div style='width:{pct_neg}%;background:#f87171;border-radius:999px;'></div>"
+            f"</div>"
+            f"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.10);'>"
+            f"<div><div style='font-family:JetBrains Mono,monospace;font-size:1.02rem;font-weight:800;color:#34d399;'>{n_pos}</div><div style='font-size:0.68rem;color:#7c92b0;'>Positivas</div></div>"
+            f"<div><div style='font-family:JetBrains Mono,monospace;font-size:1.02rem;font-weight:800;color:#cbd5e1;'>{n_neu}</div><div style='font-size:0.68rem;color:#7c92b0;'>Neutrales</div></div>"
+            f"<div><div style='font-family:JetBrains Mono,monospace;font-size:1.02rem;font-weight:800;color:#f87171;'>{n_neg}</div><div style='font-size:0.68rem;color:#7c92b0;'>Negativas</div></div>"
+            f"</div>"
+            f"</div>"
+            f"</div>"
+        )
+
+        # Panel derecho: Feed editorial limpio (filas clicables completas en un solo contenedor)
+        rows_html = []
+        for n_item in noticias_unicas[:5]:
             tit = _html.escape(str(n_item.get("titulo") or "Sin titular"))
             fuente = _html.escape(str(n_item.get("fuente") or "Fuente externa"))
             fecha_n = _html.escape(str(n_item.get("fecha") or ""))
@@ -1306,41 +1347,32 @@ def _mostrar_ficha(empresa):
             sent_n = str(n_item.get("sentimiento") or "Neutral")
             c_s = "#34d399" if sent_n == "Positivo" else ("#f87171" if sent_n == "Negativo" else "#94a3b8")
             has_link = enlace.startswith(("http://", "https://"))
-            tit_html = (
-                f"<a class='emp-news-link' href='{_html.escape(enlace)}' target='_blank' rel='noopener noreferrer'>{tit}</a>"
-                if has_link
-                else f"<span style='color:#f1f5f9;font-weight:600;'>{tit}</span>"
-            )
-            arrow_html = "<span style='color:#38bdf8;font-weight:700;'>↗</span>" if has_link else ""
-            return (
-                f"<div class='emp-news-card' style='border-top:2px solid {c_s}88;'>"
-                f"<div style='display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;'>"
-                f"<span style='font-size:0.68rem;font-weight:700;color:{c_s};padding:2px 9px;border-radius:999px;"
-                f"border:1px solid {c_s}44;background:{c_s}14;white-space:nowrap;'>{_html.escape(sent_n)}</span>"
-                f"<span style='font-family:JetBrains Mono,monospace;font-size:0.70rem;color:#64748b;white-space:nowrap;'>{fecha_n}</span>"
+            meta_txt = f"{fuente} · {fecha_n}" if fecha_n else fuente
+            inner = (
+                f"<div style='display:flex;align-items:flex-start;gap:12px;min-width:0;flex:1;'>"
+                f"<span style='width:7px;height:7px;border-radius:50%;background:{c_s};box-shadow:0 0 8px {c_s}88;margin-top:7px;flex-shrink:0;display:inline-block;'></span>"
+                f"<div style='min-width:0;flex:1;'>"
+                f"<div class='emp-news-row-title'>{tit}</div>"
+                f"<div style='font-family:Inter,sans-serif;font-size:0.74rem;color:#7c92b0;margin-top:3px;'>{meta_txt}</div>"
                 f"</div>"
-                f"<div style='font-family:Inter,sans-serif;font-size:0.86rem;line-height:1.5;flex:1;margin-bottom:12px;'>{tit_html}</div>"
-                f"<div style='display:flex;justify-content:space-between;align-items:center;font-size:0.73rem;color:#7c92b0;padding-top:8px;border-top:1px solid rgba(148,163,184,0.09);'>"
-                f"<span style='overflow:hidden;text-overflow:ellipsis;white-space:nowrap;'>{fuente}</span>{arrow_html}"
-                f"</div></div>"
+                f"</div>"
+                f"<div style='display:flex;align-items:center;gap:10px;flex-shrink:0;'>"
+                f"<span style='font-family:Inter,sans-serif;font-size:0.68rem;font-weight:700;color:{c_s};padding:3px 9px;border-radius:999px;border:1px solid {c_s}38;background:{c_s}12;white-space:nowrap;'>{_html.escape(sent_n)}</span>"
+                + ("<span class='emp-news-arrow'>↗</span>" if has_link else "")
+                + "</div>"
             )
+            if has_link:
+                rows_html.append(
+                    f"<a class='emp-news-row' href='{_html.escape(enlace)}' target='_blank' rel='noopener noreferrer'>{inner}</a>"
+                )
+            else:
+                rows_html.append(f"<div class='emp-news-row'>{inner}</div>")
 
-        top_cards = "".join(_build_news_card(it) for it in noticias_empresa[:3])
+        feed_html = f"<div class='emp-news-feed'>{''.join(rows_html)}</div>"
         st.markdown(
-            f"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:10px 0 8px 0;'>"
-            f"{top_cards}</div>",
+            f"<div class='emp-news-layout'>{gauge_html}{feed_html}</div>",
             unsafe_allow_html=True,
         )
-
-        extras = noticias_empresa[3:6]
-        if extras:
-            with st.expander(f"Ver {len(extras)} {'noticia más' if len(extras) == 1 else 'noticias más'}", expanded=False):
-                extra_cards = "".join(_build_news_card(it) for it in extras)
-                st.markdown(
-                    f"<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin:6px 0;'>"
-                    f"{extra_cards}</div>",
-                    unsafe_allow_html=True,
-                )
 
 
 
@@ -2425,32 +2457,95 @@ def show():
         margin-bottom: 4px !important;
     }
 
-    /* ── Tarjetas destacadas de Noticias y Sentimiento ───────────────── */
-    .emp-news-card {
-        background: var(--sl-surface-glass) !important;
+    /* ── Módulo Noticias y Sentimiento (Termómetro + Feed unificado) ─── */
+    .emp-news-layout {
+        display: grid !important;
+        grid-template-columns: minmax(240px, 280px) minmax(0, 1fr) !important;
+        gap: 16px !important;
+        align-items: stretch !important;
+        margin: 10px 0 8px 0 !important;
+    }
+    @media (max-width: 900px) {
+        .emp-news-layout {
+            grid-template-columns: 1fr !important;
+        }
+    }
+    .emp-sent-panel {
+        background:
+            radial-gradient(ellipse 90% 60% at 50% -10%, color-mix(in srgb, var(--sent-accent) 14%, transparent), transparent 72%),
+            var(--sl-surface-glass) !important;
         border: 1px solid var(--sl-border-default) !important;
-        border-radius: 13px !important;
-        padding: 16px 18px !important;
+        border-radius: 14px !important;
+        padding: 20px 20px !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
-        min-height: 152px !important;
         box-shadow: var(--sl-shadow-card) !important;
-        transition: transform 180ms ease, border-color 180ms ease, box-shadow 180ms ease !important;
+        position: relative !important;
+        overflow: hidden !important;
     }
-    .emp-news-card:hover {
-        transform: translateY(-2px) !important;
-        border-color: rgba(56, 189, 248, 0.36) !important;
-        box-shadow: 0 12px 28px -12px rgba(0, 0, 0, 0.72) !important;
+    .emp-sent-panel::before {
+        content: "" !important;
+        position: absolute !important;
+        top: 0 !important;
+        left: 16% !important;
+        right: 16% !important;
+        height: 1.5px !important;
+        background: linear-gradient(90deg, transparent, var(--sent-accent), transparent) !important;
     }
-    .emp-news-link {
-        color: #f1f5f9 !important;
+    .emp-news-feed {
+        background: var(--sl-surface-glass) !important;
+        border: 1px solid var(--sl-border-default) !important;
+        border-radius: 14px !important;
+        box-shadow: var(--sl-shadow-card) !important;
+        overflow: hidden !important;
+        display: flex !important;
+        flex-direction: column !important;
+    }
+    .emp-news-row {
+        display: flex !important;
+        justify-content: space-between !important;
+        align-items: center !important;
+        gap: 14px !important;
+        padding: 14px 18px !important;
         text-decoration: none !important;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08) !important;
+        transition: background 160ms ease !important;
+    }
+    .emp-news-row:last-child {
+        border-bottom: none !important;
+    }
+    .emp-news-row:hover {
+        background: rgba(56, 189, 248, 0.055) !important;
+    }
+    .emp-news-row-title {
+        font-family: 'Inter', sans-serif !important;
+        font-size: 0.87rem !important;
         font-weight: 600 !important;
+        color: #f1f5f9 !important;
+        line-height: 1.42 !important;
         transition: color 160ms ease !important;
     }
-    .emp-news-link:hover {
+    .emp-news-row:hover .emp-news-row-title {
         color: #7dd3fc !important;
+    }
+    .emp-news-arrow {
+        color: #64748b !important;
+        font-size: 0.88rem !important;
+        font-weight: 700 !important;
+        transition: color 160ms ease, transform 160ms ease !important;
+    }
+    .emp-news-row:hover .emp-news-arrow {
+        color: #38bdf8 !important;
+        transform: translate(2px, -2px) !important;
+    }
+    @media (max-width: 600px) {
+        .emp-news-row {
+            flex-direction: column !important;
+            align-items: flex-start !important;
+            gap: 8px !important;
+            padding: 13px 14px !important;
+        }
     }
 
     /* ── Metric Cards padding override ───────────────────────────────── */
