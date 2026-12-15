@@ -882,10 +882,8 @@ def show():
     if _tipo_cartera_cur not in ("SIMULADA", "REAL"):
         _tipo_cartera_cur = "SIMULADA"
 
-    from services.auth_service import is_guest_mode as _is_guest_dash_top
-    _en_invitado_dash = _is_guest_dash_top()
-
-    if _en_invitado_dash:
+    col_sel_merc, col_sel_cart = st.columns([2.4, 1.2])
+    with col_sel_merc:
         if opciones_mercado:
             _mercado_labels = {
                 "BME": "BME (Todos)",
@@ -902,38 +900,18 @@ def show():
         else:
             mercado_sel = None
             st.info("No hay mercados registrados todavía.")
-        tipo_cartera_dash = "SIMULADA"
-    else:
-        col_sel_merc, col_sel_cart = st.columns([2.4, 1.2])
-        with col_sel_merc:
-            if opciones_mercado:
-                _mercado_labels = {
-                    "BME": "BME (Todos)",
-                    "IBEX 35": "IBEX 35",
-                    "Mercado Continuo": "Mercado Continuo",
-                }
-                mercado_sel = st.selectbox(
-                    "MERCADO",
-                    opciones_mercado,
-                    index=0,
-                    key="dashboard_mercado_sel",
-                    format_func=lambda m: _mercado_labels.get(m, m),
-                )
-            else:
-                mercado_sel = None
-                st.info("No hay mercados registrados todavía.")
 
-        with col_sel_cart:
-            _cartera_opts = ["SIMULADA", "REAL"]
-            tipo_cartera_dash = st.selectbox(
-                "CARTERA ACTIVA",
-                _cartera_opts,
-                index=_cartera_opts.index(_tipo_cartera_cur),
-                key="dashboard_cartera_sel",
-                format_func=lambda c: "Simulada" if c == "SIMULADA" else "Real",
-            )
-            if tipo_cartera_dash != st.session_state.get("tipo_cartera_activa"):
-                st.session_state["tipo_cartera_activa"] = tipo_cartera_dash
+    with col_sel_cart:
+        _cartera_opts = ["SIMULADA", "REAL"]
+        tipo_cartera_dash = st.selectbox(
+            "CARTERA ACTIVA",
+            _cartera_opts,
+            index=_cartera_opts.index(_tipo_cartera_cur),
+            key="dashboard_cartera_sel",
+            format_func=lambda c: "Simulada" if c == "SIMULADA" else "Real",
+        )
+        if tipo_cartera_dash != st.session_state.get("tipo_cartera_activa"):
+            st.session_state["tipo_cartera_activa"] = tipo_cartera_dash
 
     _cartera_etq = "Simulada" if tipo_cartera_dash == "SIMULADA" else "Real"
     _cartera_origen_alerta = f"Cartera {_cartera_etq}"
@@ -947,336 +925,92 @@ def show():
 
     st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
 
-    # ── Carga unificada de datos vivos (IBEX, pulso BME, cartera, watchlist, alertas, eventos) ──
+    # ── KPIs ─────────────────────────────────────────────────────────
     df_watchlist = pd.DataFrame()
     posiciones_cartera = []
     liquidez_cartera = 0.0
     if mercado_sel:
         try:
+            if mercado_sel == "IBEX 35":
+                total_empresas = query_val(
+                    "SELECT COUNT(*) FROM empresas WHERE mercado = 'BME' AND es_ibex35 = 1 AND activa = 1"
+                )
+            elif mercado_sel == "Mercado Continuo":
+                total_empresas = query_val(
+                    "SELECT COUNT(*) FROM empresas WHERE mercado = 'BME' AND COALESCE(es_ibex35, 0) = 0 AND activa = 1"
+                )
+            else:
+                total_empresas = query_val(
+                    "SELECT COUNT(*) FROM empresas WHERE mercado = ? AND activa = 1",
+                    (mercado_sel,),
+                )
+
+            # Usar la nueva función de watchlist para obtener el conteo real
             df_watchlist = obtener_watchlist()
             total_watchlist = len(df_watchlist)
+
             posiciones_cartera = calcular_posiciones_abiertas_filtradas(tipo_cartera_dash)
             liquidez_cartera = float(calcular_liquidez_filtrada(tipo_cartera_dash) or 0.0)
             total_cartera = len(posiciones_cartera)
         except Exception as e:
             st.error(f"Error al obtener estadísticas: {e}")
+            total_empresas = 0
             total_watchlist = 0
             total_cartera = 0
             liquidez_cartera = 0.0
     else:
+        total_empresas = 0
         total_watchlist = 0
         total_cartera = 0
         liquidez_cartera = 0.0
 
-    with st.spinner("Sincronizando panel de mercado y cotizaciones en tiempo real..."):
-        try:
-            datos_universo = obtener_datos_pulso_mercado(mercado_base_db)
-        except Exception:
-            datos_universo = []
-
-        if not datos_universo:
-            try:
-                datos_universo = obtener_variaciones_rapidas(mercado_base_db)
-            except Exception:
-                datos_universo = []
-
-        if mercado_sel == "IBEX 35":
-            datos_variacion = [d for d in datos_universo if int(d.get("es_ibex35") or 0) == 1]
-        elif mercado_sel == "Mercado Continuo":
-            datos_variacion = [d for d in datos_universo if int(d.get("es_ibex35") or 0) == 0]
-        else:
-            datos_variacion = datos_universo
-
-    datos_mercado_ibex = {}
-    try:
-        datos_mercado_ibex = market_data.get_stock_data("^IBEX") or {}
-    except Exception:
-        datos_mercado_ibex = {}
-
-    # Datos de cartera, alertas, eventos y objetivos para la fila ejecutiva única y pestañas
-    posiciones_abiertas = posiciones_cartera
-    try:
-        empresas_rows = obtener_empresas_disponibles()
-    except Exception:
-        empresas_rows = []
-
-    if not st.session_state.get("_eventos_sincronizados"):
-        try:
-            sincronizar_eventos_db()
-            st.session_state["_eventos_sincronizados"] = True
-        except Exception:
-            pass
-
-    try:
-        eventos_db = obtener_eventos_db()
-    except Exception:
-        eventos_db = []
-
-    _precios_pos_vivos = {}
-    for _pos_a in (posiciones_abiertas or []):
-        _tk_a = str(_pos_a.get('ticker', '')).strip().upper()
-        if not _tk_a or _tk_a in _precios_pos_vivos:
-            continue
-        try:
-            _live_a = market_data.get_stock_data(_tk_a) or {}
-            _pa = _live_a.get('precio_actual')
-            if _pa is not None and not pd.isna(_pa) and float(_pa) > 0:
-                _precios_pos_vivos[_tk_a] = (float(_pa), _live_a.get('variacion_diaria'))
-        except Exception:
-            pass
-
-    _datos_para_alertas = datos_universo
-    if _precios_pos_vivos and datos_universo:
-        _datos_para_alertas = []
-        for _d in datos_universo:
-            _tk_d = str(_d.get('ticker', '')).strip().upper()
-            if _tk_d in _precios_pos_vivos:
-                _d_copy = dict(_d)
-                _d_copy['precio'] = _precios_pos_vivos[_tk_d][0]
-                if _precios_pos_vivos[_tk_d][1] is not None:
-                    _d_copy['variacion'] = _precios_pos_vivos[_tk_d][1]
-                _datos_para_alertas.append(_d_copy)
-            else:
-                _datos_para_alertas.append(_d)
-
-    alertas = obtener_alertas(
-        df_watchlist=df_watchlist,
-        posiciones_abiertas=posiciones_abiertas,
-        datos_variacion=_datos_para_alertas,
-        empresas_rows=empresas_rows,
-        eventos_db=eventos_db,
-        origen_cartera=_cartera_origen_alerta,
-    )
-
-    n_criticas     = sum(1 for a in alertas if a['estado'] == 'critica')
-    n_advertencias = sum(1 for a in alertas if a['estado'] == 'advertencia')
-    n_positivas    = sum(1 for a in alertas if a['estado'] == 'positiva')
-    n_informativas = sum(1 for a in alertas if a['estado'] == 'informativa')
-    total_alertas  = len(alertas)
-
-    _hoy = _dt.date.today()
-    _meses_es = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
-                 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
-
-    def _fecha_str(d):
-        dias = (d - _hoy).days
-        if dias == 0:  return 'Hoy'
-        if dias == 1:  return 'Mañana'
-        return f"{d.day} {_meses_es[d.month - 1]}"
-
-    eventos_proximos = []
-    for ev in eventos_db:
-        ev_fecha = ev['fecha']
-        if ev_fecha >= _hoy:
-            dias = (ev_fecha - _hoy).days
-            eventos_proximos.append({
-                'empresa': ev['empresa'],
-                'evento': ev['evento'],
-                'fecha': ev_fecha,
-                'importancia': ev['importancia'],
-                'tipo': ev['tipo'],
-                'dias': dias,
-                'fecha_str': _fecha_str(ev_fecha)
-            })
-
-    _imp_cfg = {
-        'alta':  {'emoji': '', 'color': '#f87171', 'bg': 'rgba(239,68,68,0.12)',  'label': 'Alta'},
-        'media': {'emoji': '', 'color': '#34d399', 'bg': 'rgba(16,185,129,0.12)', 'label': 'Media'},
-        'baja':  {'emoji': '', 'color': '#fbbf24', 'bg': 'rgba(245,158,11,0.12)', 'label': 'Baja'},
-        'info':  {'emoji': '', 'color': '#38bdf8', 'bg': 'rgba(56,189,248,0.10)', 'label': 'Info'},
-    }
-    _tipo_cfg = {
-        'resultados':   {'icono': ''},
-        'dividendo':    {'icono': ''},
-        'ex_dividendo': {'icono': ''},
-        'junta':        {'icono': ''},
-        'otro':         {'icono': ''},
-    }
-
-    _cartera_rent_pct = None
-    _cartera_pnl_hoy  = None
-    dict_variacion = {
-        str(d['ticker']).strip().upper(): d
-        for d in (datos_universo or [])
-        if d.get('ticker')
-    }
-
-    if posiciones_abiertas:
-        _val_act = 0.0
-        _coste_g = 0.0
-        _pnl_hoy = 0.0
-        _pos_con_precio = 0
-        _pos_con_var = 0
-        for _pos in posiciones_abiertas:
-            ticker_k = str(_pos.get('ticker', '')).strip().upper()
-            _acc = float(_pos.get('acciones') or 0)
-            if _acc <= 0:
-                continue
-            _p = None
-            _var = None
-            if ticker_k in _precios_pos_vivos:
-                _p, _var = _precios_pos_vivos[ticker_k]
-            elif ticker_k in dict_variacion:
-                _row = dict_variacion[ticker_k]
-                _p = _row.get('precio')
-                _var = _row.get('variacion')
-            else:
-                try:
-                    _fb = market_data.get_stock_data(ticker_k) or {}
-                    _p = _fb.get('precio_actual')
-                    _var = _fb.get('variacion_diaria')
-                except Exception:
-                    pass
-            if _p is not None and not pd.isna(_p) and float(_p) > 0:
-                _pf = float(_p)
-                _val_act += _acc * _pf
-                _coste_g += float(_pos.get('coste_total') or (_acc * _pf)) + float(_pos.get('comisiones') or 0.0)
-                _pos_con_precio += 1
-                if _var is not None and not pd.isna(_var) and float(_var) != -100:
-                    _vf = float(_var)
-                    _p_ayer = _pf / (1 + _vf / 100.0)
-                    _pnl_hoy += _acc * (_pf - _p_ayer)
-                    _pos_con_var += 1
-        if _pos_con_precio > 0 and _coste_g > 0:
-            _cartera_rent_pct = ((_val_act - _coste_g) / _coste_g) * 100
-        if _pos_con_var > 0:
-            _cartera_pnl_hoy = _pnl_hoy
-
-    _wl_con_obj = 0
-    _wl_obj_alc = 0
-    if not df_watchlist.empty:
-        _po_series = pd.to_numeric(df_watchlist['precio_objetivo'], errors='coerce')
-        _wl_con_obj = int((_po_series > 0).sum())
-        if dict_variacion:
-            for _, _wlr in df_watchlist.iterrows():
-                _po = _wlr.get('precio_objetivo')
-                _tipo_obj = _wlr.get('tipo_objetivo', 'COMPRA_EN_CAIDA')
-                try:
-                    _precio_obj = float(_po)
-                except (TypeError, ValueError):
-                    continue
-                if pd.isna(_precio_obj) or _precio_obj <= 0:
-                    continue
-                _tk_wl = str(_wlr.get('ticker', '')).strip().upper()
-                _row_wl = dict_variacion.get(_tk_wl)
-                if _row_wl and _row_wl.get('precio') is not None and not pd.isna(_row_wl.get('precio')):
-                    _precio_act = float(_row_wl['precio'])
-                    if _tipo_obj == 'COMPRA_EN_RUPTURA':
-                        if _precio_act >= _precio_obj:
-                            _wl_obj_alc += 1
-                    else:
-                        if _precio_act <= _precio_obj:
-                            _wl_obj_alc += 1
-
-    # Amplitud del mercado seleccionado
-    cant_cotizadas = len(datos_variacion) if datos_variacion else 0
-    _n_suben = sum(1 for d in (datos_variacion or []) if float(d.get("variacion") or 0) > 0.05)
-    _n_bajan = sum(1 for d in (datos_variacion or []) if float(d.get("variacion") or 0) < -0.05)
-    _n_planas = max(0, cant_cotizadas - _n_suben - _n_bajan)
-
-    # ── Tarjeta 1: IBEX 35 en vivo ──
-    _ibex_p = datos_mercado_ibex.get("precio_actual")
-    _ibex_v = datos_mercado_ibex.get("variacion_diaria")
-    if _ibex_p is not None and float(_ibex_p) > 0:
-        _ibex_val_txt = f"{float(_ibex_p):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
-    else:
-        _ibex_val_txt = "—"
-    if _ibex_v is not None and not pd.isna(_ibex_v):
-        _ibex_vf = float(_ibex_v)
-        _ibex_acc = "#34d399" if _ibex_vf >= 0 else "#f87171"
-        _ibex_sgn = "+" if _ibex_vf >= 0 else ""
-        _ibex_cap = f'<span style="color:{_ibex_acc};font-weight:700;">{_ibex_sgn}{_ibex_vf:.2f}% hoy</span> · Selectivo español'
-    else:
-        _ibex_acc = "var(--sl-accent)"
-        _ibex_cap = "Índice selectivo español"
-
-    # ── Tarjeta 2: Amplitud de mercado ──
-    _amp_acc = "#34d399" if _n_suben >= _n_bajan else "#f87171"
-    if cant_cotizadas > 0:
-        _amp_val_html = (
-            f'<span style="color:#34d399;">▲ {_n_suben}</span>'
-            f'<span style="color:#475569;font-size:0.70em;margin:0 4px;">/</span>'
-            f'<span style="color:#f87171;">▼ {_n_bajan}</span>'
-        )
-        _amp_cap = f"{cant_cotizadas} cotizadas · {_n_planas} planas"
-    else:
-        _amp_val_html = "—"
-        _amp_cap = _html.escape(str(_mercado_subtitulo))
-
-    # ── Tarjeta 3: Mi Cartera ──
-    if _en_invitado_dash:
-        _cart_acc = "#38bdf8"
-        _cart_val_html = '<span style="font-size:1.15rem;">Invitado</span>'
-        _cart_lbl = "Mi Cartera"
-        _cart_cap = "Disponible con cuenta gratuita"
-    elif posiciones_abiertas:
-        if _cartera_rent_pct is not None:
-            _cart_acc = "#34d399" if _cartera_rent_pct >= 0 else "#f87171"
-            _cart_sgn = "+" if _cartera_rent_pct >= 0 else ""
-            _cart_val_html = f"{_cart_sgn}{_cartera_rent_pct:.2f}%"
-        else:
-            _cart_acc = "#b4a7fc"
-            _cart_val_html = f"{len(posiciones_abiertas)}"
-        _cart_lbl = f"Cartera {_cartera_etq}"
-        _pnl_txt = ""
-        if _cartera_pnl_hoy is not None:
-            _ps = "+" if _cartera_pnl_hoy >= 0 else ""
-            _pc = "#34d399" if _cartera_pnl_hoy >= 0 else "#f87171"
-            _pnl_txt = f'<span style="color:{_pc};font-weight:700;">{_ps}{_cartera_pnl_hoy:.2f}€ hoy</span> · '
-        _cart_cap = f"{_pnl_txt}{len(posiciones_abiertas)} pos. · {liquidez_cartera:,.0f}€ liq."
-    else:
-        _cart_acc = "#b4a7fc"
-        _cart_val_html = f"{liquidez_cartera:,.0f} €" if liquidez_cartera > 0 else "0"
-        _cart_lbl = f"Cartera {_cartera_etq}"
-        _cart_cap = "Sin posiciones abiertas" if liquidez_cartera > 0 else "0 posiciones · 0,00 € liq."
-
-    # ── Tarjeta 4: Watchlist y Alertas ──
-    if _en_invitado_dash:
-        _wl_acc = "#fbbf24"
-        _wl_val_html = f"{len(eventos_proximos)}" if eventos_proximos else '<span style="font-size:1.15rem;">Invitado</span>'
-        _wl_lbl = "Eventos BME" if eventos_proximos else "Watchlist y Alertas"
-        _wl_cap = "Próximos dividendos y resultados" if eventos_proximos else "Crea cuenta gratis para alertas"
-    else:
-        _wl_acc = "#f87171" if n_criticas > 0 else ("#34d399" if _wl_obj_alc > 0 else "var(--sl-warn)")
-        _wl_val_html = f"{total_watchlist}"
-        _wl_lbl = "Watchlist y Alertas"
-        _al_txt = f"{total_alertas} alerta{'s' if total_alertas != 1 else ''}"
-        if _wl_con_obj > 0:
-            _wl_cap = f"{_al_txt} · {_wl_obj_alc}/{_wl_con_obj} obj. alcanzado{'s' if _wl_obj_alc != 1 else ''}"
-        else:
-            _wl_cap = f"{_al_txt} · {len(eventos_proximos)} evento{'s' if len(eventos_proximos) != 1 else ''}"
-
-    # ── Fila Ejecutiva Única (4 Tarjetas Vivas, 0 duplicación) ───────────
-    _kpi_grid_html = (
-        '<div class="sl-kpi-grid" style="--sl-columns:4">'
-        f'<div class="sl-kpi-card" style="--sl-kpi-accent:{_ibex_acc}">'
-        f'<div class="sl-kpi-value">{_ibex_val_txt}</div>'
-        '<div class="sl-kpi-label">IBEX 35</div>'
-        f'<div class="sl-kpi-caption">{_ibex_cap}</div>'
-        '</div>'
-        f'<div class="sl-kpi-card" style="--sl-kpi-accent:{_amp_acc}">'
-        f'<div class="sl-kpi-value">{_amp_val_html}</div>'
-        f'<div class="sl-kpi-label">Amplitud ({_html.escape(str(mercado_sel or "BME"))})</div>'
-        f'<div class="sl-kpi-caption">{_amp_cap}</div>'
-        '</div>'
-        f'<div class="sl-kpi-card" style="--sl-kpi-accent:{_cart_acc}">'
-        f'<div class="sl-kpi-value">{_cart_val_html}</div>'
-        f'<div class="sl-kpi-label">{_html.escape(_cart_lbl)}</div>'
-        f'<div class="sl-kpi-caption">{_cart_cap}</div>'
-        '</div>'
-        f'<div class="sl-kpi-card" style="--sl-kpi-accent:{_wl_acc}">'
-        f'<div class="sl-kpi-value">{_wl_val_html}</div>'
-        f'<div class="sl-kpi-label">{_html.escape(_wl_lbl)}</div>'
-        f'<div class="sl-kpi-caption">{_wl_cap}</div>'
-        '</div>'
-        '</div>'
-    )
-    st.markdown(_kpi_grid_html, unsafe_allow_html=True)
+    # ── Tarjetas métricas institucionales ─────────────────────────────
+    st.markdown(f"""
+    <div class="sl-kpi-grid" style="--sl-columns:4">
+      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-accent)">
+        <div class="sl-kpi-value">
+          {_html.escape(str(mercado_sel or "—"))}
+        </div>
+        <div class="sl-kpi-label">
+          Mercado Activo
+        </div>
+        <div class="sl-kpi-caption">{_html.escape(str(_mercado_subtitulo))}</div>
+      </div>
+      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-pos)">
+        <div class="sl-kpi-value">
+          {total_empresas}
+        </div>
+        <div class="sl-kpi-label">
+          Empresas en Cobertura
+        </div>
+        <div class="sl-kpi-caption">Activos analizados en {_html.escape(str(mercado_sel or 'BME'))}</div>
+      </div>
+      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-warn)">
+        <div class="sl-kpi-value">
+          {total_watchlist}
+        </div>
+        <div class="sl-kpi-label">
+          Radar Watchlist
+        </div>
+        <div class="sl-kpi-caption">Objetivos tácticos en radar</div>
+      </div>
+      <div class="sl-kpi-card" style="--sl-kpi-accent:#b4a7fc">
+        <div class="sl-kpi-value">
+          {total_cartera}
+        </div>
+        <div class="sl-kpi-label">
+          Posiciones ({_cartera_etq})
+        </div>
+        <div class="sl-kpi-caption">Liquidez: {liquidez_cartera:,.2f} €</div>
+      </div>
+    </div>
+    """, unsafe_allow_html=True)
 
     st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
 
-    # ── Estructura Principal: Pulso del Mercado + Gráfico IBEX ───────────
+    # ── Estructura Principal: Gráfico IBEX + Pulso del Mercado ───────
 
+    # ── Helper compartido por ambas fases ────────────────────────────
     def _build_top_card(emoji, label, rows_html):
         """Floating dark-glass HTML card for a top-N list."""
         return (
@@ -1297,10 +1031,52 @@ def show():
                 )
         return "".join(html_parts)
 
+    # ═══════════════════════════════════════════════════════════════════
+    # SINCRONIZACIÓN UNIFICADA DE MERCADO — StockLab Loading Terminal
+    # Descarga y cálculo en paralelo de cotizaciones y métricas clave
+    # ═══════════════════════════════════════════════════════════════════
+    with st.spinner("Sincronizando panel de mercado y cotizaciones en tiempo real..."):
+        try:
+            datos_universo = obtener_datos_pulso_mercado(mercado_base_db)
+        except Exception:
+            datos_universo = []
+
+        if not datos_universo:
+            try:
+                datos_universo = obtener_variaciones_rapidas(mercado_base_db)
+            except Exception:
+                datos_universo = []
+
+        # Filtrar en memoria según segmento elegido (instantáneo, sin nuevas descargas)
+        if mercado_sel == "IBEX 35":
+            datos_variacion = [d for d in datos_universo if int(d.get("es_ibex35") or 0) == 1]
+        elif mercado_sel == "Mercado Continuo":
+            datos_variacion = [d for d in datos_universo if int(d.get("es_ibex35") or 0) == 0]
+        else:
+            datos_variacion = datos_universo
+
     # ── Tarjetas de Pulso del Mercado (Renderizado Inmediato y Completo) ──
+    cant_cotizadas = len(datos_variacion) if datos_variacion else 0
+    _amp_html = ""
+    if datos_variacion:
+        _n_suben = sum(1 for d in datos_variacion if float(d.get("variacion") or 0) > 0.05)
+        _n_bajan = sum(1 for d in datos_variacion if float(d.get("variacion") or 0) < -0.05)
+        _n_planas = max(0, cant_cotizadas - _n_suben - _n_bajan)
+        _amp_html = (
+            f' <span style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;'
+            f'padding:2px 10px;border-radius:999px;background:rgba(15,23,42,0.75);'
+            f'border:1px solid rgba(148,163,184,0.16);font-family:\'JetBrains Mono\',monospace;'
+            f'font-size:0.71rem;font-weight:600;">'
+            f'<span style="color:#34d399;">▲ {_n_suben}</span>'
+            f'<span style="color:#64748b;">·</span>'
+            f'<span style="color:#94a3b8;">● {_n_planas}</span>'
+            f'<span style="color:#64748b;">·</span>'
+            f'<span style="color:#f87171;">▼ {_n_bajan}</span>'
+            f'</span>'
+        )
     st.markdown(
         f'<div class="sl-section-title">Pulso del Mercado '
-        f'<span class="active-counter-badge">[ {cant_cotizadas} cotizadas ]</span></div>',
+        f'<span class="active-counter-badge">[ {cant_cotizadas} cotizadas ]</span>{_amp_html}</div>',
         unsafe_allow_html=True,
     )
     col_c1, col_c2, col_c3, col_c4 = st.columns(4)
@@ -1389,12 +1165,12 @@ def show():
             df_ibex = df_ibex.dropna(subset=['Close'])
 
             if not df_ibex.empty:
-                # Reutilizar la lectura viva de ^IBEX ya cargada en cabecera (evita consulta duplicada)
-                if not datos_mercado_ibex:
-                    try:
-                        datos_mercado_ibex = market_data.get_stock_data("^IBEX") or {}
-                    except Exception:
-                        datos_mercado_ibex = {}
+                # Lectura única de datos de mercado para alinear el último cierre en todos los periodos
+                datos_mercado_ibex = None
+                try:
+                    datos_mercado_ibex = market_data.get_stock_data("^IBEX") or {}
+                except Exception:
+                    datos_mercado_ibex = {}
 
                 if periodo_ibex != "1D" and datos_mercado_ibex:
                     try:
@@ -1564,62 +1340,470 @@ def show():
         except Exception as e:
             st.warning(f"No se pudo cargar los datos del IBEX 35: {e}")
 
+    # ══════════════════════════════════════════════════════════════════════════
+    # NUEVAS SECCIONES — Fila Resumen · Centro de Alertas · Próximos Eventos
+    # Añadidas al final del Dashboard sin modificar nada de lo anterior.
+    # ══════════════════════════════════════════════════════════════════════════
+    # Los datos completos del mercado ya han sido sincronizados unificadamente
+    # en la cabecera, alimentando alertas y widgets de resumen con datos reales.
+
+    # ── Datos adicionales ──────────────────────────────────────────────────────
+    posiciones_abiertas = posiciones_cartera
+
+    # Carga de empresas para resolución de nombres en alertas
+    try:
+        empresas_rows = obtener_empresas_disponibles()
+    except Exception:
+        empresas_rows = []
+
+    # Actualización silenciosa de eventos corporativos (máximo 1 vez por sesión, sin DELETE/commit por rerun)
+    if not st.session_state.get("_eventos_sincronizados"):
+        try:
+            sincronizar_eventos_db()
+            st.session_state["_eventos_sincronizados"] = True
+        except Exception:
+            pass
+
+    try:
+        eventos_db = obtener_eventos_db()
+    except Exception:
+        eventos_db = []
+
+    # ── Motor Central de Alertas ──────────────────────────────────────────────
+    # El Dashboard NO calcula alertas. Delega completamente en alert_engine.py
+    # usando siempre el universo completo (datos_universo) para no perder activos
+    # cuando el usuario filtra Pulso del Mercado por IBEX 35 o Mercado Continuo.
+    # Alinear precios vivos de posiciones abiertas con Mi Cartera (evita desfase nocturno cierre vs intradía)
+    _precios_pos_vivos = {}
+    for _pos_a in (posiciones_abiertas or []):
+        _tk_a = str(_pos_a.get('ticker', '')).strip().upper()
+        if not _tk_a or _tk_a in _precios_pos_vivos:
+            continue
+        try:
+            _live_a = market_data.get_stock_data(_tk_a) or {}
+            _pa = _live_a.get('precio_actual')
+            if _pa is not None and not pd.isna(_pa) and float(_pa) > 0:
+                _precios_pos_vivos[_tk_a] = (float(_pa), _live_a.get('variacion_diaria'))
+        except Exception:
+            pass
+
+    _datos_para_alertas = datos_universo
+    if _precios_pos_vivos and datos_universo:
+        _datos_para_alertas = []
+        for _d in datos_universo:
+            _tk_d = str(_d.get('ticker', '')).strip().upper()
+            if _tk_d in _precios_pos_vivos:
+                _d_copy = dict(_d)
+                _d_copy['precio'] = _precios_pos_vivos[_tk_d][0]
+                if _precios_pos_vivos[_tk_d][1] is not None:
+                    _d_copy['variacion'] = _precios_pos_vivos[_tk_d][1]
+                _datos_para_alertas.append(_d_copy)
+            else:
+                _datos_para_alertas.append(_d)
+
+    alertas = obtener_alertas(
+        df_watchlist=df_watchlist,
+        posiciones_abiertas=posiciones_abiertas,
+        datos_variacion=_datos_para_alertas,
+        empresas_rows=empresas_rows,
+        eventos_db=eventos_db,
+        origen_cartera=_cartera_origen_alerta,
+    )
+
+    # Contadores derivados (para las tarjetas de resumen)
+    n_criticas     = sum(1 for a in alertas if a['estado'] == 'critica')
+    n_advertencias = sum(1 for a in alertas if a['estado'] == 'advertencia')
+    n_positivas    = sum(1 for a in alertas if a['estado'] == 'positiva')
+    n_informativas = sum(1 for a in alertas if a['estado'] == 'informativa')
+    total_alertas  = len(alertas)
+
+    # ── Próximos Eventos ──────────────────────────────────────────────────────
+    _hoy = _dt.date.today()
+    _meses_es = ['Ene', 'Feb', 'Mar', 'Abr', 'May', 'Jun',
+                 'Jul', 'Ago', 'Sep', 'Oct', 'Nov', 'Dic']
+
+    def _fecha_str(d):
+        dias = (d - _hoy).days
+        if dias == 0:  return 'Hoy'
+        if dias == 1:  return 'Mañana'
+        return f"{d.day} {_meses_es[d.month - 1]}"
+
+    eventos_proximos = []
+    for ev in eventos_db:
+        ev_fecha = ev['fecha']
+        if ev_fecha >= _hoy:
+            dias = (ev_fecha - _hoy).days
+            eventos_proximos.append({
+                'empresa': ev['empresa'],
+                'evento': ev['evento'],
+                'fecha': ev_fecha,
+                'importancia': ev['importancia'],
+                'tipo': ev['tipo'],
+                'dias': dias,
+                'fecha_str': _fecha_str(ev_fecha)
+            })
+
+    # Configuraciones de importancia y tipo de evento (sin iconos clipart)
+    _imp_cfg = {
+        'alta':  {'emoji': '', 'color': '#f87171',
+                  'bg': 'rgba(239,68,68,0.12)',  'label': 'Alta'},
+        'media': {'emoji': '', 'color': '#34d399',
+                  'bg': 'rgba(16,185,129,0.12)', 'label': 'Media'},
+        'baja':  {'emoji': '', 'color': '#fbbf24',
+                  'bg': 'rgba(245,158,11,0.12)', 'label': 'Baja'},
+        'info':  {'emoji': '', 'color': '#38bdf8',
+                  'bg': 'rgba(56,189,248,0.10)',  'label': 'Info'},
+    }
+    _tipo_cfg = {
+        'resultados':   {'icono': ''},
+        'dividendo':    {'icono': ''},
+        'ex_dividendo': {'icono': ''},
+        'junta':        {'icono': ''},
+        'otro':         {'icono': ''},
+    }
+
+    # ── Resumen de cartera para la fila ───────────────────────────────────────
+    _cartera_rent_pct = None
+    _cartera_pnl_hoy  = None
+    dict_variacion = {
+        str(d['ticker']).strip().upper(): d
+        for d in (datos_universo or [])
+        if d.get('ticker')
+    }
+
+    if posiciones_abiertas:
+        _val_act = 0.0
+        _coste_g = 0.0
+        _pnl_hoy = 0.0
+        _pos_con_precio = 0
+        _pos_con_var = 0
+
+        for _pos in posiciones_abiertas:
+            ticker_k = str(_pos.get('ticker', '')).strip().upper()
+            _acc = float(_pos.get('acciones') or 0)
+            if _acc <= 0:
+                continue
+
+            _p = None
+            _var = None
+            if ticker_k in _precios_pos_vivos:
+                _p, _var = _precios_pos_vivos[ticker_k]
+            elif ticker_k in dict_variacion:
+                _row = dict_variacion[ticker_k]
+                _p = _row.get('precio')
+                _var = _row.get('variacion')
+            else:
+                # Fallback individual si una posición no vino en el batch (p. ej. suspendida o fuera de mercado)
+                try:
+                    _fb = market_data.get_stock_data(ticker_k) or {}
+                    _p = _fb.get('precio_actual')
+                    _var = _fb.get('variacion_diaria')
+                except Exception:
+                    pass
+
+            if _p is not None and not pd.isna(_p) and float(_p) > 0:
+                _pf = float(_p)
+                _val_act += _acc * _pf
+                _coste_g += float(_pos.get('coste_total') or (_acc * _pf)) + float(_pos.get('comisiones') or 0.0)
+                _pos_con_precio += 1
+
+                if _var is not None and not pd.isna(_var) and float(_var) != -100:
+                    _vf = float(_var)
+                    _p_ayer = _pf / (1 + _vf / 100.0)
+                    _pnl_hoy += _acc * (_pf - _p_ayer)
+                    _pos_con_var += 1
+
+        if _pos_con_precio > 0 and _coste_g > 0:
+            _cartera_rent_pct = ((_val_act - _coste_g) / _coste_g) * 100
+        if _pos_con_var > 0:
+            _cartera_pnl_hoy = _pnl_hoy
+
+    # ── Objetivos alcanzados en watchlist ─────────────────────────────────────
+    # Se respeta el tipo_objetivo para no generar falsos positivos:
+    #   COMPRA_EN_CAIDA  → alcanzado si precio_actual <= precio_objetivo
+    #   COMPRA_EN_RUPTURA → alcanzado si precio_actual >= precio_objetivo
+    _wl_con_obj   = 0
+    _wl_obj_alc   = 0
+    if not df_watchlist.empty:
+        _po_series = pd.to_numeric(df_watchlist['precio_objetivo'], errors='coerce')
+        _wl_con_obj = int((_po_series > 0).sum())
+        if dict_variacion:
+            for _, _wlr in df_watchlist.iterrows():
+                _po = _wlr.get('precio_objetivo')
+                _tipo_obj = _wlr.get('tipo_objetivo', 'COMPRA_EN_CAIDA')
+                try:
+                    _precio_obj = float(_po)
+                except (TypeError, ValueError):
+                    continue
+                if pd.isna(_precio_obj) or _precio_obj <= 0:
+                    continue
+                _tk_wl = str(_wlr.get('ticker', '')).strip().upper()
+                _row_wl = dict_variacion.get(_tk_wl)
+                if _row_wl and _row_wl.get('precio') is not None and not pd.isna(_row_wl.get('precio')):
+                    _precio_act = float(_row_wl['precio'])
+                    if _tipo_obj == 'COMPRA_EN_RUPTURA':
+                        if _precio_act >= _precio_obj:
+                            _wl_obj_alc += 1
+                    else:  # COMPRA_EN_CAIDA (por defecto)
+                        if _precio_act <= _precio_obj:
+                            _wl_obj_alc += 1
+
     # ═══════════════════════════════════════════════════════════════════════════
-    # ACTIVIDAD Y CALENDARIO — Pestañas limpias (sin duplicar Monitor Ejecutivo)
+    # FILA DE RESUMEN — 4 tarjetas al mismo estilo que Top Ganadoras
     # ═══════════════════════════════════════════════════════════════════════════
     st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
-    cant_ev = len(eventos_proximos)
+    st.markdown('<div class="sl-section-title">Monitor Ejecutivo de Posiciones y Alertas</div>', unsafe_allow_html=True)
 
-    def _render_tab_alertas() -> None:
-        badge_al_txt = f"{total_alertas} {'activa' if total_alertas == 1 else 'activas'}"
-        _opts_al = ["Todas"]
-        _cnt_al_map = {
-            "Todas": total_alertas,
-            "Críticas": n_criticas,
-            "Positivas": n_positivas,
-            "Moderadas": n_advertencias,
-            "Informativas": n_informativas,
-        }
-        if n_criticas:
-            _opts_al.append("Críticas")
-        if n_positivas:
-            _opts_al.append("Positivas")
-        if n_advertencias:
-            _opts_al.append("Moderadas")
-        if n_informativas:
-            _opts_al.append("Informativas")
+    def _mini_card(emoji, titulo, cuerpo_html):
+        return (
+            '<div class="dash-panel dash-summary-panel"><div class="dash-panel-label">'
+            f'<span>{titulo}</span></div>'
+            f'<div style="flex:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;">'
+            f'{cuerpo_html}'
+            f'</div>'
+            f'</div>'
+        )
 
-        _fil_al = "Todas"
-        if len(_opts_al) > 2:
-            if st.session_state.get("dash_filtro_alertas") not in _opts_al:
-                st.session_state["dash_filtro_alertas"] = "Todas"
-            col_al_hdr, col_al_fil = st.columns([3.3, 2.7], vertical_alignment="center")
-            with col_al_hdr:
-                st.markdown(
-                    f'<div class="sl-section-title" style="margin-bottom:0;">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span></div>',
-                    unsafe_allow_html=True,
+    _col_s1, _col_s2, _col_s3, _col_s4 = st.columns(4)
+
+    # — Tarjeta Alertas ────────────────────────────────────────────────────────
+    with _col_s1:
+        if total_alertas == 0:
+            _cuerpo_alerta = (
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                'color:var(--sl-text-secondary);">No existen alertas activas</div>'
+            )
+        else:
+            _badges = []
+            if n_criticas:
+                _badges.append(
+                    f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(239,68,68,0.12);color:#f87171;'
+                    f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
+                    f'padding:2px 8px;border-radius:999px;border:1px solid rgba(239,68,68,0.24);">'
+                    f'<span style="width:6px;height:6px;border-radius:50%;background:#f87171;display:inline-block;"></span>'
+                    f'{n_criticas} crítica{"s" if n_criticas!=1 else ""}</span>'
                 )
-            with col_al_fil:
-                _fil_al = st.segmented_control(
-                    "Filtrar alertas",
-                    options=_opts_al,
-                    default="Todas",
-                    key="dash_filtro_alertas",
-                    format_func=lambda o: o if o == "Todas" else f"{o} ({_cnt_al_map.get(o, 0)})",
-                    label_visibility="collapsed",
-                ) or "Todas"
-            st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
+            if n_advertencias:
+                _badges.append(
+                    f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,0.12);color:#fbbf24;'
+                    f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
+                    f'padding:2px 8px;border-radius:999px;border:1px solid rgba(245,158,11,0.24);">'
+                    f'<span style="width:6px;height:6px;border-radius:50%;background:#fbbf24;display:inline-block;"></span>'
+                    f'{n_advertencias} moderada{"s" if n_advertencias != 1 else ""}</span>'
+                )
+            if n_positivas:
+                _badges.append(
+                    f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,0.12);color:#34d399;'
+                    f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
+                    f'padding:2px 8px;border-radius:999px;border:1px solid rgba(16,185,129,0.24);">'
+                    f'<span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block;"></span>'
+                    f'{n_positivas} positiva{"s" if n_positivas != 1 else ""}</span>'
+                )
+            if n_informativas:
+                _badges.append(
+                    f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(56,189,248,0.12);color:#38bdf8;'
+                    f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
+                    f'padding:2px 8px;border-radius:999px;border:1px solid rgba(56,189,248,0.24);">'
+                    f'<span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;display:inline-block;"></span>'
+                    f'{n_informativas} informativa{"s" if n_informativas != 1 else ""}</span>'
+                )
+            _cuerpo_alerta = (
+                f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:1.3rem;'
+                f'font-weight:800;color:#e8ecf1;margin-bottom:6px;">{total_alertas}'
+                f'<span style="font-size:0.75rem;color:#64748b;font-weight:500;'
+                f'font-family:\'Inter\',sans-serif;"> alerta{"s" if total_alertas != 1 else ""} activa{"s" if total_alertas != 1 else ""}</span></div>'
+                f'<div style="display:flex;gap:5px;flex-wrap:wrap;">'
+                + " ".join(_badges) +
+                f'</div>'
+            )
+        st.markdown(_mini_card("🔔", "Alertas", _cuerpo_alerta), unsafe_allow_html=True)
 
-        if not alertas:
+    # — Tarjeta Próximos Eventos ───────────────────────────────────────────────
+    with _col_s2:
+        if not eventos_proximos:
+            _cuerpo_ev = (
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                'color:var(--sl-text-secondary);">Sin eventos próximos</div>'
+            )
+        else:
+            _lineas_ev = []
+            for _ev in eventos_proximos[:3]:
+                _imp = _imp_cfg.get(_ev['importancia'], _imp_cfg['info'])
+                _tipo = _tipo_cfg.get(_ev['tipo'], _tipo_cfg['otro'])
+                _emp_ev_esc = _html.escape(str(_ev["empresa"] or ""))
+                _lineas_ev.append(
+                    f'<div style="display:flex;justify-content:space-between;'
+                    f'align-items:center;padding:3px 0;">'
+                    f'<span style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
+                    f'color:#c4cad4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;" title="{_emp_ev_esc}">'
+                    f'{_tipo["icono"]} {_emp_ev_esc}</span>'
+                    f'<span style="font-family:\'JetBrains Mono\',monospace;'
+                    f'font-size:0.68rem;color:{_imp["color"]};font-weight:700;'
+                    f'white-space:nowrap;flex-shrink:0;">{_html.escape(str(_ev["fecha_str"]))}</span>'
+                    f'</div>'
+                )
+                if _ev is not eventos_proximos[:3][-1]:
+                    _lineas_ev.append(
+                        "<div style='height:1px;background:rgba(255,255,255,0.04);margin:0;'>"
+                        "</div>"
+                    )
+            _cuerpo_ev = "".join(_lineas_ev)
+        st.markdown(_mini_card("📅", "Próximos Eventos", _cuerpo_ev), unsafe_allow_html=True)
+
+    # — Tarjeta Mi Cartera ─────────────────────────────────────────────────────
+    with _col_s3:
+        if posiciones_abiertas:
+            if _cartera_rent_pct is not None:
+                _sgn_r = "+" if _cartera_rent_pct >= 0 else ""
+                _clr_r = "#10b981" if _cartera_rent_pct >= 0 else "#ef4444"
+                _bg_r  = "rgba(16,185,129,0.10)" if _cartera_rent_pct >= 0 else "rgba(239,68,68,0.10)"
+                rent_html = f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:1.2rem;font-weight:800;color:{_clr_r};">{_sgn_r}{_cartera_rent_pct:.2f}%</span>'
+            else:
+                rent_html = f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:1.2rem;font-weight:800;color:#64748b;">--%</span>'
+                _clr_r = "#64748b"
+                _bg_r = "rgba(100,116,139,0.10)"
+                
+            if _cartera_pnl_hoy is not None:
+                _sgn_h = "+" if _cartera_pnl_hoy >= 0 else ""
+                _clr_h = "#10b981" if _cartera_pnl_hoy >= 0 else "#ef4444"
+                pnl_html = f'{_sgn_h}{_cartera_pnl_hoy:.2f}€ hoy'
+            else:
+                _clr_h = "#64748b"
+                pnl_html = '-- hoy'
+                
+            _cuerpo_cart = (
+                f'<div style="display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 6px;margin-bottom:3px;">'
+                f'{rent_html}'
+                f'<span style="background:{_bg_r};color:{_clr_r};font-family:\'Inter\',sans-serif;'
+                f'font-size:0.65rem;font-weight:700;padding:1px 5px;border-radius:4px;white-space:nowrap;">abiertas</span>'
+                f'</div>'
+                f'<div style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
+                f'color:{_clr_h};margin-bottom:2px;">'
+                f'{pnl_html}</div>'
+                f'<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;color:var(--sl-text-secondary);">'
+                f'{len(posiciones_abiertas)} abiertas · {liquidez_cartera:,.2f}€ liq.</div>'
+            )
+        else:
+            from services.auth_service import is_guest_mode as _is_guest_dash
+            if _is_guest_dash():
+                _cuerpo_cart = (
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                    'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+                    'color:var(--sl-text-muted);">Inicia sesión para gestionar tu cartera</div>'
+                )
+            else:
+                _cuerpo_cart = (
+                    f'<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                    f'color:var(--sl-text-secondary);margin-bottom:4px;">Sin posiciones abiertas</div>'
+                    f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:0.74rem;'
+                    f'color:#94a3b8;">Liquidez: {liquidez_cartera:,.2f} €</div>'
+                )
+        st.markdown(_mini_card("💼", f"Mi Cartera · {_cartera_etq}", _cuerpo_cart), unsafe_allow_html=True)
+
+    # — Tarjeta Watchlist ──────────────────────────────────────────────────────
+    with _col_s4:
+        if total_watchlist > 0:
+            _cuerpo_wl = (
+                f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:1.3rem;'
+                f'font-weight:800;color:#e8ecf1;margin-bottom:4px;">{total_watchlist}'
+                f'<span style="font-size:0.75rem;color:#64748b;font-weight:500;'
+                f'font-family:\'Inter\',sans-serif;"> empresas</span></div>'
+            )
+            if _wl_con_obj > 0:
+                _clr_obj = "#34d399" if _wl_obj_alc > 0 else "#fbbf24"
+                _cuerpo_wl += (
+                    f'<div style="display:flex;align-items:center;gap:6px;font-family:\'Inter\',sans-serif;font-size:0.75rem;'
+                    f'color:{_clr_obj};margin-bottom:2px;">'
+                    f'<span style="width:6px;height:6px;border-radius:50%;background:{_clr_obj};box-shadow:0 0 8px {_clr_obj}88;display:inline-block;flex-shrink:0;"></span>'
+                    f'{_wl_obj_alc} objetivo'
+                    f'{"s" if _wl_obj_alc!=1 else ""} alcanzado'
+                    f'{"s" if _wl_obj_alc!=1 else ""}</div>'
+                    f'<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+                    f'color:var(--sl-text-muted);">{_wl_con_obj} con precio objetivo</div>'
+                )
+            else:
+                _cuerpo_wl += (
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
+                    'color:var(--sl-text-muted);">Sin precios objetivo definidos</div>'
+                )
+        else:
+            from services.auth_service import is_guest_mode as _is_guest_dash_wl
+            if _is_guest_dash_wl():
+                _cuerpo_wl = (
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                    'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+                    'color:var(--sl-text-muted);">Guarda precios objetivo y alertas</div>'
+                )
+            else:
+                _cuerpo_wl = (
+                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                    'color:var(--sl-text-secondary);">Watchlist vacía</div>'
+                )
+        st.markdown(_mini_card("⭐", "Watchlist", _cuerpo_wl), unsafe_allow_html=True)
+
+    # ═══════════════════════════════════════════════════════════════════════════
+    # CENTRO DE ALERTAS
+    # ═══════════════════════════════════════════════════════════════════════════
+    st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
+    badge_al_txt = f"{total_alertas} {'activa' if total_alertas == 1 else 'activas'}"
+
+    _opts_al = ["Todas"]
+    _cnt_al_map = {
+        "Todas": total_alertas,
+        "Críticas": n_criticas,
+        "Positivas": n_positivas,
+        "Moderadas": n_advertencias,
+        "Informativas": n_informativas,
+    }
+    if n_criticas:
+        _opts_al.append("Críticas")
+    if n_positivas:
+        _opts_al.append("Positivas")
+    if n_advertencias:
+        _opts_al.append("Moderadas")
+    if n_informativas:
+        _opts_al.append("Informativas")
+
+    _fil_al = "Todas"
+    if len(_opts_al) > 2:
+        if st.session_state.get("dash_filtro_alertas") not in _opts_al:
+            st.session_state["dash_filtro_alertas"] = "Todas"
+        col_al_hdr, col_al_fil = st.columns([3.3, 2.7], vertical_alignment="center")
+        with col_al_hdr:
             st.markdown(
-                '<div class="dash-empty-shell">'
-                '<div class="dash-empty-title">Sin Alertas Pendientes</div>'
-                '<div class="dash-empty-desc">Todos los indicadores, cotizaciones y niveles clave se encuentran bajo control.</div>'
-                '</div>',
+                f'<div class="sl-section-title" style="margin-bottom:0;">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
+                f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+                f'<span class="dash-hdr-sep">│ &nbsp;</span>Atención inmediata y niveles clave</span></div>',
                 unsafe_allow_html=True,
             )
-            return
+        with col_al_fil:
+            _fil_al = st.segmented_control(
+                "Filtrar alertas",
+                options=_opts_al,
+                default="Todas",
+                key="dash_filtro_alertas",
+                format_func=lambda o: o if o == "Todas" else f"{o} ({_cnt_al_map.get(o, 0)})",
+                label_visibility="collapsed",
+            ) or "Todas"
+        st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
+    else:
+        st.markdown(
+            f'<div class="sl-section-title">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
+            f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+            f'<span class="dash-hdr-sep">│ &nbsp;</span>Atención inmediata y niveles clave</span></div>',
+            unsafe_allow_html=True,
+        )
 
+    if not alertas:
+        st.markdown("""
+        <div class="dash-empty-shell">
+            <div class="dash-empty-title">Sin Alertas Pendientes</div>
+            <div class="dash-empty-desc">Todos los indicadores, cotizaciones y niveles clave se encuentran bajo control.</div>
+        </div>
+        """, unsafe_allow_html=True)
+    else:
         if _fil_al == "Críticas":
             alertas_mostrar = [a for a in alertas if a.get("estado") == "critica"]
         elif _fil_al == "Positivas":
@@ -1632,55 +1816,102 @@ def show():
             alertas_mostrar = alertas
 
         for _alerta in alertas_mostrar:
+            # Construir etiqueta de tiempo + origen
             _origen_label = str(_alerta.get('origen', '') or '')
             _tiempo_label = str(_alerta.get('fecha', 'Hoy') or 'Hoy')
-            _meta_label = _html.escape(f'{_tiempo_label} · {_origen_label}' if _origen_label else _tiempo_label)
+            _meta_label   = _html.escape(
+                f'{_tiempo_label} · {_origen_label}'
+                if _origen_label else _tiempo_label
+            )
             _emp_al_esc = _html.escape(str(_alerta.get("empresa", "") or ""))
             _msg_al_esc = _html.escape(str(_alerta.get("mensaje", "") or ""))
             _border_color = _alerta.get('color', '#38bdf8')
             st.markdown(
-                f'<div style="border-radius:12px;padding:16px 20px;margin-bottom:10px;'
-                f'border:1px solid rgba(148,163,184,0.12);border-left:3px solid {_border_color};'
-                f'background:var(--sl-surface-glass);box-shadow:var(--sl-shadow-card);position:relative;overflow:hidden;">'
+                f'<div style="'
+                f'border-radius:12px;padding:16px 20px;margin-bottom:10px;'
+                f'border:1px solid rgba(148,163,184,0.12);'
+                f'border-left:3px solid {_border_color};'
+                f'background:var(--sl-surface-glass);'
+                f'box-shadow:var(--sl-shadow-card);'
+                f'position:relative;overflow:hidden;">'
                 f'<div style="display:flex;justify-content:space-between;align-items:flex-start;gap:14px;">'
                 f'<div style="display:flex;align-items:flex-start;gap:12px;flex:1;">'
                 f'<span style="width:8px;height:8px;border-radius:50%;background:{_border_color};box-shadow:0 0 10px {_border_color}99;margin-top:6px;flex-shrink:0;display:inline-block;"></span>'
                 f'<div>'
-                f'<div style="font-family:\'Inter\',sans-serif;font-weight:700;font-size:0.92rem;color:#ffffff;margin-bottom:4px;letter-spacing:-0.2px;">{_emp_al_esc}</div>'
-                f'<div style="font-family:\'Inter\',sans-serif;font-size:0.83rem;color:#cbd5e1;line-height:1.5;">{_msg_al_esc}</div>'
+                f'<div style="font-family:\'Inter\',sans-serif;font-weight:700;'
+                f'font-size:0.92rem;color:#ffffff;margin-bottom:4px;letter-spacing:-0.2px;">'
+                f'{_emp_al_esc}</div>'
+                f'<div style="font-family:\'Inter\',sans-serif;font-size:0.83rem;'
+                f'color:#cbd5e1;line-height:1.5;">{_msg_al_esc}</div>'
                 f'</div></div>'
-                f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.72rem;font-weight:600;color:#94a3b8;background:rgba(255,255,255,0.04);border:1px solid rgba(100,116,139,0.2);padding:4px 10px;border-radius:6px;white-space:nowrap;flex-shrink:0;">{_meta_label}</span>'
+                f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.72rem;font-weight:600;'
+                f'color:#94a3b8;background:rgba(255,255,255,0.04);border:1px solid rgba(100,116,139,0.2);'
+                f'padding:4px 10px;border-radius:6px;white-space:nowrap;flex-shrink:0;">'
+                f'{_meta_label}</span>'
                 f'</div></div>',
-                unsafe_allow_html=True,
+                unsafe_allow_html=True
             )
 
-    def _render_tab_eventos() -> None:
-        if not eventos_proximos:
-            st.markdown(
-                '<div class="dash-empty-shell">'
-                '<div class="dash-empty-title">Sin Eventos Próximos</div>'
-                '<div class="dash-empty-desc">No hay presentaciones de resultados, juntas ni dividendos programados en los próximos días.</div>'
-                '</div>',
-                unsafe_allow_html=True,
-            )
-            return
+    # ═══════════════════════════════════════════════════════════════════════════
+    # PRÓXIMOS EVENTOS
+    # ═══════════════════════════════════════════════════════════════════════════
+    st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
+    cant_ev = len(eventos_proximos)
+    badge_ev_txt = f"{cant_ev} {'evento corporativo' if cant_ev == 1 else 'eventos corporativos'}"
+    st.markdown(
+        f'<div class="sl-section-title">Próximos Eventos <span class="active-counter-badge">[ {badge_ev_txt} ]</span> '
+        f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+        f'<span class="dash-hdr-sep">│ &nbsp;</span>Calendario corporativo táctico</span></div>',
+        unsafe_allow_html=True
+    )
 
+    if not eventos_proximos:
+        st.markdown("""
+        <div class="dash-empty-shell">
+            <div class="dash-empty-title">Sin Eventos Próximos</div>
+            <div class="dash-empty-desc">No hay presentaciones de resultados, juntas ni dividendos programados en los próximos días.</div>
+        </div>
+        """, unsafe_allow_html=True)
+    else:
         _filas_ev = ""
         for _i, _ev in enumerate(eventos_proximos):
-            _imp = _imp_cfg.get(_ev['importancia'], _imp_cfg['info'])
+            _imp  = _imp_cfg.get(_ev['importancia'], _imp_cfg['info'])
             _tipo = _tipo_cfg.get(_ev['tipo'], _tipo_cfg['otro'])
             _bg_fila = "rgba(255,255,255,0.02)" if _i % 2 == 0 else "transparent"
-            _dias_label = "Hoy" if _ev['dias'] == 0 else ("Mañana" if _ev['dias'] == 1 else f"+{_ev['dias']}d")
+            _dias_label = (
+                "Hoy" if _ev['dias'] == 0
+                else ("Mañana" if _ev['dias'] == 1
+                      else f"+{_ev['dias']}d")
+            )
             _emp_t_esc = _html.escape(str(_ev["empresa"] or ""))
             _ev_t_txt = str(_ev["evento"] or "").replace("Presentacion ", "Presentación ")
             _ev_t_esc = _html.escape(_ev_t_txt)
             _filas_ev += (
                 f'<tr style="background:{_bg_fila};border-bottom:1px solid rgba(100,116,139,0.08);">'
-                f'<td style="padding:12px 18px;font-family:\'Inter\',sans-serif;font-weight:700;font-size:0.86rem;color:#ffffff;white-space:nowrap;">{_emp_t_esc}</td>'
-                f'<td style="padding:12px 18px;font-family:\'Inter\',sans-serif;font-size:0.83rem;color:#cbd5e1;">{_tipo["icono"]} {_ev_t_esc}</td>'
-                f'<td style="padding:12px 18px;font-family:\'JetBrains Mono\',monospace;font-size:0.81rem;color:#94a3b8;white-space:nowrap;">{_html.escape(str(_ev["fecha_str"]))}</td>'
-                f'<td style="padding:12px 18px;text-align:center;"><span style="font-family:\'JetBrains Mono\',monospace;font-size:0.75rem;color:#38bdf8;font-weight:600;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.24);padding:3px 9px;border-radius:6px;">{_dias_label}</span></td>'
-                f'<td style="padding:12px 18px;text-align:center;"><span style="background:{_imp["bg"]};color:{_imp["color"]};font-family:\'Inter\',sans-serif;font-size:0.72rem;font-weight:600;padding:3px 12px;border-radius:6px;border:1px solid {_imp["color"]}30;white-space:nowrap;">{_imp["emoji"]} {_imp["label"]}</span></td>'
+                # Empresa
+                f'<td style="padding:12px 18px;font-family:\'Inter\',sans-serif;'
+                f'font-weight:700;font-size:0.86rem;color:#ffffff;white-space:nowrap;">'
+                f'{_emp_t_esc}</td>'
+                # Evento
+                f'<td style="padding:12px 18px;font-family:\'Inter\',sans-serif;'
+                f'font-size:0.83rem;color:#cbd5e1;">'
+                f'{_tipo["icono"]} {_ev_t_esc}</td>'
+                # Fecha
+                f'<td style="padding:12px 18px;font-family:\'JetBrains Mono\',monospace;'
+                f'font-size:0.81rem;color:#94a3b8;white-space:nowrap;">'
+                f'{_html.escape(str(_ev["fecha_str"]))}</td>'
+                # Días
+                f'<td style="padding:12px 18px;text-align:center;">'
+                f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.75rem;'
+                f'color:#38bdf8;font-weight:600;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.24);'
+                f'padding:3px 9px;border-radius:6px;">{_dias_label}</span></td>'
+                # Importancia
+                f'<td style="padding:12px 18px;text-align:center;">'
+                f'<span style="background:{_imp["bg"]};color:{_imp["color"]};'
+                f'font-family:\'Inter\',sans-serif;font-size:0.72rem;font-weight:600;'
+                f'padding:3px 12px;border-radius:6px;border:1px solid {_imp["color"]}30;'
+                f'white-space:nowrap;">'
+                f'{_imp["emoji"]} {_imp["label"]}</span></td>'
                 f'</tr>'
             )
 
@@ -1699,23 +1930,10 @@ def show():
                     ('Empresa', 'left'), ('Evento', 'left'), ('Fecha', 'left'),
                     ('Días', 'center'), ('Importancia', 'center')
                 ]
-            )
-            + '</tr></thead>'
+            ) +
+            '</tr></thead>'
             f'<tbody>{_filas_ev}</tbody>'
             '</table></div>',
-            unsafe_allow_html=True,
+            unsafe_allow_html=True
         )
-
-    if _en_invitado_dash and total_alertas == 0:
-        tab_ev, tab_al = st.tabs([f"Próximos Eventos ({cant_ev})", f"Centro de Alertas ({total_alertas})"])
-        with tab_ev:
-            _render_tab_eventos()
-        with tab_al:
-            _render_tab_alertas()
-    else:
-        tab_al, tab_ev = st.tabs([f"Centro de Alertas ({total_alertas})", f"Próximos Eventos ({cant_ev})"])
-        with tab_al:
-            _render_tab_alertas()
-        with tab_ev:
-            _render_tab_eventos()
 
