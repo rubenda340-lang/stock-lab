@@ -1421,8 +1421,6 @@ def renderizar_catalogo_botones_premium(df_filtrado, sufijo="all", es_pestana_se
 
 def _mostrar_listado(empresas):
     """Muestra el listado general de todas las empresas con diseño premium usando DataFrames."""
-    st.markdown('<div class="emp-divider"></div>', unsafe_allow_html=True)
-    
     # Convertir lista de diccionarios a DataFrame
     df = pd.DataFrame(empresas)
     if df.empty:
@@ -1482,6 +1480,35 @@ def _mostrar_listado(empresas):
       </div>
     </div>
     """, unsafe_allow_html=True)
+
+    # 2. BUSCADOR SPOTLIGHT DE EMPRESAS (debajo de KPIs, pegado al catálogo)
+    _mapa_etq = {}
+    _claves_emp = []
+    for emp in empresas:
+        clave = f"{emp['ticker']} - {emp['nombre']}"
+        sec = str(emp.get('sector') or 'General').strip()
+        ibx = " · IBEX 35" if emp.get('es_ibex35') else ""
+        _mapa_etq[clave] = f"{emp['ticker']}  ·  {emp['nombre']}  —  {sec}{ibx}"
+        _claves_emp.append(clave)
+
+    def _on_catalog_select_cb():
+        chosen = st.session_state.get("_emp_catalog_search_box")
+        if chosen:
+            st.session_state["selector_global_empresas"] = chosen
+
+    st.markdown("<div style='height:14px;'></div>", unsafe_allow_html=True)
+    with st.container(key="sl_spotlight_search"):
+        st.selectbox(
+            "BUSCAR EMPRESA",
+            options=_claves_emp,
+            index=None,
+            placeholder="Buscar empresa, ticker o sector (ej. Inditex, SAN.MC, IBEX 35)...",
+            format_func=lambda k: _mapa_etq.get(k, k),
+            key="_emp_catalog_search_box",
+            on_change=_on_catalog_select_cb,
+            label_visibility="collapsed",
+        )
+    st.markdown("<div style='height:8px;'></div>", unsafe_allow_html=True)
     
     # --- CONFIGURACIÓN DE LAS PESTAÑAS (TABS) CON RENDERIZADO PEREZOSO (solo pinta la pestaña activa) ---
     tabs = st.tabs(
@@ -2619,7 +2646,7 @@ def show():
         st.session_state["selector_global_empresas"] = "--- Seleccione una empresa ---"
         valor_actual = "--- Seleccione una empresa ---"
 
-    # Control de Vistas: dentro de la Ficha ocultamos el selector (ya existe "← Volver al Catálogo")
+    # Control de Vistas: dentro de la Ficha ocultamos el buscador (ya existe "← Volver al Catálogo")
     if valor_actual != "--- Seleccione una empresa ---":
         empresa_seleccionada = next(
             (emp for emp in empresas if f"{emp['ticker']} - {emp['nombre']}" == valor_actual),
@@ -2629,17 +2656,4 @@ def show():
             _mostrar_ficha(empresa_seleccionada)
             return
 
-    # En el Catálogo sí mostramos el buscador desplegable (con clave propia para no borrar selector_global_empresas)
-    def _on_catalog_select_cb():
-        chosen = st.session_state.get("_emp_catalog_search_box", "--- Seleccione una empresa ---")
-        if chosen and chosen != "--- Seleccione una empresa ---":
-            st.session_state["selector_global_empresas"] = chosen
-
-    st.session_state["_emp_catalog_search_box"] = "--- Seleccione una empresa ---"
-    st.selectbox(
-        "SELECCIONA UNA EMPRESA PARA VER SU FICHA DETALLADA",
-        options=opciones,
-        key="_emp_catalog_search_box",
-        on_change=_on_catalog_select_cb,
-    )
     _mostrar_listado(empresas)

@@ -1293,6 +1293,81 @@ st.markdown("""
         border-color: rgba(56, 189, 248, 0.38) !important;
         box-shadow: 0 0 18px -6px rgba(56, 189, 248, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
     }
+
+    /* ── Armonización Global de Desplegables (st.selectbox) y Buscadores Spotlight ── */
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        background: linear-gradient(180deg, rgba(15, 23, 38, 0.90), rgba(10, 15, 27, 0.95)) !important;
+        border: 1px solid rgba(148, 163, 184, 0.18) !important;
+        border-radius: 11px !important;
+        min-height: 42px !important;
+        transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease !important;
+    }
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
+        border-color: rgba(56, 189, 248, 0.38) !important;
+    }
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
+        border-color: rgba(56, 189, 248, 0.62) !important;
+        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14), 0 8px 24px -12px rgba(56, 189, 248, 0.35) !important;
+    }
+    div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
+        color: #64748b !important;
+        opacity: 1 !important;
+    }
+
+    /* Menú desplegable flotante unificado en toda la app */
+    div[data-baseweb="popover"]:has(ul[role="listbox"]),
+    div[data-baseweb="popover"]:has(ul[data-testid="stSelectboxVirtualDropdown"]) {
+        background: #0c1322 !important;
+        border: 1px solid rgba(56, 189, 248, 0.28) !important;
+        border-radius: 12px !important;
+        box-shadow: 0 20px 52px -12px rgba(0, 0, 0, 0.85), 0 0 28px -12px rgba(56, 189, 248, 0.30) !important;
+        overflow: hidden !important;
+    }
+    div[data-baseweb="popover"] ul[role="listbox"],
+    div[data-baseweb="popover"] ul[data-testid="stSelectboxVirtualDropdown"] {
+        background: #0c1322 !important;
+        padding: 6px !important;
+    }
+    div[data-baseweb="popover"] li[role="option"] {
+        background: transparent !important;
+        color: #cbd5e1 !important;
+        font-family: var(--sl-font-body) !important;
+        font-size: 0.85rem !important;
+        font-weight: 500 !important;
+        border-radius: 8px !important;
+        padding: 8px 12px !important;
+        margin: 1px 0 !important;
+        min-height: 36px !important;
+        transition: background 140ms ease, color 140ms ease !important;
+    }
+    div[data-baseweb="popover"] li[role="option"]:hover {
+        background: rgba(56, 189, 248, 0.13) !important;
+        color: #f8fafc !important;
+    }
+    div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.20), rgba(99, 102, 241, 0.14)) !important;
+        color: #e0f6ff !important;
+        font-weight: 650 !important;
+    }
+
+    /* Buscadores Spotlight de empresas (Empresas, Ranking Inspector, Watchlist) */
+    .st-key-sl_spotlight_search div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+    .st-key-sl_spotlight_search_rank div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
+    .st-key-sl_spotlight_search_wl div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
+        min-height: 46px !important;
+        border-radius: 12px !important;
+        border-color: rgba(56, 189, 248, 0.24) !important;
+        padding-left: 34px !important;
+        background:
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") 14px center / 15px 15px no-repeat,
+            linear-gradient(180deg, rgba(16, 25, 42, 0.94), rgba(10, 16, 28, 0.98)) !important;
+        box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    }
+    .st-key-sl_spotlight_search div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+    .st-key-sl_spotlight_search_rank div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
+    .st-key-sl_spotlight_search_wl div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
+        border-color: rgba(56, 189, 248, 0.48) !important;
+    }
     [data-testid="stMain"] .stTabs [data-baseweb="tab-highlight"],
     [data-testid="stMain"] .stTabs [data-baseweb="tab-border"] {
         display: none !important;

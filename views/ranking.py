@@ -2779,13 +2779,20 @@ def show():
             if e["ticker"] not in tickers_filtrados
         ]
         opciones_buscador = [f"{e['ticker']} - {e['nombre']}" for e in empresas_inspector]
-        
-        seleccion_raw = st.selectbox(
-            "Selecciona una empresa para auditar sus fundamentales:", 
-            options=opciones_buscador, 
-            index=None, 
-            placeholder="--- Seleccione una empresa ---"
-        )
+        _mapa_insp_lbl = {
+            f"{e['ticker']} - {e['nombre']}": f"{e['ticker']}  ·  {e['nombre']}  —  Score {e['score']:.1f}  ·  {e.get('sector', 'General')}"
+            for e in empresas_inspector
+        }
+
+        with st.container(key="sl_spotlight_search_rank"):
+            seleccion_raw = st.selectbox(
+                "Auditar fundamentales de una empresa",
+                options=opciones_buscador,
+                index=None,
+                placeholder="Buscar empresa, ticker o sector para auditar (ej. Inditex, SAN.MC)...",
+                format_func=lambda k: _mapa_insp_lbl.get(k, k),
+                label_visibility="collapsed",
+            )
         
         if seleccion_raw:
             ticker_sel = seleccion_raw.split(" - ")[0]

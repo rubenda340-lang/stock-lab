@@ -1334,7 +1334,13 @@ def show():
         if opciones:
             col_f1, col_f2 = st.columns([2, 1])
             with col_f1:
-                seleccion = st.selectbox("SELECCIONA UNA EMPRESA", options=opciones, index=None, placeholder="Buscar ticker o nombre...")
+                with st.container(key="sl_spotlight_search_wl"):
+                    seleccion = st.selectbox(
+                        "SELECCIONA UNA EMPRESA",
+                        options=opciones,
+                        index=None,
+                        placeholder="Buscar empresa o ticker (ej. Inditex, SAN.MC)...",
+                    )
 
             # Obtener cotización en vivo antes del input de objetivo para adaptar decimales en penny stocks
             precio_live_sel = None
