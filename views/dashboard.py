@@ -588,7 +588,7 @@ def show():
 
     /* Alineación vertical exacta de cabeceras y simetría total de separadores en Dashboard */
     section[data-testid="stMain"] .st-key-stocklab_page_Dashboard .sl-kpi-grid {
-        margin: 0.65rem 0 0 !important;
+        margin: 1rem 0 0 !important;
     }
     section[data-testid="stMain"] .st-key-stocklab_page_Dashboard .sl-section-title {
         margin-top: 0 !important;
@@ -888,7 +888,7 @@ def show():
     .dash-divider {
         height: 1px;
         background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent);
-        margin: 22px 0 22px !important;
+        margin: 32px 0 32px !important;
     }
 
     /* ── Terminal Empty State Shell ──────────────────────────────────── */
