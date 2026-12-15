@@ -817,8 +817,31 @@ def show():
         right: 8%;
         opacity: 1;
     }
+    /* Rejilla CSS simétrica de 4 columnas (misma altura exacta garantizada y alineación con .sl-kpi-grid) */
+    .dash-card-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: clamp(.75rem, 1.3vw, 1.15rem);
+        align-items: stretch;
+        width: 100%;
+    }
+    .dash-card-grid > .dash-panel {
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+    }
+    @media (max-width: 1080px) {
+        .dash-card-grid {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+    @media (max-width: 640px) {
+        .dash-card-grid {
+            grid-template-columns: 1fr;
+        }
+    }
     .dash-summary-panel {
-        min-height: 158px;
+        min-height: 164px;
         height: 100%;
         display: flex;
         flex-direction: column;
@@ -1238,8 +1261,6 @@ def show():
         f'<span class="active-counter-badge">[ {cant_cotizadas} cotizadas ]</span>{_amp_html}</div>',
         unsafe_allow_html=True,
     )
-    col_c1, col_c2, col_c3, col_c4 = st.columns(4)
-
     if datos_variacion:
         df_completo = pd.DataFrame(datos_variacion)
         top_ganadoras   = df_completo[df_completo["variacion"] > 0].sort_values("variacion", ascending=False).head(3)
@@ -1249,42 +1270,32 @@ def show():
 
         _empty_row_pos = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en positivo hoy</div>"
         _empty_row_neg = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en negativo hoy</div>"
+        _empty_row_op  = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de oportunidad</div>"
+        _empty_row_cal = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de calidad</div>"
 
-        with col_c1:
-            st.markdown(
-                _build_top_card("🚀", "Top Ganadoras", _rows(top_ganadoras, 'variacion') if not top_ganadoras.empty else _empty_row_pos),
-                unsafe_allow_html=True,
-            )
-        with col_c2:
-            st.markdown(
-                _build_top_card("🔻", "Top Perdedoras", _rows(top_perdedoras, 'variacion') if not top_perdedoras.empty else _empty_row_neg),
-                unsafe_allow_html=True,
-            )
-        with col_c3:
-            if not top_oportunidad.empty and top_oportunidad["score_oportunidad"].max() > 0:
-                st.markdown(
-                    _build_top_card("🎯", "Top Oportunidad", _rows(top_oportunidad, 'oportunidad')),
-                    unsafe_allow_html=True,
-                )
-            else:
-                st.info("Sin datos de oportunidad")
-        with col_c4:
-            if not top_calidad.empty and top_calidad["score_calidad"].max() > 0:
-                st.markdown(
-                    _build_top_card("🏆", "Top Calidad", _rows(top_calidad, 'calidad')),
-                    unsafe_allow_html=True,
-                )
-            else:
-                st.info("Sin datos de calidad")
+        _card_gan = _build_top_card("🚀", "Top Ganadoras", _rows(top_ganadoras, 'variacion') if not top_ganadoras.empty else _empty_row_pos)
+        _card_per = _build_top_card("🔻", "Top Perdedoras", _rows(top_perdedoras, 'variacion') if not top_perdedoras.empty else _empty_row_neg)
+        _card_opo = _build_top_card(
+            "🎯",
+            "Top Oportunidad",
+            _rows(top_oportunidad, 'oportunidad') if (not top_oportunidad.empty and top_oportunidad["score_oportunidad"].max() > 0) else _empty_row_op,
+        )
+        _card_cal = _build_top_card(
+            "🏆",
+            "Top Calidad",
+            _rows(top_calidad, 'calidad') if (not top_calidad.empty and top_calidad["score_calidad"].max() > 0) else _empty_row_cal,
+        )
+        st.html(f'<div class="dash-card-grid">{_card_gan}{_card_per}{_card_opo}{_card_cal}</div>')
     else:
-        with col_c1:
-            st.info("Sin datos de mercado")
-        with col_c2:
-            st.info("Sin datos de mercado")
-        with col_c3:
-            st.info("Sin datos de mercado")
-        with col_c4:
-            st.info("Sin datos de mercado")
+        _empty_mkt = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de mercado</div>"
+        st.html(
+            '<div class="dash-card-grid">'
+            + _build_top_card("🚀", "Top Ganadoras", _empty_mkt)
+            + _build_top_card("🔻", "Top Perdedoras", _empty_mkt)
+            + _build_top_card("🎯", "Top Oportunidad", _empty_mkt)
+            + _build_top_card("🏆", "Top Calidad", _empty_mkt)
+            + '</div>'
+        )
 
     st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
     st.markdown('<div class="sl-section-title">Cotización Histórica IBEX 35</div>', unsafe_allow_html=True)
@@ -1723,205 +1734,201 @@ def show():
             f'</div>'
         )
 
-    _col_s1, _col_s2, _col_s3, _col_s4 = st.columns(4)
-
     # — Tarjeta Alertas ────────────────────────────────────────────────────────
-    with _col_s1:
-        if total_alertas == 0:
-            _cuerpo_alerta = (
-                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                'color:var(--sl-text-secondary);">No existen alertas activas</div>'
+    if total_alertas == 0:
+        _cuerpo_alerta = (
+            '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+            'color:var(--sl-text-secondary);">No existen alertas activas</div>'
+        )
+    else:
+        _badges = []
+        if n_criticas:
+            _badges.append(
+                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(239,68,68,0.12);color:#f87171;'
+                f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
+                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(239,68,68,0.24);">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:#f87171;display:inline-block;"></span>'
+                f'{n_criticas} crítica{"s" if n_criticas!=1 else ""}</span>'
             )
-        else:
-            _badges = []
-            if n_criticas:
-                _badges.append(
-                    f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(239,68,68,0.12);color:#f87171;'
-                    f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
-                    f'padding:2px 8px;border-radius:999px;border:1px solid rgba(239,68,68,0.24);">'
-                    f'<span style="width:6px;height:6px;border-radius:50%;background:#f87171;display:inline-block;"></span>'
-                    f'{n_criticas} crítica{"s" if n_criticas!=1 else ""}</span>'
-                )
-            if n_advertencias:
-                _badges.append(
-                    f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,0.12);color:#fbbf24;'
-                    f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
-                    f'padding:2px 8px;border-radius:999px;border:1px solid rgba(245,158,11,0.24);">'
-                    f'<span style="width:6px;height:6px;border-radius:50%;background:#fbbf24;display:inline-block;"></span>'
-                    f'{n_advertencias} moderada{"s" if n_advertencias != 1 else ""}</span>'
-                )
-            if n_positivas:
-                _badges.append(
-                    f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,0.12);color:#34d399;'
-                    f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
-                    f'padding:2px 8px;border-radius:999px;border:1px solid rgba(16,185,129,0.24);">'
-                    f'<span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block;"></span>'
-                    f'{n_positivas} positiva{"s" if n_positivas != 1 else ""}</span>'
-                )
-            if n_informativas:
-                _badges.append(
-                    f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(56,189,248,0.12);color:#38bdf8;'
-                    f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
-                    f'padding:2px 8px;border-radius:999px;border:1px solid rgba(56,189,248,0.24);">'
-                    f'<span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;display:inline-block;"></span>'
-                    f'{n_informativas} informativa{"s" if n_informativas != 1 else ""}</span>'
-                )
-            _cuerpo_alerta = (
-                f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:1.3rem;'
-                f'font-weight:800;color:#e8ecf1;margin-bottom:6px;">{total_alertas}'
-                f'<span style="font-size:0.75rem;color:#64748b;font-weight:500;'
-                f'font-family:\'Inter\',sans-serif;"> alerta{"s" if total_alertas != 1 else ""} activa{"s" if total_alertas != 1 else ""}</span></div>'
-                f'<div style="display:flex;gap:5px;flex-wrap:wrap;">'
-                + " ".join(_badges) +
-                f'</div>'
+        if n_advertencias:
+            _badges.append(
+                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,0.12);color:#fbbf24;'
+                f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
+                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(245,158,11,0.24);">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:#fbbf24;display:inline-block;"></span>'
+                f'{n_advertencias} moderada{"s" if n_advertencias != 1 else ""}</span>'
             )
-        st.markdown(_mini_card("🔔", "Alertas", _cuerpo_alerta), unsafe_allow_html=True)
+        if n_positivas:
+            _badges.append(
+                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,0.12);color:#34d399;'
+                f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
+                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(16,185,129,0.24);">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block;"></span>'
+                f'{n_positivas} positiva{"s" if n_positivas != 1 else ""}</span>'
+            )
+        if n_informativas:
+            _badges.append(
+                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(56,189,248,0.12);color:#38bdf8;'
+                f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
+                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(56,189,248,0.24);">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;display:inline-block;"></span>'
+                f'{n_informativas} informativa{"s" if n_informativas != 1 else ""}</span>'
+            )
+        _cuerpo_alerta = (
+            f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:1.3rem;'
+            f'font-weight:800;color:#e8ecf1;margin-bottom:6px;">{total_alertas}'
+            f'<span style="font-size:0.75rem;color:#64748b;font-weight:500;'
+            f'font-family:\'Inter\',sans-serif;"> alerta{"s" if total_alertas != 1 else ""} activa{"s" if total_alertas != 1 else ""}</span></div>'
+            f'<div style="display:flex;gap:5px;flex-wrap:wrap;">'
+            + " ".join(_badges) +
+            f'</div>'
+        )
+    _card_s1 = _mini_card("🔔", "Alertas", _cuerpo_alerta)
 
     # — Tarjeta Próximos Eventos ───────────────────────────────────────────────
-    with _col_s2:
-        if not eventos_proximos:
-            _cuerpo_ev = (
-                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                'color:var(--sl-text-secondary);">Sin eventos próximos</div>'
+    if not eventos_proximos:
+        _cuerpo_ev = (
+            '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+            'color:var(--sl-text-secondary);">Sin eventos próximos</div>'
+        )
+    else:
+        _lineas_ev = []
+        for _ev in eventos_proximos[:3]:
+            _imp = _imp_cfg.get(_ev['importancia'], _imp_cfg['info'])
+            _tipo = _tipo_cfg.get(_ev['tipo'], _tipo_cfg['otro'])
+            _emp_ev_esc = _html.escape(str(_ev["empresa"] or ""))
+            _lineas_ev.append(
+                f'<div style="display:flex;justify-content:space-between;'
+                f'align-items:center;padding:3px 0;">'
+                f'<span style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
+                f'color:#c4cad4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;" title="{_emp_ev_esc}">'
+                f'{_tipo["icono"]} {_emp_ev_esc}</span>'
+                f'<span style="font-family:\'JetBrains Mono\',monospace;'
+                f'font-size:0.68rem;color:{_imp["color"]};font-weight:700;'
+                f'white-space:nowrap;flex-shrink:0;">{_html.escape(str(_ev["fecha_str"]))}</span>'
+                f'</div>'
             )
-        else:
-            _lineas_ev = []
-            for _ev in eventos_proximos[:3]:
-                _imp = _imp_cfg.get(_ev['importancia'], _imp_cfg['info'])
-                _tipo = _tipo_cfg.get(_ev['tipo'], _tipo_cfg['otro'])
-                _emp_ev_esc = _html.escape(str(_ev["empresa"] or ""))
+            if _ev is not eventos_proximos[:3][-1]:
                 _lineas_ev.append(
-                    f'<div style="display:flex;justify-content:space-between;'
-                    f'align-items:center;padding:3px 0;">'
-                    f'<span style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
-                    f'color:#c4cad4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;" title="{_emp_ev_esc}">'
-                    f'{_tipo["icono"]} {_emp_ev_esc}</span>'
-                    f'<span style="font-family:\'JetBrains Mono\',monospace;'
-                    f'font-size:0.68rem;color:{_imp["color"]};font-weight:700;'
-                    f'white-space:nowrap;flex-shrink:0;">{_html.escape(str(_ev["fecha_str"]))}</span>'
-                    f'</div>'
+                    "<div style='height:1px;background:rgba(255,255,255,0.04);margin:0;'>"
+                    "</div>"
                 )
-                if _ev is not eventos_proximos[:3][-1]:
-                    _lineas_ev.append(
-                        "<div style='height:1px;background:rgba(255,255,255,0.04);margin:0;'>"
-                        "</div>"
-                    )
-            _cuerpo_ev = "".join(_lineas_ev)
-        st.markdown(_mini_card("📅", "Próximos Eventos", _cuerpo_ev), unsafe_allow_html=True)
+        _cuerpo_ev = "".join(_lineas_ev)
+    _card_s2 = _mini_card("📅", "Próximos Eventos", _cuerpo_ev)
 
     # — Tarjeta Mi Cartera (Real + Simulada de un vistazo) ────────────────────
-    with _col_s3:
-        from services.auth_service import is_guest_mode as _is_guest_dash
-        if _is_guest_dash():
-            _cuerpo_cart = (
-                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
-                '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
-                'color:var(--sl-text-muted);">Inicia sesión para gestionar tu cartera</div>'
-            )
-        else:
-            def _fila_cartera_html(nombre, dot_color, pos_list, liq_val, rent_pct, pnl_hoy_val):
-                n_pos = len(pos_list)
-                if n_pos > 0:
-                    pos_txt = f"{n_pos} {'abierta' if n_pos == 1 else 'abiertas'}"
-                    if rent_pct is not None:
-                        sgn_r = "+" if rent_pct >= 0 else ""
-                        clr_r = "#34d399" if rent_pct >= 0 else "#f87171"
-                        top_right = (
-                            f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.84rem;'
-                            f'font-weight:700;color:{clr_r};">{sgn_r}{rent_pct:.2f}%</span>'
-                        )
-                    else:
-                        top_right = (
-                            f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.80rem;'
-                            f'font-weight:600;color:#cbd5e1;">{liq_val:,.2f} €</span>'
-                        )
-                    if pnl_hoy_val is not None:
-                        sgn_h = "+" if pnl_hoy_val >= 0 else ""
-                        clr_h = "#34d399" if pnl_hoy_val >= 0 else "#f87171"
-                        sub_right = (
-                            f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.69rem;'
-                            f'color:{clr_h};">{sgn_h}{pnl_hoy_val:.2f}€ hoy</span>'
-                        )
-                    else:
-                        sub_right = (
-                            f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.69rem;'
-                            f'color:#94a3b8;">{liq_val:,.2f}€ liq.</span>'
-                        )
+    from services.auth_service import is_guest_mode as _is_guest_dash
+    if _is_guest_dash():
+        _cuerpo_cart = (
+            '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+            'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+            '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+            'color:var(--sl-text-muted);">Inicia sesión para gestionar tu cartera</div>'
+        )
+    else:
+        def _fila_cartera_html(nombre, dot_color, pos_list, liq_val, rent_pct, pnl_hoy_val):
+            n_pos = len(pos_list)
+            if n_pos > 0:
+                pos_txt = f"{n_pos} {'abierta' if n_pos == 1 else 'abiertas'}"
+                if rent_pct is not None:
+                    sgn_r = "+" if rent_pct >= 0 else ""
+                    clr_r = "#34d399" if rent_pct >= 0 else "#f87171"
+                    top_right = (
+                        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.84rem;'
+                        f'font-weight:700;color:{clr_r};">{sgn_r}{rent_pct:.2f}%</span>'
+                    )
                 else:
-                    pos_txt = "Sin posiciones"
                     top_right = (
                         f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.80rem;'
                         f'font-weight:600;color:#cbd5e1;">{liq_val:,.2f} €</span>'
                     )
+                if pnl_hoy_val is not None:
+                    sgn_h = "+" if pnl_hoy_val >= 0 else ""
+                    clr_h = "#34d399" if pnl_hoy_val >= 0 else "#f87171"
                     sub_right = (
-                        '<span style="font-family:\'Inter\',sans-serif;font-size:0.68rem;'
-                        'color:#64748b;">Liquidez</span>'
+                        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.69rem;'
+                        f'color:{clr_h};">{sgn_h}{pnl_hoy_val:.2f}€ hoy</span>'
                     )
-                return (
-                    '<div style="padding:2px 0;">'
-                    '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
-                    f'<span style="display:inline-flex;align-items:center;gap:6px;">'
-                    f'<span style="width:6px;height:6px;border-radius:50%;background:{dot_color};box-shadow:0 0 8px {dot_color}99;display:inline-block;flex-shrink:0;"></span>'
-                    f'<span style="font-family:\'Inter\',sans-serif;font-size:0.80rem;font-weight:700;color:#f1f5f9;">{nombre}</span>'
-                    '</span>'
-                    f'{top_right}'
-                    '</div>'
-                    '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;padding-left:12px;">'
-                    f'<span style="font-family:\'Inter\',sans-serif;font-size:0.70rem;color:var(--sl-text-muted);">{pos_txt}</span>'
-                    f'{sub_right}'
-                    '</div>'
-                    '</div>'
+                else:
+                    sub_right = (
+                        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.69rem;'
+                        f'color:#94a3b8;">{liq_val:,.2f}€ liq.</span>'
+                    )
+            else:
+                pos_txt = "Sin posiciones"
+                top_right = (
+                    f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.80rem;'
+                    f'font-weight:600;color:#cbd5e1;">{liq_val:,.2f} €</span>'
                 )
-
-            _cuerpo_cart = (
-                _fila_cartera_html("Real", "#38bdf8", posiciones_real, liquidez_real, _rent_real, _pnl_real)
-                + "<div style='height:1px;background:rgba(255,255,255,0.06);margin:8px 0;'></div>"
-                + _fila_cartera_html("Simulada", "#a78bfa", posiciones_sim, liquidez_sim, _rent_sim, _pnl_sim)
+                sub_right = (
+                    '<span style="font-family:\'Inter\',sans-serif;font-size:0.68rem;'
+                    'color:#64748b;">Liquidez</span>'
+                )
+            return (
+                '<div style="padding:2px 0;">'
+                '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
+                f'<span style="display:inline-flex;align-items:center;gap:6px;">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:{dot_color};box-shadow:0 0 8px {dot_color}99;display:inline-block;flex-shrink:0;"></span>'
+                f'<span style="font-family:\'Inter\',sans-serif;font-size:0.80rem;font-weight:700;color:#f1f5f9;">{nombre}</span>'
+                '</span>'
+                f'{top_right}'
+                '</div>'
+                '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:2px;padding-left:12px;">'
+                f'<span style="font-family:\'Inter\',sans-serif;font-size:0.70rem;color:var(--sl-text-muted);">{pos_txt}</span>'
+                f'{sub_right}'
+                '</div>'
+                '</div>'
             )
-        st.markdown(_mini_card("💼", "Mi Cartera", _cuerpo_cart), unsafe_allow_html=True)
+
+        _cuerpo_cart = (
+            _fila_cartera_html("Real", "#38bdf8", posiciones_real, liquidez_real, _rent_real, _pnl_real)
+            + "<div style='height:1px;background:rgba(255,255,255,0.06);margin:8px 0;'></div>"
+            + _fila_cartera_html("Simulada", "#a78bfa", posiciones_sim, liquidez_sim, _rent_sim, _pnl_sim)
+        )
+    _card_s3 = _mini_card("💼", "Mi Cartera", _cuerpo_cart)
 
     # — Tarjeta Watchlist ──────────────────────────────────────────────────────
-    with _col_s4:
-        if total_watchlist > 0:
-            _cuerpo_wl = (
-                f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:1.3rem;'
-                f'font-weight:800;color:#e8ecf1;margin-bottom:4px;">{total_watchlist}'
-                f'<span style="font-size:0.75rem;color:#64748b;font-weight:500;'
-                f'font-family:\'Inter\',sans-serif;"> empresas</span></div>'
+    if total_watchlist > 0:
+        _cuerpo_wl = (
+            f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:1.3rem;'
+            f'font-weight:800;color:#e8ecf1;margin-bottom:4px;">{total_watchlist}'
+            f'<span style="font-size:0.75rem;color:#64748b;font-weight:500;'
+            f'font-family:\'Inter\',sans-serif;"> empresas</span></div>'
+        )
+        if _wl_con_obj > 0:
+            _clr_obj = "#34d399" if _wl_obj_alc > 0 else "#fbbf24"
+            _cuerpo_wl += (
+                f'<div style="display:flex;align-items:center;gap:6px;font-family:\'Inter\',sans-serif;font-size:0.75rem;'
+                f'color:{_clr_obj};margin-bottom:2px;">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:{_clr_obj};box-shadow:0 0 8px {_clr_obj}88;display:inline-block;flex-shrink:0;"></span>'
+                f'{_wl_obj_alc} objetivo'
+                f'{"s" if _wl_obj_alc!=1 else ""} alcanzado'
+                f'{"s" if _wl_obj_alc!=1 else ""}</div>'
+                f'<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+                f'color:var(--sl-text-muted);">{_wl_con_obj} con precio objetivo</div>'
             )
-            if _wl_con_obj > 0:
-                _clr_obj = "#34d399" if _wl_obj_alc > 0 else "#fbbf24"
-                _cuerpo_wl += (
-                    f'<div style="display:flex;align-items:center;gap:6px;font-family:\'Inter\',sans-serif;font-size:0.75rem;'
-                    f'color:{_clr_obj};margin-bottom:2px;">'
-                    f'<span style="width:6px;height:6px;border-radius:50%;background:{_clr_obj};box-shadow:0 0 8px {_clr_obj}88;display:inline-block;flex-shrink:0;"></span>'
-                    f'{_wl_obj_alc} objetivo'
-                    f'{"s" if _wl_obj_alc!=1 else ""} alcanzado'
-                    f'{"s" if _wl_obj_alc!=1 else ""}</div>'
-                    f'<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
-                    f'color:var(--sl-text-muted);">{_wl_con_obj} con precio objetivo</div>'
-                )
-            else:
-                _cuerpo_wl += (
-                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
-                    'color:var(--sl-text-muted);">Sin precios objetivo definidos</div>'
-                )
         else:
-            from services.auth_service import is_guest_mode as _is_guest_dash_wl
-            if _is_guest_dash_wl():
-                _cuerpo_wl = (
-                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                    'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
-                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
-                    'color:var(--sl-text-muted);">Guarda precios objetivo y alertas</div>'
-                )
-            else:
-                _cuerpo_wl = (
-                    '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                    'color:var(--sl-text-secondary);">Watchlist vacía</div>'
-                )
-        st.markdown(_mini_card("⭐", "Watchlist", _cuerpo_wl), unsafe_allow_html=True)
+            _cuerpo_wl += (
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
+                'color:var(--sl-text-muted);">Sin precios objetivo definidos</div>'
+            )
+    else:
+        from services.auth_service import is_guest_mode as _is_guest_dash_wl
+        if _is_guest_dash_wl():
+            _cuerpo_wl = (
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
+                'color:var(--sl-text-muted);">Guarda precios objetivo y alertas</div>'
+            )
+        else:
+            _cuerpo_wl = (
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
+                'color:var(--sl-text-secondary);">Watchlist vacía</div>'
+            )
+    _card_s4 = _mini_card("⭐", "Watchlist", _cuerpo_wl)
+
+    st.html(f'<div class="dash-card-grid">{_card_s1}{_card_s2}{_card_s3}{_card_s4}</div>')
 
     # ═══════════════════════════════════════════════════════════════════════════
     # CENTRO DE ALERTAS
