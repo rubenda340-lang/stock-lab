@@ -703,164 +703,167 @@ def _mostrar_ficha(empresa):
     col_btn_watchlist, col_btn_cartera, _ = st.columns([1.5, 1.5, 3])
     
     with col_btn_watchlist:
-        if ya_en_watchlist:
-            with st.popover("En Watchlist", width="stretch"):
-                wl_det_html = ""
-                try:
-                    df_wl_cur = obtener_watchlist()
-                    if df_wl_cur is not None and not df_wl_cur.empty:
-                        fila_wl = df_wl_cur[df_wl_cur["ticker"].astype(str).str.upper() == ticker.strip().upper()]
-                        if not fila_wl.empty:
-                            r_wl = fila_wl.iloc[0]
-                            p_obj_w = r_wl.get("precio_objetivo")
-                            est_w = "Compra en caída" if r_wl.get("tipo_objetivo") == "COMPRA_EN_CAIDA" else "Compra por ruptura"
-                            mot_w = _html.escape(str(r_wl.get("motivo") or "Sin motivo"))
-                            obj_txt_w = f"{_fmt_price(p_obj_w, suffix=' €')} ({est_w})" if (p_obj_w is not None and not pd.isna(p_obj_w) and float(p_obj_w) > 0) else "Sin objetivo"
-                            wl_det_html = (
-                                f"<div style='font-size:0.78rem;color:#94a3b8;margin-bottom:10px;line-height:1.45;'>"
-                                f"<b>Objetivo:</b> {obj_txt_w}<br><b>Motivo:</b> <i>{mot_w}</i></div>"
-                            )
-                except Exception:
+        _wl_cta_key = "emp_cta_watchlist_active" if ya_en_watchlist else "emp_cta_watchlist"
+        with st.container(key=_wl_cta_key):
+            if ya_en_watchlist:
+                with st.popover("En Watchlist", width="stretch"):
                     wl_det_html = ""
-                st.markdown(
-                    f"<div style='font-family:Inter,sans-serif;font-size:0.84rem;color:#cbd5e1;margin-bottom:8px;'>"
-                    f"<b>{_html.escape(str(nombre_empresa))}</b> ({ticker}) forma parte de tu Watchlist.</div>"
-                    f"{wl_det_html}",
-                    unsafe_allow_html=True,
-                )
-                if st.button("Quitar de Watchlist", key=f"btn_rm_wl_{ticker}", type="secondary", width="stretch"):
-                    if eliminar_de_watchlist(ticker):
-                        st.toast(f"{ticker} eliminado de la Watchlist")
-                        st.rerun()
-                    else:
-                        st.error("No se pudo eliminar de la Watchlist")
-        else:
-            from services.auth_service import exit_guest_mode as _exit_guest_emp, is_guest_mode as _is_guest_emp
-            # Usar popover para mostrar el formulario al hacer clic (claves aisladas por ticker)
-            with st.popover("Añadir a Watchlist", width="stretch"):
-                if _is_guest_emp():
+                    try:
+                        df_wl_cur = obtener_watchlist()
+                        if df_wl_cur is not None and not df_wl_cur.empty:
+                            fila_wl = df_wl_cur[df_wl_cur["ticker"].astype(str).str.upper() == ticker.strip().upper()]
+                            if not fila_wl.empty:
+                                r_wl = fila_wl.iloc[0]
+                                p_obj_w = r_wl.get("precio_objetivo")
+                                est_w = "Compra en caída" if r_wl.get("tipo_objetivo") == "COMPRA_EN_CAIDA" else "Compra por ruptura"
+                                mot_w = _html.escape(str(r_wl.get("motivo") or "Sin motivo"))
+                                obj_txt_w = f"{_fmt_price(p_obj_w, suffix=' €')} ({est_w})" if (p_obj_w is not None and not pd.isna(p_obj_w) and float(p_obj_w) > 0) else "Sin objetivo"
+                                wl_det_html = (
+                                    f"<div style='font-size:0.78rem;color:#94a3b8;margin-bottom:10px;line-height:1.45;'>"
+                                    f"<b>Objetivo:</b> {obj_txt_w}<br><b>Motivo:</b> <i>{mot_w}</i></div>"
+                                )
+                    except Exception:
+                        wl_det_html = ""
                     st.markdown(
-                        "<div style='padding:10px 6px 8px 6px;text-align:center;'>"
-                        "<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-weight:700;font-size:0.95rem;color:#f8fafc;margin-bottom:6px;'>"
-                        "Función privada · Requiere cuenta</div>"
-                        "<div style='font-family:Inter,sans-serif;font-size:0.80rem;color:#9cb0c9;line-height:1.5;margin-bottom:10px;'>"
-                        "Inicia sesión o crea una cuenta gratuita para guardar empresas en tu Watchlist y recibir avisos automáticos por correo.</div>"
-                        "</div>",
+                        f"<div style='font-family:Inter,sans-serif;font-size:0.84rem;color:#cbd5e1;margin-bottom:8px;'>"
+                        f"<b>{_html.escape(str(nombre_empresa))}</b> ({ticker}) forma parte de tu Watchlist.</div>"
+                        f"{wl_det_html}",
                         unsafe_allow_html=True,
                     )
-                    if st.button("Iniciar sesión o crear cuenta", key=f"wl_guest_cta_{ticker}", type="primary", use_container_width=True):
-                        _exit_guest_emp()
-                        st.rerun()
-                else:
-                    st.markdown(
-                        f"<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:1.05rem;font-weight:700;color:#f8fafc;margin-bottom:8px;'>"
-                        f"Añadir a Watchlist</div>"
-                        f"<div style='font-family:JetBrains Mono,monospace;font-size:0.85rem;color:#38bdf8;margin-bottom:14px;'>"
-                        f"{ticker} <span style='font-family:Inter,sans-serif;color:#94a3b8;'>· {_html.escape(str(nombre_empresa))}</span></div>",
-                        unsafe_allow_html=True
-                    )
-
-                    # Opciones predefinidas de motivo
-                    motivos_predefinidos = [
-                        "Esperar corrección para entrar",
-                        "Seguimiento de dividendos",
-                        "Ruptura de resistencia técnica",
-                        "Noticias positivas recientes",
-                        "Recomendación de analistas",
-                        "Otro motivo..."
-                    ]
-
-                    motivo_seleccionado = st.selectbox(
-                        "MOTIVO DE SEGUIMIENTO",
-                        options=motivos_predefinidos,
-                        index=None,
-                        placeholder="Selecciona un motivo...",
-                        key=f"wl_motivo_{ticker}",
-                    )
-
-                    # Campo personalizado si selecciona "Otro motivo..."
-                    motivo_personalizado = ""
-                    if motivo_seleccionado == "Otro motivo...":
-                        motivo_personalizado = st.text_input(
-                            "ESPECIFICA EL MOTIVO",
-                            placeholder="Ej: Valor infravalorado, crecimiento esperado...",
-                            key=f"wl_otro_{ticker}",
-                        )
-
-                    # Precio objetivo opcional
-                    precio_objetivo_input = st.number_input(
-                        "PRECIO OBJETIVO (OPCIONAL)",
-                        min_value=0.0,
-                        step=0.5,
-                        format="%.2f",
-                        help="Precio objetivo de entrada para activar alertas",
-                        key=f"wl_obj_{ticker}",
-                    )
-
-                    # Selector de Estrategia de Objetivo
-                    tipo_estrat_label = st.radio(
-                        "ESTRATEGIA DE OBJETIVO",
-                        ["📉 Comprar cuando BAJE hasta este precio", "📈 Comprar cuando SUBA (Ruptura)"],
-                        format_func=lambda x: x.replace("📉 ", "").replace("📈 ", ""),
-                        index=0,
-                        horizontal=True,
-                        key=f"wl_estrat_{ticker}",
-                    )
-                    tipo_estrat = "COMPRA_EN_CAIDA" if "BAJE" in tipo_estrat_label else "COMPRA_EN_RUPTURA"
-
-                    # Aviso de coherencia estrategia vs precio actual
-                    _p_ref_wl = (datos_mercado_base or {}).get("precio_actual")
-                    if _p_ref_wl and precio_objetivo_input > 0:
-                        try:
-                            from views.watchlist import _validar_coherencia_objetivo
-                            _av_wl, _dist_wl = _validar_coherencia_objetivo(_p_ref_wl, precio_objetivo_input, tipo_estrat)
-                            if _av_wl:
-                                st.warning(_av_wl)
-                            elif _dist_wl:
-                                st.caption(_dist_wl)
-                        except Exception:
-                            pass
-
-                    # Botón de confirmación
-                    if st.button("Confirmar Adición", key=f"wl_confirm_{ticker}", type="primary", width="stretch"):
-                        motivo_final = (
-                            motivo_personalizado.strip()
-                            if motivo_seleccionado == "Otro motivo..."
-                            else (motivo_seleccionado or "").strip()
-                        )
-                        if motivo_final:
-                            ticker_final = ticker.split(" - ")[0].strip()
-                            val_objetivo = precio_objetivo_input if precio_objetivo_input > 0 else None
-
-                            try:
-                                datos_mercado = datos_mercado_base or market_data.get_stock_data(ticker_final)
-                                precio_actual = datos_mercado.get('precio_actual')
-
-                                if precio_actual:
-                                    if agregar_a_watchlist(ticker_final, precio_actual, motivo_final, val_objetivo, tipo_estrat):
-                                        st.success(f"{ticker_final} añadido a la watchlist")
-                                        st.rerun()
-                                    else:
-                                        st.error("Error al guardar en la base de datos")
-                                else:
-                                    st.warning("No se pudo obtener el precio actual. Intenta de nuevo.")
-                            except Exception as e:
-                                st.error(f"Error técnico: {e}")
-                        elif motivo_seleccionado == "Otro motivo...":
-                            st.warning("Por favor, especifica un motivo personalizado")
+                    if st.button("Quitar de Watchlist", key=f"btn_rm_wl_{ticker}", type="secondary", width="stretch"):
+                        if eliminar_de_watchlist(ticker):
+                            st.toast(f"{ticker} eliminado de la Watchlist")
+                            st.rerun()
                         else:
-                            st.warning("Por favor, selecciona un motivo")
+                            st.error("No se pudo eliminar de la Watchlist")
+            else:
+                from services.auth_service import exit_guest_mode as _exit_guest_emp, is_guest_mode as _is_guest_emp
+                # Usar popover para mostrar el formulario al hacer clic (claves aisladas por ticker)
+                with st.popover("Añadir a Watchlist", width="stretch"):
+                    if _is_guest_emp():
+                        st.markdown(
+                            "<div style='padding:10px 6px 8px 6px;text-align:center;'>"
+                            "<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-weight:700;font-size:0.95rem;color:#f8fafc;margin-bottom:6px;'>"
+                            "Función privada · Requiere cuenta</div>"
+                            "<div style='font-family:Inter,sans-serif;font-size:0.80rem;color:#9cb0c9;line-height:1.5;margin-bottom:10px;'>"
+                            "Inicia sesión o crea una cuenta gratuita para guardar empresas en tu Watchlist y recibir avisos automáticos por correo.</div>"
+                            "</div>",
+                            unsafe_allow_html=True,
+                        )
+                        if st.button("Iniciar sesión o crear cuenta", key=f"wl_guest_cta_{ticker}", type="primary", use_container_width=True):
+                            _exit_guest_emp()
+                            st.rerun()
+                    else:
+                        st.markdown(
+                            f"<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:1.05rem;font-weight:700;color:#f8fafc;margin-bottom:8px;'>"
+                            f"Añadir a Watchlist</div>"
+                            f"<div style='font-family:JetBrains Mono,monospace;font-size:0.85rem;color:#38bdf8;margin-bottom:14px;'>"
+                            f"{ticker} <span style='font-family:Inter,sans-serif;color:#94a3b8;'>· {_html.escape(str(nombre_empresa))}</span></div>",
+                            unsafe_allow_html=True
+                        )
+
+                        # Opciones predefinidas de motivo
+                        motivos_predefinidos = [
+                            "Esperar corrección para entrar",
+                            "Seguimiento de dividendos",
+                            "Ruptura de resistencia técnica",
+                            "Noticias positivas recientes",
+                            "Recomendación de analistas",
+                            "Otro motivo..."
+                        ]
+
+                        motivo_seleccionado = st.selectbox(
+                            "MOTIVO DE SEGUIMIENTO",
+                            options=motivos_predefinidos,
+                            index=None,
+                            placeholder="Selecciona un motivo...",
+                            key=f"wl_motivo_{ticker}",
+                        )
+
+                        # Campo personalizado si selecciona "Otro motivo..."
+                        motivo_personalizado = ""
+                        if motivo_seleccionado == "Otro motivo...":
+                            motivo_personalizado = st.text_input(
+                                "ESPECIFICA EL MOTIVO",
+                                placeholder="Ej: Valor infravalorado, crecimiento esperado...",
+                                key=f"wl_otro_{ticker}",
+                            )
+
+                        # Precio objetivo opcional
+                        precio_objetivo_input = st.number_input(
+                            "PRECIO OBJETIVO (OPCIONAL)",
+                            min_value=0.0,
+                            step=0.5,
+                            format="%.2f",
+                            help="Precio objetivo de entrada para activar alertas",
+                            key=f"wl_obj_{ticker}",
+                        )
+
+                        # Selector de Estrategia de Objetivo
+                        tipo_estrat_label = st.radio(
+                            "ESTRATEGIA DE OBJETIVO",
+                            ["📉 Comprar cuando BAJE hasta este precio", "📈 Comprar cuando SUBA (Ruptura)"],
+                            format_func=lambda x: x.replace("📉 ", "").replace("📈 ", ""),
+                            index=0,
+                            horizontal=True,
+                            key=f"wl_estrat_{ticker}",
+                        )
+                        tipo_estrat = "COMPRA_EN_CAIDA" if "BAJE" in tipo_estrat_label else "COMPRA_EN_RUPTURA"
+
+                        # Aviso de coherencia estrategia vs precio actual
+                        _p_ref_wl = (datos_mercado_base or {}).get("precio_actual")
+                        if _p_ref_wl and precio_objetivo_input > 0:
+                            try:
+                                from views.watchlist import _validar_coherencia_objetivo
+                                _av_wl, _dist_wl = _validar_coherencia_objetivo(_p_ref_wl, precio_objetivo_input, tipo_estrat)
+                                if _av_wl:
+                                    st.warning(_av_wl)
+                                elif _dist_wl:
+                                    st.caption(_dist_wl)
+                            except Exception:
+                                pass
+
+                        # Botón de confirmación
+                        if st.button("Confirmar Adición", key=f"wl_confirm_{ticker}", type="primary", width="stretch"):
+                            motivo_final = (
+                                motivo_personalizado.strip()
+                                if motivo_seleccionado == "Otro motivo..."
+                                else (motivo_seleccionado or "").strip()
+                            )
+                            if motivo_final:
+                                ticker_final = ticker.split(" - ")[0].strip()
+                                val_objetivo = precio_objetivo_input if precio_objetivo_input > 0 else None
+
+                                try:
+                                    datos_mercado = datos_mercado_base or market_data.get_stock_data(ticker_final)
+                                    precio_actual = datos_mercado.get('precio_actual')
+
+                                    if precio_actual:
+                                        if agregar_a_watchlist(ticker_final, precio_actual, motivo_final, val_objetivo, tipo_estrat):
+                                            st.success(f"{ticker_final} añadido a la watchlist")
+                                            st.rerun()
+                                        else:
+                                            st.error("Error al guardar en la base de datos")
+                                    else:
+                                        st.warning("No se pudo obtener el precio actual. Intenta de nuevo.")
+                                except Exception as e:
+                                    st.error(f"Error técnico: {e}")
+                            elif motivo_seleccionado == "Otro motivo...":
+                                st.warning("Por favor, especifica un motivo personalizado")
+                            else:
+                                st.warning("Por favor, selecciona un motivo")
 
     with col_btn_cartera:
-        if st.button("Añadir a Cartera", key=f"btn_cartera_{ticker}", width="stretch"):
-            # Preseleccionar empresa, precio y acción para abrir directamente el modal de compra en Mi Cartera
-            st.session_state['compra_preseleccionada'] = ticker
-            st.session_state['accion_activa'] = 'comprar'
-            _p_cartera = (datos_mercado_base or {}).get('precio_actual')
-            if _p_cartera is not None and isinstance(_p_cartera, (int, float)) and _p_cartera > 0:
-                st.session_state['precio_operacion_input'] = float(_p_cartera)
-            st.session_state['menu_activo'] = "Mi Cartera"
-            st.rerun()
+        with st.container(key="emp_cta_cartera"):
+            if st.button("Añadir a Cartera", key=f"btn_cartera_{ticker}", width="stretch"):
+                # Preseleccionar empresa, precio y acción para abrir directamente el modal de compra en Mi Cartera
+                st.session_state['compra_preseleccionada'] = ticker
+                st.session_state['accion_activa'] = 'comprar'
+                _p_cartera = (datos_mercado_base or {}).get('precio_actual')
+                if _p_cartera is not None and isinstance(_p_cartera, (int, float)) and _p_cartera > 0:
+                    st.session_state['precio_operacion_input'] = float(_p_cartera)
+                st.session_state['menu_activo'] = "Mi Cartera"
+                st.rerun()
 
     st.markdown("<div style='height: 24px;'></div>", unsafe_allow_html=True)
 
@@ -2080,6 +2083,69 @@ def show():
         box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
     }
 
+    /* ── Botones destacados en Ficha de Empresa (Watchlist sin flecha + Cartera) ── */
+    .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"] svg,
+    .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"] svg {
+        display: none !important;
+    }
+    .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"] {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.09)) !important;
+        border: 1px solid rgba(251, 191, 36, 0.46) !important;
+        color: #fde68a !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 20px -8px rgba(251, 191, 36, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"]:hover {
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(217, 119, 6, 0.16)) !important;
+        border-color: rgba(252, 211, 77, 0.72) !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 24px -6px rgba(251, 191, 36, 0.58) !important;
+    }
+    .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"] {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.10)) !important;
+        border: 1px solid rgba(52, 211, 153, 0.48) !important;
+        color: #6ee7b7 !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 20px -8px rgba(52, 211, 153, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    }
+    .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"]:hover {
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(5, 150, 105, 0.16)) !important;
+        border-color: rgba(110, 231, 183, 0.72) !important;
+        color: #ffffff !important;
+    }
+    .st-key-emp_cta_cartera div[data-testid="stButton"] button {
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.18)) !important;
+        border: 1px solid rgba(56, 189, 248, 0.50) !important;
+        color: #e0f2fe !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 20px -8px rgba(56, 189, 248, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+    }
+    .st-key-emp_cta_cartera div[data-testid="stButton"] button:hover {
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(99, 102, 241, 0.28)) !important;
+        border-color: rgba(125, 211, 252, 0.78) !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 24px -6px rgba(56, 189, 248, 0.62) !important;
+    }
+
+    /* ── Selector de periodos alineado a la derecha en escritorio (igual que IBEX 35 en Dashboard) ── */
+    div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
+    div[data-testid="stElementContainer"]:has(div[data-testid="stSegmentedControl"]),
+    div[data-testid="stSegmentedControl"] {
+        display: flex !important;
+        justify-content: flex-end !important;
+        width: 100% !important;
+    }
+    div[data-testid="stButtonGroup"],
+    div[data-testid="stSegmentedControl"] > div,
+    div[data-testid="stSegmentedControl"] [data-baseweb="button-group"] {
+        display: flex !important;
+        flex-wrap: nowrap !important;
+        justify-content: flex-end !important;
+        margin-left: auto !important;
+        width: auto !important;
+        gap: 4px !important;
+    }
+
     /* ── Responsive ──────────────────────────────────────────────────── */
     @media (max-width: 768px) {
         div[data-testid="stMetric"] { padding: 16px 14px !important; }
@@ -2098,6 +2164,8 @@ def show():
         div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
         div[data-testid="stElementContainer"]:has(div[data-testid="stSegmentedControl"]),
         div[data-testid="stSegmentedControl"],
+        div[data-testid="stSegmentedControl"] > div,
+        div[data-testid="stSegmentedControl"] [data-baseweb="button-group"],
         div[data-testid="stButtonGroup"] {
             justify-content: flex-start !important;
             margin-left: 0 !important;
