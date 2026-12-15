@@ -586,14 +586,27 @@ def show():
         box-shadow: 0 4px 16px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
     }
 
-    /* Alineación vertical exacta de cabecera con filtro en Centro de Alertas */
+    /* Alineación vertical exacta de cabeceras y simetría total de separadores en Dashboard */
+    section[data-testid="stMain"] .st-key-stocklab_page_Dashboard .sl-kpi-grid {
+        margin: 0.65rem 0 0 !important;
+    }
+    section[data-testid="stMain"] .st-key-stocklab_page_Dashboard .sl-section-title {
+        margin-top: 0 !important;
+        margin-bottom: 0.35rem !important;
+    }
     .st-key-dash_alertas_hdr_row {
-        margin-top: 14px !important;
-        margin-bottom: -4px !important;
+        margin-top: -4px !important;
+        margin-bottom: -2px !important;
     }
     section[data-testid="stMain"] .st-key-dash_alertas_hdr_row .sl-section-title {
         margin-top: 0 !important;
         margin-bottom: 0 !important;
+    }
+    .dash-alert-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        margin: 0;
     }
 
     /* ═══════════════════════════════════════════════════════════════════
@@ -871,11 +884,11 @@ def show():
         margin-left: 6px !important;
     }
 
-    /* ── Glowing Gradient Divider Line ─────────────────────────────────── */
+    /* ── Glowing Gradient Divider Line (100% simétrico arriba y abajo) ──── */
     .dash-divider {
         height: 1px;
         background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent);
-        margin: 24px 0 20px;
+        margin: 22px 0 22px !important;
     }
 
     /* ── Terminal Empty State Shell ──────────────────────────────────── */
@@ -885,7 +898,7 @@ def show():
         border-radius: 16px;
         padding: 36px 28px;
         text-align: center;
-        margin: 16px 0;
+        margin: 0;
         position: relative;
         overflow: hidden;
     }
@@ -1103,8 +1116,6 @@ def show():
     _mercado_subtitulo = {
         "BME": "Bolsas y Mercados Españoles",
     }.get(mercado_sel, f"Mercado {mercado_sel}" if mercado_sel else "Bolsas y Mercados Españoles")
-
-    st.markdown("<div style='height:6px;'></div>", unsafe_allow_html=True)
 
     # ── KPIs (visión unificada: Real + Simulada de un vistazo, sin selector extra) ──
     df_watchlist = pd.DataFrame()
@@ -2002,6 +2013,7 @@ def show():
         else:
             alertas_mostrar = alertas
 
+        _alerta_cards = []
         for _alerta in alertas_mostrar:
             # Construir etiqueta de tiempo + origen
             _origen_label = str(_alerta.get('origen', '') or '')
@@ -2013,9 +2025,9 @@ def show():
             _emp_al_esc = _html.escape(str(_alerta.get("empresa", "") or ""))
             _msg_al_esc = _html.escape(str(_alerta.get("mensaje", "") or ""))
             _border_color = _alerta.get('color', '#38bdf8')
-            st.markdown(
+            _alerta_cards.append(
                 f'<div style="'
-                f'border-radius:12px;padding:16px 20px;margin-bottom:10px;'
+                f'border-radius:12px;padding:16px 20px;margin:0;'
                 f'border:1px solid rgba(148,163,184,0.12);'
                 f'border-left:3px solid {_border_color};'
                 f'background:var(--sl-surface-glass);'
@@ -2035,9 +2047,9 @@ def show():
                 f'color:#94a3b8;background:rgba(255,255,255,0.04);border:1px solid rgba(100,116,139,0.2);'
                 f'padding:4px 10px;border-radius:6px;white-space:nowrap;flex-shrink:0;">'
                 f'{_meta_label}</span>'
-                f'</div></div>',
-                unsafe_allow_html=True
+                f'</div></div>'
             )
+        st.html('<div class="dash-alert-list">' + "".join(_alerta_cards) + '</div>')
 
     # ═══════════════════════════════════════════════════════════════════════════
     # PRÓXIMOS EVENTOS
