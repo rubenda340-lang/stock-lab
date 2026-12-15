@@ -777,6 +777,16 @@ def show():
         .st-key-dash_alertas_hdr_row {
             margin-bottom: 4px !important;
         }
+        .dash-agenda-row {
+            flex-direction: column !important;
+            align-items: stretch !important;
+            gap: 10px !important;
+            padding: 14px 16px !important;
+        }
+        .dash-agenda-right {
+            justify-content: flex-start !important;
+            padding-left: 64px !important;
+        }
     }
 
     /* Las listas y el monitor usan la misma superficie glassmorphic que los indicadores. */
@@ -882,6 +892,153 @@ def show():
         max-width: 480px;
         margin: 0 auto;
         line-height: 1.45;
+    }
+
+    /* ── Agenda Corporativa Institucional (Próximos Eventos V245) ─────── */
+    .dash-agenda-shell {
+        position: relative;
+        overflow: hidden;
+        background: var(--sl-surface-glass);
+        border: 1px solid var(--sl-border-default);
+        border-radius: var(--sl-radius-lg);
+        box-shadow: var(--sl-shadow-card);
+    }
+    .dash-agenda-shell::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 16%;
+        right: 16%;
+        height: 1px;
+        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.40), transparent);
+        opacity: 0.72;
+        pointer-events: none;
+    }
+    .dash-agenda-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 18px;
+        padding: 14px 22px;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        transition: background 180ms ease;
+    }
+    .dash-agenda-row:last-child {
+        border-bottom: none;
+    }
+    .dash-agenda-row:hover {
+        background: rgba(56, 189, 248, 0.045);
+    }
+    .dash-agenda-left {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-width: 0;
+        flex: 1;
+    }
+    .dash-agenda-date {
+        width: 48px;
+        min-width: 48px;
+        height: 48px;
+        border-radius: 11px;
+        background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(10, 15, 28, 0.98));
+        border: 1px solid rgba(148, 163, 184, 0.16);
+        box-shadow: 0 4px 12px rgba(2, 6, 23, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+    }
+    .dash-agenda-day {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 1.04rem;
+        font-weight: 700;
+        color: #f8fafc;
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+    }
+    .dash-agenda-mon {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: 0.59rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.11em;
+        color: #94a3b8;
+        margin-top: 2px;
+        line-height: 1;
+    }
+    .dash-agenda-main {
+        min-width: 0;
+        flex: 1;
+    }
+    .dash-agenda-title-line {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px 10px;
+    }
+    .dash-agenda-emp {
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-size: 0.95rem;
+        font-weight: 700;
+        color: #f8fafc;
+        letter-spacing: -0.015em;
+    }
+    .dash-agenda-cat {
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.67rem;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        padding: 2px 8px;
+        border-radius: 999px;
+        white-space: nowrap;
+    }
+    .dash-agenda-desc {
+        font-family: 'Inter', sans-serif;
+        font-size: 0.82rem;
+        color: #94a3b8;
+        margin-top: 3px;
+        line-height: 1.4;
+    }
+    .dash-agenda-right {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        flex-shrink: 0;
+    }
+    .dash-agenda-days {
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.75rem;
+        font-weight: 600;
+        padding: 4px 10px;
+        border-radius: 8px;
+        min-width: 60px;
+        text-align: center;
+        white-space: nowrap;
+    }
+    .dash-agenda-imp {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 6px;
+        font-family: 'Inter', sans-serif;
+        font-size: 0.73rem;
+        font-weight: 600;
+        padding: 4px 12px;
+        border-radius: 999px;
+        min-width: 76px;
+        white-space: nowrap;
+    }
+    .dash-agenda-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        flex-shrink: 0;
     }
 </style>
 """, unsafe_allow_html=True)
@@ -1918,67 +2075,97 @@ def show():
         </div>
         """, unsafe_allow_html=True)
     else:
-        _filas_ev = ""
-        for _i, _ev in enumerate(eventos_proximos):
-            _imp  = _imp_cfg.get(_ev['importancia'], _imp_cfg['info'])
-            _tipo = _tipo_cfg.get(_ev['tipo'], _tipo_cfg['otro'])
-            _bg_fila = "rgba(255,255,255,0.02)" if _i % 2 == 0 else "transparent"
-            _dias_label = (
-                "Hoy" if _ev['dias'] == 0
-                else ("Mañana" if _ev['dias'] == 1
-                      else f"+{_ev['dias']}d")
-            )
+        _cat_meta = {
+            "resultados": {
+                "label": "Resultados",
+                "accent": "#f87171",
+                "color": "#fca5a5",
+                "bg": "rgba(239, 68, 68, 0.10)",
+                "border": "rgba(248, 113, 113, 0.24)",
+            },
+            "dividendo": {
+                "label": "Dividendo",
+                "accent": "#34d399",
+                "color": "#6ee7b7",
+                "bg": "rgba(16, 185, 129, 0.10)",
+                "border": "rgba(52, 211, 153, 0.24)",
+            },
+            "ex_dividendo": {
+                "label": "Ex-Dividendo",
+                "accent": "#34d399",
+                "color": "#6ee7b7",
+                "bg": "rgba(16, 185, 129, 0.10)",
+                "border": "rgba(52, 211, 153, 0.24)",
+            },
+            "junta": {
+                "label": "Junta",
+                "accent": "#38bdf8",
+                "color": "#7dd3fc",
+                "bg": "rgba(56, 189, 248, 0.10)",
+                "border": "rgba(56, 189, 248, 0.24)",
+            },
+            "otro": {
+                "label": "Corporativo",
+                "accent": "#94a3b8",
+                "color": "#cbd5e1",
+                "bg": "rgba(148, 163, 184, 0.10)",
+                "border": "rgba(148, 163, 184, 0.22)",
+            },
+        }
+        _filas_agenda = []
+        for _ev in eventos_proximos:
+            _imp = _imp_cfg.get(_ev["importancia"], _imp_cfg["info"])
+            _cat = _cat_meta.get(_ev.get("tipo", "otro"), _cat_meta["otro"])
+            _dias_val = int(_ev.get("dias", 0) or 0)
+            if _dias_val <= 0:
+                _dias_label = "Hoy"
+                _days_style = "color:#fbbf24;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);"
+            elif _dias_val == 1:
+                _dias_label = "Mañana"
+                _days_style = "color:#fbbf24;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);"
+            elif _dias_val <= 14:
+                _dias_label = f"+{_dias_val}d"
+                _days_style = "color:#38bdf8;background:rgba(56,189,248,0.13);border:1px solid rgba(56,189,248,0.32);"
+            else:
+                _dias_label = f"+{_dias_val}d"
+                _days_style = "color:#7dd3fc;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);"
+
+            _f_obj = _ev.get("fecha")
+            if hasattr(_f_obj, "day") and hasattr(_f_obj, "month"):
+                _day_txt = str(_f_obj.day)
+                _mon_txt = _meses_es[_f_obj.month - 1].upper()
+            else:
+                _parts = str(_ev.get("fecha_str", "")).split()
+                _day_txt = _html.escape(_parts[0]) if _parts else "—"
+                _mon_txt = _html.escape(_parts[1].upper()) if len(_parts) > 1 else ""
+
             _emp_t_esc = _html.escape(str(_ev["empresa"] or ""))
             _ev_t_txt = str(_ev["evento"] or "").replace("Presentacion ", "Presentación ")
             _ev_t_esc = _html.escape(_ev_t_txt)
-            _filas_ev += (
-                f'<tr style="background:{_bg_fila};border-bottom:1px solid rgba(100,116,139,0.08);">'
-                # Empresa
-                f'<td style="padding:12px 18px;font-family:\'Inter\',sans-serif;'
-                f'font-weight:700;font-size:0.86rem;color:#ffffff;white-space:nowrap;">'
-                f'{_emp_t_esc}</td>'
-                # Evento
-                f'<td style="padding:12px 18px;font-family:\'Inter\',sans-serif;'
-                f'font-size:0.83rem;color:#cbd5e1;">'
-                f'{_tipo["icono"]} {_ev_t_esc}</td>'
-                # Fecha
-                f'<td style="padding:12px 18px;font-family:\'JetBrains Mono\',monospace;'
-                f'font-size:0.81rem;color:#94a3b8;white-space:nowrap;">'
-                f'{_html.escape(str(_ev["fecha_str"]))}</td>'
-                # Días
-                f'<td style="padding:12px 18px;text-align:center;">'
-                f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.75rem;'
-                f'color:#38bdf8;font-weight:600;background:rgba(56,189,248,0.10);border:1px solid rgba(56,189,248,0.24);'
-                f'padding:3px 9px;border-radius:6px;">{_dias_label}</span></td>'
-                # Importancia
-                f'<td style="padding:12px 18px;text-align:center;">'
-                f'<span style="background:{_imp["bg"]};color:{_imp["color"]};'
-                f'font-family:\'Inter\',sans-serif;font-size:0.72rem;font-weight:600;'
-                f'padding:3px 12px;border-radius:6px;border:1px solid {_imp["color"]}30;'
-                f'white-space:nowrap;">'
-                f'{_imp["emoji"]} {_imp["label"]}</span></td>'
-                f'</tr>'
+
+            _filas_agenda.append(
+                f'<div class="dash-agenda-row">'
+                f'<div class="dash-agenda-left">'
+                f'<div class="dash-agenda-date" style="border-top:2px solid {_cat["accent"]};">'
+                f'<span class="dash-agenda-day">{_day_txt}</span>'
+                f'<span class="dash-agenda-mon">{_mon_txt}</span>'
+                f'</div>'
+                f'<div class="dash-agenda-main">'
+                f'<div class="dash-agenda-title-line">'
+                f'<span class="dash-agenda-emp">{_emp_t_esc}</span>'
+                f'<span class="dash-agenda-cat" style="color:{_cat["color"]};background:{_cat["bg"]};border:1px solid {_cat["border"]};">{_cat["label"]}</span>'
+                f'</div>'
+                f'<div class="dash-agenda-desc">{_ev_t_esc}</div>'
+                f'</div>'
+                f'</div>'
+                f'<div class="dash-agenda-right">'
+                f'<span class="dash-agenda-days" style="{_days_style}">{_dias_label}</span>'
+                f'<span class="dash-agenda-imp" style="color:{_imp["color"]};background:{_imp["bg"]};border:1px solid {_imp["color"]}38;">'
+                f'<span class="dash-agenda-dot" style="background:{_imp["color"]};box-shadow:0 0 8px {_imp["color"]}99;"></span>'
+                f'{_imp["label"]}</span>'
+                f'</div>'
+                f'</div>'
             )
 
-        st.markdown(
-            '<div style="background:linear-gradient(180deg, #131a29 0%, #101623 100%);'
-            'border-radius:var(--sl-radius-lg);border:1px solid var(--sl-border-default);overflow-x:auto;'
-            'box-shadow:0 1px 2px rgba(0,0,0,0.24),0 8px 24px -8px rgba(0,0,0,0.34),inset 0 1px 0 rgba(255,255,255,0.04);">'
-            '<table style="width:100%;border-collapse:collapse;">'
-            '<thead>'
-            '<tr style="border-bottom:1px solid rgba(100,116,139,0.22);background:rgba(255,255,255,0.02);">'
-            + "".join(
-                f'<th style="padding:12px 18px;text-align:{align};font-family:\'Inter\',sans-serif;'
-                f'font-size:0.70rem;font-weight:700;color:#94a3b8;text-transform:uppercase;'
-                f'letter-spacing:1.2px;">{col}</th>'
-                for col, align in [
-                    ('Empresa', 'left'), ('Evento', 'left'), ('Fecha', 'left'),
-                    ('Días', 'center'), ('Importancia', 'center')
-                ]
-            ) +
-            '</tr></thead>'
-            f'<tbody>{_filas_ev}</tbody>'
-            '</table></div>',
-            unsafe_allow_html=True
-        )
+        st.html('<div class="dash-agenda-shell">' + "".join(_filas_agenda) + '</div>')
 
