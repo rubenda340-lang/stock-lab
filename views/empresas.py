@@ -1483,35 +1483,41 @@ def _mostrar_listado(empresas):
     </div>
     """, unsafe_allow_html=True)
     
-    # --- CONFIGURACIÓN DE LAS PESTAÑAS (TABS) ACTUALIZADA ---
-    tabs = st.tabs(["Todas las Empresas", "Componentes IBEX 35", "Agrupado por Sectores"])
+    # --- CONFIGURACIÓN DE LAS PESTAÑAS (TABS) CON RENDERIZADO PEREZOSO (solo pinta la pestaña activa) ---
+    tabs = st.tabs(
+        ["Todas las Empresas", "Componentes IBEX 35", "Agrupado por Sectores"],
+        key="emp_catalogo_tabs",
+        on_change="rerun",
+    )
 
     with tabs[0]:
-        st.markdown(f'<div class="sl-section-title">Catálogo Completo <span class="active-counter-badge">[ {total_empresas} empresas ]</span></div>', unsafe_allow_html=True)
-        renderizar_catalogo_botones_premium(df, sufijo="todas")
+        if getattr(tabs[0], "open", True):
+            st.markdown(f'<div class="sl-section-title">Catálogo Completo <span class="active-counter-badge">[ {total_empresas} empresas ]</span></div>', unsafe_allow_html=True)
+            renderizar_catalogo_botones_premium(df, sufijo="todas")
 
     with tabs[1]:
-        st.markdown(f'<div class="sl-section-title">Componentes IBEX 35 <span class="active-counter-badge">[ {total_ibex} empresas ]</span></div>', unsafe_allow_html=True)
-        if 'IBEX 35' in df.columns:
-            df_ibex = df[df['IBEX 35'].str.lower().isin(['sí', 'si', 'yes', 'true'])]
-            renderizar_catalogo_botones_premium(df_ibex, sufijo="ibex")
-        else:
-            st.warning("No se encontró la columna IBEX 35 en los datos.")
+        if getattr(tabs[1], "open", True):
+            st.markdown(f'<div class="sl-section-title">Componentes IBEX 35 <span class="active-counter-badge">[ {total_ibex} empresas ]</span></div>', unsafe_allow_html=True)
+            if 'IBEX 35' in df.columns:
+                df_ibex = df[df['IBEX 35'].str.lower().isin(['sí', 'si', 'yes', 'true'])]
+                renderizar_catalogo_botones_premium(df_ibex, sufijo="ibex")
+            else:
+                st.warning("No se encontró la columna IBEX 35 en los datos.")
 
     with tabs[2]:
-        st.markdown(f'<div class="sl-section-title">Empresas por Sectores <span class="active-counter-badge">[ {sectores_unicos} sectores ]</span></div>', unsafe_allow_html=True)
-        if 'Sector' in df.columns:
-            for sector_nombre in sorted(df['Sector'].unique()):
-                df_sector = df[df['Sector'] == sector_nombre]
-                with st.expander(f"{sector_nombre} ({len(df_sector)} {'empresa' if len(df_sector) == 1 else 'empresas'})"):
-                    # Reemplazamos espacios en el nombre del sector para crear un sufijo seguro
-                    sufijo_sector = str(sector_nombre).replace(" ", "_").lower()
-                    renderizar_catalogo_botones_premium(
-                        df_sector, 
-                        sufijo=f"sector_{sufijo_sector}", 
-                        es_pestana_sectores=True, 
-                        sector_fijo=sector_nombre
-                    )
+        if getattr(tabs[2], "open", True):
+            st.markdown(f'<div class="sl-section-title">Empresas por Sectores <span class="active-counter-badge">[ {sectores_unicos} sectores ]</span></div>', unsafe_allow_html=True)
+            if 'Sector' in df.columns:
+                for sector_nombre in sorted(df['Sector'].unique()):
+                    df_sector = df[df['Sector'] == sector_nombre]
+                    with st.expander(f"{sector_nombre} ({len(df_sector)} {'empresa' if len(df_sector) == 1 else 'empresas'})"):
+                        sufijo_sector = str(sector_nombre).replace(" ", "_").lower()
+                        renderizar_catalogo_botones_premium(
+                            df_sector,
+                            sufijo=f"sector_{sufijo_sector}",
+                            es_pestana_sectores=True,
+                            sector_fijo=sector_nombre
+                        )
 
 
 def show():

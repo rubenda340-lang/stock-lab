@@ -615,14 +615,19 @@ st.markdown("""
         left: 0 !important;
         width: 100vw !important;
         height: calc(100vh - var(--sl-nav-height)) !important;
-        background: rgba(8, 12, 21, 0.90) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
+        background: rgba(8, 12, 21, 0.94) !important;
+        backdrop-filter: blur(14px) !important;
+        -webkit-backdrop-filter: blur(14px) !important;
         z-index: 99990 !important;
         pointer-events: none !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
+        opacity: 1 !important;
+        transition: opacity 220ms ease !important;
+    }
+    .sl-click-curtain.sl-curtain-out {
+        opacity: 0 !important;
     }
 
     .sl-transition-curtain {
@@ -648,9 +653,21 @@ st.markdown("""
         left: 0 !important;
         width: 100% !important;
         height: 2px !important;
-        background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.85) 45%, rgba(99, 102, 241, 0.75) 58%, transparent 100%) !important;
+        background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.90) 45%, rgba(99, 102, 241, 0.80) 58%, transparent 100%) !important;
         box-shadow: 0 0 14px rgba(56, 189, 248, 0.65) !important;
-        animation: sl-beam-sweep 0.36s ease-out forwards !important;
+        animation: sl-beam-loop 1.25s ease-in-out infinite !important;
+    }
+    @keyframes sl-beam-loop {
+        0%   { opacity: 0.30; transform: translateX(-35%) scaleX(0.45); }
+        50%  { opacity: 0.95; transform: translateX(0%) scaleX(0.85); }
+        100% { opacity: 0.30; transform: translateX(35%) scaleX(0.45); }
+    }
+    .sl-click-curtain .sl-transition-badge {
+        animation: sl-badge-breathe 1.3s ease-in-out infinite !important;
+    }
+    @keyframes sl-badge-breathe {
+        0%, 100% { opacity: 0.86; transform: scale(0.99); }
+        50%      { opacity: 1; transform: scale(1.015); }
     }
 
     .sl-transition-badge {
@@ -984,44 +1001,8 @@ if st.session_state.pop("mostrar_modal_cuenta", False):
     from views.cuenta import mostrar_modal_cuenta
     mostrar_modal_cuenta()
 
-# ── Transición Editorial Sutil (~0.38s) entre Áreas (TopBar fija) ──
-if es_cambio_de_area:
-    import time
-    curtain_id = f"sl_curtain_{int(time.time()*1000)}"
-    nombre_modulo = str(st.session_state.get("menu_activo", "TERMINAL")).upper()
-    st.html(f"""
-    <div id="{curtain_id}" class="sl-transition-curtain">
-        <div class="sl-transition-beam"></div>
-        <div class="sl-transition-badge">
-            <div class="sl-transition-badge-icon">
-                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
-                    <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                </svg>
-            </div>
-            <div class="sl-transition-badge-text">
-                <span class="sl-badge-brand">StockLab</span>
-                <span class="sl-badge-status">{nombre_modulo}</span>
-            </div>
-        </div>
-    </div>
-    <script>
-    (function() {{
-        // Eliminar inmediatamente cortina previa de click si existiera
-        const clickCurtain = document.getElementById('sl-click-curtain');
-        if (clickCurtain) clickCurtain.remove();
-
-        // Autolimpieza tras terminar exactamente la animación de ~0.38s
-        const cur = document.getElementById('{curtain_id}');
-        if (cur) {{
-            setTimeout(() => {{
-                if (cur && cur.parentNode) cur.remove();
-            }}, 420);
-        }}
-    }})();
-    </script>
-    """, unsafe_allow_javascript=True)
-
-# Script persistente para respuesta instantánea al hacer clic en las pestañas del topbar
+# Script persistente para transición limpia al hacer clic en las pestañas del TopBar:
+# cubre el área anterior atenuada MIENTRAS Python renderiza la nueva vista y se retira SOLO al terminar show()
 st.html("""
 <script>
 (function() {
@@ -1031,23 +1012,36 @@ st.html("""
             if (!btn.dataset.slTransitionBound) {
                 btn.dataset.slTransitionBound = "true";
                 btn.addEventListener('click', function() {
-                    const isPrimary = this.getAttribute('kind') === 'primary' || 
-                                      this.getAttribute('data-testid') === 'baseButton-primary';
+                    const isPrimary = this.getAttribute('kind') === 'primary' ||
+                                      this.getAttribute('data-testid') === 'baseButton-primary' ||
+                                      this.getAttribute('data-testid') === 'stBaseButton-primary';
                     if (!isPrimary) {
-                        // Crear cortina instantánea bajo el menú superior (top: 76px)
                         const prev = document.getElementById('sl-click-curtain');
                         if (prev) prev.remove();
+                        const dest = (this.innerText || 'TERMINAL').trim().toUpperCase();
                         const curtain = document.createElement('div');
                         curtain.id = 'sl-click-curtain';
                         curtain.className = 'sl-click-curtain';
-                        const beam = document.createElement('div');
-                        beam.className = 'sl-transition-beam';
-                        curtain.appendChild(beam);
+                        curtain.innerHTML =
+                            '<div class="sl-transition-beam"></div>' +
+                            '<div class="sl-transition-badge">' +
+                                '<div class="sl-transition-badge-icon">' +
+                                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                                        '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>' +
+                                    '</svg>' +
+                                '</div>' +
+                                '<div class="sl-transition-badge-text">' +
+                                    '<span class="sl-badge-brand">StockLab</span>' +
+                                    '<span class="sl-badge-status"></span>' +
+                                '</div>' +
+                            '</div>';
+                        const statusEl = curtain.querySelector('.sl-badge-status');
+                        if (statusEl) statusEl.textContent = dest;
                         document.body.appendChild(curtain);
-                        // Temporizador de seguridad
+                        // Temporizador de seguridad largo (el cierre real ocurre al terminar show())
                         setTimeout(() => {
                             if (curtain && curtain.parentNode) curtain.remove();
-                        }, 2400);
+                        }, 18000);
                     }
                 });
             }
@@ -1080,6 +1074,27 @@ if st.session_state["menu_activo"] in opciones_menu:
         pass
     with st.container(key=f"stocklab_page_{st.session_state['menu_activo']}"):
         opciones_menu[st.session_state["menu_activo"]].show()
+
+# 6-bis. Retirar la cortina de transición SOLO cuando la nueva área ya ha terminado de renderizarse
+import time as _sl_curtain_time
+_curtain_done_nonce = _sl_curtain_time.time_ns()
+st.html(
+    f"""
+    <script>
+    /* sl-curtain-done-{_curtain_done_nonce} */
+    (function() {{
+        const c = document.getElementById('sl-click-curtain');
+        if (c) {{
+            c.classList.add('sl-curtain-out');
+            setTimeout(() => {{
+                if (c && c.parentNode) c.remove();
+            }}, 240);
+        }}
+    }})();
+    </script>
+    """,
+    unsafe_allow_javascript=True,
+)
 
 # 6a. Regla global segura de inicio arriba (scroll-to-top) en cambios de área o ficha de empresa
 _menu_sig = st.session_state.get("menu_activo")
