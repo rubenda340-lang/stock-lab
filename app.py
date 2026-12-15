@@ -1,4 +1,5 @@
 """Punto de entrada principal de StockLab"""
+import html as _html_app
 import streamlit as st
 from database.connection import init_db
 from views import (
@@ -607,15 +608,24 @@ st.markdown("""
     }
 
     /* ═══════════════════════════════════════════════════════════════════
-       ✨ STOCKLAB TRANSICIÓN EDITORIAL NEÓN SUTIL (~0.36s)
+       ✨ STOCKLAB TRANSICIÓN EDITORIAL NEÓN — SIN PANTALLAS FANTASMA
        ═══════════════════════════════════════════════════════════════════ */
-    .sl-click-curtain {
+    /* Ocultar inmediatamente el área anterior marcada como stale por Streamlit */
+    [data-stale="true"]:has([class*="st-key-stocklab_page_"]),
+    [class*="st-key-stocklab_page_"][data-stale="true"],
+    [data-stale="true"]:has(.st-key-sl_live_bar),
+    .st-key-sl_live_bar[data-stale="true"] {
+        display: none !important;
+    }
+
+    .sl-click-curtain,
+    .sl-blocking-curtain {
         position: fixed !important;
         top: var(--sl-nav-height) !important;
         left: 0 !important;
         width: 100vw !important;
         height: calc(100vh - var(--sl-nav-height)) !important;
-        background: rgba(8, 12, 21, 0.94) !important;
+        background: rgba(8, 12, 21, 0.96) !important;
         backdrop-filter: blur(14px) !important;
         -webkit-backdrop-filter: blur(14px) !important;
         z-index: 99990 !important;
@@ -630,30 +640,13 @@ st.markdown("""
         opacity: 0 !important;
     }
 
-    .sl-transition-curtain {
-        position: fixed !important;
-        top: var(--sl-nav-height) !important;
-        left: 0 !important;
-        width: 100vw !important;
-        height: calc(100vh - var(--sl-nav-height)) !important;
-        background: rgba(8, 12, 21, 0.90) !important;
-        backdrop-filter: blur(12px) !important;
-        -webkit-backdrop-filter: blur(12px) !important;
-        z-index: 99990 !important;
-        pointer-events: none !important;
-        display: flex !important;
-        align-items: center !important;
-        justify-content: center !important;
-        animation: sl-page-fade 0.38s var(--sl-ease) forwards !important;
-    }
-
     .sl-transition-beam {
         position: absolute !important;
         top: 0 !important;
         left: 0 !important;
         width: 100% !important;
         height: 2px !important;
-        background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.90) 45%, rgba(99, 102, 241, 0.80) 58%, transparent 100%) !important;
+        background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.92) 45%, rgba(99, 102, 241, 0.82) 58%, transparent 100%) !important;
         box-shadow: 0 0 14px rgba(56, 189, 248, 0.65) !important;
         animation: sl-beam-loop 1.25s ease-in-out infinite !important;
     }
@@ -662,7 +655,8 @@ st.markdown("""
         50%  { opacity: 0.95; transform: translateX(0%) scaleX(0.85); }
         100% { opacity: 0.30; transform: translateX(35%) scaleX(0.45); }
     }
-    .sl-click-curtain .sl-transition-badge {
+    .sl-click-curtain .sl-transition-badge,
+    .sl-blocking-curtain .sl-transition-badge {
         animation: sl-badge-breathe 1.3s ease-in-out infinite !important;
     }
     @keyframes sl-badge-breathe {
@@ -1001,81 +995,87 @@ if st.session_state.pop("mostrar_modal_cuenta", False):
     from views.cuenta import mostrar_modal_cuenta
     mostrar_modal_cuenta()
 
-# Script persistente para transición limpia al hacer clic en las pestañas del TopBar:
-# cubre el área anterior atenuada MIENTRAS Python renderiza la nueva vista y se retira SOLO al terminar show()
+# Delegación de clic en document (0 ms, sin selectores :not complejos ni race conditions)
 st.html("""
 <script>
 (function() {
-    function setupNavTransitions() {
-        const buttons = document.querySelectorAll('.st-key-topbar_nav button:not(.st-key-topbar_btn_cuenta button)');
-        buttons.forEach(btn => {
-            if (!btn.dataset.slTransitionBound) {
-                btn.dataset.slTransitionBound = "true";
-                btn.addEventListener('click', function() {
-                    const isPrimary = this.getAttribute('kind') === 'primary' ||
-                                      this.getAttribute('data-testid') === 'baseButton-primary' ||
-                                      this.getAttribute('data-testid') === 'stBaseButton-primary';
-                    if (!isPrimary) {
-                        const prev = document.getElementById('sl-click-curtain');
-                        if (prev) prev.remove();
-                        const dest = (this.innerText || 'TERMINAL').trim().toUpperCase();
-                        const curtain = document.createElement('div');
-                        curtain.id = 'sl-click-curtain';
-                        curtain.className = 'sl-click-curtain';
-                        curtain.innerHTML =
-                            '<div class="sl-transition-beam"></div>' +
-                            '<div class="sl-transition-badge">' +
-                                '<div class="sl-transition-badge-icon">' +
-                                    '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
-                                        '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>' +
-                                    '</svg>' +
-                                '</div>' +
-                                '<div class="sl-transition-badge-text">' +
-                                    '<span class="sl-badge-brand">StockLab</span>' +
-                                    '<span class="sl-badge-status"></span>' +
-                                '</div>' +
-                            '</div>';
-                        const statusEl = curtain.querySelector('.sl-badge-status');
-                        if (statusEl) statusEl.textContent = dest;
-                        document.body.appendChild(curtain);
-                        // Temporizador de seguridad largo (el cierre real ocurre al terminar show())
-                        setTimeout(() => {
-                            if (curtain && curtain.parentNode) curtain.remove();
-                        }, 18000);
-                    }
-                });
-            }
-        });
-    }
-    setupNavTransitions();
-    let slNavScheduled = false;
-    const obs = new MutationObserver(() => {
-        if (!slNavScheduled) {
-            slNavScheduled = true;
-            requestAnimationFrame(() => {
-                slNavScheduled = false;
-                setupNavTransitions();
-            });
-        }
-    });
-    const navTarget = document.querySelector('.st-key-topbar_nav') || document.body;
-    obs.observe(navTarget, { childList: true, subtree: true });
+    if (window.__slNavDelegated) return;
+    window.__slNavDelegated = true;
+    document.addEventListener('click', function(ev) {
+        try {
+            const btn = ev.target && ev.target.closest ? ev.target.closest('button') : null;
+            if (!btn) return;
+            if (!btn.closest('.st-key-topbar_nav')) return;
+            if (btn.closest('.st-key-topbar_btn_cuenta')) return;
+            const kind = btn.getAttribute('kind') || '';
+            const tid = btn.getAttribute('data-testid') || '';
+            if (kind === 'primary' || tid.includes('primary')) return;
+
+            const prev = document.getElementById('sl-click-curtain');
+            if (prev) prev.remove();
+            const dest = (btn.innerText || 'TERMINAL').trim().toUpperCase();
+            const curtain = document.createElement('div');
+            curtain.id = 'sl-click-curtain';
+            curtain.className = 'sl-click-curtain';
+            curtain.innerHTML =
+                '<div class="sl-transition-beam"></div>' +
+                '<div class="sl-transition-badge">' +
+                    '<div class="sl-transition-badge-icon">' +
+                        '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                            '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>' +
+                        '</svg>' +
+                    '</div>' +
+                    '<div class="sl-transition-badge-text">' +
+                        '<span class="sl-badge-brand">StockLab</span>' +
+                        '<span class="sl-badge-status"></span>' +
+                    '</div>' +
+                '</div>';
+            const statusEl = curtain.querySelector('.sl-badge-status');
+            if (statusEl) statusEl.textContent = dest;
+            document.body.appendChild(curtain);
+            setTimeout(() => {
+                if (curtain && curtain.parentNode) curtain.remove();
+            }, 18000);
+        } catch (e) {}
+    }, true);
 })();
 </script>
 """, unsafe_allow_javascript=True)
 
-# 6. Renderizar de forma dinámica la sección seleccionada (con aislamiento estricto de DOM por vista)
+# 6. Cortina bloqueante nativa de servidor (st.empty) + renderizado de vista aislada
 st.session_state.pop("_sl_auth_scrolled_top", None)
-if st.session_state["menu_activo"] in opciones_menu:
-    try:
-        from services.live_refresh import render_barra_actualizacion_live
-        render_barra_actualizacion_live(st.session_state["menu_activo"])
-    except Exception:
-        pass
-    with st.container(key=f"stocklab_page_{st.session_state['menu_activo']}"):
-        opciones_menu[st.session_state["menu_activo"]].show()
+_curtain_slot = st.empty()
+if es_cambio_de_area:
+    _nombre_mod = _html_app.escape(str(st.session_state.get("menu_activo", "TERMINAL")).upper())
+    _curtain_slot.markdown(
+        f'<div class="sl-blocking-curtain">'
+        f'<div class="sl-transition-beam"></div>'
+        f'<div class="sl-transition-badge">'
+        f'<div class="sl-transition-badge-icon">'
+        f'<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+        f'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>'
+        f'</svg></div>'
+        f'<div class="sl-transition-badge-text">'
+        f'<span class="sl-badge-brand">StockLab</span>'
+        f'<span class="sl-badge-status">{_nombre_mod}</span>'
+        f'</div></div></div>',
+        unsafe_allow_html=True,
+    )
 
-# 6-bis. Retirar la cortina de transición SOLO cuando la nueva área ya ha terminado de renderizarse
+try:
+    if st.session_state["menu_activo"] in opciones_menu:
+        try:
+            from services.live_refresh import render_barra_actualizacion_live
+            render_barra_actualizacion_live(st.session_state["menu_activo"])
+        except Exception:
+            pass
+        with st.container(key=f"stocklab_page_{st.session_state['menu_activo']}"):
+            opciones_menu[st.session_state["menu_activo"]].show()
+finally:
+    if es_cambio_de_area:
+        _curtain_slot.empty()
+
+# 6-bis. Retirar también la cortina instantánea de clic SOLO tras concluir show()
 import time as _sl_curtain_time
 _curtain_done_nonce = _sl_curtain_time.time_ns()
 st.html(
@@ -1088,7 +1088,7 @@ st.html(
             c.classList.add('sl-curtain-out');
             setTimeout(() => {{
                 if (c && c.parentNode) c.remove();
-            }}, 240);
+            }}, 220);
         }}
     }})();
     </script>
