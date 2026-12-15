@@ -530,6 +530,7 @@ def show():
     /* Align segmented controls inside headers flush-right on a single crisp row (Streamlit 1.58 stButtonGroup) */
     .st-key-periodo_ibex_dashboard,
     .st-key-dash_filtro_alertas,
+    .st-key-dash_cartera_seg,
     div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
     div[data-testid="stElementContainer"]:has(div[data-testid="stSegmentedControl"]),
     div[data-testid="stSegmentedControl"] {
@@ -539,6 +540,7 @@ def show():
     }
     .st-key-periodo_ibex_dashboard > div,
     .st-key-dash_filtro_alertas > div,
+    .st-key-dash_cartera_seg > div,
     div[data-testid="stButtonGroup"],
     div[data-testid="stSegmentedControl"] > div,
     div[data-testid="stSegmentedControl"] [data-baseweb="button-group"] {
@@ -550,24 +552,57 @@ def show():
         gap: 4px !important;
     }
 
-    /* ═══════════════════════════════════════════════════════════════════
-       📝 FORM INPUTS / SELECTS — Dark Terminal Inputs
-       ═══════════════════════════════════════════════════════════════════ */
-    .stSelectbox [data-baseweb="select"] {
-        background-color: #0d121c !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+    /* Cabecera compacta Dashboard + selector de Mercado alineado a la derecha */
+    .st-key-dash_header_row .sl-page-header {
+        margin-bottom: 0 !important;
+        padding-bottom: 0 !important;
+        border-bottom: none !important;
+    }
+    .st-key-dash_header_row .sl-page-header::after {
+        display: none !important;
+    }
+    .st-key-dash_header_row [data-testid="stHorizontalBlock"] {
+        position: relative !important;
+        border-bottom: 1px solid var(--sl-border-default) !important;
+        padding-bottom: 1.05rem !important;
+        margin-bottom: 0.45rem !important;
+    }
+    .st-key-dash_header_row [data-testid="stHorizontalBlock"]::after {
+        content: "";
+        position: absolute;
+        bottom: -1px;
+        left: 0;
+        width: 4rem;
+        height: 2px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, var(--sl-accent-bright), var(--sl-accent), var(--sl-accent-deep));
+        box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+    }
+    .st-key-dash_header_row div[data-testid="stSelectbox"] {
+        margin-bottom: 0 !important;
+    }
+    .st-key-dash_header_row div[data-testid="stSelectbox"] [data-baseweb="select"] > div {
+        min-height: 38px !important;
+        border-color: rgba(56, 189, 248, 0.28) !important;
         border-radius: 10px !important;
-        color: #f1f5f9 !important;
-        font-family: 'Inter', sans-serif !important;
-        transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
+        box-shadow: 0 4px 16px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
     }
 
-    [data-baseweb="popover"] {
-        background-color: #111723 !important;
-        border: 1px solid rgba(56, 189, 248, 0.18) !important;
-        border-radius: 12px !important;
-        box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85) !important;
+    /* Alineación vertical exacta de cabeceras con filtro (Monitor Ejecutivo y Centro de Alertas) */
+    .st-key-dash_monitor_hdr_row,
+    .st-key-dash_alertas_hdr_row {
+        margin-top: 14px !important;
+        margin-bottom: -4px !important;
     }
+    section[data-testid="stMain"] .st-key-dash_monitor_hdr_row .sl-section-title,
+    section[data-testid="stMain"] .st-key-dash_alertas_hdr_row .sl-section-title {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+    }
+
+    /* ═══════════════════════════════════════════════════════════════════
+       📝 FORM INPUTS / SELECTS — Heredados del sistema global (app.py V241)
+       ═══════════════════════════════════════════════════════════════════ */
 
     [data-baseweb="menu"] {
         background-color: #111723 !important;
@@ -719,9 +754,10 @@ def show():
             margin-left: 0 !important;
             margin-top: 2px !important;
         }
-        /* En móvil, alinear a la izquierda la barra de rangos (1D..5Y) y filtros de alertas */
+        /* En móvil, alinear a la izquierda la barra de rangos (1D..5Y), selector Simulada/Real y filtros de alertas */
         .st-key-periodo_ibex_dashboard,
         .st-key-dash_filtro_alertas,
+        .st-key-dash_cartera_seg,
         div[data-testid="stElementContainer"]:has(div[data-testid="stButtonGroup"]),
         div[data-testid="stElementContainer"]:has(div[data-testid="stSegmentedControl"]),
         div[data-testid="stSegmentedControl"] {
@@ -729,12 +765,17 @@ def show():
         }
         .st-key-periodo_ibex_dashboard > div,
         .st-key-dash_filtro_alertas > div,
+        .st-key-dash_cartera_seg > div,
         div[data-testid="stButtonGroup"],
         div[data-testid="stSegmentedControl"] > div,
         div[data-testid="stSegmentedControl"] [data-baseweb="button-group"] {
             justify-content: flex-start !important;
             margin-left: 0 !important;
             margin-right: auto !important;
+        }
+        .st-key-dash_monitor_hdr_row,
+        .st-key-dash_alertas_hdr_row {
+            margin-bottom: 4px !important;
         }
     }
 
@@ -845,16 +886,8 @@ def show():
 </style>
 """, unsafe_allow_html=True)
 
-    # ── Cabecera de página premium institucional ─────────────────────────
-    st.html("""
-    <div class="sl-page-header">
-        <h1 class="sl-page-title">Dashboard</h1>
-        <p class="sl-page-subtitle">Visión macroeconómica, pulso de mercado y métricas ejecutivas</p>
-    </div>
-    """)
-
     try:
-        # ── Mercados / segmentos disponibles ─────────────────────────────
+        # ── Mercados disponibles (en V1: BME; preparado para V2 multimercado NYSE/NASDAQ) ──
         mercados_rows = query_all(
             "SELECT DISTINCT mercado FROM empresas WHERE mercado IS NOT NULL AND activa = 1 ORDER BY mercado"
         )
@@ -863,12 +896,9 @@ def show():
         st.error(f"Error al conectar con la base de datos: {e}")
         return
 
-    opciones_mercado = []
-    if "BME" in mercados_db:
-        opciones_mercado.extend(["BME", "IBEX 35", "Mercado Continuo"])
-    for m_db in mercados_db:
-        if m_db != "BME":
-            opciones_mercado.append(m_db)
+    opciones_mercado = list(mercados_db)
+    if st.session_state.get("dashboard_mercado_sel") not in opciones_mercado and opciones_mercado:
+        st.session_state["dashboard_mercado_sel"] = opciones_mercado[0]
 
     # Sincronizar cartera activa con Mi Cartera (por defecto la que tenga posiciones, o SIMULADA)
     if "tipo_cartera_activa" not in st.session_state:
@@ -878,52 +908,46 @@ def show():
         except Exception:
             st.session_state["tipo_cartera_activa"] = "SIMULADA"
 
-    _tipo_cartera_cur = st.session_state.get("tipo_cartera_activa", "SIMULADA")
-    if _tipo_cartera_cur not in ("SIMULADA", "REAL"):
-        _tipo_cartera_cur = "SIMULADA"
+    tipo_cartera_dash = st.session_state.get("tipo_cartera_activa", "SIMULADA")
+    if tipo_cartera_dash not in ("SIMULADA", "REAL"):
+        tipo_cartera_dash = "SIMULADA"
+        st.session_state["tipo_cartera_activa"] = "SIMULADA"
 
-    col_sel_merc, col_sel_cart = st.columns([2.4, 1.2])
-    with col_sel_merc:
-        if opciones_mercado:
-            _mercado_labels = {
-                "BME": "BME (Todos)",
-                "IBEX 35": "IBEX 35",
-                "Mercado Continuo": "Mercado Continuo",
-            }
-            mercado_sel = st.selectbox(
-                "MERCADO",
-                opciones_mercado,
-                index=0,
-                key="dashboard_mercado_sel",
-                format_func=lambda m: _mercado_labels.get(m, m),
-            )
-        else:
-            mercado_sel = None
-            st.info("No hay mercados registrados todavía.")
-
-    with col_sel_cart:
-        _cartera_opts = ["SIMULADA", "REAL"]
-        tipo_cartera_dash = st.selectbox(
-            "CARTERA ACTIVA",
-            _cartera_opts,
-            index=_cartera_opts.index(_tipo_cartera_cur),
-            key="dashboard_cartera_sel",
-            format_func=lambda c: "Simulada" if c == "SIMULADA" else "Real",
-        )
-        if tipo_cartera_dash != st.session_state.get("tipo_cartera_activa"):
-            st.session_state["tipo_cartera_activa"] = tipo_cartera_dash
+    # ── Cabecera institucional + Selector compacto de Mercado a la derecha ──
+    with st.container(key="dash_header_row"):
+        col_hdr_title, col_hdr_mkt = st.columns([4.1, 1.3], vertical_alignment="center")
+        with col_hdr_title:
+            st.html("""
+            <div class="sl-page-header">
+                <h1 class="sl-page-title">Dashboard</h1>
+                <p class="sl-page-subtitle">Visión macroeconómica, pulso de mercado y métricas ejecutivas</p>
+            </div>
+            """)
+        with col_hdr_mkt:
+            if opciones_mercado:
+                _mercado_labels = {
+                    "BME": "BME · Bolsa Española",
+                }
+                mercado_sel = st.selectbox(
+                    "MERCADO",
+                    opciones_mercado,
+                    key="dashboard_mercado_sel",
+                    format_func=lambda m: _mercado_labels.get(m, m),
+                    label_visibility="collapsed",
+                )
+            else:
+                mercado_sel = None
+                st.info("No hay mercados registrados todavía.")
 
     _cartera_etq = "Simulada" if tipo_cartera_dash == "SIMULADA" else "Real"
     _cartera_origen_alerta = f"Cartera {_cartera_etq}"
 
-    mercado_base_db = "BME" if mercado_sel in ("BME", "IBEX 35", "Mercado Continuo") else mercado_sel
+    mercado_base_db = mercado_sel or "BME"
     _mercado_subtitulo = {
         "BME": "Bolsas y Mercados Españoles",
-        "IBEX 35": "Índice selectivo IBEX 35",
-        "Mercado Continuo": "Empresas BME fuera del IBEX 35",
     }.get(mercado_sel, f"Mercado {mercado_sel}" if mercado_sel else "Bolsas y Mercados Españoles")
 
-    st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
+    st.markdown("<div style='height:6px;'></div>", unsafe_allow_html=True)
 
     # ── KPIs ─────────────────────────────────────────────────────────
     df_watchlist = pd.DataFrame()
@@ -1549,10 +1573,31 @@ def show():
                             _wl_obj_alc += 1
 
     # ═══════════════════════════════════════════════════════════════════════════
-    # FILA DE RESUMEN — 4 tarjetas al mismo estilo que Top Ganadoras
+    # FILA DE RESUMEN — 4 tarjetas + selector compacto Simulada | Real a la derecha
     # ═══════════════════════════════════════════════════════════════════════════
     st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
-    st.markdown('<div class="sl-section-title">Monitor Ejecutivo de Posiciones y Alertas</div>', unsafe_allow_html=True)
+    from services.auth_service import is_guest_mode as _is_guest_mon
+    if _is_guest_mon():
+        st.markdown('<div class="sl-section-title">Monitor Ejecutivo de Posiciones y Alertas</div>', unsafe_allow_html=True)
+    else:
+        def _sync_cartera_dash_cb():
+            val_seg = st.session_state.get("dash_cartera_seg")
+            if val_seg in ("Simulada", "Real"):
+                st.session_state["tipo_cartera_activa"] = "SIMULADA" if val_seg == "Simulada" else "REAL"
+
+        st.session_state["dash_cartera_seg"] = "Simulada" if tipo_cartera_dash == "SIMULADA" else "Real"
+        with st.container(key="dash_monitor_hdr_row"):
+            col_mon_hdr, col_mon_cart = st.columns([3.8, 1.4], vertical_alignment="center")
+            with col_mon_hdr:
+                st.markdown('<div class="sl-section-title">Monitor Ejecutivo de Posiciones y Alertas</div>', unsafe_allow_html=True)
+            with col_mon_cart:
+                st.segmented_control(
+                    "Cartera activa",
+                    options=["Simulada", "Real"],
+                    key="dash_cartera_seg",
+                    on_change=_sync_cartera_dash_cb,
+                    label_visibility="collapsed",
+                )
 
     def _mini_card(emoji, titulo, cuerpo_html):
         return (
@@ -1770,24 +1815,24 @@ def show():
     if len(_opts_al) > 2:
         if st.session_state.get("dash_filtro_alertas") not in _opts_al:
             st.session_state["dash_filtro_alertas"] = "Todas"
-        col_al_hdr, col_al_fil = st.columns([3.3, 2.7], vertical_alignment="center")
-        with col_al_hdr:
-            st.markdown(
-                f'<div class="sl-section-title" style="margin-bottom:0;">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
-                f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
-                f'<span class="dash-hdr-sep">│ &nbsp;</span>Atención inmediata y niveles clave</span></div>',
-                unsafe_allow_html=True,
-            )
-        with col_al_fil:
-            _fil_al = st.segmented_control(
-                "Filtrar alertas",
-                options=_opts_al,
-                default="Todas",
-                key="dash_filtro_alertas",
-                format_func=lambda o: o if o == "Todas" else f"{o} ({_cnt_al_map.get(o, 0)})",
-                label_visibility="collapsed",
-            ) or "Todas"
-        st.markdown("<div style='height:10px;'></div>", unsafe_allow_html=True)
+        with st.container(key="dash_alertas_hdr_row"):
+            col_al_hdr, col_al_fil = st.columns([3.3, 2.7], vertical_alignment="center")
+            with col_al_hdr:
+                st.markdown(
+                    f'<div class="sl-section-title">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
+                    f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+                    f'<span class="dash-hdr-sep">│ &nbsp;</span>Atención inmediata y niveles clave</span></div>',
+                    unsafe_allow_html=True,
+                )
+            with col_al_fil:
+                _fil_al = st.segmented_control(
+                    "Filtrar alertas",
+                    options=_opts_al,
+                    default="Todas",
+                    key="dash_filtro_alertas",
+                    format_func=lambda o: o if o == "Todas" else f"{o} ({_cnt_al_map.get(o, 0)})",
+                    label_visibility="collapsed",
+                ) or "Todas"
     else:
         st.markdown(
             f'<div class="sl-section-title">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
