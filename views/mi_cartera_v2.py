@@ -2742,6 +2742,18 @@ def _renderizar_historial_colapsable():
 
 def show():
     """Función principal del módulo Mi Cartera V2.0."""
+    # Inyectar estilos premium de forma limpia
+    st.html(STYLES)
+
+    # Cabecera premium institucional (siempre el primer bloque visible en el mismo Y que el resto de áreas)
+    cabecera_html = """
+    <div class="sl-page-header cartera-page-header">
+        <h1 class="sl-page-title">Mi Cartera</h1>
+        <span class="sl-page-subtitle">Gestión integral de inversiones</span>
+    </div>
+    """
+    st.html(cabecera_html)
+
     if st.session_state.get('scroll_al_techo'):
         st.iframe('''
             <script>
@@ -2753,18 +2765,6 @@ def show():
             </script>
         ''', height=1)
         st.session_state['scroll_al_techo'] = False
-
-    # Inyectar estilos premium de forma limpia
-    st.html(STYLES)
-
-    # Cabecera premium institucional
-    cabecera_html = """
-    <div class="sl-page-header cartera-page-header">
-        <h1 class="sl-page-title">Mi Cartera</h1>
-        <span class="sl-page-subtitle">Gestión integral de inversiones</span>
-    </div>
-    """
-    st.html(cabecera_html)
 
     from services.auth_service import is_guest_mode
     if is_guest_mode():

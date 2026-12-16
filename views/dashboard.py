@@ -550,10 +550,10 @@ def show():
         gap: 4px !important;
     }
 
-    /* Cabecera compacta Dashboard + selector de Mercado alineado a la derecha */
+    /* Cabecera compacta Dashboard + selector de Mercado alineado al mismo Y exacto que el resto de áreas */
     .st-key-dash_header_row .sl-page-header {
-        margin-bottom: 0 !important;
-        padding-bottom: 0 !important;
+        margin: 0 !important;
+        padding: 0.3rem 0 0 !important;
         border-bottom: none !important;
     }
     .st-key-dash_header_row .sl-page-header::after {
@@ -562,8 +562,8 @@ def show():
     .st-key-dash_header_row [data-testid="stHorizontalBlock"] {
         position: relative !important;
         border-bottom: 1px solid var(--sl-border-default) !important;
-        padding-bottom: 1.05rem !important;
-        margin-bottom: 0.45rem !important;
+        padding-bottom: 1.15rem !important;
+        margin-bottom: 0.65rem !important;
     }
     .st-key-dash_header_row [data-testid="stHorizontalBlock"]::after {
         content: "";
@@ -577,7 +577,14 @@ def show():
         box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
     }
     .st-key-dash_header_row div[data-testid="stSelectbox"] {
+        margin-top: 5px !important;
         margin-bottom: 0 !important;
+    }
+    .st-key-dash_header_row div[data-testid="stSelectbox"] label[data-testid="stWidgetLabel"] {
+        display: none !important;
+        min-height: 0 !important;
+        margin: 0 !important;
+        padding: 0 !important;
     }
     .st-key-dash_header_row div[data-testid="stSelectbox"] [data-baseweb="select"] > div {
         min-height: 38px !important;
@@ -1088,7 +1095,7 @@ def show():
 
     # ── Cabecera institucional + Selector compacto de Mercado a la derecha ──
     with st.container(key="dash_header_row"):
-        col_hdr_title, col_hdr_mkt = st.columns([4.1, 1.3], vertical_alignment="center")
+        col_hdr_title, col_hdr_mkt = st.columns([4.1, 1.3], vertical_alignment="top")
         with col_hdr_title:
             st.html("""
             <div class="sl-page-header">

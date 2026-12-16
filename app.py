@@ -1231,6 +1231,25 @@ st.markdown("""
     }
 
     /* Títulos de página y sección idénticos en las 6 áreas (autoridad de cascada final) */
+    section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+    section[data-testid="stMain"] .block-container {
+        padding-top: 1.45rem !important;
+    }
+    @media (max-width: 768px) {
+        section[data-testid="stMain"] [data-testid="stMainBlockContainer"],
+        section[data-testid="stMain"] .block-container {
+            padding-top: 0.95rem !important;
+        }
+    }
+    /* Colapsar contenedores que solo inyectan <style> dentro de cada vista para 0px de desvío vertical */
+    [class*="st-key-stocklab_page_"] div[data-testid="stElementContainer"]:has(> [data-testid="stMarkdown"] > [data-testid="stMarkdownContainer"] > style:only-child),
+    [class*="st-key-stocklab_page_"] div[data-testid="stElementContainer"]:has(> [data-testid="stHtml"] > style:only-child) {
+        display: none !important;
+    }
+    section[data-testid="stMain"] .sl-page-header {
+        margin-top: 0 !important;
+        padding-top: 0.3rem !important;
+    }
     section[data-testid="stMain"] .sl-page-header .sl-page-title {
         background: linear-gradient(180deg, #ffffff 22%, #cbd5e1 100%) !important;
         -webkit-background-clip: text !important;
