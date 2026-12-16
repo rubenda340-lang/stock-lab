@@ -1325,15 +1325,19 @@ def show():
 
         with col_graf_periodos:
             opciones_periodo_ibex = ["1D", "5D", "1M", "6M", "YTD", "5Y"]
+            if st.session_state.get("periodo_ibex_dashboard") not in opciones_periodo_ibex:
+                st.session_state["periodo_ibex_dashboard"] = st.session_state.get("_sl_periodo_persist_ibex", "6M")
             periodo_ibex = st.segmented_control(
                 "Selección de Período",
                 options=opciones_periodo_ibex,
-                default="6M",
                 key="periodo_ibex_dashboard",
                 label_visibility="collapsed"
             )
-            if not periodo_ibex:
-                periodo_ibex = "6M"
+            if periodo_ibex not in opciones_periodo_ibex:
+                periodo_ibex = st.session_state.get("_sl_periodo_persist_ibex", "6M")
+                if periodo_ibex not in opciones_periodo_ibex:
+                    periodo_ibex = "6M"
+            st.session_state["_sl_periodo_persist_ibex"] = periodo_ibex
 
         mapeo_periodo_ibex = {
             "1D": ("1d", "5m"),

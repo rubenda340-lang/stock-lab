@@ -231,10 +231,46 @@ def _inyectar_css_barra_live() -> None:
     )
 
 
+def _on_toggle_auto_5m() -> None:
+    """Callback ejecutado ANTES del rerun para evitar st.rerun() a mitad de script (preserva todos los widgets de la vista)."""
+    if not esta_mercado_bme_abierto():
+        st.session_state["sl_auto_refresh_on"] = False
+        st.session_state["sl_live_toggle_auto"] = False
+        return
+    nuevo = bool(st.session_state.get("sl_live_toggle_auto", False))
+    st.session_state["sl_auto_refresh_on"] = nuevo
+    st.session_state["sl_auto_refresh_paused"] = False
+    if nuevo:
+        now_m = time.monotonic()
+        st.session_state["sl_auto_refresh_started_ts"] = now_m
+        st.session_state["sl_auto_refresh_last_tick_ts"] = now_m
+
+
+def _on_click_refresh_now() -> None:
+    """Callback ejecutado ANTES del rerun para refrescar cachés sin cortar la ejecución de la página."""
+    ok_ref, msg_ref = refrescar_precios_ahora()
+    if ok_ref:
+        st.session_state["sl_auto_refresh_last_tick_ts"] = time.monotonic()
+        # Si el botón estaba montado dentro del fragmento 5m, pedir rerun completo al fragmento
+        if st.session_state.get("sl_auto_refresh_on"):
+            st.session_state["_sl_live_need_app_rerun"] = True
+    else:
+        st.session_state["_sl_live_toast"] = msg_ref
+
+
 def _render_contenido_barra(mercado_abierto: bool) -> None:
     hora_str = obtener_hora_actualizacion_str()
     auto_on = bool(st.session_state.get("sl_auto_refresh_on", False)) and mercado_abierto
     pausado_nota = bool(st.session_state.get("sl_auto_refresh_paused", False))
+
+    if "sl_live_toggle_auto" not in st.session_state:
+        st.session_state["sl_live_toggle_auto"] = auto_on
+    elif not mercado_abierto and st.session_state.get("sl_live_toggle_auto"):
+        st.session_state["sl_live_toggle_auto"] = False
+
+    toast_pend = st.session_state.pop("_sl_live_toast", None)
+    if toast_pend:
+        st.toast(toast_pend)
 
     min_restantes = None
     if auto_on:
@@ -263,37 +299,24 @@ def _render_contenido_barra(mercado_abierto: bool) -> None:
                 unsafe_allow_html=True,
             )
         with c_auto:
-            nuevo_auto = st.toggle(
+            st.toggle(
                 "Auto 5 min",
-                value=auto_on,
                 key="sl_live_toggle_auto",
+                on_change=_on_toggle_auto_5m,
                 disabled=not mercado_abierto,
                 help=(
                     "Actualiza cotizaciones automáticamente cada 5 min durante horario BME "
                     "(L–V 09:00–17:45) sin recargar la página. Se pausa solo a los 60 min."
                 ),
             )
-            if mercado_abierto and bool(nuevo_auto) != bool(st.session_state.get("sl_auto_refresh_on", False)):
-                st.session_state["sl_auto_refresh_on"] = bool(nuevo_auto)
-                st.session_state["sl_auto_refresh_paused"] = False
-                if nuevo_auto:
-                    now_m = time.monotonic()
-                    st.session_state["sl_auto_refresh_started_ts"] = now_m
-                    st.session_state["sl_auto_refresh_last_tick_ts"] = now_m
-                st.rerun(scope="app")
         with c_btn:
-            if st.button(
+            st.button(
                 "↻ Actualizar",
                 key="sl_btn_refresh_now",
+                on_click=_on_click_refresh_now,
                 use_container_width=True,
                 help="Refresca las cotizaciones del mercado sin recargar la página entera (F5).",
-            ):
-                ok_ref, msg_ref = refrescar_precios_ahora()
-                if ok_ref:
-                    st.session_state["sl_auto_refresh_last_tick_ts"] = time.monotonic()
-                    st.rerun(scope="app")
-                else:
-                    st.toast(msg_ref)
+            )
 
 
 @st.fragment(run_every=_AUTO_REFRESH_INTERVAL_S)
@@ -303,6 +326,16 @@ def _barra_live_con_temporizador_5m() -> None:
     Al cumplirse los 5 min, solicita un rerun in-place por WebSocket (sin F5 ni recarga HTML)
     y se auto-pausa limpiamente al llegar a 60 min o al cerrar el mercado.
     """
+    # Si el usuario acaba de apagar `Auto 5 min` desde dentro del fragmento, desmontar el temporizador
+    if not st.session_state.get("sl_auto_refresh_on", False):
+        st.rerun(scope="app")
+        return
+
+    # Si el usuario pulsó `↻ Actualizar` mientras el fragmento estaba montado, refrescar la vista entera
+    if st.session_state.pop("_sl_live_need_app_rerun", False):
+        st.rerun(scope="app")
+        return
+
     mercado_abierto = esta_mercado_bme_abierto()
     now_m = time.monotonic()
     started_ts = float(st.session_state.get("sl_auto_refresh_started_ts") or now_m)

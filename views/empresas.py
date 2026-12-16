@@ -869,6 +869,28 @@ def _mostrar_ficha(empresa):
         "5Y": ("5y", "1d")
     }
 
+    # ── Cabecera compacta: crear primero el selector de periodo (y slot para métricas)
+    #    para que el periodo activo del botón y los datos/gráfico estén SIEMPRE 100 % sincronizados
+    col_precio_hdr, col_periodo_hdr = st.columns([3.6, 2.2], vertical_alignment="center")
+    with col_precio_hdr:
+        _market_strip_slot = st.empty()
+    with col_periodo_hdr:
+        _persist_per_key = f"_sl_periodo_persist_{empresa['ticker']}"
+        _widget_per_key = f"periodo_{empresa['ticker']}"
+        if st.session_state.get(_widget_per_key) not in opciones_periodo:
+            st.session_state[_widget_per_key] = st.session_state.get(_persist_per_key, "6M")
+        periodo_seleccionado = st.segmented_control(
+            "Selector de Periodo",
+            options=opciones_periodo,
+            key=_widget_per_key,
+            label_visibility="collapsed"
+        )
+        if periodo_seleccionado not in opciones_periodo:
+            periodo_seleccionado = st.session_state.get(_persist_per_key, "6M")
+            if periodo_seleccionado not in opciones_periodo:
+                periodo_seleccionado = "6M"
+        st.session_state[_persist_per_key] = periodo_seleccionado
+
     df = None
     variacion_calc = None
     precio_actual_calc = None
@@ -876,7 +898,6 @@ def _mostrar_ficha(empresa):
     es_fallback_diario = False
     try:
         with st.spinner("Cargando datos históricos..."):
-            periodo_seleccionado = st.session_state.get(f"periodo_{empresa['ticker']}", "6M") or "6M"
             api_period, api_interval = mapeo_periodo[periodo_seleccionado]
 
             try:
@@ -1027,43 +1048,31 @@ def _mostrar_ficha(empresa):
     else:
         str_high = str_low = str_vol = "N/A"
 
-    col_precio_hdr, col_periodo_hdr = st.columns([3.6, 2.2], vertical_alignment="center")
-    with col_precio_hdr:
-        st.markdown(
-            f"<div class='emp-market-strip' style='display:flex; align-items:center; gap:6px; padding:2px 0; flex-wrap:wrap;'>"
-            f"<span style='font-family:Inter,sans-serif; font-weight:600; font-size:1.05rem; "
-            f"color:#94a3b8; white-space:nowrap; letter-spacing:0.3px;'>Datos de Mercado</span>"
-            f"{separador}"
-            f"<span style='font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.25rem; "
-            f"color:#f1f5f9; white-space:nowrap;'>{str_precio}</span>"
-            f"{separador}"
-            f"<span style='font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.05rem; "
-            f"color:{color_delta}; white-space:nowrap;'>{str_delta}</span>"
-            f"{separador}"
-            f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
-            f"  <span style='color:#34d399; font-weight:700;'>▲</span> Máx: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_high}</span>"
-            f"</span>"
-            f"{separador}"
-            f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
-            f"  <span style='color:#f87171; font-weight:700;'>▼</span> Mín: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_low}</span>"
-            f"</span>"
-            f"{separador}"
-            f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
-            f"  Vol: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_vol}</span>"
-            f"</span>"
-            f"</div>",
-            unsafe_allow_html=True
-        )
-    with col_periodo_hdr:
-        periodo_seleccionado = st.segmented_control(
-            "Selector de Periodo",
-            options=opciones_periodo,
-            default="6M",
-            key=f"periodo_{empresa['ticker']}",
-            label_visibility="collapsed"
-        )
-        if not periodo_seleccionado:
-            periodo_seleccionado = "6M"
+    _market_strip_slot.markdown(
+        f"<div class='emp-market-strip' style='display:flex; align-items:center; gap:6px; padding:2px 0; flex-wrap:wrap;'>"
+        f"<span style='font-family:Inter,sans-serif; font-weight:600; font-size:1.05rem; "
+        f"color:#94a3b8; white-space:nowrap; letter-spacing:0.3px;'>Datos de Mercado</span>"
+        f"{separador}"
+        f"<span style='font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.25rem; "
+        f"color:#f1f5f9; white-space:nowrap;'>{str_precio}</span>"
+        f"{separador}"
+        f"<span style='font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.05rem; "
+        f"color:{color_delta}; white-space:nowrap;'>{str_delta}</span>"
+        f"{separador}"
+        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
+        f"  <span style='color:#34d399; font-weight:700;'>▲</span> Máx: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_high}</span>"
+        f"</span>"
+        f"{separador}"
+        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
+        f"  <span style='color:#f87171; font-weight:700;'>▼</span> Mín: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_low}</span>"
+        f"</span>"
+        f"{separador}"
+        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
+        f"  Vol: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_vol}</span>"
+        f"</span>"
+        f"</div>",
+        unsafe_allow_html=True
+    )
 
     st.markdown("<div style='height: 14px;'></div>", unsafe_allow_html=True)
 
