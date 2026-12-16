@@ -103,7 +103,7 @@ def refrescar_precios_ahora() -> tuple[bool, str]:
 
 
 def _inyectar_css_barra_live() -> None:
-    st.markdown(
+    st.html(
         """
         <style>
         .st-key-sl_live_bar {
@@ -226,8 +226,7 @@ def _inyectar_css_barra_live() -> None:
             }
         }
         </style>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 

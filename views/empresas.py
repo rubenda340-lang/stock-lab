@@ -1557,8 +1557,8 @@ def _mostrar_listado(empresas):
 
 
 def show():
-    # ── CSS Premium Institucional — Inyección inmediata antes de renderizar contenido ──
-    st.markdown("""
+    # ── CSS Premium Institucional — Inyección vía st.html (0px layout box, alineado con todas las áreas) ──
+    st.html("""
 <style>
     /* ═══════════════════════════════════════════════════════════════════
        🎨 STOCKLAB EMPRESAS — Premium Dark Trading Terminal Theme
@@ -2622,7 +2622,7 @@ def show():
     }
 
 </style>
-""", unsafe_allow_html=True)
+""")
 
     # ── Cabecera de página premium institucional ─────────────────────────
     st.html("""

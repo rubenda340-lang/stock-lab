@@ -781,8 +781,8 @@ def _render_tarjeta_empresa(
 # ═══════════════════════════════════════════════════════════════════════════
 
 def show():
-    # ── CSS Premium Unificado ────────────────────────────────────────────
-    st.markdown("""
+    # ── CSS Premium Unificado (st.html = 0px layout box) ─────────────────
+    st.html("""
 <style>
     /* ═══════════════════════════════════════════════════════════════════
        🎨 STOCKLAB WATCHLIST v3.0 — Premium Dark Trading Terminal
@@ -1292,7 +1292,7 @@ def show():
         .block-container { padding-top: 1rem !important; }
     }
 </style>
-""", unsafe_allow_html=True)
+""")
 
     # ── Cabecera de página premium institucional ─────────────────────────
     st.html("""

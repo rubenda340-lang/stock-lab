@@ -265,8 +265,8 @@ def render_mini_list_row(row, metric_type):
     )
 
 def show():
-    # ── CSS Premium Institucional — Unified StockLab Design System ────
-    st.markdown("""
+    # ── CSS Premium Institucional — Unified StockLab Design System (st.html = 0px layout box) ────
+    st.html("""
 <style>
     /* ═══════════════════════════════════════════════════════════════════
        🎨 STOCKLAB DASHBOARD — Premium Dark Trading Terminal Theme
@@ -551,6 +551,13 @@ def show():
     }
 
     /* Cabecera compacta Dashboard + selector de Mercado alineado al mismo Y exacto que el resto de áreas */
+    .st-key-dash_header_row,
+    .st-key-dash_header_row [data-testid="stVerticalBlock"],
+    .st-key-dash_header_row [data-testid="stHorizontalBlock"],
+    .st-key-dash_header_row [data-testid="stColumn"] {
+        padding-top: 0 !important;
+        margin-top: 0 !important;
+    }
     .st-key-dash_header_row .sl-page-header {
         margin: 0 !important;
         padding: 0.3rem 0 0 !important;
@@ -1077,7 +1084,7 @@ def show():
         flex-shrink: 0;
     }
 </style>
-""", unsafe_allow_html=True)
+""")
 
     try:
         # ── Mercados disponibles (en V1: BME; preparado para V2 multimercado NYSE/NASDAQ) ──

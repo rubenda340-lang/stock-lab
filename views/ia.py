@@ -158,7 +158,7 @@ _DEFINICIONES_SENAL = {
 # ═══════════════════════════════════════════════════════════════════
 
 def _css() -> None:
-    st.markdown(
+    st.html(
         """
 <style>
 /* ── Animaciones ──────────────────────────────────────────────────── */
@@ -2461,8 +2461,7 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
     }
 }
 </style>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
 
@@ -2930,14 +2929,13 @@ def _seccion_agente(ctx: dict) -> None:
     """Sección del asistente conversacional: prompt bar, chips y hilo de chat con memoria."""
 
     # ── Título centrado ──────────────────────────────────────────────
-    st.markdown(
+    st.html(
         """
         <div class="ia-section-header sl-page-header">
             <h1 class="sl-page-title">Agente de IA</h1>
             <div class="sl-page-subtitle">Asistente conversacional y análisis fundamental-técnico</div>
         </div>
-        """,
-        unsafe_allow_html=True,
+        """
     )
 
     from services.auth_service import is_guest_mode
