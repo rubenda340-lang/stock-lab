@@ -1250,6 +1250,55 @@ st.markdown("""
         margin-top: 0 !important;
         padding-top: 0.3rem !important;
     }
+    /* Alineación vertical exacta (eje Y) en TODOS los st.toggle y st.checkbox de la app */
+    section[data-testid="stMain"] div[data-testid="stCheckbox"],
+    section[data-testid="stMain"] div[data-testid="stToggle"],
+    div[data-testid="stDialog"] div[data-testid="stCheckbox"],
+    div[data-testid="stDialog"] div[data-testid="stToggle"] {
+        display: flex !important;
+        align-items: center !important;
+    }
+    section[data-testid="stMain"] label[data-baseweb="checkbox"],
+    div[data-testid="stDialog"] label[data-baseweb="checkbox"] {
+        display: inline-flex !important;
+        align-items: center !important;
+        min-height: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding: 2px 0 !important;
+    }
+    section[data-testid="stMain"] label[data-baseweb="checkbox"] > span,
+    div[data-testid="stDialog"] label[data-baseweb="checkbox"] > span {
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        align-self: center !important;
+    }
+    section[data-testid="stMain"] label[data-baseweb="checkbox"] > div,
+    section[data-testid="stMain"] label[data-baseweb="checkbox"] [data-testid="stWidgetLabel"],
+    section[data-testid="stMain"] label[data-baseweb="checkbox"] [data-testid="stMarkdownContainer"],
+    section[data-testid="stMain"] div[data-testid="stCheckbox"] [data-testid="stTooltipIcon"],
+    section[data-testid="stMain"] div[data-testid="stCheckbox"] [data-testid="stTooltipHoverTarget"],
+    div[data-testid="stDialog"] label[data-baseweb="checkbox"] > div,
+    div[data-testid="stDialog"] label[data-baseweb="checkbox"] [data-testid="stWidgetLabel"],
+    div[data-testid="stDialog"] label[data-baseweb="checkbox"] [data-testid="stMarkdownContainer"],
+    div[data-testid="stDialog"] div[data-testid="stCheckbox"] [data-testid="stTooltipIcon"],
+    div[data-testid="stDialog"] div[data-testid="stCheckbox"] [data-testid="stTooltipHoverTarget"] {
+        display: inline-flex !important;
+        align-items: center !important;
+        min-height: 0 !important;
+        margin-top: 0 !important;
+        margin-bottom: 0 !important;
+        padding-top: 0 !important;
+        padding-bottom: 0 !important;
+        line-height: 1.15 !important;
+    }
+    section[data-testid="stMain"] label[data-baseweb="checkbox"] p,
+    div[data-testid="stDialog"] label[data-baseweb="checkbox"] p {
+        margin: 0 !important;
+        padding: 0 !important;
+        line-height: 1.15 !important;
+        transform: translateY(0.5px);
+    }
     section[data-testid="stMain"] .sl-page-header .sl-page-title {
         background: linear-gradient(180deg, #ffffff 22%, #cbd5e1 100%) !important;
         -webkit-background-clip: text !important;

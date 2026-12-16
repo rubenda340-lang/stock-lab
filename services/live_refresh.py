@@ -168,20 +168,26 @@ def _inyectar_css_barra_live() -> None:
             font-size: 0.71rem;
             color: #fbbf24;
         }
-        .st-key-sl_live_bar div[data-testid="stToggle"] {
+        .st-key-sl_live_bar div[data-testid="stToggle"],
+        .st-key-sl_live_bar div[data-testid="stCheckbox"] {
             margin: 0 !important;
             display: flex !important;
+            align-items: center !important;
             justify-content: flex-end !important;
         }
-        .st-key-sl_live_bar div[data-testid="stToggle"] label {
+        .st-key-sl_live_bar div[data-testid="stToggle"] label,
+        .st-key-sl_live_bar div[data-testid="stCheckbox"] label {
             margin: 0 !important;
             gap: 6px !important;
+            align-items: center !important;
         }
-        .st-key-sl_live_bar div[data-testid="stToggle"] p {
+        .st-key-sl_live_bar div[data-testid="stToggle"] p,
+        .st-key-sl_live_bar div[data-testid="stCheckbox"] p {
             font-size: 0.76rem !important;
             font-weight: 600 !important;
             color: #cbd5e1 !important;
             white-space: nowrap !important;
+            line-height: 1.15 !important;
         }
         .st-key-sl_live_bar .st-key-sl_btn_refresh_now button {
             height: 30px !important;
@@ -221,7 +227,8 @@ def _inyectar_css_barra_live() -> None:
                 width: auto !important;
                 min-width: 0 !important;
             }
-            .st-key-sl_live_bar div[data-testid="stToggle"] {
+            .st-key-sl_live_bar div[data-testid="stToggle"],
+            .st-key-sl_live_bar div[data-testid="stCheckbox"] {
                 justify-content: flex-start !important;
             }
         }
