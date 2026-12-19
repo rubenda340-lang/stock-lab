@@ -587,7 +587,8 @@ def show():
         margin-top: 5px !important;
         margin-bottom: 0 !important;
     }
-    .st-key-dash_header_row div[data-testid="stSelectbox"] label[data-testid="stWidgetLabel"] {
+    section[data-testid="stMain"] .st-key-dash_header_row div[data-testid="stSelectbox"] label[data-testid="stWidgetLabel"],
+    section[data-testid="stMain"] .st-key-dash_header_row .stSelectbox label {
         display: none !important;
         min-height: 0 !important;
         margin: 0 !important;
@@ -603,6 +604,12 @@ def show():
     /* Alineación vertical exacta de cabeceras y simetría total de separadores en Dashboard */
     section[data-testid="stMain"] .st-key-stocklab_page_Dashboard .sl-kpi-grid {
         margin: 1rem 0 0 !important;
+    }
+    section[data-testid="stMain"] .st-key-stocklab_page_Dashboard .sl-kpi-card {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
     }
     section[data-testid="stMain"] .st-key-stocklab_page_Dashboard .sl-section-title {
         margin-top: 0 !important;
@@ -807,13 +814,73 @@ def show():
             justify-content: flex-start !important;
             padding-left: 64px !important;
         }
+        .st-key-dash_ibex_panel {
+            padding: 14px 12px 6px !important;
+        }
+        .dash-ibex-sep {
+            display: none !important;
+        }
     }
 
-    /* Las listas y el monitor usan la misma superficie glassmorphic que los indicadores. */
+    /* Panel glassmorphic protagonista para la gráfica del IBEX 35 (V254) */
+    .st-key-dash_ibex_panel {
+        position: relative !important;
+        overflow: hidden !important;
+        background:
+            radial-gradient(ellipse 65% 40% at 50% -18%, rgba(56, 189, 248, 0.11), transparent 70%),
+            var(--sl-surface-glass) !important;
+        border: 1px solid var(--sl-border-default) !important;
+        border-radius: var(--sl-radius-lg) !important;
+        box-shadow: var(--sl-shadow-card) !important;
+        padding: 18px 22px 10px !important;
+        margin: 0 !important;
+    }
+    .st-key-dash_ibex_panel::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 14%;
+        right: 14%;
+        height: 1.5px;
+        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.48), transparent);
+        opacity: 0.78;
+        pointer-events: none;
+    }
+
+    /* Mini barra termómetro de Amplitud BME dentro del KPI 2 */
+    .dash-breadth-bar {
+        display: flex;
+        align-items: stretch;
+        gap: 2px;
+        width: 100%;
+        max-width: 176px;
+        height: 5px;
+        margin: 8px auto 5px;
+        border-radius: 999px;
+        overflow: hidden;
+        background: rgba(148, 163, 184, 0.12);
+    }
+    .dash-kpi-delta-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 4px;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.76rem;
+        font-weight: 700;
+        padding: 2px 9px;
+        border-radius: 999px;
+        margin-top: 6px;
+        letter-spacing: -0.01em;
+    }
+
+    /* Las listas y el monitor usan la misma superficie glassmorphic con acento semántico propio. */
     .dash-panel {
+        --dash-accent: #38bdf8;
         position: relative;
         overflow: hidden;
-        background: var(--sl-surface-glass);
+        background:
+            radial-gradient(ellipse 72% 48% at 50% -22%, color-mix(in srgb, var(--dash-accent) 13%, transparent), transparent 72%),
+            var(--sl-surface-glass);
         border: 1px solid var(--sl-border-default);
         border-radius: var(--sl-radius-lg);
         box-shadow: var(--sl-shadow-card);
@@ -828,21 +895,33 @@ def show():
         top: 0;
         left: 16%;
         right: 16%;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.42), transparent);
-        opacity: 0.65;
+        height: 1.5px;
+        background: linear-gradient(90deg, transparent, var(--dash-accent), transparent);
+        opacity: 0.74;
         transition: opacity 240ms var(--sl-ease), left 240ms var(--sl-ease), right 240ms var(--sl-ease);
         pointer-events: none;
     }
     .dash-panel:hover {
         transform: translateY(-2px);
-        border-color: var(--sl-border-hover);
-        box-shadow: var(--sl-shadow-hover);
+        border-color: color-mix(in srgb, var(--dash-accent) 42%, rgba(148, 163, 184, 0.22));
+        box-shadow:
+            0 8px 24px rgba(0, 0, 0, 0.40),
+            0 0 26px -8px color-mix(in srgb, var(--dash-accent) 30%, transparent),
+            inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
     .dash-panel:hover::before {
         left: 8%;
         right: 8%;
         opacity: 1;
+    }
+    .dash-panel-dot {
+        width: 6px;
+        height: 6px;
+        border-radius: 50%;
+        background: var(--dash-accent);
+        box-shadow: 0 0 9px color-mix(in srgb, var(--dash-accent) 85%, transparent);
+        display: inline-block;
+        flex-shrink: 0;
     }
     /* Rejilla CSS simétrica de 4 columnas (misma altura exacta garantizada y alineación con .sl-kpi-grid) */
     .dash-card-grid {
@@ -1171,26 +1250,110 @@ def show():
         total_watchlist = 0
         total_cartera = 0
 
-    # ── Tarjetas métricas institucionales ─────────────────────────────
-    st.markdown(f"""
+    # ═══════════════════════════════════════════════════════════════════
+    # SINCRONIZACIÓN UNIFICADA DE MERCADO (1 sola lectura compartida por KPIs, IBEX y Pulso)
+    # ═══════════════════════════════════════════════════════════════════
+    with st.spinner("Sincronizando panel de mercado y cotizaciones en tiempo real..."):
+        try:
+            datos_universo = obtener_datos_pulso_mercado(mercado_base_db)
+        except Exception:
+            datos_universo = []
+
+        if not datos_universo:
+            try:
+                datos_universo = obtener_variaciones_rapidas(mercado_base_db)
+            except Exception:
+                datos_universo = []
+
+        if mercado_sel == "IBEX 35":
+            datos_variacion = [d for d in datos_universo if int(d.get("es_ibex35") or 0) == 1]
+        elif mercado_sel == "Mercado Continuo":
+            datos_variacion = [d for d in datos_universo if int(d.get("es_ibex35") or 0) == 0]
+        else:
+            datos_variacion = datos_universo
+
+        datos_mercado_ibex = {}
+        try:
+            datos_mercado_ibex = market_data.get_stock_data("^IBEX") or {}
+        except Exception:
+            datos_mercado_ibex = {}
+
+    # ── Métricas vivas para KPI 1 (IBEX 35) y KPI 2 (Amplitud BME) ───────
+    cant_cotizadas = len(datos_variacion) if datos_variacion else 0
+    _n_suben = sum(1 for d in (datos_variacion or []) if float(d.get("variacion") or 0) > 0.05)
+    _n_bajan = sum(1 for d in (datos_variacion or []) if float(d.get("variacion") or 0) < -0.05)
+    _n_planas = max(0, cant_cotizadas - _n_suben - _n_bajan)
+
+    _ibex_p_live = datos_mercado_ibex.get("precio_actual")
+    _ibex_v_live = datos_mercado_ibex.get("variacion_diaria")
+    if _ibex_v_live is None and _ibex_p_live is not None:
+        _ibex_prev = datos_mercado_ibex.get("previous_close")
+        if _ibex_prev and float(_ibex_prev) > 0:
+            _ibex_v_live = ((float(_ibex_p_live) - float(_ibex_prev)) / float(_ibex_prev)) * 100.0
+
+    if _ibex_p_live is not None and float(_ibex_p_live) > 0:
+        _ibex_kpi_val = f"{float(_ibex_p_live):,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+    else:
+        _ibex_kpi_val = _html.escape(str(mercado_sel or "BME"))
+
+    if _ibex_v_live is not None:
+        _ibex_vf = float(_ibex_v_live)
+        _ibex_accent = "#34d399" if _ibex_vf >= 0 else "#f87171"
+        _ibex_pill_bg = "rgba(16, 185, 129, 0.13)" if _ibex_vf >= 0 else "rgba(239, 68, 68, 0.13)"
+        _ibex_pill_bd = "rgba(52, 211, 153, 0.30)" if _ibex_vf >= 0 else "rgba(248, 113, 113, 0.30)"
+        _ibex_sgn = "+" if _ibex_vf >= 0 else ""
+        _ibex_arrow = "▲" if _ibex_vf >= 0 else "▼"
+        _ibex_kpi_caption = (
+            f'<div class="dash-kpi-delta-pill" style="color:{_ibex_accent};background:{_ibex_pill_bg};border:1px solid {_ibex_pill_bd};">'
+            f'{_ibex_arrow} {_ibex_sgn}{_ibex_vf:.2f}% sesión</div>'
+        )
+    else:
+        _ibex_accent = "var(--sl-accent)"
+        _ibex_kpi_caption = f'<div class="sl-kpi-caption">{_html.escape(str(_mercado_subtitulo))}</div>'
+
+    if cant_cotizadas > 0:
+        _pct_up = (_n_suben / cant_cotizadas) * 100.0
+        _pct_dn = (_n_bajan / cant_cotizadas) * 100.0
+        _pct_fl = max(0.0, 100.0 - _pct_up - _pct_dn)
+        _amp_accent = "#34d399" if _n_suben > _n_bajan else ("#f87171" if _n_bajan > _n_suben else "#38bdf8")
+        _amp_kpi_val = (
+            f'<span style="color:#34d399;">{_n_suben}</span>'
+            f'<span style="color:#475569;font-size:1.15rem;font-weight:500;margin:0 6px;">/</span>'
+            f'<span style="color:#f87171;">{_n_bajan}</span>'
+        )
+        _amp_kpi_caption = (
+            f'<div class="dash-breadth-bar">'
+            f'<span style="width:{_pct_up:.1f}%;background:#34d399;border-radius:999px 0 0 999px;"></span>'
+            f'<span style="width:{_pct_fl:.1f}%;background:#475569;"></span>'
+            f'<span style="width:{_pct_dn:.1f}%;background:#f87171;border-radius:0 999px 999px 0;"></span>'
+            f'</div>'
+            f'<div class="sl-kpi-caption" style="margin-top:0;">{int(round(_pct_up))}% al alza · {_n_planas} planas · {total_empresas} BME</div>'
+        )
+    else:
+        _amp_accent = "var(--sl-pos)"
+        _amp_kpi_val = str(total_empresas)
+        _amp_kpi_caption = f'<div class="sl-kpi-caption">Activos analizados en {_html.escape(str(mercado_sel or "BME"))}</div>'
+
+    # ── Tarjetas métricas institucionales vivas (4 KPI Protagonistas) ────
+    st.html(f"""
     <div class="sl-kpi-grid" style="--sl-columns:4">
-      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-accent)">
-        <div class="sl-kpi-value">
-          {_html.escape(str(mercado_sel or "—"))}
+      <div class="sl-kpi-card" style="--sl-kpi-accent:{_ibex_accent}">
+        <div class="sl-kpi-value" style="color:#f8fafc;text-shadow:0 0 22px color-mix(in srgb, {_ibex_accent} 24%, transparent);">
+          {_ibex_kpi_val}
         </div>
         <div class="sl-kpi-label">
-          Mercado Activo
+          IBEX 35 · Puntos
         </div>
-        <div class="sl-kpi-caption">{_html.escape(str(_mercado_subtitulo))}</div>
+        {_ibex_kpi_caption}
       </div>
-      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-pos)">
-        <div class="sl-kpi-value">
-          {total_empresas}
+      <div class="sl-kpi-card" style="--sl-kpi-accent:{_amp_accent}">
+        <div class="sl-kpi-value" style="text-shadow:none;">
+          {_amp_kpi_val}
         </div>
         <div class="sl-kpi-label">
-          Empresas en Cobertura
+          Amplitud BME (Suben / Bajan)
         </div>
-        <div class="sl-kpi-caption">Activos analizados en {_html.escape(str(mercado_sel or 'BME'))}</div>
+        {_amp_kpi_caption}
       </div>
       <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-warn)">
         <div class="sl-kpi-value">
@@ -1211,124 +1374,17 @@ def show():
         <div class="sl-kpi-caption">Real: {len(posiciones_real)} · Simulada: {len(posiciones_sim)}</div>
       </div>
     </div>
-    """, unsafe_allow_html=True)
+    """)
 
     st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
 
-    # ── Estructura Principal: Gráfico IBEX + Pulso del Mercado ───────
-
-    # ── Helper compartido por ambas fases ────────────────────────────
-    def _build_top_card(emoji, label, rows_html):
-        """Floating dark-glass HTML card for a top-N list."""
-        return (
-            '<div class="dash-panel"><div class="dash-panel-label">'
-            f'<span>{label}</span></div>'
-            f'<div style="display:flex;flex-direction:column;">{rows_html}</div>'
-            '</div>'
-        )
-
-    def _rows(df_sub, metric):
-        html_parts = []
-        rows_list = list(df_sub.iterrows())
-        for i, (_, row) in enumerate(rows_list):
-            html_parts.append(render_mini_list_row(row, metric))
-            if i < len(rows_list) - 1:
-                html_parts.append(
-                    "<div style='height:1px;background:rgba(148,163,184,0.08);margin:0;'></div>"
-                )
-        return "".join(html_parts)
-
     # ═══════════════════════════════════════════════════════════════════
-    # SINCRONIZACIÓN UNIFICADA DE MERCADO — StockLab Loading Terminal
-    # Descarga y cálculo en paralelo de cotizaciones y métricas clave
+    # 1. GRÁFICO IBEX 35 PROTAGONISTA (Above-the-Fold, estilo Datos de Mercado)
     # ═══════════════════════════════════════════════════════════════════
-    with st.spinner("Sincronizando panel de mercado y cotizaciones en tiempo real..."):
-        try:
-            datos_universo = obtener_datos_pulso_mercado(mercado_base_db)
-        except Exception:
-            datos_universo = []
-
-        if not datos_universo:
-            try:
-                datos_universo = obtener_variaciones_rapidas(mercado_base_db)
-            except Exception:
-                datos_universo = []
-
-        # Filtrar en memoria según segmento elegido (instantáneo, sin nuevas descargas)
-        if mercado_sel == "IBEX 35":
-            datos_variacion = [d for d in datos_universo if int(d.get("es_ibex35") or 0) == 1]
-        elif mercado_sel == "Mercado Continuo":
-            datos_variacion = [d for d in datos_universo if int(d.get("es_ibex35") or 0) == 0]
-        else:
-            datos_variacion = datos_universo
-
-    # ── Tarjetas de Pulso del Mercado (Renderizado Inmediato y Completo) ──
-    cant_cotizadas = len(datos_variacion) if datos_variacion else 0
-    _amp_html = ""
-    if datos_variacion:
-        _n_suben = sum(1 for d in datos_variacion if float(d.get("variacion") or 0) > 0.05)
-        _n_bajan = sum(1 for d in datos_variacion if float(d.get("variacion") or 0) < -0.05)
-        _n_planas = max(0, cant_cotizadas - _n_suben - _n_bajan)
-        _amp_html = (
-            f' <span style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;'
-            f'padding:2px 10px;border-radius:999px;background:rgba(15,23,42,0.75);'
-            f'border:1px solid rgba(148,163,184,0.16);font-family:\'JetBrains Mono\',monospace;'
-            f'font-size:0.71rem;font-weight:600;">'
-            f'<span style="color:#34d399;">▲ {_n_suben}</span>'
-            f'<span style="color:#64748b;">·</span>'
-            f'<span style="color:#94a3b8;">● {_n_planas}</span>'
-            f'<span style="color:#64748b;">·</span>'
-            f'<span style="color:#f87171;">▼ {_n_bajan}</span>'
-            f'</span>'
-        )
-    st.markdown(
-        f'<div class="sl-section-title">Pulso del Mercado '
-        f'<span class="active-counter-badge">[ {cant_cotizadas} cotizadas ]</span>{_amp_html}</div>',
-        unsafe_allow_html=True,
-    )
-    if datos_variacion:
-        df_completo = pd.DataFrame(datos_variacion)
-        top_ganadoras   = df_completo[df_completo["variacion"] > 0].sort_values("variacion", ascending=False).head(3)
-        top_perdedoras  = df_completo[df_completo["variacion"] < 0].sort_values("variacion", ascending=True).head(3)
-        top_oportunidad = df_completo.sort_values("score_oportunidad", ascending=False).head(3) if "score_oportunidad" in df_completo.columns else pd.DataFrame()
-        top_calidad     = df_completo.sort_values("score_calidad", ascending=False).head(3) if "score_calidad" in df_completo.columns else pd.DataFrame()
-
-        _empty_row_pos = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en positivo hoy</div>"
-        _empty_row_neg = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en negativo hoy</div>"
-        _empty_row_op  = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de oportunidad</div>"
-        _empty_row_cal = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de calidad</div>"
-
-        _card_gan = _build_top_card("🚀", "Top Ganadoras", _rows(top_ganadoras, 'variacion') if not top_ganadoras.empty else _empty_row_pos)
-        _card_per = _build_top_card("🔻", "Top Perdedoras", _rows(top_perdedoras, 'variacion') if not top_perdedoras.empty else _empty_row_neg)
-        _card_opo = _build_top_card(
-            "🎯",
-            "Top Oportunidad",
-            _rows(top_oportunidad, 'oportunidad') if (not top_oportunidad.empty and top_oportunidad["score_oportunidad"].max() > 0) else _empty_row_op,
-        )
-        _card_cal = _build_top_card(
-            "🏆",
-            "Top Calidad",
-            _rows(top_calidad, 'calidad') if (not top_calidad.empty and top_calidad["score_calidad"].max() > 0) else _empty_row_cal,
-        )
-        st.html(f'<div class="dash-card-grid">{_card_gan}{_card_per}{_card_opo}{_card_cal}</div>')
-    else:
-        _empty_mkt = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de mercado</div>"
-        st.html(
-            '<div class="dash-card-grid">'
-            + _build_top_card("🚀", "Top Ganadoras", _empty_mkt)
-            + _build_top_card("🔻", "Top Perdedoras", _empty_mkt)
-            + _build_top_card("🎯", "Top Oportunidad", _empty_mkt)
-            + _build_top_card("🏆", "Top Calidad", _empty_mkt)
-            + '</div>'
-        )
-
-    st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
     st.markdown('<div class="sl-section-title">Cotización Histórica IBEX 35</div>', unsafe_allow_html=True)
 
-    # 3. GRÁFICO IBEX 35 A PANTALLA COMPLETA
-    with st.container(border=False):
-        # Header: info a la izquierda, selector de periodo pegado a la derecha en una sola fila
-        col_graf_info, col_graf_periodos = st.columns([3.8, 2.7], vertical_alignment="center")
+    with st.container(key="dash_ibex_panel"):
+        col_graf_info, col_graf_periodos = st.columns([3.9, 2.2], vertical_alignment="center")
 
         with col_graf_periodos:
             opciones_periodo_ibex = ["1D", "5D", "1M", "6M", "YTD", "5Y"]
@@ -1360,17 +1416,10 @@ def show():
         try:
             with st.spinner("Cargando histórico del IBEX 35..."):
                 df_ibex = market_data.get_price_history("^IBEX", period=api_period_ibex, interval=api_interval_ibex)
-            
+
             df_ibex = df_ibex.dropna(subset=['Close'])
 
             if not df_ibex.empty:
-                # Lectura única de datos de mercado para alinear el último cierre en todos los periodos
-                datos_mercado_ibex = None
-                try:
-                    datos_mercado_ibex = market_data.get_stock_data("^IBEX") or {}
-                except Exception:
-                    datos_mercado_ibex = {}
-
                 if periodo_ibex != "1D" and datos_mercado_ibex:
                     try:
                         precio_cierre_of = datos_mercado_ibex.get("precio_actual")
@@ -1381,7 +1430,6 @@ def show():
                                 if periodo_ibex == "5D":
                                     idx_close_p = last_ts_p + pd.Timedelta(minutes=5)
                                 else:
-                                    # Si la barra diaria de Yahoo aún no ha volcado la última sesión, añadir punto al cierre más reciente
                                     idx_close_p = last_ts_p + pd.Timedelta(days=1)
                                 fila_cierre_p = pd.DataFrame(
                                     {
@@ -1398,10 +1446,6 @@ def show():
                         pass
 
                 if periodo_ibex == "1D":
-
-                    # Estructuración robusta del DataFrame intradía 1D (velas 5m):
-                    # - No desplazar 5D (son velas de 30m, desplazar +5m distorsiona las marcas horarias).
-                    # - Solo añadir el punto de subasta de cierre 17:35 si la sesión ya ha cerrado.
                     try:
                         precio_subasta_real_ibex = datos_mercado_ibex.get('precio_actual')
 
@@ -1422,7 +1466,6 @@ def show():
                             }, index=[idx_0900_ibex]))
                             partes_ibex.append(df_shifted_ibex)
 
-                            # Verificar si la última vela pertenece a una sesión ya cerrada (o >= 17:30)
                             last_ts = df_shifted_ibex.index[-1]
                             idx_1735_ibex = last_ts.normalize() + pd.Timedelta(hours=17, minutes=35)
                             try:
@@ -1466,33 +1509,33 @@ def show():
                     ref_val_ibex = float(df_ibex['Close'].iloc[0])
                     variacion_ibex = ((precio_actual_ibex - ref_val_ibex) / ref_val_ibex) * 100.0 if ref_val_ibex != 0 else 0.0
 
-                # ── Cabecera elegante: Título · Precio (pts) · Delta ─────────
+                # Máximo y Mínimo del periodo (armonizado con Datos de Mercado de Empresas)
+                _df_ibex_hl = df_ibex.dropna(subset=['Close'])
+                _ibex_max = float(_df_ibex_hl['High'].max()) if 'High' in _df_ibex_hl.columns else float(_df_ibex_hl['Close'].max())
+                _ibex_min = float(_df_ibex_hl['Low'].min()) if 'Low' in _df_ibex_hl.columns else float(_df_ibex_hl['Close'].min())
+                _ibex_max_es = f"{_ibex_max:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+                _ibex_min_es = f"{_ibex_min:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+
+                # ── Tira institucional completa: IBEX 35 · pts · Delta · Máx · Mín ──
                 color_delta = "#34d399" if variacion_ibex >= 0 else "#f87171"
                 bg_delta    = "rgba(52,211,153,0.12)" if variacion_ibex >= 0 else "rgba(248,113,113,0.12)"
                 signo_delta = "+" if variacion_ibex >= 0 else ""
                 precio_ibex_es = f"{precio_actual_ibex:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
+                _sep_ibex = "<span class='dash-ibex-sep' style='color:rgba(100,116,139,0.30);font-weight:300;margin:0 2px;'>│</span>"
                 with col_graf_info:
-                    st.markdown(
-                        f"""
-<div style='display:flex; align-items:center; gap:8px 12px; padding:4px 4px 18px 4px; flex-wrap:wrap;'>
-  <span style='font-family:Inter,sans-serif; font-weight:600; font-size:1.05rem;
-               color:#94a3b8; letter-spacing:0.5px; white-space:nowrap;
-               position:relative; top:1px;'>IBEX 35</span>
-  <span style='font-family:JetBrains Mono,monospace; font-weight:700; font-size:1.35rem;
-               color:#ffffff; letter-spacing:-0.5px; white-space:nowrap;'
-  >{precio_ibex_es}</span>
-  <span style='font-family:Inter,sans-serif; font-weight:500; font-size:0.85rem;
-               color:#64748b; white-space:nowrap; position:relative; top:1px;'>pts</span>
-  <span style='font-family:JetBrains Mono,monospace; font-weight:700; font-size:0.88rem;
-               color:{color_delta}; background:{bg_delta};
-               padding:3px 9px; border-radius:6px;
-               border:1px solid {color_delta}22;
-               white-space:nowrap;'>{signo_delta}{variacion_ibex:.2f}%</span>
-</div>""",
-                        unsafe_allow_html=True
+                    st.html(
+                        f"<div style='display:flex;align-items:center;gap:8px 11px;padding:2px 2px 12px 2px;flex-wrap:wrap;'>"
+                        f"<span style='font-family:Inter,sans-serif;font-weight:600;font-size:1.0rem;color:#94a3b8;letter-spacing:0.4px;white-space:nowrap;'>IBEX 35</span>"
+                        f"{_sep_ibex}"
+                        f"<span style='font-family:JetBrains Mono,monospace;font-variant-numeric:tabular-nums;font-weight:700;font-size:1.28rem;color:#ffffff;letter-spacing:-0.4px;white-space:nowrap;'>{precio_ibex_es} <span style='font-family:Inter,sans-serif;font-weight:500;font-size:0.82rem;color:#64748b;'>pts</span></span>"
+                        f"<span style='font-family:JetBrains Mono,monospace;font-variant-numeric:tabular-nums;font-weight:700;font-size:0.86rem;color:{color_delta};background:{bg_delta};padding:3px 9px;border-radius:6px;border:1px solid {color_delta}30;white-space:nowrap;'>{signo_delta}{variacion_ibex:.2f}%</span>"
+                        f"{_sep_ibex}"
+                        f"<span style='font-family:Inter,sans-serif;font-size:0.83rem;color:#6b7a8d;white-space:nowrap;'><span style='color:#34d399;font-weight:700;'>▲</span> Máx: <span style='font-family:JetBrains Mono,monospace;color:#cbd5e1;font-weight:600;'>{_ibex_max_es}</span></span>"
+                        f"{_sep_ibex}"
+                        f"<span style='font-family:Inter,sans-serif;font-size:0.83rem;color:#6b7a8d;white-space:nowrap;'><span style='color:#f87171;font-weight:700;'>▼</span> Mín: <span style='font-family:JetBrains Mono,monospace;color:#cbd5e1;font-weight:600;'>{_ibex_min_es}</span></span>"
+                        f"</div>"
                     )
 
-                # Formateo de fechas para Hover y Ticks
                 def formatear_fecha_hover(dt):
                     if periodo_ibex in ["1D", "5D"]:
                         return dt.strftime('%d %b, %H:%M')
@@ -1501,7 +1544,6 @@ def show():
 
                 df_ibex['Fecha_Hover'] = df_ibex.index.map(formatear_fecha_hover)
 
-                # Ticks del Eje X espaciados y limpios (5 ticks)
                 n_ticks = 5
                 total_pts = len(df_ibex)
                 tick_indices = [int(i * (total_pts - 1) / (n_ticks - 1)) for i in range(n_ticks)] if total_pts > 1 else [0]
@@ -1538,6 +1580,88 @@ def show():
 
         except Exception as e:
             st.warning(f"No se pudo cargar los datos del IBEX 35: {e}")
+
+    st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
+
+    # ═══════════════════════════════════════════════════════════════════
+    # 2. PULSO DEL MERCADO (4 tarjetas con acento cromático semántico propio)
+    # ═══════════════════════════════════════════════════════════════════
+    def _build_top_card(emoji, label, rows_html, accent="#38bdf8"):
+        """Floating dark-glass HTML card with semantic color accent for a top-N list."""
+        return (
+            f'<div class="dash-panel" style="--dash-accent:{accent};"><div class="dash-panel-label">'
+            f'<span class="dash-panel-dot"></span><span>{label}</span></div>'
+            f'<div style="display:flex;flex-direction:column;">{rows_html}</div>'
+            '</div>'
+        )
+
+    def _rows(df_sub, metric):
+        html_parts = []
+        rows_list = list(df_sub.iterrows())
+        for i, (_, row) in enumerate(rows_list):
+            html_parts.append(render_mini_list_row(row, metric))
+            if i < len(rows_list) - 1:
+                html_parts.append(
+                    "<div style='height:1px;background:rgba(148,163,184,0.08);margin:0;'></div>"
+                )
+        return "".join(html_parts)
+
+    _amp_html = ""
+    if datos_variacion:
+        _amp_html = (
+            f' <span style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;'
+            f'padding:2px 10px;border-radius:999px;background:rgba(15,23,42,0.75);'
+            f'border:1px solid rgba(148,163,184,0.16);font-family:\'JetBrains Mono\',monospace;'
+            f'font-size:0.71rem;font-weight:600;">'
+            f'<span style="color:#34d399;">▲ {_n_suben}</span>'
+            f'<span style="color:#64748b;">·</span>'
+            f'<span style="color:#94a3b8;">● {_n_planas}</span>'
+            f'<span style="color:#64748b;">·</span>'
+            f'<span style="color:#f87171;">▼ {_n_bajan}</span>'
+            f'</span>'
+        )
+    st.markdown(
+        f'<div class="sl-section-title">Pulso del Mercado '
+        f'<span class="active-counter-badge">[ {cant_cotizadas} cotizadas ]</span>{_amp_html}</div>',
+        unsafe_allow_html=True,
+    )
+    if datos_variacion:
+        df_completo = pd.DataFrame(datos_variacion)
+        top_ganadoras   = df_completo[df_completo["variacion"] > 0].sort_values("variacion", ascending=False).head(3)
+        top_perdedoras  = df_completo[df_completo["variacion"] < 0].sort_values("variacion", ascending=True).head(3)
+        top_oportunidad = df_completo.sort_values("score_oportunidad", ascending=False).head(3) if "score_oportunidad" in df_completo.columns else pd.DataFrame()
+        top_calidad     = df_completo.sort_values("score_calidad", ascending=False).head(3) if "score_calidad" in df_completo.columns else pd.DataFrame()
+
+        _empty_row_pos = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en positivo hoy</div>"
+        _empty_row_neg = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en negativo hoy</div>"
+        _empty_row_op  = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de oportunidad</div>"
+        _empty_row_cal = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de calidad</div>"
+
+        _card_gan = _build_top_card("🚀", "Top Ganadoras", _rows(top_ganadoras, 'variacion') if not top_ganadoras.empty else _empty_row_pos, accent="#34d399")
+        _card_per = _build_top_card("🔻", "Top Perdedoras", _rows(top_perdedoras, 'variacion') if not top_perdedoras.empty else _empty_row_neg, accent="#f87171")
+        _card_opo = _build_top_card(
+            "🎯",
+            "Top Oportunidad",
+            _rows(top_oportunidad, 'oportunidad') if (not top_oportunidad.empty and top_oportunidad["score_oportunidad"].max() > 0) else _empty_row_op,
+            accent="#38bdf8",
+        )
+        _card_cal = _build_top_card(
+            "🏆",
+            "Top Calidad",
+            _rows(top_calidad, 'calidad') if (not top_calidad.empty and top_calidad["score_calidad"].max() > 0) else _empty_row_cal,
+            accent="#fbbf24",
+        )
+        st.html(f'<div class="dash-card-grid">{_card_gan}{_card_per}{_card_opo}{_card_cal}</div>')
+    else:
+        _empty_mkt = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de mercado</div>"
+        st.html(
+            '<div class="dash-card-grid">'
+            + _build_top_card("🚀", "Top Ganadoras", _empty_mkt, accent="#34d399")
+            + _build_top_card("🔻", "Top Perdedoras", _empty_mkt, accent="#f87171")
+            + _build_top_card("🎯", "Top Oportunidad", _empty_mkt, accent="#38bdf8")
+            + _build_top_card("🏆", "Top Calidad", _empty_mkt, accent="#fbbf24")
+            + '</div>'
+        )
 
     # ══════════════════════════════════════════════════════════════════════════
     # NUEVAS SECCIONES — Fila Resumen · Centro de Alertas · Próximos Eventos
@@ -1753,10 +1877,10 @@ def show():
     st.markdown('<div class="dash-divider"></div>', unsafe_allow_html=True)
     st.markdown('<div class="sl-section-title">Monitor Ejecutivo de Posiciones y Alertas</div>', unsafe_allow_html=True)
 
-    def _mini_card(emoji, titulo, cuerpo_html):
+    def _mini_card(emoji, titulo, cuerpo_html, accent="#38bdf8"):
         return (
-            '<div class="dash-panel dash-summary-panel"><div class="dash-panel-label">'
-            f'<span>{titulo}</span></div>'
+            f'<div class="dash-panel dash-summary-panel" style="--dash-accent:{accent};"><div class="dash-panel-label">'
+            f'<span class="dash-panel-dot"></span><span>{titulo}</span></div>'
             f'<div style="flex:1;display:flex;flex-direction:column;justify-content:center;overflow:hidden;">'
             f'{cuerpo_html}'
             f'</div>'
@@ -1812,7 +1936,8 @@ def show():
             + " ".join(_badges) +
             f'</div>'
         )
-    _card_s1 = _mini_card("🔔", "Alertas", _cuerpo_alerta)
+    _al_accent = "#f87171" if n_criticas > 0 else ("#fbbf24" if n_advertencias > 0 else "#34d399")
+    _card_s1 = _mini_card("🔔", "Alertas", _cuerpo_alerta, accent=_al_accent)
 
     # — Tarjeta Próximos Eventos ───────────────────────────────────────────────
     if not eventos_proximos:
@@ -1843,7 +1968,7 @@ def show():
                     "</div>"
                 )
         _cuerpo_ev = "".join(_lineas_ev)
-    _card_s2 = _mini_card("📅", "Próximos Eventos", _cuerpo_ev)
+    _card_s2 = _mini_card("📅", "Próximos Eventos", _cuerpo_ev, accent="#38bdf8")
 
     # — Tarjeta Mi Cartera (Real + Simulada de un vistazo) ────────────────────
     from services.auth_service import is_guest_mode as _is_guest_dash
@@ -1914,7 +2039,7 @@ def show():
             + "<div style='height:1px;background:rgba(255,255,255,0.06);margin:8px 0;'></div>"
             + _fila_cartera_html("Simulada", "#a78bfa", posiciones_sim, liquidez_sim, _rent_sim, _pnl_sim)
         )
-    _card_s3 = _mini_card("💼", "Mi Cartera", _cuerpo_cart)
+    _card_s3 = _mini_card("💼", "Mi Cartera", _cuerpo_cart, accent="#a78bfa")
 
     # — Tarjeta Watchlist ──────────────────────────────────────────────────────
     if total_watchlist > 0:
@@ -1952,10 +2077,12 @@ def show():
             )
         else:
             _cuerpo_wl = (
-                '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                'color:var(--sl-text-secondary);">Watchlist vacía</div>'
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.80rem;'
+                'font-weight:600;color:#cbd5e1;margin-bottom:4px;">Sin valores en radar</div>'
+                '<div style="font-family:\'Inter\',sans-serif;font-size:0.71rem;'
+                'color:var(--sl-text-muted);line-height:1.4;">Añade objetivos desde Empresas o Ranking</div>'
             )
-    _card_s4 = _mini_card("⭐", "Watchlist", _cuerpo_wl)
+    _card_s4 = _mini_card("⭐", "Watchlist", _cuerpo_wl, accent="#fbbf24")
 
     st.html(f'<div class="dash-card-grid">{_card_s1}{_card_s2}{_card_s3}{_card_s4}</div>')
 
