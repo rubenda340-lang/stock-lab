@@ -35,6 +35,15 @@ def _color_delta(val: float | None) -> str:
     return "#34d399" if float(val) >= 0 else "#f87171"
 
 
+def _esc_ticker(tk: Any) -> str:
+    """Escapa el ticker e inserta espacio de ancho cero antes de .MC para que Gmail no lo enlace como dominio de Mónaco."""
+    return _html.escape(str(tk or "")).replace(".MC", "&#8203;.MC")
+
+
+def _esc_texto_sin_links_mc(txt: Any) -> str:
+    return _html.escape(str(txt or "")).replace(".MC", "&#8203;.MC")
+
+
 def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://stock-lab.app") -> str:
     fecha = _html.escape(str(informe.get("fecha") or ""))
     temporada = _html.escape(str(informe.get("temporada_id") or "T1"))
@@ -88,14 +97,14 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
             tipo = str(ac.get("accion") or "").upper()
             bg_b = "rgba(16,185,129,0.15)" if tipo == "COMPRA" else "rgba(56,189,248,0.15)"
             fg_b = "#34d399" if tipo == "COMPRA" else "#38bdf8"
-            tk = _html.escape(str(ac.get("ticker") or ""))
-            nom = _html.escape(str(ac.get("empresa_nombre") or tk))
+            tk = _esc_ticker(ac.get("ticker") or "")
+            nom = _html.escape(str(ac.get("empresa_nombre") or ac.get("ticker") or ""))
             turno_a = _html.escape(str(ac.get("turno") or ""))
             acc_n = int(round(float(ac.get("acciones") or 0)))
             pr = float(ac.get("precio") or 0.0)
             imp = float(ac.get("importe_bruto") or (acc_n * pr))
             costes = float(ac.get("coste_total_tx") or 0.0)
-            tesis = _html.escape(str(ac.get("tesis_gemini") or ac.get("tesis") or ""))
+            tesis = _esc_texto_sin_links_mc(ac.get("tesis_gemini") or ac.get("tesis") or "")
             extra = ""
             if tipo == "COMPRA":
                 st_p = ac.get("stop_fijado") or ac.get("stop_loss")
@@ -110,10 +119,12 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
 
             filas_acc.append(
                 f'<div style="background:#0f172a;border:1px solid rgba(148,163,184,0.16);border-radius:10px;padding:12px 14px;margin-bottom:8px;">'
-                f'<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">'
-                f'<div><span style="background:{bg_b};color:{fg_b};padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;margin-right:8px;">{tipo}</span>'
-                f'<strong style="color:#f8fafc;font-size:14px;">{nom} ({tk})</strong></div>'
-                f'<span style="color:#94a3b8;font-size:11px;">Turno {turno_a}</span></div>'
+                f'<table width="100%" cellpadding="0" cellspacing="0" style="border-collapse:collapse;margin-bottom:6px;"><tr>'
+                f'<td style="text-align:left;vertical-align:middle;">'
+                f'<span style="background:{bg_b};color:{fg_b};padding:2px 8px;border-radius:6px;font-size:11px;font-weight:700;margin-right:8px;">{tipo}</span>'
+                f'<strong style="color:#f8fafc;font-size:14px;">{nom} <span style="color:#94a3b8;font-weight:600;font-size:12px;">({tk})</span></strong></td>'
+                f'<td style="text-align:right;vertical-align:middle;color:#94a3b8;font-size:11px;white-space:nowrap;">Turno {turno_a}</td>'
+                f'</tr></table>'
                 f'<div style="color:#cbd5e1;font-size:12px;margin-bottom:4px;">'
                 f'{acc_n} acc × {pr:.3f} € = <b>{_fmt_eur(imp)}</b> · Costes (comisión + Tobin): <b>{_fmt_eur(costes)}</b></div>'
                 f'<div style="color:#cbd5e1;font-size:12px;margin-bottom:5px;">{extra}</div>'
@@ -133,8 +144,8 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
     if posiciones:
         filas_pos = []
         for p in posiciones:
-            tk = _html.escape(str(p.get("ticker") or ""))
-            nom = _html.escape(str(p.get("empresa_nombre") or tk))
+            tk = _esc_ticker(p.get("ticker") or "")
+            nom = _html.escape(str(p.get("empresa_nombre") or p.get("ticker") or ""))
             acc_n = int(round(float(p.get("acciones") or 0)))
             p_ent = float(p.get("precio_entrada") or 0.0)
             p_act = float(p.get("precio_actual") or p_ent)
@@ -177,9 +188,9 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
     if watchlist:
         items_wl = []
         for w in watchlist[:5]:
-            tk_w = _html.escape(str(w.get("ticker") or ""))
+            tk_w = _esc_ticker(w.get("ticker") or "")
             po_w = w.get("precio_objetivo")
-            mot_w = _html.escape(str(w.get("motivo") or ""))
+            mot_w = _esc_texto_sin_links_mc(w.get("motivo") or "")
             po_s = f"{float(po_w):.2f} €" if po_w else "—"
             items_wl.append(
                 f'<li style="margin-bottom:4px;color:#cbd5e1;font-size:12px;"><b>{tk_w}</b> · Obj: <span style="color:#38bdf8;">{po_s}</span> — {mot_w}</li>'
@@ -195,7 +206,7 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
     # Salud de datos de StockLab
     if anomalias:
         li_an = "".join(
-            f'<li style="margin-bottom:4px;color:#fcd34d;font-size:12px;"><b>{_html.escape(str(a.get("tipo") or ""))}:</b> {_html.escape(str(a.get("detalle") or ""))}</li>'
+            f'<li style="margin-bottom:4px;color:#fcd34d;font-size:12px;"><b>{_html.escape(str(a.get("tipo") or ""))}:</b> {_esc_texto_sin_links_mc(a.get("detalle") or "")}</li>'
             for a in anomalias[:8]
         )
         bloque_salud = (
@@ -277,7 +288,7 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
       {bloque_acciones}
 
       <!-- Cartera actual -->
-      <div style="color:#94a3b8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin:18px 0 8px;">Estado actual de la cartera ({len(posiciones)} abiertas)</div>
+      <div style="color:#94a3b8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin:18px 0 8px;">Estado actual de la cartera ({len(posiciones)} {'abierta' if len(posiciones) == 1 else 'abiertas'})</div>
       {bloque_pos}
 
       {bloque_wl}
