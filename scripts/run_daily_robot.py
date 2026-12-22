@@ -45,10 +45,13 @@ from services.robot_engine import (  # noqa: E402
     calcular_coste_operacion,
     calcular_pnl_neto_posicion,
     consultar_cerebro_gemini,
+    detectar_dividendos_pendientes,
     enriquecer_con_noticias,
     es_dia_habil_bme,
+    es_media_sesion_bme,
     escanear_universo_bme,
     evaluar_niveles_automaticos,
+    evaluar_watchlist_robot,
     obtener_tickers_bloqueados_61d,
     preseleccionar_candidatas,
     reconstruir_estado_cartera_desde_ledger,
@@ -319,12 +322,16 @@ def _ejecutar_compra(
                 ),
             },
         )
-        # 2. Guardar plan activo + Caja Negra
+        # 2. Guardar plan activo + Caja Negra + retirar de Watchlist si estaba en vigilancia
         if tablas_ok:
             res_p = sb.insert("robot_posiciones_plan", plan_nuevo)
             if res_p and isinstance(res_p[0], dict) and res_p[0].get("id"):
                 plan_nuevo["id"] = res_p[0]["id"]
             sb.insert("robot_operaciones_log", op_registro)
+        try:
+            sb.delete("watchlist", {"user_id": f"eq.{robot_uid}", "ticker": f"eq.{tk}"})
+        except Exception:
+            pass
 
     return op_registro, plan_nuevo
 
@@ -421,6 +428,11 @@ def main() -> int:
         print("[ERROR] Las tablas `robot_*` aún no existen en Supabase. Ejecuta `supabase/migration_robot_diario.sql` primero.")
         return 1
 
+    # Kill-switch seguro: si la temporada está en PREPARACION o CERRADA, no operar en automático
+    if not args.dry_run and not args.force and str(temporada.get("estado") or "").upper() != "ACTIVA":
+        print(f"[SKIP] Temporada {temporada['id']} en estado '{temporada.get('estado')}'. Ponla en 'ACTIVA' para operar.")
+        return 0
+
     # Evitar doble ejecución real del mismo turno en el mismo día (protección ante doble cron CET/CEST)
     if not args.dry_run and not args.force and tablas_ok:
         prev_run = sb.get(
@@ -441,6 +453,12 @@ def main() -> int:
     planes_abiertos: list[dict[str, Any]] = []
     ops_log_hist: list[dict[str, Any]] = []
     acciones_manana_hoy: list[dict[str, Any]] = []
+    watchlist_rows_db: list[dict[str, Any]] = []
+    try:
+        watchlist_rows_db = sb.get("watchlist", {"user_id": f"eq.{robot_uid}", "select": "*"})
+    except Exception:
+        watchlist_rows_db = []
+
     if tablas_ok:
         planes_abiertos = sb.get(
             "robot_posiciones_plan",
@@ -454,6 +472,40 @@ def main() -> int:
             acciones_manana_hoy = [
                 o for o in ops_log_hist if str(o.get("fecha") or "")[:10] == hoy_iso and o.get("turno") == "MANANA"
             ]
+
+    # 1b. Detectar y abonar automáticamente dividendos reales (netos tras 19 % IRPF) de posiciones abiertas
+    dividendos_cobrados: list[dict[str, Any]] = []
+    if planes_abiertos:
+        ret_irpf = float(cfg.get("retencion_dividendo_es", 0.19))
+        dividendos_cobrados = detectar_dividendos_pendientes(
+            planes_abiertos=planes_abiertos,
+            ops_cartera=ops_cartera,
+            hoy=ahora.date(),
+            retencion_irpf=ret_irpf,
+        )
+        for dv in dividendos_cobrados:
+            ledger["liquidez"] = round(float(ledger["liquidez"]) + float(dv["importe_neto"]), 2)
+            if not args.dry_run:
+                sb.insert(
+                    "cartera",
+                    {
+                        "user_id": robot_uid,
+                        "tipo_cartera": tipo_cartera,
+                        "ticker": dv["ticker"],
+                        "empresa_nombre": dv["empresa_nombre"],
+                        "tipo": "DIVIDENDO",
+                        "cantidad": dv["acciones"],
+                        "precio_unitario": dv["dividendo_por_accion"],
+                        "importe_total": dv["importe_bruto"],
+                        "comision": dv["retencion_irpf"],
+                        "fecha": dv["fecha"],
+                        "notas": (
+                            f"[ROBOT {temporada['id']} | DIVIDENDO] {int(round(dv['acciones']))} acc × "
+                            f"{dv['dividendo_por_accion']:.4f}€ = {dv['importe_bruto']:.2f}€ bruto "
+                            f"(-{dv['retencion_irpf']:.2f}€ IRPF 19% -> +{dv['importe_neto']:.2f}€ netos)."
+                        ),
+                    },
+                )
 
     # 2. Escanear BME: en MANANA solo posiciones abiertas (si las hay) + IBEX; en TARDE/MANUAL las 116 empresas completas
     tickers_abiertos_init = [str(p["ticker"]).upper() for p in planes_abiertos]
@@ -486,6 +538,8 @@ def main() -> int:
 
     # 3. Capa 1: Evaluar stops, trailing stops y alertas sobre posiciones abiertas
     eval_auto = evaluar_niveles_automaticos(planes_abiertos, por_ticker, broker_profile, cfg)
+    if eval_auto.get("anomalias_stop"):
+        anomalias.extend(eval_auto["anomalias_stop"])
     acciones_turno: list[dict[str, Any]] = []
     liquidez = float(ledger["liquidez"])
     planes_vigentes = {str(p["ticker"]).upper(): dict(p) for p in planes_abiertos}
@@ -538,8 +592,18 @@ def main() -> int:
         sectores_abiertos[sec] = sectores_abiertos.get(sec, 0) + 1
 
     candidatas: list[dict[str, Any]] = []
+    watchlist_evaluada: list[dict[str, Any]] = []
+    max_news = int(cfg.get("max_noticias_por_valor", 6))
+    media_sesion = es_media_sesion_bme(ahora.date())
+
     if turno != "MANANA":
         es_cuarta = len(planes_vigentes) >= int(cfg.get("max_posiciones_base", 3))
+        watchlist_evaluada = evaluar_watchlist_robot(
+            watchlist_rows=watchlist_rows_db,
+            por_ticker=por_ticker,
+            tickers_abiertos=set(planes_vigentes.keys()),
+            bloqueados_61d=bloqueados_61d,
+        )
         candidatas = preseleccionar_candidatas(
             activos=scan["activos"],
             tickers_abiertos=set(planes_vigentes.keys()),
@@ -548,13 +612,14 @@ def main() -> int:
             bloque_eur=min(bloque_dinamico, liquidez),
             es_cuarta_posicion=es_cuarta,
             cfg=cfg,
+            watchlist_evaluada=watchlist_evaluada,
         )
-        # Enriquecer con titulares recientes SOLO posiciones abiertas + candidatas (rápido y limpio)
+        # Enriquecer con 6 titulares fechados recientes SOLO posiciones abiertas + candidatas
         foco = [por_ticker[tk] for tk in planes_vigentes if tk in por_ticker] + candidatas
-        enriquecer_con_noticias(foco, max_items=4)
+        enriquecer_con_noticias(foco, max_items=max_news)
     elif eval_auto["alertas_para_gemini"]:
         foco_m = [por_ticker[a["ticker"]] for a in eval_auto["alertas_para_gemini"] if a["ticker"] in por_ticker]
-        enriquecer_con_noticias(foco_m, max_items=4)
+        enriquecer_con_noticias(foco_m, max_items=max_news)
 
     res_gemini: dict[str, Any] = {
         "ok": True,
@@ -571,6 +636,7 @@ def main() -> int:
     watchlist_actualizada: list[dict[str, Any]] = []
 
     if debe_llamar_gemini:
+        dias_estanc = int(cfg.get("dias_time_stop_estancada", 28))
         pos_para_prompt = []
         for tk, p in planes_vigentes.items():
             mkt = por_ticker.get(tk) or {}
@@ -578,12 +644,19 @@ def main() -> int:
             pnl_i = calcular_pnl_neto_posicion(
                 p["acciones"], p["precio_entrada"], p.get("comision_entrada", 0.0), p.get("tasa_tobin_entrada", 0.0), p_act, broker_profile
             )
+            try:
+                dias_cart = max(0, (ahora.date() - dt.date.fromisoformat(str(p.get("fecha_entrada") or hoy_iso)[:10])).days)
+            except Exception:
+                dias_cart = 0
+            estancada = (dias_cart >= dias_estanc) and (-1.5 <= pnl_i["pnl_neto_pct"] <= 1.5)
             pos_para_prompt.append(
                 {
                     "ticker": tk,
                     "nombre": p.get("empresa_nombre"),
                     "sector": p.get("sector"),
                     "fecha_entrada": p.get("fecha_entrada"),
+                    "dias_en_cartera": dias_cart,
+                    "estancada_time_stop": estancada,
                     "precio_entrada": p.get("precio_entrada"),
                     "precio_actual": p_act,
                     "variacion_dia_pct": mkt.get("variacion_dia"),
@@ -613,6 +686,7 @@ def main() -> int:
         contexto_prompt = {
             "fecha": hoy_iso,
             "hora_madrid": ahora.strftime("%H:%M"),
+            "media_sesion_bme_cierre_14h": media_sesion,
             "broker": broker_profile,
             "mercado": {
                 "ibex_nivel": ibex_nivel,
@@ -629,6 +703,8 @@ def main() -> int:
                 "max_total_con_colchon": cfg["max_posiciones_total"],
                 "posiciones_abiertas": pos_para_prompt,
             },
+            "watchlist_activa_del_robot": watchlist_evaluada,
+            "dividendos_cobrados_hoy": dividendos_cobrados,
             "alertas_urgentes_abiertas": eval_auto["alertas_para_gemini"],
             "memoria_ultimas_ventas": memoria_ultimos_trades,
             "candidatas_preseleccionadas_bme": candidatas if turno != "MANANA" else [],
@@ -733,6 +809,29 @@ def main() -> int:
 
     acciones_dia_completo = acciones_manana_hoy + acciones_turno
 
+    # Unificar dividendos cobrados hoy (en turno MANANA + turno TARDE) para el correo diario
+    dividendos_dia_completo = list(dividendos_cobrados)
+    if turno == "TARDE":
+        ya_div = {(d["ticker"], d["fecha"]) for d in dividendos_dia_completo}
+        for op in ops_cartera:
+            if str(op.get("tipo") or "").upper() == "DIVIDENDO" and str(op.get("fecha") or "")[:10] == hoy_iso:
+                tk_d = str(op.get("ticker") or "").strip().upper()
+                if tk_d and (tk_d, hoy_iso) not in ya_div:
+                    bruto_d = float(op.get("importe_total") or 0.0)
+                    ret_d = float(op.get("comision") or 0.0)
+                    dividendos_dia_completo.append(
+                        {
+                            "ticker": tk_d,
+                            "empresa_nombre": str(op.get("empresa_nombre") or tk_d),
+                            "fecha": hoy_iso,
+                            "acciones": float(op.get("cantidad") or 0.0),
+                            "dividendo_por_accion": float(op.get("precio_unitario") or 0.0),
+                            "importe_bruto": round(bruto_d, 2),
+                            "retencion_irpf": round(ret_d, 2),
+                            "importe_neto": round(max(0.0, bruto_d - ret_d), 2),
+                        }
+                    )
+
     informe = {
         "fecha": hoy_iso,
         "turno": turno,
@@ -753,6 +852,8 @@ def main() -> int:
         "amplitud_bme": scan.get("amplitud") or {},
         "resumen_gemini": res_gemini.get("resumen_dia") or "",
         "acciones_dia": acciones_dia_completo,
+        "dividendos_cobrados": dividendos_dia_completo,
+        "media_sesion_bme": media_sesion,
         "posiciones_abiertas": posiciones_resumen,
         "watchlist_sugerida": watchlist_actualizada,
         "anomalias": anomalias,
@@ -815,6 +916,7 @@ def main() -> int:
                 "dry_run": False,
             },
             upsert=True,
+            on_conflict="temporada_id,fecha,turno,dry_run",
         )
 
     # Salida clara en consola

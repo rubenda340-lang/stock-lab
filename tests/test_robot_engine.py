@@ -2,13 +2,17 @@
 
 import datetime as dt
 
+from services.robot_email import render_informe_diario_html
 from services.robot_engine import (
     DEFAULT_ROBOT_CONFIG,
     calcular_coste_operacion,
     calcular_pnl_neto_posicion,
     es_dia_habil_bme,
+    es_media_sesion_bme,
     evaluar_niveles_automaticos,
+    evaluar_watchlist_robot,
     obtener_tickers_bloqueados_61d,
+    preseleccionar_candidatas,
     reconstruir_estado_cartera_desde_ledger,
     validar_compra_propuesta,
     validar_venta_discrecional,
@@ -171,3 +175,99 @@ def test_ledger_contable():
     assert st["posiciones"][0]["acciones"] == 35
     pnl = calcular_pnl_neto_posicion(35, 14.0, 0.0, 0.98, 14.5, "XTB")
     assert pnl["pnl_neto_eur"] == 16.52
+
+
+def test_media_sesion_bme():
+    assert es_media_sesion_bme(dt.date(2026, 12, 24)) is True
+    assert es_media_sesion_bme(dt.date(2026, 12, 31)) is True
+    assert es_media_sesion_bme(dt.date(2026, 12, 23)) is False
+    assert es_media_sesion_bme(dt.date(2026, 12, 25)) is False
+
+
+def test_escudo_tick_corrupto_y_pre_resultados():
+    activos = [
+        {
+            "ticker": "OHLA.MC", "nombre": "OHLA", "sector": "Construcción", "es_ibex35": False,
+            "precio": 3.5, "variacion_dia": 916.05, "score_calidad": 90.0, "score_oportunidad": 90.0,
+            "score_combinado": 90.0, "senal_5d": "ALCISTA", "senal_20d": "ALCISTA",
+            "tecnico": {"rsi": 50.0, "vol_medio_eur": 500_000.0}, "eventos_proximos": [],
+        },
+        {
+            "ticker": "BBVA.MC", "nombre": "BBVA", "sector": "Banca", "es_ibex35": True,
+            "precio": 20.0, "variacion_dia": 1.1, "score_calidad": 85.0, "score_oportunidad": 80.0,
+            "score_combinado": 83.0, "senal_5d": "ALCISTA", "senal_20d": "ALCISTA",
+            "tecnico": {"rsi": 55.0, "vol_medio_eur": 5_000_000.0},
+            "eventos_proximos": [{"tipo": "resultados", "evento": "Presentación Resultados", "fecha": "2026-12-23", "dias": 1}],
+        },
+        {
+            "ticker": "IBE.MC", "nombre": "Iberdrola", "sector": "Energía", "es_ibex35": True,
+            "precio": 14.0, "variacion_dia": 0.6, "score_calidad": 78.0, "score_oportunidad": 72.0,
+            "score_combinado": 75.0, "senal_5d": "ALCISTA", "senal_20d": "LATERAL",
+            "tecnico": {"rsi": 48.0, "vol_medio_eur": 5_000_000.0}, "eventos_proximos": [],
+        },
+    ]
+    cands = preseleccionar_candidatas(activos, set(), {}, {}, 500.0, False, DEFAULT_ROBOT_CONFIG)
+    assert [c["ticker"] for c in cands] == ["IBE.MC"]
+
+    por_tk = {a["ticker"]: a for a in activos}
+    ord_ohla, err_ohla = validar_compra_propuesta(
+        {"ticker": "OHLA.MC", "confianza": 95}, por_tk, 2000.0, 2000.0, 0, set(), {}, {}, "XTB", {"suben": 60, "bajan": 30}, DEFAULT_ROBOT_CONFIG
+    )
+    assert ord_ohla is None and "anómalo" in err_ohla.lower()
+
+    ord_bbva, err_bbva = validar_compra_propuesta(
+        {"ticker": "BBVA.MC", "confianza": 90}, por_tk, 2000.0, 2000.0, 0, set(), {}, {}, "XTB", {"suben": 60, "bajan": 30}, DEFAULT_ROBOT_CONFIG
+    )
+    assert ord_bbva is None and "pre-resultados" in err_bbva.lower()
+
+
+def test_memoria_watchlist_prioriza_objetivo_alcanzado():
+    activos = [
+        {
+            "ticker": "IBE.MC", "nombre": "Iberdrola", "sector": "Energía", "es_ibex35": True,
+            "precio": 14.0, "variacion_dia": 0.5, "score_calidad": 82.0, "score_oportunidad": 78.0,
+            "score_combinado": 80.0, "senal_5d": "ALCISTA", "senal_20d": "ALCISTA",
+            "tecnico": {"rsi": 52.0, "vol_medio_eur": 5_000_000.0}, "eventos_proximos": [],
+        },
+        {
+            "ticker": "ACX.MC", "nombre": "Acerinox", "sector": "Industria", "es_ibex35": True,
+            "precio": 14.70, "variacion_dia": -0.8, "score_calidad": 74.0, "score_oportunidad": 70.0,
+            "score_combinado": 72.0, "senal_5d": "LATERAL", "senal_20d": "ALCISTA",
+            "tecnico": {"rsi": 44.0, "vol_medio_eur": 2_000_000.0}, "eventos_proximos": [],
+        },
+    ]
+    wl_rows = [{"ticker": "ACX.MC", "precio_objetivo": 14.85, "tipo_objetivo": "COMPRA_EN_CAIDA", "motivo": "Soporte táctico"}]
+    wl_eval = evaluar_watchlist_robot(wl_rows, {a["ticker"]: a for a in activos}, set(), {})
+    assert wl_eval[0]["estado_watchlist"] == "OBJETIVO_WATCHLIST_ALCANZADO"
+    cands = preseleccionar_candidatas(activos, set(), {}, {}, 500.0, False, DEFAULT_ROBOT_CONFIG, watchlist_evaluada=wl_eval)
+    assert cands[0]["ticker"] == "ACX.MC"
+    assert cands[0]["watchlist_robot"]["estado"] == "OBJETIVO_WATCHLIST_ALCANZADO"
+
+
+def test_rotacion_estancada_y_email_dividendos():
+    plan = {
+        "ticker": "REP.MC", "acciones": 40.0, "precio_entrada": 12.50,
+        "comision_entrada": 0.0, "tasa_tobin_entrada": 1.00,
+        "stop_actual": 11.80, "objetivo_actual": 13.80,
+    }
+    v_ok, err_ok = validar_venta_discrecional(
+        {"ticker": "REP.MC", "motivo": "ROTACION_ESTANCADA", "tesis": "30 días plana"},
+        plan, {"precio": 12.50}, "XTB", DEFAULT_ROBOT_CONFIG,
+    )
+    assert err_ok == "" and v_ok is not None
+
+    v_no, err_no = validar_venta_discrecional(
+        {"ticker": "REP.MC", "motivo": "ROTACION_ESTANCADA", "tesis": "En pérdidas fuertes"},
+        plan, {"precio": 12.00}, "XTB", DEFAULT_ROBOT_CONFIG,
+    )
+    assert v_no is None and "bloqueada" in err_no.lower()
+
+    html = render_informe_diario_html({
+        "fecha": "2026-12-24", "media_sesion_bme": True, "patrimonio_total": 2012.50,
+        "liquidez": 1512.50, "capital_invertido": 500.0, "pnl_acumulado_eur": 12.50, "pnl_acumulado_pct": 0.63,
+        "dividendos_cobrados": [{"ticker": "IBE.MC", "empresa_nombre": "Iberdrola", "importe_bruto": 10.0, "retencion_irpf": 1.9, "importe_neto": 8.1}],
+        "acciones_dia": [], "posiciones_abiertas": [],
+    })
+    assert "Media sesión BME (14:00)" in html
+    assert "Dividendos netos cobrados" in html
+    assert "IBE&#8203;.MC" in html

@@ -1,14 +1,14 @@
 name: StockLab · Robot Diario IA (Simulación BME 2.000 €)
 
 on:
-  # Piloto automático L–V preparado (descomentar cuando confirmes «arranca Temporada 1»):
-  # Nota: incluye pares UTC para invierno (CET) y verano (CEST); Python valida la ventana
+  # Piloto automático L–V ACTIVO (Temporada 1):
+  # Incluye pares UTC para invierno (CET) y verano (CEST); Python valida la ventana
   # exacta de Europe/Madrid + robot_diario para no duplicar jamás una pasada.
-  # schedule:
-  #   - cron: "35 7 * * 1-5"   # 09:35 CEST (verano)
-  #   - cron: "35 8 * * 1-5"   # 09:35 CET  (invierno)
-  #   - cron: "50 14 * * 1-5"  # 16:50 CEST (verano)
-  #   - cron: "50 15 * * 1-5"  # 16:50 CET  (invierno)
+  schedule:
+    - cron: "35 7 * * 1-5"   # 09:35 CEST (verano)
+    - cron: "35 8 * * 1-5"   # 09:35 CET  (invierno)
+    - cron: "50 14 * * 1-5"  # 16:50 CEST (verano)
+    - cron: "50 15 * * 1-5"  # 16:50 CET  (invierno)
 
   workflow_dispatch:
     inputs:

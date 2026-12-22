@@ -63,12 +63,16 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
     alfa_pct = informe.get("alfa_vs_ibex_pct")
     amplitud = informe.get("amplitud_bme") or {}
 
-    resumen_gemini = _html.escape(str(informe.get("resumen_gemini") or "Sin comentario adicional."))
+    resumen_gemini = _esc_texto_sin_links_mc(informe.get("resumen_gemini") or "Sin comentario adicional.")
     acciones_hoy = informe.get("acciones_dia") or []
+    dividendos_hoy = informe.get("dividendos_cobrados") or []
+    media_sesion = bool(informe.get("media_sesion_bme", False))
     posiciones = informe.get("posiciones_abiertas") or []
     watchlist = informe.get("watchlist_sugerida") or []
     anomalias = informe.get("anomalias") or []
     fuentes = informe.get("fuentes_web") or []
+
+    media_sesion_tag = " · <b style='color:#fbbf24;'>Media sesión BME (14:00)</b>" if media_sesion else ""
 
     badge_mode = (
         '<span style="background:rgba(245,158,11,0.16);color:#fbbf24;border:1px solid rgba(245,158,11,0.35);'
@@ -183,6 +187,20 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
             f'padding:12px 14px;color:#94a3b8;font-size:12px;">100 % en liquidez ({_fmt_eur(liquidez)} disponibles para oportunidades).</div>'
         )
 
+    # Dividendos netos abonados hoy
+    bloque_divs = ""
+    if dividendos_hoy:
+        li_d = "".join(
+            f'<li style="margin-bottom:4px;color:#a7f3d0;font-size:12px;"><b>{_html.escape(str(d.get("empresa_nombre") or ""))} ({_esc_ticker(d.get("ticker") or "")}):</b> '
+            f'+{_fmt_eur(d.get("importe_neto"))} netos (bruto {_fmt_eur(d.get("importe_bruto"))} − IRPF 19 % {_fmt_eur(d.get("retencion_irpf"))})</li>'
+            for d in dividendos_hoy
+        )
+        bloque_divs = (
+            '<div style="margin-top:16px;background:rgba(16,185,129,0.09);border:1px solid rgba(52,211,153,0.28);border-radius:10px;padding:12px 14px;">'
+            '<div style="color:#34d399;font-size:12px;font-weight:700;margin-bottom:6px;">Dividendos netos cobrados en liquidez</div>'
+            f'<ul style="margin:0;padding-left:18px;">{li_d}</ul></div>'
+        )
+
     # Watchlist del robot
     bloque_wl = ""
     if watchlist:
@@ -242,7 +260,7 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
         StockLab · Robot Diario IA {badge_mode}
       </div>
       <div style="font-size:12px;color:#94a3b8;margin-top:5px;">
-        Fecha: <b style="color:#cbd5e1;">{fecha}</b> · Temporada <b>{temporada} ({version})</b> · Bróker: <b>{broker}</b> · Motor: {modelo}
+        Fecha: <b style="color:#cbd5e1;">{fecha}</b>{media_sesion_tag} · Temporada <b>{temporada} ({version})</b> · Bróker: <b>{broker}</b> · Motor: {modelo}
       </div>
     </div>
 
@@ -291,6 +309,7 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
       <div style="color:#94a3b8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin:18px 0 8px;">Estado actual de la cartera ({len(posiciones)} {'abierta' if len(posiciones) == 1 else 'abiertas'})</div>
       {bloque_pos}
 
+      {bloque_divs}
       {bloque_wl}
       {bloque_salud}
       {bloque_fuentes}

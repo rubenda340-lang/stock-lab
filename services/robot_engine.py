@@ -96,7 +96,13 @@ DEFAULT_ROBOT_CONFIG: dict[str, Any] = {
     "importe_min_operacion": 150.0,     # No abrir micro-posiciones ineficientes
     "max_candidatas_gemini": 7,         # Candidatas detalladas enviadas a Gemini en pasada de tarde
     "dias_alerta_resultados": 3,        # Aviso explícito si presenta resultados en <= 3 días
+    "dias_bloqueo_resultados": 2,       # Bloquear nuevas compras si presenta resultados en <= 2 días
     "var_extrema_manana_pct": 5.0,      # En pasada de mañana, consultar Gemini si |var| >= 5 %
+    "var_corrupta_max_pct": 20.0,       # Escudo anti-ticks corruptos/splits (descarta candidatas con |var| >= 20 %)
+    "caida_recheck_stop_pct": -15.0,    # Doble verificación de precio antes de stop si caída diaria <= -15 %
+    "dias_time_stop_estancada": 28,     # ~20 días laborables: avisar a Gemini si posición plana (-1,5 % a +1,5 %)
+    "retencion_dividendo_es": 0.19,     # Retención IRPF España sobre dividendos (19 %)
+    "max_noticias_por_valor": 6,        # 6 titulares fechados por empresa foco
 }
 
 # Cascada de modelos Gemini (alineada con services/llm_agent.py de StockLab)
@@ -151,6 +157,12 @@ def es_dia_habil_bme(fecha: dt.date | None = None) -> bool:
     if f.weekday() >= 5:
         return False
     return f not in festivos_bme(f.year)
+
+
+def es_media_sesion_bme(fecha: dt.date | None = None) -> bool:
+    """True en medias sesiones oficiales de Bolsa de Madrid (24 dic y 31 dic, cierre a las 14:00)."""
+    f = fecha or dt.datetime.now(MADRID_TZ).date()
+    return es_dia_habil_bme(f) and (f.month == 12 and f.day in (24, 31))
 
 
 def ahora_madrid() -> dt.datetime:
@@ -271,11 +283,19 @@ class SupabaseAdminClient:
         data = r.json()
         return data if isinstance(data, list) else []
 
-    def insert(self, table: str, payload: dict[str, Any] | list[dict[str, Any]], upsert: bool = False) -> list[dict[str, Any]]:
+    def insert(
+        self,
+        table: str,
+        payload: dict[str, Any] | list[dict[str, Any]],
+        upsert: bool = False,
+        on_conflict: str | None = None,
+    ) -> list[dict[str, Any]]:
         prefer = "resolution=merge-duplicates,return=representation" if upsert else "return=representation"
+        params = {"on_conflict": on_conflict} if (upsert and on_conflict) else None
         r = requests.post(
             f"{self.url}/rest/v1/{table}",
             headers=self._headers(prefer=prefer),
+            params=params,
             json=payload,
             timeout=HTTP_TIMEOUT,
         )
@@ -745,6 +765,169 @@ def obtener_tickers_bloqueados_61d(
     return bloqueados
 
 
+def _tiene_resultados_inminentes(eventos: list[dict[str, Any]] | None, dias_bloqueo: int = 2) -> tuple[bool, str]:
+    """True si la empresa presenta resultados corporativos dentro de `<= dias_bloqueo` días naturales."""
+    for ev in eventos or []:
+        tipo = str(ev.get("tipo") or "").lower()
+        titulo = str(ev.get("evento") or "").lower()
+        dias = ev.get("dias")
+        if dias is None:
+            continue
+        if ("resultado" in tipo or "resultado" in titulo) and 0 <= int(dias) <= dias_bloqueo:
+            return True, f"Presentación de resultados en {int(dias)} día(s) ({ev.get('fecha')})."
+    return False, ""
+
+
+def _doble_verificacion_precio_stop(ticker: str, precio_detectado: float) -> tuple[bool, float, str]:
+    """
+    Escudo anti-tick corrupto para stops ante caídas diarias extremas (<= -15 %):
+    consulta una segunda lectura independiente vía market_data.get_stock_data().
+    Si discrepa > 8 %, bloquea el falso stop y registra anomalía.
+    """
+    try:
+        import market_data
+        fresh = market_data.get_stock_data(ticker) or {}
+        p2 = fresh.get("precio_actual")
+        if p2 is not None and float(p2) > 0:
+            p2f = float(p2)
+            diff_pct = abs(p2f - precio_detectado) / max(p2f, 1e-6) * 100.0
+            if diff_pct > 8.0:
+                return (
+                    False,
+                    p2f,
+                    f"Posible tick corrupto en {ticker}: lectura 1={precio_detectado:.3f} € vs verificación={p2f:.3f} € (desfase {diff_pct:.1f}%).",
+                )
+            return True, p2f, ""
+    except Exception:
+        pass
+    return True, precio_detectado, ""
+
+
+def evaluar_watchlist_robot(
+    watchlist_rows: list[dict[str, Any]],
+    por_ticker: dict[str, dict[str, Any]],
+    tickers_abiertos: set[str],
+    bloqueados_61d: dict[str, str],
+) -> list[dict[str, Any]]:
+    """
+    Lee la Watchlist propia del robot y marca qué valores han alcanzado o están a <= 3 %
+    de su precio objetivo para priorizarlos automáticamente en el dossier de Gemini.
+    """
+    evaluada: list[dict[str, Any]] = []
+    for row in watchlist_rows or []:
+        tk = str(row.get("ticker") or "").strip().upper()
+        if not tk or tk in tickers_abiertos or tk in bloqueados_61d or tk not in por_ticker:
+            continue
+        mkt = por_ticker[tk]
+        p_act = float(mkt["precio"])
+        try:
+            p_obj = float(row.get("precio_objetivo") or 0.0)
+        except (TypeError, ValueError):
+            p_obj = 0.0
+        tipo_obj = str(row.get("tipo_objetivo") or "COMPRA_EN_CAIDA").upper()
+        estado = "SEGUIMIENTO"
+        dist_pct = None
+        if p_obj > 0:
+            dist_pct = round(((p_act - p_obj) / p_obj) * 100.0, 2)
+            if tipo_obj == "COMPRA_EN_RUPTURA":
+                if p_act >= p_obj:
+                    estado = "OBJETIVO_WATCHLIST_ALCANZADO"
+                elif ((p_obj - p_act) / p_obj) * 100.0 <= 3.0:
+                    estado = "CERCA_OBJETIVO_WATCHLIST"
+            else:  # COMPRA_EN_CAIDA
+                if p_act <= p_obj:
+                    estado = "OBJETIVO_WATCHLIST_ALCANZADO"
+                elif ((p_act - p_obj) / p_obj) * 100.0 <= 3.0:
+                    estado = "CERCA_OBJETIVO_WATCHLIST"
+        evaluada.append(
+            {
+                "ticker": tk,
+                "nombre": mkt.get("nombre", tk),
+                "precio_actual": p_act,
+                "precio_objetivo": p_obj if p_obj > 0 else None,
+                "tipo_objetivo": tipo_obj,
+                "distancia_pct": dist_pct,
+                "estado_watchlist": estado,
+                "motivo_guardado": str(row.get("motivo") or ""),
+            }
+        )
+    # Priorizar los alcanzados primero, luego los cercanos
+    orden_prio = {"OBJETIVO_WATCHLIST_ALCANZADO": 0, "CERCA_OBJETIVO_WATCHLIST": 1, "SEGUIMIENTO": 2}
+    evaluada.sort(key=lambda x: (orden_prio.get(x["estado_watchlist"], 9), abs(x["distancia_pct"] or 999.0)))
+    return evaluada
+
+
+def detectar_dividendos_pendientes(
+    planes_abiertos: list[dict[str, Any]],
+    ops_cartera: list[dict[str, Any]],
+    hoy: dt.date | None = None,
+    retencion_irpf: float = 0.19,
+) -> list[dict[str, Any]]:
+    """
+    Detecta dividendos reales (fechas ex-dividend entre `fecha_entrada + 1d` y `hoy`)
+    para las posiciones abiertas del robot que aún no estén abonados en `public.cartera`,
+    aplicando la retención fiscal española (19 % IRPF) para reflejar el cobro neto real.
+    """
+    ref = hoy or ahora_madrid().date()
+    ya_cobrados: set[tuple[str, str]] = set()
+    for op in ops_cartera or []:
+        if str(op.get("tipo") or "").upper() == "DIVIDENDO" and op.get("ticker"):
+            ya_cobrados.add((str(op["ticker"]).strip().upper(), str(op.get("fecha") or "")[:10]))
+
+    pendientes: list[dict[str, Any]] = []
+    try:
+        import yfinance as yf
+    except Exception:
+        return pendientes
+
+    for plan in planes_abiertos or []:
+        tk = str(plan.get("ticker") or "").strip().upper()
+        acc = float(plan.get("acciones") or 0.0)
+        if not tk or acc <= 0:
+            continue
+        try:
+            f_ent = dt.date.fromisoformat(str(plan.get("fecha_entrada") or "")[:10])
+        except Exception:
+            continue
+        if f_ent >= ref:
+            continue
+        try:
+            divs = yf.Ticker(tk).dividends
+            if divs is None or divs.empty:
+                continue
+            for ts_idx, div_val in divs.tail(4).items():
+                f_ex = ts_idx.date() if hasattr(ts_idx, "date") else dt.date.fromisoformat(str(ts_idx)[:10])
+                # Para tener derecho a dividendo hay que haber comprado ANTES de la fecha ex-dividend
+                if not (f_ent < f_ex <= ref):
+                    continue
+                div_ps = float(div_val or 0.0)
+                if div_ps <= 0:
+                    continue
+                f_ex_iso = f_ex.isoformat()
+                if (tk, f_ex_iso) in ya_cobrados:
+                    continue
+                bruto = round(acc * div_ps, 2)
+                ret = round(bruto * float(retencion_irpf), 2)
+                neto = round(bruto - ret, 2)
+                if neto <= 0:
+                    continue
+                pendientes.append(
+                    {
+                        "ticker": tk,
+                        "empresa_nombre": str(plan.get("empresa_nombre") or tk),
+                        "fecha": f_ex_iso,
+                        "acciones": acc,
+                        "dividendo_por_accion": round(div_ps, 4),
+                        "importe_bruto": bruto,
+                        "retencion_irpf": ret,
+                        "importe_neto": neto,
+                    }
+                )
+        except Exception:
+            continue
+    return pendientes
+
+
 def evaluar_niveles_automaticos(
     planes_abiertos: list[dict[str, Any]],
     por_ticker: dict[str, dict[str, Any]],
@@ -754,18 +937,21 @@ def evaluar_niveles_automaticos(
     """
     Evalúa reglas matemáticas automáticas sobre posiciones abiertas:
       - Actualiza `max_precio_visto` y sube `trailing stop` si procede (nunca baja un stop).
-      - Detecta ventas obligatorias por Stop-Loss / Trailing Stop.
+      - Detecta ventas obligatorias por Stop-Loss / Trailing Stop (con doble verificación ante
+        caídas diarias extremas <= -15 % para bloquear falsos stops por ticks corruptos).
       - Detecta posiciones que han alcanzado su objetivo (con beneficio neto > min) o
         tienen movimiento intradía extremo (para elevarlas a consulta Gemini).
     """
     ventas_obligatorias: list[dict[str, Any]] = []
     actualizaciones_plan: list[dict[str, Any]] = []
     alertas_para_gemini: list[dict[str, Any]] = []
+    anomalias_stop: list[dict[str, Any]] = []
 
     be_trigger = float(cfg.get("trailing_breakeven_pct", 3.5))
     tr_trigger = float(cfg.get("trailing_dinamico_pct", 6.0))
     neto_min = float(cfg.get("beneficio_neto_min_eur", 0.50))
     var_ext_umbral = float(cfg.get("var_extrema_manana_pct", 5.0))
+    caida_recheck = float(cfg.get("caida_recheck_stop_pct", -15.0))
 
     for plan in planes_abiertos:
         tk = str(plan["ticker"]).strip().upper()
@@ -773,6 +959,7 @@ def evaluar_niveles_automaticos(
         if not mkt:
             continue
         precio = float(mkt["precio"])
+        var_dia = float(mkt.get("variacion_dia") or 0.0)
         atr_pct = float((mkt.get("tecnico") or {}).get("atr_pct") or 2.4)
         pnl_info = calcular_pnl_neto_posicion(
             acciones=plan["acciones"],
@@ -817,6 +1004,13 @@ def evaluar_niveles_automaticos(
 
         # 2. Comprobar ejecución automática de Stop-Loss / Trailing Stop
         if precio <= nuevo_stop:
+            # Escudo anti-tick corrupto si la caída diaria parece anómala (<= -15 %)
+            if var_dia <= caida_recheck:
+                ok_p2, _, msg_p2 = _doble_verificacion_precio_stop(tk, precio)
+                if not ok_p2:
+                    anomalias_stop.append({"tipo": "stop_bloqueado_tick_anomalo", "ticker": tk, "detalle": msg_p2})
+                    continue
+
             motivo = "TRAILING_STOP" if trailing_on and pnl_info["pnl_neto_eur"] > 0 else "STOP_LOSS"
             ventas_obligatorias.append(
                 {
@@ -842,12 +1036,12 @@ def evaluar_niveles_automaticos(
                     "pnl": pnl_info,
                 }
             )
-        elif abs(float(mkt.get("variacion_dia") or 0.0)) >= var_ext_umbral:
+        elif abs(var_dia) >= var_ext_umbral:
             alertas_para_gemini.append(
                 {
                     "ticker": tk,
                     "razon": "VOLATILIDAD_EXTREMA",
-                    "detalle": f"Variación diaria de {mkt['variacion_dia']:+.2f}% en posición abierta (P&L neto {pnl_info['pnl_neto_eur']:+.2f} €).",
+                    "detalle": f"Variación diaria de {var_dia:+.2f}% en posición abierta (P&L neto {pnl_info['pnl_neto_eur']:+.2f} €).",
                     "pnl": pnl_info,
                 }
             )
@@ -856,6 +1050,7 @@ def evaluar_niveles_automaticos(
         "ventas_obligatorias": ventas_obligatorias,
         "actualizaciones_plan": actualizaciones_plan,
         "alertas_para_gemini": alertas_para_gemini,
+        "anomalias_stop": anomalias_stop,
     }
 
 
@@ -867,20 +1062,35 @@ def preseleccionar_candidatas(
     bloque_eur: float,
     es_cuarta_posicion: bool,
     cfg: dict[str, Any],
+    watchlist_evaluada: list[dict[str, Any]] | None = None,
 ) -> list[dict[str, Any]]:
     """
     Filtra las 116 cotizadas BME hasta las 6–8 mejores candidatas operables con `bloque_eur`
-    (evitando chicharros, precios > bloque, sectores saturados y valores bloqueados por 61 días).
+    (evitando chicharros, ticks corruptos |var|>=20%, resultados <= 2 días, precios > bloque,
+    sectores saturados y valores bloqueados por 61 días). Prioriza valores de la Watchlist
+    propia del robot que hayan alcanzado su precio objetivo.
     """
     p_min = float(cfg.get("precio_min_accion", 0.25))
     imp_min = float(cfg.get("importe_min_operacion", 150.0))
     max_cand = int(cfg.get("max_candidatas_gemini", 7))
+    var_max = float(cfg.get("var_corrupta_max_pct", 20.0))
+    dias_bloq_res = int(cfg.get("dias_bloqueo_resultados", 2))
+
+    wl_map = {w["ticker"]: w for w in (watchlist_evaluada or [])}
     candidatas = []
 
     for a in activos:
         tk = a["ticker"]
         precio = float(a["precio"] or 0.0)
+        var_dia = float(a.get("variacion_dia") or 0.0)
         if tk in tickers_abiertos or tk in bloqueados_61d:
+            continue
+        # Escudo anti-tick corrupto / split / OPA extrema
+        if abs(var_dia) >= var_max:
+            continue
+        # Freno pre-resultados (<= 2 días evita cara o cruz por gap)
+        bloq_res, _ = _tiene_resultados_inminentes(a.get("eventos_proximos"), dias_bloqueo=dias_bloq_res)
+        if bloq_res:
             continue
         if precio < p_min or precio > (bloque_eur * 0.995):
             continue
@@ -903,10 +1113,28 @@ def preseleccionar_candidatas(
         vol_eur = float((a.get("tecnico") or {}).get("vol_medio_eur") or 0.0)
         if 0 < vol_eur < 15_000.0:
             continue
-        candidatas.append(a)
+
+        item = dict(a)
+        wl_info = wl_map.get(tk)
+        if wl_info:
+            item["watchlist_robot"] = {
+                "estado": wl_info["estado_watchlist"],
+                "precio_objetivo": wl_info["precio_objetivo"],
+                "motivo": wl_info["motivo_guardado"],
+            }
+        candidatas.append(item)
+
+    def _prio_wl(x: dict[str, Any]) -> int:
+        est = (x.get("watchlist_robot") or {}).get("estado")
+        if est == "OBJETIVO_WATCHLIST_ALCANZADO":
+            return 2
+        if est == "CERCA_OBJETIVO_WATCHLIST":
+            return 1
+        return 0
 
     candidatas.sort(
         key=lambda x: (
+            _prio_wl(x),
             float(x.get("score_combinado") or 0.0),
             1.0 if x.get("es_ibex35") else 0.0,
             float(x.get("score_calidad") or 0.0),
@@ -1008,15 +1236,17 @@ def consultar_cerebro_gemini(
         "1. Responde ÚNICAMENTE con un objeto JSON válido (sin texto fuera del JSON).\n"
         "2. Nunca recomiendes comprar más de 1 valor por sesión. Si ninguna candidata tiene relación "
         "riesgo/beneficio clara o el mercado está muy débil, responde con \"compras\": [] (esperar en liquidez es una gran decisión).\n"
-        "3. Para cada COMPRA, fija un `stop_loss` entre -3 % y -7,5 % del precio actual (apoyándote en ATR y soporte) "
+        "3. Presta atención prioritaria a candidatas marcadas con `OBJETIVO_WATCHLIST_ALCANZADO` (planes previos que acaban de llegar a tu soporte objetivo) "
+        "y respeta las fechas de las noticias (distingue titulares recientes de hoy/esta semana frente a noticias antiguas).\n"
+        "4. Para cada COMPRA, fija un `stop_loss` entre -3 % y -7,5 % del precio actual (apoyándote en ATR y soporte) "
         "y un `objetivo` claro (mínimo +3 % y superior a costes), además de `confianza` (0-100) y `tesis` breve en español.\n"
-        "4. Para cada VENTA discrecional, solo propón vender en positivo si el beneficio NETO tras costes es > 0,50 € "
-        "(o si la tesis fundamental/noticias se ha deteriorado gravemente).\n"
-        "5. Si tienes Google Search activo, verifica si hay noticias críticas recientes (OPA, ampliación, resultados, profit warning) "
-        "en las posiciones abiertas o en la candidata que vayas a comprar.\n"
-        "6. Esquema JSON EXACTO obligatorio:\n"
+        "5. Para cada VENTA discrecional: (a) solo propón `OBJETIVO_BENEFICIO` si el beneficio NETO tras costes es > 0,50 €; "
+        "(b) si una posición lleva `estancada_time_stop: true` (> 20 días laborables sin moverse) y hay una candidata mucho más fuerte, puedes proponer `ROTACION_ESTANCADA` si es neto positivo o cerca de break-even; "
+        "(c) si la tesis fundamental/noticias se ha deteriorado gravemente, propón `DETERIORO_TESIS`.\n"
+        "6. Si tienes Google Search activo, verifica noticias críticas de última hora (OPA, ampliación, resultados, profit warning).\n"
+        "7. Esquema JSON EXACTO obligatorio:\n"
         "{\n"
-        "  \"ventas\": [{\"ticker\": \"XXX.MC\", \"motivo\": \"OBJETIVO_BENEFICIO|DETERIORO_TESIS\", \"tesis\": \"...\"}],\n"
+        "  \"ventas\": [{\"ticker\": \"XXX.MC\", \"motivo\": \"OBJETIVO_BENEFICIO|ROTACION_ESTANCADA|DETERIORO_TESIS\", \"tesis\": \"...\"}],\n"
         "  \"compras\": [{\"ticker\": \"YYY.MC\", \"stop_loss\": 12.30, \"objetivo\": 13.80, \"confianza\": 78, \"tesis\": \"...\"}],\n"
         "  \"watchlist\": [{\"ticker\": \"ZZZ.MC\", \"precio_objetivo\": 10.50, \"tipo_objetivo\": \"COMPRA_EN_CAIDA\", \"motivo\": \"...\"}],\n"
         "  \"resumen_dia\": \"Resumen ejecutivo en 2-3 frases en español explicando la lectura del BME y el porqué de las decisiones (o de esperar).\"\n"
@@ -1140,6 +1370,14 @@ def validar_compra_propuesta(
     precio = float(mkt["precio"])
     if precio < float(cfg.get("precio_min_accion", 0.25)):
         return None, f"Precio {precio:.4f} € por debajo del mínimo anti-chicharro."
+    if abs(float(mkt.get("variacion_dia") or 0.0)) >= float(cfg.get("var_corrupta_max_pct", 20.0)):
+        return None, f"{tk} bloqueado por escudo anti-tick anómalo ({mkt.get('variacion_dia'):+.2f}%)."
+    bloq_res, msg_res = _tiene_resultados_inminentes(
+        mkt.get("eventos_proximos"),
+        dias_bloqueo=int(cfg.get("dias_bloqueo_resultados", 2)),
+    )
+    if bloq_res:
+        return None, f"{tk} bloqueado por freno pre-resultados: {msg_res}"
 
     # Bloque dinámico proporcional (25 % del patrimonio actual), topeado por liquidez disponible
     bloque_objetivo = patrimonio_total * float(cfg.get("bloque_pct", 0.25))
@@ -1245,11 +1483,16 @@ def validar_venta_discrecional(
         broker_profile=broker_profile,
     )
     neto_min = float(cfg.get("beneficio_neto_min_eur", 0.50))
-    if motivo != "DETERIORO_TESIS" and pnl["pnl_neto_eur"] < neto_min:
+    if motivo == "OBJETIVO_BENEFICIO" and pnl["pnl_neto_eur"] < neto_min:
         return (
             None,
             f"Venta de {plan['ticker']} bloqueada por regla de beneficio neto "
             f"(neto {pnl['pnl_neto_eur']:+.2f} € < mínimo +{neto_min:.2f} € tras costes).",
+        )
+    if motivo == "ROTACION_ESTANCADA" and pnl["pnl_neto_eur"] < -5.0:
+        return (
+            None,
+            f"Rotación estancada de {plan['ticker']} bloqueada (pérdida {pnl['pnl_neto_eur']:+.2f} €; usar STOP_LOSS o DETERIORO_TESIS si corresponde).",
         )
     return (
         {
