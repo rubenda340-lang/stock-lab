@@ -28,6 +28,7 @@ Configuración:
   3. Sin key, el asistente funciona en "modo rápido" (reglas) automáticamente.
 """
 
+import warnings
 from typing import Callable, Dict, List, Optional
 
 import pandas as pd
@@ -47,8 +48,10 @@ def _get_gemini_api_key() -> str:
     ).strip()
 
 # Mapeo de modelos seleccionables a sus identificadores de API reales con cascada de fallback
-# (Verificados contra client.models.list() de la API Key activa)
+# (Verificados contra Google AI Studio — Gemini 4 Hydrogen + serie Flash/Pro)
 MODELOS_CONFIG = {
+    "Gemini 4 Hydrogen xHigh": ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-flash-latest"],
+    "Gemini 4 Hydrogen High": ["gemini-4-hydrogen", "gemini-3.8-flash", "gemini-flash-latest"],
     "Gemini 3.8 Flash": ["gemini-3.8-flash", "gemini-3.7-flash", "gemini-flash-latest"],
     "Gemini 3.7 Flash": ["gemini-3.7-flash", "gemini-3.8-flash", "gemini-flash-latest"],
     "Gemini 3.5 Flash Lite": ["gemini-3.5-flash-lite", "gemini-flash-lite-latest", "gemini-3.6-flash"],
@@ -56,12 +59,20 @@ MODELOS_CONFIG = {
     "Gemini 2.5 Pro": ["gemini-2.5-pro", "gemini-3.1-pro-preview", "gemini-3.8-flash"],
 }
 
+# Niveles de razonamiento profundo (thinking_level) para variantes Gemini 4
+MODELOS_THINKING_LEVEL = {
+    "Gemini 4 Hydrogen xHigh": "XHIGH",
+    "Gemini 4 Hydrogen High": "HIGH",
+}
+
 MODELOS_DISPONIBLES = list(MODELOS_CONFIG.keys())
-DEFAULT_MODELO = "Gemini 3.5 Flash Lite"
+DEFAULT_MODELO = "Gemini 4 Hydrogen High"
 MODELOS = MODELOS_CONFIG[DEFAULT_MODELO]
 
 # Límites diarios de peticiones (RPD) observados en Google AI Studio
 LIMITES_DIARIOS = {
+    "Gemini 4 Hydrogen xHigh": {"requests": 20, "tokens": 1_000_000, "rpm": 5},
+    "Gemini 4 Hydrogen High": {"requests": 20, "tokens": 1_000_000, "rpm": 5},
     "Gemini 3.8 Flash": {"requests": 20, "tokens": 250_000, "rpm": 5},
     "Gemini 3.7 Flash": {"requests": 20, "tokens": 250_000, "rpm": 5},
     "Gemini 3.5 Flash Lite": {"requests": 500, "tokens": 250_000, "rpm": 15},
@@ -749,10 +760,22 @@ def _responder_gemini(pregunta: str, ctx: Dict, modelo_elegido: str = DEFAULT_MO
         # Búsqueda web nativa de Gemini (requiere facturación en AI Studio;
         # en tier gratuito devuelve 429 → por eso es opt-in vía .env)
         tools.insert(0, types.Tool(google_search=types.GoogleSearch()))
-    config = types.GenerateContentConfig(
-        system_instruction=_build_system_prompt(),
-        tools=tools,
-    )
+
+    sys_prompt = _build_system_prompt()
+    thinking_lvl = MODELOS_THINKING_LEVEL.get(modelo_elegido)
+
+    def _make_config(model_id: str):
+        cfg_kw = {
+            "system_instruction": sys_prompt,
+            "tools": tools,
+        }
+        if thinking_lvl and model_id.startswith("gemini-4-"):
+            tl_enum = getattr(types, "ThinkingLevel", None)
+            val = getattr(tl_enum, thinking_lvl, thinking_lvl) if tl_enum is not None else thinking_lvl
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore", UserWarning)
+                cfg_kw["thinking_config"] = types.ThinkingConfig(thinking_level=val)
+        return types.GenerateContentConfig(**cfg_kw)
 
     modelos_a_probar = MODELOS_CONFIG.get(modelo_elegido, MODELOS_CONFIG[DEFAULT_MODELO])
     ultimo_error: Optional[Exception] = None
@@ -777,7 +800,7 @@ def _responder_gemini(pregunta: str, ctx: Dict, modelo_elegido: str = DEFAULT_MO
         holder["fuentes_web"] = []
         holder["ultimo_ticker"] = None
         try:
-            chat = client.chats.create(model=modelo, config=config, history=history)
+            chat = client.chats.create(model=modelo, config=_make_config(modelo), history=history)
             resp = chat.send_message(pregunta)
             texto = (resp.text or "").strip()
             if not texto:
@@ -863,7 +886,15 @@ def _responder_gemini(pregunta: str, ctx: Dict, modelo_elegido: str = DEFAULT_MO
 
 def get_default_modelo() -> str:
     """Devuelve el primer modelo disponible que no tenga la cuota agotada."""
-    for m in ["Gemini 3.5 Flash Lite", "Gemini 3.8 Flash", "Gemini 3.7 Flash", "Gemini 3.1 Pro", "Gemini 2.5 Pro"]:
+    for m in [
+        "Gemini 4 Hydrogen High",
+        "Gemini 4 Hydrogen xHigh",
+        "Gemini 3.5 Flash Lite",
+        "Gemini 3.8 Flash",
+        "Gemini 3.7 Flash",
+        "Gemini 3.1 Pro",
+        "Gemini 2.5 Pro",
+    ]:
         if not es_cuota_agotada(m):
             return m
     return "Gemini 3.5 Flash Lite"

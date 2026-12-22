@@ -29,6 +29,7 @@ import json
 import math
 import os
 import re
+import warnings
 from typing import Any
 from zoneinfo import ZoneInfo
 
@@ -105,14 +106,28 @@ DEFAULT_ROBOT_CONFIG: dict[str, Any] = {
     "max_noticias_por_valor": 6,        # 6 titulares fechados por empresa foco
 }
 
-# Cascada de modelos Gemini (alineada con services/llm_agent.py de StockLab)
-ROBOT_GEMINI_MODELS = [
-    "gemini-3.8-flash",
-    "gemini-3.7-flash",
-    "gemini-3.5-flash-lite",
-    "gemini-flash-latest",
-    "gemini-2.5-flash",
+# Cascada de modelos Gemini (prioridad: Gemini 4 Hydrogen xHigh → High → Flash 3.8/3.7/Lite)
+ROBOT_GEMINI_MODELS: list[tuple[str, str | None]] = [
+    ("gemini-4-hydrogen", "XHIGH"),
+    ("gemini-4-hydrogen", "HIGH"),
+    ("gemini-3.8-flash", None),
+    ("gemini-3.7-flash", None),
+    ("gemini-3.5-flash-lite", None),
+    ("gemini-flash-latest", None),
+    ("gemini-2.5-flash", None),
 ]
+
+
+def _build_thinking_config(types_mod: Any, thinking_level: str | None) -> Any:
+    """Construye ThinkingConfig compatible con google-genai 2.x y 3.x (LOW/MEDIUM/HIGH/XHIGH)."""
+    if not thinking_level:
+        return None
+    lvl = str(thinking_level).strip().upper()
+    tl_enum = getattr(types_mod, "ThinkingLevel", None)
+    val = getattr(tl_enum, lvl, lvl) if tl_enum is not None else lvl
+    with warnings.catch_warnings():
+        warnings.simplefilter("ignore", UserWarning)
+        return types_mod.ThinkingConfig(thinking_level=val)
 
 
 # ═══════════════════════════════════════════════════════════════════════════
@@ -1262,15 +1277,20 @@ def consultar_cerebro_gemini(
     client = genai.Client(api_key=api_key)
     ultimo_error = ""
 
-    # Primero intentamos con Google Search grounding; si devuelve 429/error de tool, reintentamos sin tool
+    # Orden por modelo primero: cada modelo intenta con Google Search y, si Search no está
+    # disponible en capa gratuita, cae al MISMO modelo sin Search (usando los 6 titulares de StockLab)
+    # antes de bajar al siguiente modelo de la cascada.
     intentos_search = [True, False] if usar_google_search else [False]
-    for con_search in intentos_search:
-        for modelo in ROBOT_GEMINI_MODELS:
+    for modelo_item in ROBOT_GEMINI_MODELS:
+        modelo, thinking_level = modelo_item if isinstance(modelo_item, tuple) else (str(modelo_item), None)
+        for con_search in intentos_search:
             try:
                 cfg_kwargs: dict[str, Any] = {
                     "system_instruction": system_instruction,
                     "temperature": 0.25,
                 }
+                if thinking_level and modelo.startswith("gemini-4-"):
+                    cfg_kwargs["thinking_config"] = _build_thinking_config(types, thinking_level)
                 if con_search:
                     cfg_kwargs["tools"] = [types.Tool(google_search=types.GoogleSearch())]
                 else:
@@ -1285,9 +1305,10 @@ def consultar_cerebro_gemini(
                 parsed = _extraer_json_de_texto(txt)
                 if parsed is not None:
                     fuentes = _extraer_fuentes_grounding(resp)
+                    etiqueta_modelo = f"{modelo} ({thinking_level.lower()})" if thinking_level else modelo
                     return {
                         "ok": True,
-                        "modelo": f"{modelo}{'+search' if con_search else ''}",
+                        "modelo": f"{etiqueta_modelo}{'+search' if con_search else ''}",
                         "ventas": parsed.get("ventas") if isinstance(parsed.get("ventas"), list) else [],
                         "compras": parsed.get("compras") if isinstance(parsed.get("compras"), list) else [],
                         "watchlist": parsed.get("watchlist") if isinstance(parsed.get("watchlist"), list) else [],
@@ -1296,7 +1317,7 @@ def consultar_cerebro_gemini(
                     }
                 ultimo_error = f"{modelo}: JSON no parseable"
             except Exception as exc:
-                ultimo_error = f"{modelo} (search={con_search}): {str(exc)[:160]}"
+                ultimo_error = f"{modelo} ({thinking_level or 'std'}, search={con_search}): {str(exc)[:160]}"
                 continue
 
     return {

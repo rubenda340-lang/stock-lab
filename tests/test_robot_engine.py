@@ -271,3 +271,26 @@ def test_rotacion_estancada_y_email_dividendos():
     assert "Media sesión BME (14:00)" in html
     assert "Dividendos netos cobrados" in html
     assert "IBE&#8203;.MC" in html
+
+
+def test_cascada_gemini_4_hydrogen_robot_y_web():
+    from google.genai import types
+    from services import llm_agent
+    from services.robot_engine import ROBOT_GEMINI_MODELS, _build_thinking_config
+
+    assert ROBOT_GEMINI_MODELS[0] == ("gemini-4-hydrogen", "XHIGH")
+    assert ROBOT_GEMINI_MODELS[1] == ("gemini-4-hydrogen", "HIGH")
+    assert ROBOT_GEMINI_MODELS[2][0] == "gemini-3.8-flash"
+
+    tc_x = _build_thinking_config(types, "XHIGH")
+    tc_h = _build_thinking_config(types, "HIGH")
+    assert tc_x is not None and tc_h is not None
+    assert str(getattr(tc_x.thinking_level, "value", tc_x.thinking_level)).upper() == "XHIGH"
+    assert str(getattr(tc_h.thinking_level, "value", tc_h.thinking_level)).upper() == "HIGH"
+
+    assert "Gemini 4 Hydrogen xHigh" in llm_agent.MODELOS_CONFIG
+    assert "Gemini 4 Hydrogen High" in llm_agent.MODELOS_CONFIG
+    assert llm_agent.MODELOS_CONFIG["Gemini 4 Hydrogen xHigh"][0] == "gemini-4-hydrogen"
+    assert llm_agent.MODELOS_THINKING_LEVEL["Gemini 4 Hydrogen xHigh"] == "XHIGH"
+    assert llm_agent.MODELOS_THINKING_LEVEL["Gemini 4 Hydrogen High"] == "HIGH"
+    assert llm_agent.DEFAULT_MODELO == "Gemini 4 Hydrogen High"

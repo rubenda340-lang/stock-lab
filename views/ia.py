@@ -292,8 +292,8 @@ div[data-testid="stForm"]:has(.ia-prompt-form) div[data-testid="stColumn"],
 .st-key-ia_prompt_box > div[data-testid="stHorizontalBlock"] > div[data-testid="stColumn"]:nth-child(2) {
     flex: 0 0 auto !important;
     width: auto !important;
-    min-width: 175px !important;
-    max-width: 220px !important;
+    min-width: 215px !important;
+    max-width: 265px !important;
     justify-content: center !important;
 }
 
@@ -2962,7 +2962,7 @@ def _seccion_agente(ctx: dict) -> None:
 
     # ── Prompt bar unificado (Form para Enter/Click sin envío al cambiar de modelo) ──
     with st.container(key="ia_prompt_box"):
-        c_form, c_badge = st.columns([7.65, 2.35], vertical_alignment="center")
+        c_form, c_badge = st.columns([7.25, 2.75], vertical_alignment="center")
         with c_form:
             with st.form("ia_prompt_form", clear_on_submit=True, border=False):
                 c_input, c_send = st.columns([12.0, 0.9], vertical_alignment="center")
