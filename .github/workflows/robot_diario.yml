@@ -1,0 +1,92 @@
+name: StockLab · Robot Diario IA (Simulación BME 2.000 €)
+
+on:
+  # Piloto automático L–V preparado (descomentar cuando confirmes «arranca Temporada 1»):
+  # Nota: incluye pares UTC para invierno (CET) y verano (CEST); Python valida la ventana
+  # exacta de Europe/Madrid + robot_diario para no duplicar jamás una pasada.
+  # schedule:
+  #   - cron: "35 7 * * 1-5"   # 09:35 CEST (verano)
+  #   - cron: "35 8 * * 1-5"   # 09:35 CET  (invierno)
+  #   - cron: "50 14 * * 1-5"  # 16:50 CEST (verano)
+  #   - cron: "50 15 * * 1-5"  # 16:50 CET  (invierno)
+
+  workflow_dispatch:
+    inputs:
+      turno:
+        description: "Turno a ejecutar"
+        type: choice
+        options:
+          - TARDE
+          - MANANA
+          - MANUAL
+        default: "TARDE"
+      dry_run:
+        description: "Modo prueba sin escribir en Supabase (true/false)"
+        type: boolean
+        default: true
+      send_email:
+        description: "Enviar informe diario a rubenda340@gmail.com"
+        type: boolean
+        default: true
+      force:
+        description: "Ignorar calendario BME y ventana horaria Madrid"
+        type: boolean
+        default: true
+
+concurrency:
+  group: stocklab-robot-diario
+  cancel-in-progress: false
+
+jobs:
+  robot-diario:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout StockLab
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar Robot Híbrido Diario
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          STOCKLAB_GEMINI_API_KEY: ${{ secrets.STOCKLAB_GEMINI_API_KEY }}
+          ROBOT_USER_ID: ${{ secrets.ROBOT_USER_ID }}
+          ROBOT_REPORT_EMAIL: ${{ secrets.ROBOT_REPORT_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_FROM_EMAIL: ${{ secrets.ALERT_FROM_EMAIL }}
+          APP_PUBLIC_URL: ${{ secrets.APP_PUBLIC_URL }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_SCHEDULE: ${{ github.event.schedule }}
+          INPUT_TURNO: ${{ github.event.inputs.turno }}
+          INPUT_DRY_RUN: ${{ github.event.inputs.dry_run }}
+          INPUT_SEND_EMAIL: ${{ github.event.inputs.send_email }}
+          INPUT_FORCE: ${{ github.event.inputs.force }}
+        run: |
+          ARGS=()
+          if [ "$EVENT_NAME" = "schedule" ]; then
+            if [ "$EVENT_SCHEDULE" = "35 7 * * 1-5" ] || [ "$EVENT_SCHEDULE" = "35 8 * * 1-5" ]; then
+              ARGS+=(--turno MANANA)
+            else
+              ARGS+=(--turno TARDE --send-email)
+            fi
+          else
+            ARGS+=(--turno "${INPUT_TURNO:-TARDE}")
+            if [ "$INPUT_DRY_RUN" = "true" ]; then ARGS+=(--dry-run); fi
+            if [ "$INPUT_SEND_EMAIL" = "true" ]; then ARGS+=(--send-email); fi
+            if [ "$INPUT_FORCE" = "true" ]; then ARGS+=(--force); fi
+          fi
+          python scripts/run_daily_robot.py "${ARGS[@]}"
