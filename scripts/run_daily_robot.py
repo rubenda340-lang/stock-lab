@@ -82,17 +82,19 @@ def _resolver_robot_user_id(sb: SupabaseAdminClient) -> str:
 
 def _verificar_ventana_horaria(turno: str, ahora: dt.datetime) -> tuple[bool, str]:
     """
-    Evita dobles disparos en cambios de hora CET/CEST cuando el workflow dispara en dos horarios UTC:
+    Evita ejecuciones fuera de horario de mercado Madrid:
       - MANANA: válido entre 09:15 y 11:30 Madrid.
-      - TARDE:  válido entre 16:30 y 18:30 Madrid.
+      - TARDE:  válido entre 16:25 y 18:30 Madrid (y desde 13:15 en medias sesiones BME 24/31 dic).
     """
     hm = (ahora.hour, ahora.minute)
     if turno == "MANANA":
         if not ((9, 15) <= hm <= (11, 30)):
             return False, f"Fuera de ventana MANANA ({ahora.strftime('%H:%M')} Madrid; ventana 09:15–11:30)."
     elif turno == "TARDE":
-        if not ((16, 30) <= hm <= (18, 30)):
-            return False, f"Fuera de ventana TARDE ({ahora.strftime('%H:%M')} Madrid; ventana 16:30–18:30)."
+        inicio_tarde = (13, 15) if es_media_sesion_bme(ahora.date()) else (16, 25)
+        if not (inicio_tarde <= hm <= (18, 30)):
+            ini_s = f"{inicio_tarde[0]:02d}:{inicio_tarde[1]:02d}"
+            return False, f"Fuera de ventana TARDE ({ahora.strftime('%H:%M')} Madrid; ventana {ini_s}–18:30)."
     return True, "OK"
 
 

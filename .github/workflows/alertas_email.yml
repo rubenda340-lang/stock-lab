@@ -62,3 +62,95 @@ jobs:
           if [ "${{ github.event.inputs.test_email }}" = "true" ]; then ARGS+=(--test-email); fi
           if [ -n "$INPUT_TEST_TO_EMAIL" ]; then ARGS+=(--to-email "$INPUT_TEST_TO_EMAIL"); fi
           python enviar_alertas.py "${ARGS[@]}"
+
+  robot-diario:
+    # Reutiliza el reloj puntual al segundo de Google Cloud Scheduler (stocklab-alertas-bme,
+    # */20 9-17 * * 1-5 Europe/Madrid) a coste 0 €, evitando los retrasos de 6–8 h del cron nativo de GitHub.
+    # Dispara 09:40 Madrid (MANANA) y 16:40 Madrid (TARDE, o 13:40 en medias sesiones 24/31 dic),
+    # con reintento automático 20 min después solo si aún no quedó registrado en `robot_diario`.
+    if: github.event.inputs.dry_run != 'true' && github.event.inputs.test_email != 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Comprobar ventana horaria Madrid y duplicados
+        id: check
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: |
+          HM=$((10#$(TZ=Europe/Madrid date +%H%M)))
+          MMDD=$(TZ=Europe/Madrid date +%m%d)
+          TODAY=$(TZ=Europe/Madrid date +%Y-%m-%d)
+          TURNO=""
+          if [ "$HM" -ge 930 ] && [ "$HM" -le 1015 ]; then
+            TURNO="MANANA"
+          elif { [ "$MMDD" = "1224" ] || [ "$MMDD" = "1231" ]; } && [ "$HM" -ge 1330 ] && [ "$HM" -le 1415 ]; then
+            TURNO="TARDE"
+          elif [ "$MMDD" != "1224" ] && [ "$MMDD" != "1231" ] && [ "$HM" -ge 1630 ] && [ "$HM" -le 1715 ]; then
+            TURNO="TARDE"
+          fi
+
+          if [ -z "$TURNO" ]; then
+            echo "Fuera de turno del robot ($TODAY $HM Madrid). Skip inmediato."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          # Comprobar en 0.3s si este turno ya quedó registrado hoy en Supabase (evita instalar pip en el reintento)
+          AUTH_ARGS=(-H "apikey: ${SUPABASE_SERVICE_ROLE_KEY}")
+          case "$SUPABASE_SERVICE_ROLE_KEY" in
+            eyJ*) AUTH_ARGS+=(-H "Authorization: Bearer ${SUPABASE_SERVICE_ROLE_KEY}") ;;
+          esac
+          RESP=$(curl -sS --max-time 10 \
+            "${AUTH_ARGS[@]}" \
+            "${SUPABASE_URL%/}/rest/v1/robot_diario?fecha=eq.${TODAY}&turno=eq.${TURNO}&dry_run=eq.false&select=id&limit=1" \
+            || echo "[]")
+
+          if [ "$RESP" != "[]" ] && [ -n "$RESP" ] && echo "$RESP" | grep -q '"id"'; then
+            echo "Turno ${TURNO} del ${TODAY} ya ejecutado hoy en Supabase. Skip inmediato."
+            echo "should_run=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+
+          echo "Activando Robot Diario -> fecha=${TODAY} hora=${HM} Madrid turno=${TURNO}"
+          echo "should_run=true" >> "$GITHUB_OUTPUT"
+          echo "turno=${TURNO}" >> "$GITHUB_OUTPUT"
+
+      - name: Checkout StockLab
+        if: steps.check.outputs.should_run == 'true'
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        if: steps.check.outputs.should_run == 'true'
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+
+      - name: Instalar dependencias
+        if: steps.check.outputs.should_run == 'true'
+        run: pip install -r requirements.txt
+
+      - name: Ejecutar Robot Híbrido Diario
+        if: steps.check.outputs.should_run == 'true'
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          STOCKLAB_GEMINI_API_KEY: ${{ secrets.STOCKLAB_GEMINI_API_KEY }}
+          ROBOT_USER_ID: ${{ secrets.ROBOT_USER_ID }}
+          ROBOT_REPORT_EMAIL: ${{ secrets.ROBOT_REPORT_EMAIL }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          SMTP_FROM: ${{ secrets.SMTP_FROM }}
+          RESEND_API_KEY: ${{ secrets.RESEND_API_KEY }}
+          ALERT_FROM_EMAIL: ${{ secrets.ALERT_FROM_EMAIL }}
+          APP_PUBLIC_URL: ${{ secrets.APP_PUBLIC_URL }}
+          TURNO_AUTO: ${{ steps.check.outputs.turno }}
+        run: |
+          if [ "$TURNO_AUTO" = "MANANA" ]; then
+            python scripts/run_daily_robot.py --turno MANANA
+          else
+            python scripts/run_daily_robot.py --turno TARDE --send-email
+          fi

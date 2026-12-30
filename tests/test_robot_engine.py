@@ -294,3 +294,15 @@ def test_cascada_gemini_4_hydrogen_robot_y_web():
     assert llm_agent.MODELOS_THINKING_LEVEL["Gemini 4 Hydrogen xHigh"] == "XHIGH"
     assert llm_agent.MODELOS_THINKING_LEVEL["Gemini 4 Hydrogen High"] == "HIGH"
     assert llm_agent.DEFAULT_MODELO == "Gemini 4 Hydrogen High"
+
+
+def test_ventanas_horarias_normal_y_media_sesion():
+    from zoneinfo import ZoneInfo
+    from scripts.run_daily_robot import _verificar_ventana_horaria
+
+    tz = ZoneInfo("Europe/Madrid")
+    ok_m, _ = _verificar_ventana_horaria("MANANA", dt.datetime(2026, 12, 31, 9, 40, tzinfo=tz))
+    ok_t_media, _ = _verificar_ventana_horaria("TARDE", dt.datetime(2026, 12, 31, 13, 40, tzinfo=tz))
+    ok_t_norm, _ = _verificar_ventana_horaria("TARDE", dt.datetime(2027, 1, 4, 16, 40, tzinfo=tz))
+    no_t_norm, _ = _verificar_ventana_horaria("TARDE", dt.datetime(2027, 1, 4, 13, 40, tzinfo=tz))
+    assert ok_m and ok_t_media and ok_t_norm and (not no_t_norm)
