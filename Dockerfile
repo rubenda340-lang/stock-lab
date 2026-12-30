@@ -26,14 +26,20 @@ RUN sed -i 's/\r$//' /app/deploy/start.sh /app/deploy/nginx.conf.template \
     && python -c "from services.monetization import bootstrap_archivos_raiz_y_meta; bootstrap_archivos_raiz_y_meta()" \
     && python -m compileall -q app.py market_data.py views services database components utils
 
-# Usuario sin privilegios con permisos de escritura en /app y static raíz de Streamlit (ads.txt/robots.txt)
+# Usuario sin privilegios con permisos de escritura en /app, static raíz de Streamlit y directorios Nginx
 RUN useradd -m -u 1000 stocklab \
-    && mkdir -p /app/data_cache \
-    && chown -R stocklab:stocklab /app \
+    && mkdir -p /app/data_cache /var/log/nginx /var/lib/nginx \
+    && chown -R stocklab:stocklab /app /var/log/nginx /var/lib/nginx \
     && ST_STATIC_DIR="$(python -c 'import os, streamlit; print(os.path.join(os.path.dirname(streamlit.__file__), "static"))')" \
     && chown -R stocklab:stocklab "$ST_STATIC_DIR"
 
 USER stocklab
+
+# Validar la configuración Nginx exactamente como usuario no-root durante el build
+RUN mkdir -p /tmp/nginx_body /tmp/nginx_proxy /tmp/nginx_fastcgi /tmp/nginx_uwsgi /tmp/nginx_scgi \
+    && sed 's/__PORT__/8080/g' /app/deploy/nginx.conf.template > /tmp/nginx_build_test.conf \
+    && nginx -t -e /tmp/nginx_build_err.log -c /tmp/nginx_build_test.conf \
+    && rm -f /tmp/nginx_build_test.conf /tmp/nginx_build_err.log
 
 EXPOSE 8080 8501
 

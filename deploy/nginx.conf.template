@@ -1,6 +1,6 @@
 worker_processes 1;
 pid /tmp/nginx.pid;
-error_log /dev/stderr warn;
+error_log /tmp/nginx_error.log warn;
 
 events {
     worker_connections 1024;
@@ -10,7 +10,7 @@ http {
     include /etc/nginx/mime.types;
     default_type application/octet-stream;
 
-    access_log /dev/stdout;
+    access_log off;
     sendfile on;
     tcp_nopush on;
     keepalive_timeout 65;
@@ -37,7 +37,6 @@ http {
         absolute_redirect off;
         port_in_redirect off;
 
-        # Cabeceras limpias de seguridad
         add_header X-Content-Type-Options "nosniff" always;
         add_header Referrer-Policy "strict-origin-when-cross-origin" always;
 
@@ -53,21 +52,14 @@ http {
             return 200 "ok\n";
         }
 
-        # Raíz del dominio (/):
-        # - Si llega un retorno OAuth / Magic Link (?code=... / ?error=... / ?auth_at=...),
-        #   redirige 302 al terminal preservando los parámetros (mantiene redirect_uri=https://stock-lab.app).
-        # - En cualquier visita normal (humanos y Googlebot), sirve el portal editorial HTML completo.
+        # Raíz del dominio (/): puente OAuth/Magic-Link -> /terminal/, portal editorial HTML para el resto
         location = / {
-            set $to_terminal "";
-            if ($arg_code != "") { set $to_terminal "1"; }
-            if ($arg_error != "") { set $to_terminal "1"; }
-            if ($arg_auth_at != "") { set $to_terminal "1"; }
-            if ($arg_oauth_s != "") { set $to_terminal "1"; }
-            if ($to_terminal = "1") {
-                return 302 /terminal/?$args;
-            }
+            if ($arg_code != "") { return 302 /terminal/?$args; }
+            if ($arg_error != "") { return 302 /terminal/?$args; }
+            if ($arg_auth_at != "") { return 302 /terminal/?$args; }
+            if ($arg_oauth_s != "") { return 302 /terminal/?$args; }
             root /app/static;
-            try_files /inicio.html =404;
+            rewrite ^/$ /inicio.html break;
             add_header Cache-Control "public, max-age=300";
         }
 
