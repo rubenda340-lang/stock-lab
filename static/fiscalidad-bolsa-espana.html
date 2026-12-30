@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fiscalidad de Acciones y Dividendos en España (IRPF, FIFO y Regla de 2 Meses) · StockLab</title>
+  <meta name="description" content="Guía práctica y actualizada sobre cómo tributan las acciones y dividendos en España: tramos del ahorro en el IRPF, método FIFO obligatorio, compensación de pérdidas, regla antiaplicación de los dos meses y brókers extranjeros (Modelo 720)." />
+  <link rel="canonical" href="https://stock-lab.app/fiscalidad-bolsa-espana.html" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Fiscalidad de Acciones y Dividendos en España (IRPF, FIFO y Regla de 2 Meses)" />
+  <meta property="og:description" content="Todo lo que necesita saber un inversor particular en España para declarar sus operaciones bursátiles sin errores." />
+  <meta property="og:url" content="https://stock-lab.app/fiscalidad-bolsa-espana.html" />
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Fiscalidad de Acciones y Dividendos en España (IRPF, FIFO y Regla de 2 Meses)",
+    "inLanguage": "es-ES",
+    "datePublished": "2026-12-30",
+    "dateModified": "2026-12-30",
+    "author": { "@type": "Organization", "name": "Equipo Editorial StockLab", "url": "https://stock-lab.app/sobre-stocklab.html" },
+    "publisher": { "@type": "Organization", "name": "StockLab", "url": "https://stock-lab.app/" }
+  }
+  </script>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231b3b4e'/%3E%3Cstop offset='100%25' stop-color='%230e1e31'/%3E%3C/linearGradient%3E%3ClinearGradient id='b1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a5f3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d8fff8'/%3E%3Cstop offset='100%25' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0.75' y='0.75' width='34.5' height='34.5' rx='9.5' fill='url(%23bg)' stroke='%2338bdf8' stroke-opacity='0.48' stroke-width='1.2'/%3E%3Crect x='8.5' y='20' width='4' height='7.5' rx='1.4' fill='url(%23b1)'/%3E%3Crect x='16' y='14' width='4' height='13.5' rx='1.4' fill='url(%23b2)'/%3E%3Crect x='23.5' y='8' width='4' height='19.5' rx='1.4' fill='url(%23b3)'/%3E%3C/svg%3E" />
+  <style>
+    :root { --bg:#080c15; --surface:rgba(15,23,38,0.88); --surface-soft:rgba(11,17,30,0.72); --border:rgba(148,163,184,0.16); --accent:#38bdf8; --pos:#34d399; --warn:#fbbf24; --text:#e2e8f0; --muted:#94a3b8; --heading:#f8fafc; }
+    * { box-sizing:border-box; }
+    body { margin:0; min-height:100vh; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:radial-gradient(ellipse 80% 420px at 50% -12%, rgba(56,189,248,0.14), transparent 72%), var(--bg); color:var(--text); line-height:1.7; padding:24px 16px 56px; }
+    .wrap { max-width:980px; margin:0 auto; }
+    header.nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-bottom:18px; margin-bottom:28px; border-bottom:1px solid var(--border); }
+    .brand { display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:var(--heading); }
+    .brand svg { width:36px; height:36px; border-radius:10px; flex-shrink:0; }
+    .brand-title { font-weight:800; font-size:1.26rem; letter-spacing:-0.03em; display:block; line-height:1.05; }
+    .brand-sub { display:block; font-size:0.60rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
+    .nav-links { display:flex; align-items:center; flex-wrap:wrap; gap:14px; font-size:0.84rem; }
+    .nav-links a { color:#cbd5e1; text-decoration:none; font-weight:500; }
+    .nav-links a:hover, .nav-links a.active { color:#7dd3fc; }
+    .cta-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius:10px; background:linear-gradient(135deg,#0ea5e9 0%,#3b82f6 52%,#6366f1 100%); border:1px solid rgba(125,211,252,0.55); color:#ffffff !important; font-weight:700; font-size:0.86rem; text-decoration:none; }
+    .cta-primary:hover { filter:brightness(1.06); }
+    .crumb { font-size:0.78rem; color:var(--muted); margin-bottom:14px; }
+    .crumb a { color:#7dd3fc; text-decoration:none; }
+    .hero { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:34px 30px; margin-bottom:22px; box-shadow:0 24px 60px -24px rgba(0,0,0,0.72); }
+    .pill { display:inline-flex; align-items:center; gap:7px; padding:4px 12px; border-radius:999px; background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.30); color:#7dd3fc; font-size:0.74rem; font-weight:600; margin-bottom:14px; }
+    h1 { margin:0 0 10px; font-size:2.0rem; line-height:1.18; color:var(--heading); letter-spacing:-0.035em; }
+    .meta-row { font-size:0.80rem; color:var(--muted); margin-bottom:14px; }
+    .lead { font-size:0.97rem; color:#cbd5e1; margin:0 0 16px; }
+    .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
+    .toc a { padding:6px 12px; border-radius:999px; font-size:0.79rem; font-weight:600; background:var(--surface-soft); border:1px solid var(--border); color:#cbd5e1; text-decoration:none; }
+    .toc a:hover { border-color:rgba(56,189,248,0.45); color:#7dd3fc; }
+    article.section { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:28px; margin-bottom:20px; }
+    article.section h2 { margin:0 0 12px; font-size:1.26rem; color:#7dd3fc; letter-spacing:-0.02em; }
+    article.section h3 { margin:18px 0 6px; font-size:1.02rem; color:var(--heading); }
+    p, li { font-size:0.93rem; color:#cbd5e1; }
+    ul, ol { padding-left:20px; margin:8px 0 12px; }
+    li { margin-bottom:6px; }
+    .table-wrap { overflow-x:auto; margin-top:14px; border-radius:12px; border:1px solid var(--border); }
+    table { width:100%; border-collapse:collapse; min-width:560px; font-size:0.87rem; }
+    th, td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--border); }
+    th { background:rgba(11,17,30,0.92); color:#7dd3fc; font-weight:700; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; }
+    tr:last-child td { border-bottom:none; }
+    .example-box { background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.24); border-radius:14px; padding:16px 20px; margin:14px 0; }
+    .example-box strong { color:var(--heading); }
+    .notice { background:rgba(251,191,36,0.07); border:1px solid rgba(251,191,36,0.28); border-radius:14px; padding:16px 18px; font-size:0.86rem; color:#fde68a; margin-top:16px; }
+    .related-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:14px; }
+    .rel-card { display:block; background:var(--surface-soft); border:1px solid var(--border); border-radius:13px; padding:16px 18px; text-decoration:none; }
+    .rel-card:hover { border-color:rgba(56,189,248,0.45); }
+    .rel-card strong { display:block; color:var(--heading); font-size:0.93rem; margin-bottom:4px; }
+    .rel-card span { color:var(--muted); font-size:0.82rem; }
+    footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.80rem; color:var(--muted); }
+    footer a { color:#7dd3fc; text-decoration:none; }
+    @media (max-width:640px) { .hero, article.section { padding:22px 18px; } h1 { font-size:1.55rem; } }
+  </style>
+
+  <meta name="google-adsense-account" content="ca-pub-8214309501209879" />
+  <meta name='impact-site-verification' value='c1e6578a-bab7-4f5f-919a-60223353f45c'>
+  <!-- sl-adsense-verify-start -->
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8214309501209879" crossorigin="anonymous"></script>
+  <!-- sl-adsense-verify-end -->
+</head>
+<body>
+  <div class="wrap">
+    <header class="nav">
+      <a class="brand" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="StockLab">
+          <defs>
+            <linearGradient id="sl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b3b4e"/><stop offset="100%" stop-color="#0e1e31"/></linearGradient>
+            <linearGradient id="sl-b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+            <linearGradient id="sl-b2" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#a5f3fc"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
+            <linearGradient id="sl-b3" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#d8fff8"/><stop offset="100%" stop-color="#67e8f9"/></linearGradient>
+          </defs>
+          <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.5" fill="url(#sl-bg)" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.2"/>
+          <rect x="8.5" y="20" width="4" height="7.5" rx="1.4" fill="url(#sl-b1)"/>
+          <rect x="16" y="14" width="4" height="13.5" rx="1.4" fill="url(#sl-b2)"/>
+          <rect x="23.5" y="8" width="4" height="19.5" rx="1.4" fill="url(#sl-b3)"/>
+        </svg>
+        <span><span class="brand-title">StockLab</span><span class="brand-sub">Bolsa Española · BME</span></span>
+      </a>
+      <nav class="nav-links" aria-label="Navegación principal">
+        <a href="/">Inicio</a>
+        <a href="/guia-bolsa-espanola.html">Guía y Brókers</a>
+        <a class="active" href="/fiscalidad-bolsa-espana.html">Fiscalidad</a>
+        <a href="/dividendos-ibex-35.html">Dividendos</a>
+        <a href="/sobre-stocklab.html">Sobre StockLab</a>
+        <a class="cta-primary" href="/terminal/">Abrir Terminal →</a>
+      </nav>
+    </header>
+
+    <div class="crumb"><a href="/">Inicio</a> › Guías Educativas › Fiscalidad en la Bolsa Española</div>
+
+    <main>
+      <section class="hero">
+        <div class="pill">Guía Fiscal España · IRPF Ahorro · Actualizada Diciembre 2026</div>
+        <h1>Fiscalidad de Acciones y Dividendos en España: IRPF, Método FIFO y Regla de los 2 Meses</h1>
+        <div class="meta-row">Por Equipo Editorial StockLab · Lectura estimada: 8 minutos · Territorio común (AEAT)</div>
+        <p class="lead">
+          Invertir en la Bolsa Española (IBEX 35 y Mercado Continuo) no termina cuando haces clic en «vender». Comprender
+          cuándo nace la obligación fiscal, cómo se calculan las plusvalías con el criterio <strong>FIFO</strong>, cómo
+          compensar pérdidas y qué exige Hacienda al operar con brókers extranjeros marca la diferencia entre una rentabilidad
+          bruta atractiva y una rentabilidad neta real libre de sanciones.
+        </p>
+        <div class="toc">
+          <a href="#tramos">1. Tramos del ahorro (IRPF)</a>
+          <a href="#fifo">2. Regla FIFO y gastos deducibles</a>
+          <a href="#compensacion">3. Compensación de pérdidas</a>
+          <a href="#regla2meses">4. Regla de los 2 meses</a>
+          <a href="#dividendos">5. Retención en dividendos</a>
+          <a href="#extranjeros">6. Brókers extranjeros y Modelo 720</a>
+        </div>
+      </section>
+
+      <article class="section" id="tramos">
+        <h2>1. Cómo tributan las ganancias bursátiles: la base imponible del ahorro</h2>
+        <p>
+          En España, tanto las ganancias obtenidas al vender acciones (<strong>ganancias y pérdidas patrimoniales</strong>)
+          como los dividendos cobrados (<strong>rendimientos del capital mobiliario</strong>) se integran en la
+          <strong>base imponible del ahorro</strong> del IRPF, separada de tu salario o ingresos profesionales (base general).
+          Un principio esencial que conviene interiorizar desde el primer día es que <strong>solo tributas cuando vendes</strong>
+          (o cuando cobras un dividendo en efectivo): mientras mantienes las acciones en cartera, las plusvalías latentes no
+          generan impuesto alguno, lo que permite aprovechar el interés compuesto durante años.
+        </p>
+        <p>
+          La escala estatal del ahorro es <strong>progresiva por tramos</strong>. Esto significa que superar un umbral no hace
+          que toda tu ganancia pague el tipo superior, sino únicamente la parte que excede dicho escalón:
+        </p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tramo de ganancia neta anual en la base del ahorro</th>
+                <th>Tipo impositivo IRPF</th>
+                <th>Cuota máxima acumulada del tramo</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Hasta 6.000,00 €</td><td><strong>19 %</strong></td><td>1.140,00 €</td></tr>
+              <tr><td>Desde 6.000,01 € hasta 50.000,00 €</td><td><strong>21 %</strong></td><td>10.380,00 €</td></tr>
+              <tr><td>Desde 50.000,01 € hasta 200.000,00 €</td><td><strong>23 %</strong></td><td>44.880,00 €</td></tr>
+              <tr><td>Desde 200.000,01 € hasta 300.000,00 €</td><td><strong>27 %</strong></td><td>71.880,00 €</td></tr>
+              <tr><td>Más de 300.000,00 €</td><td><strong>30 %</strong></td><td>Escala superior (territorio común)</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="example-box">
+          <strong>Ejemplo numérico real:</strong> Supón que durante el año natural obtienes 8.000 € de beneficio neto al vender
+          acciones del IBEX 35. No pagas el 21 % sobre los 8.000 €, sino el 19 % sobre los primeros 6.000 € (<strong>1.140 €</strong>)
+          y el 21 % sobre los 2.000 € restantes (<strong>420 €</strong>). Tu impuesto total será de <strong>1.560 €</strong>
+          (un tipo efectivo del 19,50 %).
+        </div>
+        <p>
+          <em>Nota foral:</em> Los residentes fiscales en el País Vasco y Navarra se rigen por sus respectivas normativas forales,
+          que comparten la estructura básica de tramos del ahorro con ligeras variaciones en los porcentajes y límites.
+        </p>
+      </article>
+
+      <article class="section" id="fifo">
+        <h2>2. El método FIFO obligatorio y qué gastos reducen tu factura fiscal</h2>
+        <p>
+          Cuando compras acciones de una misma compañía en fechas y precios diferentes y después vendes solo una parte de tu
+          posición, la Agencia Tributaria no te permite elegir qué lote vendes. La ley impone el criterio
+          <strong>FIFO (First In, First Out)</strong>: fiscalmente, siempre se consideran vendidas <strong>las acciones más
+          antiguas</strong> que poseas del mismo valor (mismo ISIN), independientemente de que las tengas repartidas entre dos
+          o más brókers distintos.
+        </p>
+        <h3>Fórmula exacta de la ganancia o pérdida patrimonial</h3>
+        <p>
+          La ganancia o pérdida declarable en Renta se calcula restando el <strong>valor de adquisición</strong> al
+          <strong>valor de transmisión</strong>, teniendo en cuenta todos los gastos inherentes a la compra y a la venta:
+        </p>
+        <ul>
+          <li><strong>Valor de adquisición:</strong> importe pagado por las acciones + comisión del bróker en compra + cánones de Bolsa (BME) + <strong>Impuesto sobre Transacciones Financieras (Tasa Tobin del 0,20 %)</strong>.</li>
+          <li><strong>Valor de transmisión:</strong> importe cobrado al vender − comisión del bróker en venta − cánones de Bolsa en venta.</li>
+        </ul>
+        <div class="example-box">
+          <strong>Ejemplo FIFO paso a paso:</strong> Compras 100 acciones de Iberdrola en enero a 12,00 € (coste 1.200 € + 2,40 € de Tasa Tobin + 1 € de comisión = <strong>1.203,40 €</strong>) y otras 100 acciones en mayo a 14,00 € (coste <strong>1.403,80 €</strong>). En octubre vendes 100 acciones a 15,00 € pagando 1 € de comisión (valor de transmisión = <strong>1.499,00 €</strong>). Por la regla FIFO debes imputar la compra de enero: tu plusvalía fiscal será <code>1.499,00 € − 1.203,40 € = 295,60 €</code>, y te quedarán en cartera las 100 acciones compradas en mayo con su precio de adquisición de 14,038 €/acción.
+        </div>
+        <p>
+          Llevar un registro limpio de fechas, precios unitarios, comisiones y Tasa Tobin —como el libro contable que mantiene
+          automáticamente la sección <strong>Mi Cartera</strong> de StockLab— te ahorra horas de reconstrucción en la campaña
+          de la Renta.
+        </p>
+      </article>
+
+      <article class="section" id="compensacion">
+        <h2>3. Compensación de pérdidas y ganancias (y el límite del 25 %)</h2>
+        <p>
+          No todas las operaciones salen en positivo, y el sistema fiscal español permite amortiguar ese golpe mediante la
+          <strong>compensación de rentas del ahorro</strong> en un orden muy específico:
+        </p>
+        <ol>
+          <li><strong>Primero, dentro del mismo compartimento:</strong> las pérdidas derivadas de la venta de acciones, ETFs o fondos se compensan sin límite con las ganancias patrimoniales obtenidas ese mismo año. Si ganas 1.500 € en Banco Santander y pierdes 600 € en Telefónica, tributarás únicamente por 900 € netos.</li>
+          <li><strong>Segundo, compensación cruzada (hasta el 25 %):</strong> si tras el paso anterior el saldo de ganancias y pérdidas sigue siendo negativo, puedes compensar esa pérdida neta con el saldo positivo de tus <strong>rendimientos del capital mobiliario</strong> (dividendos, intereses de cuentas remuneradas o cupones de Letras del Tesoro) hasta un <strong>límite del 25 %</strong> de dicho saldo positivo.</li>
+          <li><strong>Tercero, arrastre a 4 ejercicios futuros:</strong> la pérdida que aún quede pendiente de compensar no se pierde; puedes guardarla y aplicarla durante los <strong>4 años fiscales siguientes</strong> siguiendo exactamente el mismo orden.</li>
+        </ol>
+      </article>
+
+      <article class="section" id="regla2meses">
+        <h2>4. La regla antiaplicación de los 2 meses (trampa habitual al cerrar en pérdidas)</h2>
+        <p>
+          Uno de los errores más costosos entre inversores particulares es vender una acción en pérdidas en diciembre para pagar
+          menos impuestos y volver a comprarla pocos días después esperando un rebote. Para evitar pérdidas artificiales, el
+          artículo 33.5.f de la Ley del IRPF establece la <strong>regla de los dos meses</strong> para valores cotizados:
+        </p>
+        <p>
+          <strong>No podrás computar una pérdida patrimonial si has comprado valores homogéneos (acciones del mismo emisor/ISIN)
+          dentro de los 2 meses anteriores o los 2 meses posteriores a la fecha de venta.</strong> En la práctica, el margen de
+          seguridad operativo es esperar al menos <strong>61 días naturales</strong> antes de recomprar la misma acción tras
+          cerrarla en negativo.
+        </p>
+        <div class="example-box">
+          <strong>Aclaración clave:</strong> La pérdida bloqueada por la regla de los 2 meses <em>no desaparece para siempre</em>,
+          pero queda «congelada» y solo podrás aplicarla en la declaración de la Renta del ejercicio en el que vendas definitivamente
+          las nuevas acciones recompradas (sin volver a recomprarlas en los 2 meses siguientes). Si vendes con <strong>ganancias</strong>,
+          esta restricción no aplica: puedes volver a comprar al día siguiente sin ningún impedimento fiscal.
+        </div>
+      </article>
+
+      <article class="section" id="dividendos">
+        <h2>5. Tributación de dividendos en acciones españolas y extranjeras</h2>
+        <p>
+          Cuando una empresa cotizada en el BME reparte un dividendo en efectivo, el bróker o entidad depositaria aplica
+          automáticamente una <strong>retención a cuenta del IRPF del 19 %</strong> antes de ingresar el dinero en tu cuenta.
+          Si tu base total del ahorro al finalizar el año no supera los 6.000 €, ese 19 % coincide exactamente con el impuesto
+          definitivo y no tendrás que pagar nada adicional por esos dividendos. Si superas los 6.000 €, en la Renta abonarás la
+          diferencia del 2 % adicional (hasta el 21 %) sobre el tramo que exceda dicho umbral.
+        </p>
+        <p>
+          En el caso de <strong>dividendos de empresas extranjeras</strong> (por ejemplo, Estados Unidos, Francia o Alemania),
+          además de la retención española puede existir una retención en origen en el país de la compañía. Gracias a los convenios
+          para evitar la doble imposición (como el formulario <strong>W-8BEN</strong> para acciones estadounidenses, que reduce la
+          retención en EE. UU. del 30 % al 15 %), podrás deducir hasta el límite del convenio en la casilla de doble imposición
+          internacional de tu declaración.
+        </p>
+        <p>
+          Puedes profundizar en fechas <em>ex-dividend</em>, <em>scrip dividends</em> y trampas de rentabilidad en nuestra
+          <a href="/dividendos-ibex-35.html" style="color:#7dd3fc;">Guía completa de Dividendos en el IBEX 35</a>.
+        </p>
+      </article>
+
+      <article class="section" id="extranjeros">
+        <h2>6. Brókers españoles vs brókers extranjeros: borrador y Modelo 720</h2>
+        <p>
+          La elección de bróker no cambia cuántos impuestos pagas, pero sí cambia radicalmente el trabajo administrativo al llegar
+          abril:
+        </p>
+        <ul>
+          <li><strong>Brókers depositarios en España (ej. MyInvestor, Openbank, Renta 4 o XTB España con reporting local):</strong> comunican automáticamente tus compraventas y dividendos a la AEAT. Las operaciones suelen aparecer volcadas en tus datos fiscales (conviene igualmente verificar precios de adquisición y Tasa Tobin).</li>
+          <li><strong>Brókers extranjeros (ej. DEGIRO, Interactive Brokers o cuentas sin depósito en España):</strong> no envían automáticamente el detalle al borrador de Hacienda. Debes introducir tus totales de compra, venta y dividendos apoyándote en el informe fiscal anual del bróker.</li>
+          <li><strong>Modelo 720 (bienes en el extranjero):</strong> solo es obligatorio si a 31 de diciembre (o en el saldo medio del último trimestre) el valor conjunto de tus acciones, ETFs o fondos depositados en el extranjero supera los <strong>50.000 €</strong>. Por debajo de esa cifra no hay obligación de presentarlo.</li>
+        </ul>
+        <div class="notice">
+          <strong>Aviso educativo y fiscal:</strong> Esta guía tiene carácter estrictamente informativo y divulgativo conforme a la
+          normativa general del IRPF en territorio común español vigente a cierre de 2026. No sustituye el asesoramiento de un
+          asesor fiscal colegiado ni las instrucciones oficiales de la Agencia Tributaria (AEAT).
+        </div>
+      </article>
+
+      <article class="section">
+        <h2>Sigue aprendiendo en StockLab</h2>
+        <div class="related-grid">
+          <a class="rel-card" href="/tasa-tobin-espana.html">
+            <strong>Tasa Tobin en España (0,20 %) →</strong>
+            <span>Qué empresas la pagan, cómo calcularla y cuánto añade al break-even de cada operación.</span>
+          </a>
+          <a class="rel-card" href="/dividendos-ibex-35.html">
+            <strong>Guía de Dividendos del IBEX 35 →</strong>
+            <span>Fechas ex-dividend, retención del 19 %, scrip dividend y cómo evitar yield traps.</span>
+          </a>
+          <a class="rel-card" href="/guia-bolsa-espanola.html">
+            <strong>Comparativa de Brókers en España →</strong>
+            <span>Comisiones reales, custodia y fiscalidad automática en XTB, Trade Republic, MyInvestor y DEGIRO.</span>
+          </a>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <span><strong>StockLab</strong> · Contenido educativo independiente · Contacto: <a href="mailto:rubenda340@gmail.com">rubenda340@gmail.com</a></span>
+      <span>
+        <a href="/">Inicio</a> ·
+        <a href="/sobre-stocklab.html">Sobre StockLab</a> ·
+        <a href="/privacidad.html">Privacidad</a> ·
+        <a href="/condiciones.html">Condiciones</a>
+      </span>
+    </footer>
+  </div>
+</body>
+</html>

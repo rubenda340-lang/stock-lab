@@ -1176,12 +1176,14 @@ _link_apoyo_footer = (
 )
 
 # 6c. Pie institucional discreto — Aviso informativo y de responsabilidad
+_static_prefix = "" if is_cloud_auth_enabled() else "/app/static"
+_portal_href = "/" if is_cloud_auth_enabled() else "/app/static/inicio.html"
 st.markdown(
     f"""
     <div style="margin-top:3.2rem;padding-top:1.1rem;border-top:1px solid rgba(148,163,184,0.10);
                 display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
                 font-family:'Inter',sans-serif;font-size:0.72rem;color:#64748b;letter-spacing:0.01em;">
-        <span>StockLab · Plataforma de seguimiento y análisis bursátil · <a href="/app/static/guia-bolsa-espanola.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Guía Bolsa y Brókers</a> · <a href="/app/static/privacidad.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Política de Privacidad</a> · <a href="/app/static/condiciones.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Condiciones de Uso</a>{_link_apoyo_footer}</span>
+        <span>StockLab · Plataforma de seguimiento y análisis bursátil · <a href="{_portal_href}" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Portal y Guías</a> · <a href="{_static_prefix}/guia-bolsa-espanola.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Guía Bolsa y Brókers</a> · <a href="{_static_prefix}/sobre-stocklab.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Sobre StockLab</a> · <a href="{_static_prefix}/privacidad.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Privacidad</a> · <a href="{_static_prefix}/condiciones.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Condiciones</a>{_link_apoyo_footer}</span>
         <span>Aviso informativo: los datos, métricas y señales no constituyen asesoramiento financiero ni recomendación de inversión.</span>
     </div>
     """,

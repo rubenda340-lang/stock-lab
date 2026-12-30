@@ -1,8 +1,9 @@
 User-agent: *
 Allow: /
-Allow: /app/static/
+Disallow: /terminal/
 
 User-agent: Mediapartners-Google
 Allow: /
+Disallow: /terminal/
 
 Sitemap: https://stock-lab.app/sitemap.xml

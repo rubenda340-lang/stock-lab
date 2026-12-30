@@ -4,11 +4,12 @@ FROM python:3.12-slim
 ENV PYTHONUNBUFFERED=1 \
     PIP_NO_CACHE_DIR=1 \
     TZ=Europe/Madrid \
-    PORT=8501
+    PORT=8080
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
     ca-certificates \
     curl \
+    nginx \
     tzdata \
     && rm -rf /var/lib/apt/lists/*
 
@@ -18,9 +19,11 @@ WORKDIR /app
 COPY requirements.txt /app/requirements.txt
 RUN pip install --upgrade pip && pip install -r /app/requirements.txt
 
-# Copiar código de la aplicación, hornear archivos raíz (ads.txt/robots.txt/sitemap.xml + meta AdSense) y precompilar bytecode
+# Copiar código de la aplicación, normalizar saltos LF de scripts, hornear archivos raíz y precompilar bytecode
 COPY . /app
-RUN python -c "from services.monetization import bootstrap_archivos_raiz_y_meta; bootstrap_archivos_raiz_y_meta()" \
+RUN sed -i 's/\r$//' /app/deploy/start.sh /app/deploy/nginx.conf.template \
+    && chmod +x /app/deploy/start.sh \
+    && python -c "from services.monetization import bootstrap_archivos_raiz_y_meta; bootstrap_archivos_raiz_y_meta()" \
     && python -m compileall -q app.py market_data.py views services database components utils
 
 # Usuario sin privilegios con permisos de escritura en /app y static raíz de Streamlit (ads.txt/robots.txt)
@@ -34,7 +37,7 @@ USER stocklab
 
 EXPOSE 8080 8501
 
-HEALTHCHECK --interval=30s --timeout=8s --start-period=40s --retries=3 \
-    CMD sh -c 'curl -fsS "http://127.0.0.1:${PORT:-8501}/_stcore/health" || exit 1'
+HEALTHCHECK --interval=30s --timeout=8s --start-period=45s --retries=3 \
+    CMD sh -c 'curl -fsS "http://127.0.0.1:${PORT:-8080}/_stcore/health" || exit 1'
 
-CMD ["sh", "-c", "python -c 'from services.monetization import bootstrap_archivos_raiz_y_meta; bootstrap_archivos_raiz_y_meta()' || true; exec streamlit run app.py --server.address=0.0.0.0 --server.port=${PORT:-8501} --server.headless=true --server.enableWebsocketCompression=true"]
+CMD ["/app/deploy/start.sh"]

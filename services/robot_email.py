@@ -250,6 +250,9 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
             f'<div style="margin-top:12px;font-size:11px;color:#64748b;">Fuentes web consultadas por Gemini: {links}</div>'
         )
 
+    terminal_url = app_url if app_url.rstrip("/").endswith("/terminal") else f"{app_url.rstrip('/')}/terminal/"
+    hora_tarde_txt = "13:40" if informe.get("media_sesion_bme") else "16:40"
+
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"></head>
@@ -302,7 +305,7 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
       </div>
 
       <!-- Acciones del día -->
-      <div style="color:#94a3b8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Acciones realizadas hoy (09:45 + 16:50)</div>
+      <div style="color:#94a3b8;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;margin-bottom:8px;">Acciones realizadas hoy (09:40 + {hora_tarde_txt})</div>
       {bloque_acciones}
 
       <!-- Cartera actual -->
@@ -315,7 +318,7 @@ def render_informe_diario_html(informe: dict[str, Any], app_url: str = "https://
       {bloque_fuentes}
 
       <div style="margin-top:22px;text-align:center;">
-        <a href="{_html.escape(app_url)}" style="display:inline-block;background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 22px;border-radius:10px;">
+        <a href="{_html.escape(terminal_url)}" style="display:inline-block;background:linear-gradient(135deg,#0284c7,#2563eb);color:#ffffff;text-decoration:none;font-weight:700;font-size:13px;padding:10px 22px;border-radius:10px;">
           Abrir StockLab Terminal →
         </a>
       </div>

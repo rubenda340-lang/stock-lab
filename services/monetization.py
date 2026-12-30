@@ -34,6 +34,16 @@ import streamlit as st
 
 _DEFAULT_ADSENSE_CLIENT_ID = "ca-pub-8214309501209879"
 _DEFAULT_IMPACT_VERIFICATION = "c1e6578a-bab7-4f5f-919a-60223353f45c"
+_EDITORIAL_STATIC_PAGES = (
+    "inicio.html",
+    "guia-bolsa-espanola.html",
+    "fiscalidad-bolsa-espana.html",
+    "dividendos-ibex-35.html",
+    "analisis-fundamental-ratios.html",
+    "tasa-tobin-espana.html",
+    "ordenes-y-gestion-riesgo.html",
+    "sobre-stocklab.html",
+)
 _OWNER_AD_FREE_EMAILS = {"rubenda340@gmail.com"}
 _BOT_OR_QA_DOMAINS = ("@stocklab.test", "@example.com", "@example.invalid", "@localhost")
 _BOT_OR_QA_PREFIXES = ("agente.", "robot.", "qa_stocklab")
@@ -297,7 +307,9 @@ def bootstrap_archivos_raiz_y_meta() -> int:
             except Exception as exc:
                 print(f"[MONETIZATION BOOTSTRAP WARN] No se pudo escribir {target}: {exc}")
 
-        verify_script = _env("ADSENSE_VERIFY_SCRIPT").lower() in ("1", "true", "yes", "on")
+        # En páginas editoriales ricas mantenemos la etiqueta de AdSense activa por defecto;
+        # en el terminal Streamlit (/terminal/) y páginas legales NUNCA inyectamos script global.
+        editorial_script = _env("ADSENSE_EDITORIAL_SCRIPT", "true").lower() in ("1", "true", "yes", "on")
         impact_token = (_env("IMPACT_SITE_VERIFICATION") or _DEFAULT_IMPACT_VERIFICATION).strip()
         _inject_adsense_head_tags(
             st_static / "index.html",
@@ -305,13 +317,16 @@ def bootstrap_archivos_raiz_y_meta() -> int:
             include_script=False,
             impact_token=impact_token,
         )
-        for static_page in ("inicio.html", "guia-bolsa-espanola.html"):
+        for static_page in _EDITORIAL_STATIC_PAGES:
             _inject_adsense_head_tags(
                 app_static / static_page,
                 client_id,
-                include_script=verify_script,
+                include_script=editorial_script,
                 impact_token=impact_token,
             )
-        print(f"[MONETIZATION BOOTSTRAP OK] ads.txt/robots.txt/sitemap.xml + meta pub-{pub_num} + impact listos (verify_script={verify_script})")
+        print(
+            f"[MONETIZATION BOOTSTRAP OK] ads.txt/robots.txt/sitemap.xml + meta pub-{pub_num} "
+            f"+ {len(_EDITORIAL_STATIC_PAGES)} páginas editoriales listos (editorial_script={editorial_script})"
+        )
 
     return 0

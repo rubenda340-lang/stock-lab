@@ -1,26 +1,62 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://stock-lab.app/app/static/inicio.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://stock-lab.app/</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://stock-lab.app/app/static/guia-bolsa-espanola.html</loc>
-    <lastmod>2026-12-15</lastmod>
+    <loc>https://stock-lab.app/guia-bolsa-espanola.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://stock-lab.app/app/static/privacidad.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://stock-lab.app/fiscalidad-bolsa-espana.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stock-lab.app/dividendos-ibex-35.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stock-lab.app/analisis-fundamental-ratios.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://stock-lab.app/tasa-tobin-espana.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://stock-lab.app/ordenes-y-gestion-riesgo.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://stock-lab.app/sobre-stocklab.html</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://stock-lab.app/privacidad.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>
   <url>
-    <loc>https://stock-lab.app/app/static/condiciones.html</loc>
-    <lastmod>2026-12-14</lastmod>
+    <loc>https://stock-lab.app/condiciones.html</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.4</priority>
   </url>

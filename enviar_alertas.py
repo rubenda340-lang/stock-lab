@@ -602,7 +602,9 @@ def main() -> int:
 
     sb_url = _env("SUPABASE_URL").rstrip("/")
     sb_key = _env("SUPABASE_SERVICE_ROLE_KEY")
-    app_url = _env("APP_PUBLIC_URL", "https://stock-lab.app")
+    app_url = _env("APP_PUBLIC_URL", "https://stock-lab.app").rstrip("/")
+    if not app_url.endswith("/terminal"):
+        app_url = f"{app_url}/terminal/"
     modo_mail, mail_cfg = _resolver_transporte()
 
     if modo_mail == "smtp":
