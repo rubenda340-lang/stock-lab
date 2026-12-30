@@ -16,8 +16,8 @@ venv
 .venv
 tests
 scripts
-deploy
 assets/marketing
 docker-compose.yml
 *.png
+!static/*.png
 *.jpg
