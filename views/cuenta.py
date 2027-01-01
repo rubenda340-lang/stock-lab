@@ -31,7 +31,7 @@ def mostrar_modal_cuenta() -> None:
         email_u = "Exploración sin registro · Sin correo vinculado"
         badge_modo = (
             '<span style="padding:3px 9px;border-radius:999px;font-size:0.70rem;font-weight:700;'
-            'background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.34);color:#7dd3fc;">'
+            'background:rgba(216, 163, 72, 0.12);border:1px solid rgba(216, 163, 72, 0.34);color:#e7bc6a;">'
             'Solo Exploración</span>'
         )
     elif en_nube and user:
@@ -40,7 +40,7 @@ def mostrar_modal_cuenta() -> None:
         prov_u = _html.escape(str(user.get("provider") or "email").capitalize())
         badge_modo = (
             '<span style="padding:3px 9px;border-radius:999px;font-size:0.70rem;font-weight:700;'
-            'background:rgba(16,185,129,0.12);border:1px solid rgba(16,185,129,0.32);color:#34d399;">'
+            'background:rgba(63, 185, 132, 0.12);border:1px solid rgba(63, 185, 132, 0.32);color:#3fb984;">'
             f'Nube · Privado ({prov_u})</span>'
         )
     else:
@@ -48,7 +48,7 @@ def mostrar_modal_cuenta() -> None:
         email_u = "Base de datos local SQLite (stocklab.db)"
         badge_modo = (
             '<span style="padding:3px 9px;border-radius:999px;font-size:0.70rem;font-weight:700;'
-            'background:rgba(56,189,248,0.12);border:1px solid rgba(56,189,248,0.32);color:#38bdf8;">'
+            'background:rgba(216, 163, 72, 0.12);border:1px solid rgba(216, 163, 72, 0.32);color:#d8a348;">'
             'Modo Local</span>'
         )
 
@@ -56,49 +56,53 @@ def mostrar_modal_cuenta() -> None:
         """
         <style>
             div[data-testid="stDialog"] div[data-testid="stForm"] {
-                background: rgba(11, 17, 30, 0.72) !important;
-                border: 1px solid rgba(148, 163, 184, 0.14) !important;
-                border-radius: 14px !important;
+                background: #0d0d10 !important;
+                border: 1px solid #222227 !important;
+                border-radius: 8px !important;
                 padding: 18px 20px !important;
             }
             div[data-testid="stDialog"] button[kind="primaryFormSubmit"],
             div[data-testid="stDialog"] div[data-testid="stFormSubmitButton"] button {
-                background: linear-gradient(135deg, rgba(56, 189, 248, 0.24), rgba(99, 102, 241, 0.20)) !important;
-                border: 1px solid rgba(56, 189, 248, 0.55) !important;
-                color: #e0f6ff !important;
-                font-weight: 700 !important;
-                border-radius: 10px !important;
-                box-shadow: 0 0 20px -6px rgba(56, 189, 248, 0.45) !important;
+                background: #f4f3ee !important;
+                border: 1px solid #f4f3ee !important;
+                color: #09090b !important;
+                font-weight: 600 !important;
+                border-radius: 6px !important;
+                box-shadow: none !important;
+            }
+            div[data-testid="stDialog"] button[kind="primaryFormSubmit"] p,
+            div[data-testid="stDialog"] div[data-testid="stFormSubmitButton"] button p {
+                color: #09090b !important;
             }
             div[data-testid="stDialog"] button[kind="primaryFormSubmit"]:hover,
             div[data-testid="stDialog"] div[data-testid="stFormSubmitButton"] button:hover {
-                background: linear-gradient(135deg, rgba(56, 189, 248, 0.34), rgba(99, 102, 241, 0.28)) !important;
-                border-color: rgba(125, 211, 252, 0.78) !important;
-                color: #ffffff !important;
+                background: #e7bc6a !important;
+                border-color: #e7bc6a !important;
+                color: #09090b !important;
             }
             div[data-testid="stDialog"] .st-key-cuenta_btn_logout button {
-                background: rgba(239, 68, 68, 0.11) !important;
-                border: 1px solid rgba(248, 113, 113, 0.36) !important;
-                color: #fca5a5 !important;
+                background: rgba(224, 108, 101, 0.11) !important;
+                border: 1px solid rgba(224, 108, 101, 0.36) !important;
+                color: #e06c65 !important;
                 font-weight: 600 !important;
-                border-radius: 10px !important;
+                border-radius: 6px !important;
             }
             div[data-testid="stDialog"] .st-key-cuenta_btn_logout button:hover {
-                background: rgba(239, 68, 68, 0.20) !important;
-                border-color: rgba(248, 113, 113, 0.62) !important;
-                color: #fecaca !important;
+                background: rgba(224, 108, 101, 0.20) !important;
+                border-color: rgba(224, 108, 101, 0.62) !important;
+                color: #f4f3ee !important;
             }
             div[data-testid="stDialog"] button[aria-label="Close"] {
-                color: #cbd5e1 !important;
+                color: #d4d4d8 !important;
                 opacity: 1 !important;
-                background: rgba(148, 163, 184, 0.12) !important;
-                border: 1px solid rgba(148, 163, 184, 0.24) !important;
-                border-radius: 8px !important;
+                background: #17171c !important;
+                border: 1px solid #2b2b33 !important;
+                border-radius: 6px !important;
             }
             div[data-testid="stDialog"] button[aria-label="Close"]:hover {
-                color: #ffffff !important;
-                background: rgba(56, 189, 248, 0.18) !important;
-                border-color: rgba(56, 189, 248, 0.48) !important;
+                color: #f4f3ee !important;
+                background: rgba(216, 163, 72, 0.14) !important;
+                border-color: rgba(216, 163, 72, 0.48) !important;
             }
             div[data-testid="stDialog"] div[data-testid="stCheckbox"] label,
             div[data-testid="stDialog"] div[data-testid="stCheckbox"] label p,
@@ -108,24 +112,27 @@ def mostrar_modal_cuenta() -> None:
                 letter-spacing: 0 !important;
                 font-size: 0.86rem !important;
                 font-weight: 500 !important;
-                color: #e2e8f0 !important;
+                color: #e4e3dd !important;
             }
             div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button,
             div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button[kind="primary"] {
-                background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 52%, #6366f1 100%) !important;
-                border: 1px solid rgba(125, 211, 252, 0.55) !important;
-                color: #ffffff !important;
-                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-                font-weight: 700 !important;
-                border-radius: 12px !important;
-                box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+                background: #f4f3ee !important;
+                border: 1px solid #f4f3ee !important;
+                color: #09090b !important;
+                font-family: 'IBM Plex Sans', sans-serif !important;
+                font-weight: 600 !important;
+                border-radius: 6px !important;
+                box-shadow: none !important;
+            }
+            div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button p {
+                color: #09090b !important;
             }
             div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button:hover,
             div[data-testid="stDialog"] .st-key-cuenta_guest_login_btn div[data-testid="stButton"] button[kind="primary"]:hover {
-                background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 52%, #6366f1 100%) !important;
-                border-color: rgba(186, 230, 253, 0.72) !important;
-                color: #ffffff !important;
-                box-shadow: 0 14px 30px -8px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
+                background: #e7bc6a !important;
+                border-color: #e7bc6a !important;
+                color: #09090b !important;
+                box-shadow: none !important;
             }
             @media (max-width: 780px) {
                 div[data-testid="stDialog"],
@@ -140,7 +147,7 @@ def mostrar_modal_cuenta() -> None:
                     display: flex !important;
                     align-items: center !important;
                     justify-content: center !important;
-                    background: rgba(3, 6, 14, 0.80) !important;
+                    background: rgba(0, 0, 0, 0.80) !important;
                     backdrop-filter: blur(6px) !important;
                     -webkit-backdrop-filter: blur(6px) !important;
                     box-sizing: border-box !important;
@@ -165,8 +172,8 @@ def mostrar_modal_cuenta() -> None:
                     max-height: calc(100dvh - 24px) !important;
                     margin: 0 auto !important;
                     padding: 18px 16px 20px 16px !important;
-                    background: #0d121c !important;
-                    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+                    background: #0e0e11 !important;
+                    border: 1px solid rgba(216, 163, 72, 0.28) !important;
                     border-radius: 16px !important;
                     box-shadow: 0 24px 64px rgba(0, 0, 0, 0.88) !important;
                     overflow-y: auto !important;
@@ -211,8 +218,8 @@ def mostrar_modal_cuenta() -> None:
             from services.monetization import usuario_sin_anuncios
             if usuario_sin_anuncios():
                 badge_adfree = (
-                    '<span style="font-size:0.70rem;font-weight:700;color:#6ee7b7;'
-                    'background:rgba(16,185,129,0.12);border:1px solid rgba(52,211,153,0.34);'
+                    '<span style="font-size:0.70rem;font-weight:700;color:#5cc999;'
+                    'background:rgba(63, 185, 132, 0.12);border:1px solid rgba(63, 185, 132, 0.34);'
                     'border-radius:999px;padding:3px 9px;white-space:nowrap;">Sin anuncios</span>'
                 )
         except Exception:
@@ -220,12 +227,12 @@ def mostrar_modal_cuenta() -> None:
 
     badges_html = f"{badge_adfree}{badge_modo}"
     header_html = (
-        '<div style="padding:14px 16px;border-radius:12px;background:rgba(15,23,42,0.75);'
-        'border:1px solid rgba(148,163,184,0.16);display:flex;justify-content:space-between;'
+        '<div style="padding:14px 16px;border-radius:12px;background:rgba(16, 16, 20, 0.75);'
+        'border:1px solid rgba(161, 161, 170, 0.16);display:flex;justify-content:space-between;'
         'align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:16px;">'
         '<div>'
-        f'<div style="font-family:\'Plus Jakarta Sans\',sans-serif;font-weight:700;font-size:1.0rem;color:#f8fafc;">{nombre_u}</div>'
-        f'<div style="font-family:\'Inter\',sans-serif;font-size:0.80rem;color:#94a3b8;margin-top:2px;">{email_u}</div>'
+        f'<div style="font-family:\'IBM Plex Sans\',sans-serif;font-weight:700;font-size:1.0rem;color:#f4f3ee;">{nombre_u}</div>'
+        f'<div style="font-family:\'Inter\',sans-serif;font-size:0.80rem;color:#a1a1aa;margin-top:2px;">{email_u}</div>'
         '</div>'
         f'<div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;">{badges_html}</div>'
         '</div>'
@@ -236,37 +243,37 @@ def mostrar_modal_cuenta() -> None:
     if en_invitado:
         st.markdown(
             """
-            <div style="position:relative;min-height:235px;border-radius:14px;overflow:hidden;border:1px solid rgba(148,163,184,0.16);
-                        background:rgba(8,13,24,0.86);margin-bottom:16px;display:flex;align-items:center;justify-content:center;">
+            <div style="position:relative;min-height:235px;border-radius:14px;overflow:hidden;border:1px solid rgba(161, 161, 170, 0.16);
+                        background:rgba(10, 10, 13, 0.86);margin-bottom:16px;display:flex;align-items:center;justify-content:center;">
                 <div style="position:absolute;inset:0;padding:18px 20px;opacity:0.20;filter:blur(2px);pointer-events:none;user-select:none;">
-                    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:700;font-size:0.95rem;color:#f8fafc;margin-bottom:6px;">
+                    <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:700;font-size:0.95rem;color:#f4f3ee;margin-bottom:6px;">
                         Alertas Automáticas por Correo
                     </div>
-                    <div style="font-size:0.80rem;color:#94a3b8;margin-bottom:14px;">
+                    <div style="font-size:0.80rem;color:#a1a1aa;margin-bottom:14px;">
                         Horario bursátil BME (L–V, 09:00–17:45) · Resumen diario al cierre (18:35)
                     </div>
                     <div style="display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;">
-                        <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);background:rgba(15,23,42,0.7);font-size:0.78rem;color:#cbd5e1;">
+                        <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(161, 161, 170, 0.18);background:rgba(16, 16, 20, 0.7);font-size:0.78rem;color:#d4d4d8;">
                             ☑ Radar Watchlist · Precio objetivo
                         </div>
-                        <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(148,163,184,0.18);background:rgba(15,23,42,0.7);font-size:0.78rem;color:#cbd5e1;">
+                        <div style="padding:10px 12px;border-radius:10px;border:1px solid rgba(161, 161, 170, 0.18);background:rgba(16, 16, 20, 0.7);font-size:0.78rem;color:#d4d4d8;">
                             ☑ Seguimiento de Cartera Real y Simulada
                         </div>
                     </div>
                 </div>
                 <div style="position:relative;z-index:2;width:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;
-                            text-align:center;padding:22px 18px;background:linear-gradient(180deg,rgba(7,11,21,0.68),rgba(7,11,21,0.88));">
+                            text-align:center;padding:22px 18px;background:linear-gradient(180deg,rgba(10, 10, 13, 0.68),rgba(10, 10, 13, 0.88));">
                     <div style="width:40px;height:40px;border-radius:12px;display:inline-flex;align-items:center;justify-content:center;
-                                background:rgba(56,189,248,0.14);border:1px solid rgba(56,189,248,0.38);color:#7dd3fc;margin-bottom:10px;">
+                                background:rgba(216, 163, 72, 0.14);border:1px solid rgba(216, 163, 72, 0.38);color:#e7bc6a;margin-bottom:10px;">
                         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
                             <rect x="3" y="11" width="18" height="11" rx="2"/>
                             <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
                         </svg>
                     </div>
-                    <div style="font-family:'Plus Jakarta Sans',sans-serif;font-weight:750;font-size:0.98rem;color:#f8fafc;margin-bottom:5px;">
+                    <div style="font-family:'IBM Plex Sans',sans-serif;font-weight:750;font-size:0.98rem;color:#f4f3ee;margin-bottom:5px;">
                         Alertas por correo y espacio privado bloqueados
                     </div>
-                    <div style="font-family:'Inter',sans-serif;font-size:0.80rem;color:#9cb0c9;line-height:1.5;max-width:440px;">
+                    <div style="font-family:'IBM Plex Sans',sans-serif;font-size:0.80rem;color:#a1a1aa;line-height:1.5;max-width:440px;">
                         Para activar avisos automáticos a tu correo electrónico, guardar tu Watchlist, gestionar tu Cartera y usar el Chat IA, inicia sesión o crea una cuenta gratuita.
                     </div>
                 </div>
@@ -362,7 +369,7 @@ def mostrar_modal_cuenta() -> None:
                 disabled=not (email_activo and (av_real or av_sim)),
             )
 
-        st.markdown("<div style='height:4px;border-top:1px solid rgba(148,163,184,0.10);margin:10px 0 6px 0;'></div>", unsafe_allow_html=True)
+        st.markdown("<div style='height:4px;border-top:1px solid rgba(161, 161, 170, 0.10);margin:10px 0 6px 0;'></div>", unsafe_allow_html=True)
         resumen_diario = st.toggle(
             "Enviar resumen diario al cierre BME (18:35)",
             value=bool(prefs.get("resumen_diario", False)),

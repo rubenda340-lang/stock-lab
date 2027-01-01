@@ -61,11 +61,11 @@ STYLES = """
     .block-container {
         padding-top: 1.6rem !important;
         padding-bottom: 3rem !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
     }
     ::-webkit-scrollbar { width: 5px !important; height: 5px !important; }
-    ::-webkit-scrollbar-track { background: #0d121c !important; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.20) !important; border-radius: 999px !important; }
+    ::-webkit-scrollbar-track { background: #0e0e11 !important; }
+    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.20) !important; border-radius: 999px !important; }
 
     /* --- MODULE HEADER - Premium Finance Banner --- */
     .cartera-page-header {
@@ -78,22 +78,22 @@ STYLES = """
     /* --- KPI HERO CARD --- */
     .kpi-hero {
         background:
-            radial-gradient(ellipse 75% 80% at 50% -35%, rgba(56, 189, 248, 0.18), transparent 68%),
-            radial-gradient(ellipse 55% 60% at 85% 110%, rgba(99, 102, 241, 0.10), transparent 65%),
+            radial-gradient(ellipse 75% 80% at 50% -35%, rgba(216, 163, 72, 0.18), transparent 68%),
+            radial-gradient(ellipse 55% 60% at 85% 110%, rgba(216, 163, 72, 0.10), transparent 65%),
             var(--sl-surface-glass);
-        border: 1px solid rgba(56, 189, 248, 0.34);
+        border: 1px solid rgba(216, 163, 72, 0.34);
         border-radius: var(--sl-radius-xl);
         padding: 26px 32px;
         margin-bottom: 10px;
         position: relative;
         overflow: hidden;
         animation: fade-in-up 0.25s var(--sl-ease) both;
-        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 32px -12px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.38), 0 0 32px -12px rgba(216, 163, 72, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.08);
         transition: border-color 240ms var(--sl-ease), box-shadow 240ms var(--sl-ease);
     }
     .kpi-hero:hover {
-        border-color: rgba(56, 189, 248, 0.50);
-        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.44), 0 0 38px -10px rgba(56, 189, 248, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.10);
+        border-color: rgba(216, 163, 72, 0.50);
+        box-shadow: 0 8px 28px rgba(0, 0, 0, 0.44), 0 0 38px -10px rgba(216, 163, 72, 0.32), inset 0 1px 0 rgba(255, 255, 255, 0.10);
     }
     .kpi-hero::after {
         content: "";
@@ -102,7 +102,7 @@ STYLES = """
         left: 16%;
         right: 16%;
         height: 1.5px;
-        background: linear-gradient(90deg, transparent, #7dd3fc, #818cf8, transparent);
+        background: linear-gradient(90deg, transparent, #e7bc6a, #e7bc6a, transparent);
         pointer-events: none;
     }
     .kpi-hero::before {
@@ -131,12 +131,12 @@ STYLES = """
         font-size: clamp(1.7rem, 4.4vw, 2.9rem);
         font-weight: 700;
         letter-spacing: -0.05em;
-        color: #7dd3fc;
-        text-shadow: 0 0 28px rgba(56, 189, 248, 0.32);
+        color: #e7bc6a;
+        text-shadow: 0 0 28px rgba(216, 163, 72, 0.32);
         line-height: 1;
     }
     .kpi-hero-perf {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.85rem;
         font-weight: 700;
         margin-top: 4px;
@@ -144,11 +144,11 @@ STYLES = """
         align-items: center;
         gap: 4px;
     }
-    .kpi-hero-perf.positive { color: #34d399; }
-    .kpi-hero-perf.negative { color: #f87171; }
+    .kpi-hero-perf.positive { color: #3fb984; }
+    .kpi-hero-perf.negative { color: #e06c65; }
     
     .kpi-hero-sub {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.72rem;
         color: var(--sl-text-muted);
         letter-spacing: 0.2px;
@@ -184,7 +184,7 @@ STYLES = """
         left: 18% !important;
         right: 18% !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.55), transparent) !important;
         opacity: 0.65 !important;
         transition: opacity 240ms var(--sl-ease), left 240ms var(--sl-ease), right 240ms var(--sl-ease) !important;
     }
@@ -213,7 +213,7 @@ STYLES = """
         font-weight: 600 !important;
         text-transform: uppercase !important;
         letter-spacing: 0.08em !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         margin-bottom: 4px !important;
     }
 
@@ -221,10 +221,10 @@ STYLES = """
     .stMetric div[class*="stMetricValue"],
     div[class*="stMetric"] [data-testid="stMetricValue"],
     .stMetricCustom .metric-value-container {
-        color: #38bdf8 !important;
+        color: #d8a348 !important;
         font-weight: 800 !important;
         font-size: 1.15rem !important;
-        font-family: 'JetBrains Mono', monospace !important;
+        font-family: 'IBM Plex Mono', monospace !important;
         letter-spacing: -0.5px !important;
         text-shadow: none !important;
         display: flex !important;
@@ -234,20 +234,20 @@ STYLES = """
 
     /* Custom Metric Value inline delta styling */
     .stMetricCustom .value-main {
-        color: #38bdf8;
+        color: #d8a348;
         text-shadow: none;
     }
     .stMetricCustom .value-delta {
         font-size: 0.78rem !important;
         font-weight: 700 !important;
-        font-family: 'JetBrains Mono', monospace !important;
+        font-family: 'IBM Plex Mono', monospace !important;
     }
     .stMetricCustom .value-delta.positive {
-        color: #34d399 !important;
+        color: #3fb984 !important;
         text-shadow: none !important;
     }
     .stMetricCustom .value-delta.negative {
-        color: #f87171 !important;
+        color: #e06c65 !important;
         text-shadow: none !important;
     }
 
@@ -255,7 +255,7 @@ STYLES = """
     div[data-testid="stMetric"]:has(div[data-testid="stMetricDelta"] svg[style*="fill: rgb(9, 171, 59)"]) div[data-testid="stMetricValue"],
     div[data-testid="stMetric"]:has(div[data-testid="stMetricDelta"][style*="color: rgb(9, 171, 59)"]) div[data-testid="stMetricValue"],
     .stMetric:has(span[class*="stMetricDelta"][style*="color: rgb(9, 171, 59)"]) div[class*="stMetricValue"] {
-        color: #34d399 !important;
+        color: #3fb984 !important;
         text-shadow: none !important;
     }
 
@@ -263,7 +263,7 @@ STYLES = """
     div[data-testid="stMetric"]:has(div[data-testid="stMetricDelta"] svg[style*="fill: rgb(255, 43, 43)"]) div[data-testid="stMetricValue"],
     div[data-testid="stMetric"]:has(div[data-testid="stMetricDelta"][style*="color: rgb(255, 43, 43)"]) div[data-testid="stMetricValue"],
     .stMetric:has(span[class*="stMetricDelta"][style*="color: rgb(255, 43, 43)"]) div[class*="stMetricValue"] {
-        color: #f87171 !important;
+        color: #e06c65 !important;
         text-shadow: none !important;
     }
 
@@ -272,13 +272,13 @@ STYLES = """
     div[class*="stMetric"] [data-testid="stMetricDelta"] {
         font-size: 0.78rem !important;
         font-weight: 700 !important;
-        font-family: 'JetBrains Mono', monospace !important;
+        font-family: 'IBM Plex Mono', monospace !important;
     }
 
     /* --- STATUS STRIP — Diagnostic inline bar --- */
     .status-strip {
-        background: linear-gradient(135deg, rgba(11,14,22,0.6), rgba(9,12,18,0.7)) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(135deg, rgba(13, 13, 16, 0.6), rgba(11, 11, 14, 0.7)) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 8px !important;
         padding: 8px 16px !important;
         display: flex !important;
@@ -292,10 +292,10 @@ STYLES = """
         display: inline-flex;
         align-items: center;
         gap: 6px;
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.68rem;
         font-weight: 500;
-        color: #94a3b8;
+        color: #a1a1aa;
         letter-spacing: 0.4px;
         white-space: nowrap;
     }
@@ -305,12 +305,12 @@ STYLES = """
         border-radius: 50%;
         display: inline-block;
     }
-    .status-dot.green { background: #34d399; box-shadow: 0 0 6px rgba(52,211,153,0.5); }
-    .status-dot.red   { background: #f87171; box-shadow: 0 0 6px rgba(248,113,113,0.5); }
-    .status-dot.amber { background: #fbbf24; box-shadow: 0 0 6px rgba(251,191,36,0.5); }
-    .status-dot.gray  { background: #64748b; }
+    .status-dot.green { background: #3fb984; box-shadow: 0 0 6px rgba(63, 185, 132, 0.5); }
+    .status-dot.red   { background: #e06c65; box-shadow: 0 0 6px rgba(224, 108, 101, 0.5); }
+    .status-dot.amber { background: #e7bc6a; box-shadow: 0 0 6px rgba(231, 188, 106, 0.5); }
+    .status-dot.gray  { background: #71717a; }
     
-    .status-sep { color: #1e293b; margin: 0 16px; font-size: 0.75rem; }
+    .status-sep { color: #1f1f26; margin: 0 16px; font-size: 0.75rem; }
 
     @media (max-width: 780px) {
         .status-strip {
@@ -358,25 +358,25 @@ STYLES = """
         gap: 0;
         padding: 8px 16px;
         margin-bottom: 8px;
-        background: linear-gradient(135deg, rgba(11,14,22,0.7), rgba(9,12,18,0.8));
-        border: 1px solid rgba(148, 163, 184, 0.12);
+        background: linear-gradient(135deg, rgba(13, 13, 16, 0.7), rgba(11, 11, 14, 0.8));
+        border: 1px solid rgba(161, 161, 170, 0.12);
         border-radius: 8px;
     }
     .insight-item {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'IBM Plex Mono', monospace;
         font-size: 0.76rem;
-        color: #8fa0b5;
+        color: #a1a1aa;
         white-space: nowrap;
     }
-    .insight-ticker { color: #c8d8e8; font-weight: 700; }
+    .insight-ticker { color: #d4d4d8; font-weight: 700; }
     .insight-value  { font-weight: 700; }
-    .insight-value.positive { color: #34d399; }
-    .insight-value.negative { color: #f87171; }
-    .insight-value.neutral  { color: #38bdf8; }
-    .insight-sep { color: #2a3445; margin: 0 14px; font-size: 0.8rem; }
+    .insight-value.positive { color: #3fb984; }
+    .insight-value.negative { color: #e06c65; }
+    .insight-value.neutral  { color: #d8a348; }
+    .insight-sep { color: #2a2a32; margin: 0 14px; font-size: 0.8rem; }
 
     /* --- POSITION CARDS - Compact Premium Trading Card --- */
     .pos-card {
@@ -399,7 +399,7 @@ STYLES = """
         left: 16% !important;
         right: 16% !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.48), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.48), transparent) !important;
         opacity: 0.45 !important;
         transition: opacity 220ms var(--sl-ease), left 220ms var(--sl-ease), right 220ms var(--sl-ease) !important;
     }
@@ -408,33 +408,33 @@ STYLES = """
         position: absolute !important;
         top: 12% !important; bottom: 12% !important;
         left: 0 !important; width: 3px !important;
-        background: linear-gradient(180deg, #38bdf8, #34d399) !important;
+        background: linear-gradient(180deg, #d8a348, #3fb984) !important;
         border-radius: 0 3px 3px 0 !important;
-        box-shadow: 0 0 10px rgba(56, 189, 248, 0.45) !important;
+        box-shadow: 0 0 10px rgba(216, 163, 72, 0.45) !important;
         animation: none !important;
     }
-    .pos-card.profit { border-color: rgba(52, 211, 153, 0.20) !important; }
+    .pos-card.profit { border-color: rgba(63, 185, 132, 0.20) !important; }
     .pos-card.profit::after {
-        background: linear-gradient(180deg, #10b981, #34d399) !important;
-        box-shadow: 0 0 12px rgba(52, 211, 153, 0.50) !important;
+        background: linear-gradient(180deg, #3fb984, #3fb984) !important;
+        box-shadow: 0 0 12px rgba(63, 185, 132, 0.50) !important;
     }
-    .pos-card.loss { border-color: rgba(248, 113, 113, 0.20) !important; }
+    .pos-card.loss { border-color: rgba(224, 108, 101, 0.20) !important; }
     .pos-card.loss::after {
-        background: linear-gradient(180deg, #ef4444, #f87171) !important;
-        box-shadow: 0 0 12px rgba(248, 113, 113, 0.50) !important;
+        background: linear-gradient(180deg, #e06c65, #e06c65) !important;
+        box-shadow: 0 0 12px rgba(224, 108, 101, 0.50) !important;
     }
-    .pos-card.take-profit { border-color: rgba(52, 211, 153, 0.34) !important; }
+    .pos-card.take-profit { border-color: rgba(63, 185, 132, 0.34) !important; }
     .pos-card.take-profit::after {
-        background: linear-gradient(180deg, #10b981, #34d399) !important;
+        background: linear-gradient(180deg, #3fb984, #3fb984) !important;
         top: 6% !important; bottom: 6% !important;
-        box-shadow: 0 0 14px rgba(52, 211, 153, 0.60) !important;
+        box-shadow: 0 0 14px rgba(63, 185, 132, 0.60) !important;
         animation: none !important;
     }
-    .pos-card.stop-loss { border-color: rgba(248, 113, 113, 0.34) !important; }
+    .pos-card.stop-loss { border-color: rgba(224, 108, 101, 0.34) !important; }
     .pos-card.stop-loss::after {
-        background: linear-gradient(180deg, #ef4444, #f87171) !important;
+        background: linear-gradient(180deg, #e06c65, #e06c65) !important;
         top: 6% !important; bottom: 6% !important;
-        box-shadow: 0 0 14px rgba(248, 113, 113, 0.60) !important;
+        box-shadow: 0 0 14px rgba(224, 108, 101, 0.60) !important;
         animation: none !important;
     }
     .pos-card:hover {
@@ -445,12 +445,12 @@ STYLES = """
 
     /* Card sub-elements */
     .pos-card-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: 6px; }
-    .pos-ticker    { font-family:'JetBrains Mono',monospace; font-size:0.95rem; font-weight:700; color:#e4eaf4; letter-spacing:0.5px; }
+    .pos-ticker    { font-family:'IBM Plex Mono',monospace; font-size:0.95rem; font-weight:700; color:#e4e3dd; letter-spacing:0.5px; }
     .pos-name      { font-family:var(--sl-font-body); font-size:0.73rem; color:var(--sl-text-secondary); margin-top:2px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:220px; }
 
-    .pos-alert-badge { padding:2px 8px; border-radius:6px; font-size:0.58rem; font-weight:700; font-family:'Inter',sans-serif; letter-spacing:0.4px; white-space:nowrap; }
-    .pos-alert-badge.tp { background: rgba(16,185,129,0.15); color: #34d399; border: 1px solid rgba(16,185,129,0.28); }
-    .pos-alert-badge.sl { background: rgba(239,68,68,0.15);  color: #f87171; border: 1px solid rgba(239,68,68,0.28); }
+    .pos-alert-badge { padding:2px 8px; border-radius:6px; font-size:0.58rem; font-weight:700; font-family:'IBM Plex Sans',sans-serif; letter-spacing:0.4px; white-space:nowrap; }
+    .pos-alert-badge.tp { background: rgba(63, 185, 132, 0.15); color: #3fb984; border: 1px solid rgba(63, 185, 132, 0.28); }
+    .pos-alert-badge.sl { background: rgba(224, 108, 101, 0.15);  color: #e06c65; border: 1px solid rgba(224, 108, 101, 0.28); }
 
     .pos-grid {
         display: grid;
@@ -460,44 +460,44 @@ STYLES = """
     }
     .pos-field-label { font-family:var(--sl-font-body); font-size:0.64rem; font-weight:600; color:var(--sl-text-muted); text-transform:uppercase; letter-spacing:0.07em; margin-bottom:2px; }
     .pos-field-value { font-family:var(--sl-font-mono); font-size:0.84rem; font-weight:600; color:var(--sl-text-primary); }
-    .pos-field-value.positive { color: #34d399; }
-    .pos-field-value.negative { color: #f87171; }
+    .pos-field-value.positive { color: #3fb984; }
+    .pos-field-value.negative { color: #e06c65; }
 
     .pos-pnl-bar-wrap { background: rgba(255,255,255,0.03); border-radius: 2px; height: 2px; margin: 4px 0 6px; overflow: hidden; }
     .pos-pnl-bar      { height: 100%; border-radius: 2px; transition: width 0.6s cubic-bezier(0.25,0.46,0.45,0.94); }
-    .pos-pnl-bar.green { background: linear-gradient(90deg, #065f46, #10b981, #34d399); }
-    .pos-pnl-bar.red   { background: linear-gradient(90deg, #7f1d1d, #ef4444, #f87171); }
+    .pos-pnl-bar.green { background: linear-gradient(90deg, #065f46, #3fb984, #3fb984); }
+    .pos-pnl-bar.red   { background: linear-gradient(90deg, #7f1d1d, #e06c65, #e06c65); }
 
     .pos-card-footer { border-top: 1px solid rgba(255,255,255,0.03); padding-top: 6px; display: flex; justify-content: space-between; align-items: flex-end; }
     .pos-valor-label  { font-family:var(--sl-font-body); font-size:0.64rem; color:var(--sl-text-muted); text-transform:uppercase; letter-spacing:0.07em; }
-    .pos-valor-num    { font-family:'JetBrains Mono',monospace; font-size:0.96rem; font-weight:700; color:#e4eaf4; margin-top:2px; }
-    .pos-ganancia-num { font-family:'JetBrains Mono',monospace; font-size:0.82rem; font-weight:700; }
-    .pos-ganancia-num.positive { color: #34d399; }
-    .pos-ganancia-num.negative { color: #f87171; }
+    .pos-valor-num    { font-family:'IBM Plex Mono',monospace; font-size:0.96rem; font-weight:700; color:#e4e3dd; margin-top:2px; }
+    .pos-ganancia-num { font-family:'IBM Plex Mono',monospace; font-size:0.82rem; font-weight:700; }
+    .pos-ganancia-num.positive { color: #3fb984; }
+    .pos-ganancia-num.negative { color: #e06c65; }
 
     /* Notes toggle using native details/summary */
     .pos-notes { margin-top: 4px; border-top: 1px solid rgba(255,255,255,0.03); padding-top: 4px; }
     .pos-notes summary {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.63rem; font-weight: 600;
         color: var(--sl-text-muted); cursor: pointer;
         list-style: none; user-select: none;
         transition: color 0.2s ease;
     }
     .pos-notes summary::-webkit-details-marker { display: none; }
-    .pos-notes summary:hover { color: #8fa0b5; }
-    .pos-notes[open] summary { color: #8fa0b5; }
+    .pos-notes summary:hover { color: #a1a1aa; }
+    .pos-notes[open] summary { color: #a1a1aa; }
     .pos-notes-content {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.69rem; font-style: italic;
-        color: #718299; margin-top: 4px; line-height: 1.4; padding-left: 4px;
+        color: #71717a; margin-top: 4px; line-height: 1.4; padding-left: 4px;
     }
 
     /* --- CHARTS - Plotly / Altair Containers --- */
     div[data-testid="stVegaLiteChart"],
     div[data-testid="stPlotlyChart"] {
-        background: linear-gradient(160deg, rgba(12,16,26,0.65), rgba(8,11,18,0.8)) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(160deg, rgba(14, 14, 18, 0.65), rgba(10, 10, 13, 0.8)) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 12px !important;
         padding: 12px !important;
         transition: border-color 0.25s ease !important;
@@ -507,19 +507,19 @@ STYLES = """
     }
     div[data-testid="stVegaLiteChart"]:hover,
     div[data-testid="stPlotlyChart"]:hover {
-        border-color: rgba(56, 189, 248, 0.28) !important;
+        border-color: rgba(216, 163, 72, 0.28) !important;
     }
 
     /* --- BUTTONS - Premium Action Buttons --- */
     button:not(.st-key-topbar_nav *) {
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
     }
     div[data-testid="column"]:not(.st-key-topbar_nav *) button,
     .stButton:not(.st-key-topbar_nav *) button,
     div[class*="stButton"]:not(.st-key-topbar_nav *) button {
-        background: linear-gradient(145deg, #182133, #131a29) !important;
-        border: 1px solid rgba(100,116,139,0.18) !important;
-        color: #8fa0b5 !important;
+        background: linear-gradient(145deg, #18181e, #141418) !important;
+        border: 1px solid rgba(113, 113, 122, 0.18) !important;
+        color: #a1a1aa !important;
         border-radius: 8px !important;
         padding: 6px 12px !important;
         font-weight: 600 !important;
@@ -531,9 +531,9 @@ STYLES = """
     div[data-testid="column"]:not(.st-key-topbar_nav *) button:hover,
     .stButton:not(.st-key-topbar_nav *) button:hover,
     div[class*="stButton"]:not(.st-key-topbar_nav *) button:hover {
-        background: linear-gradient(145deg, #1a2038, #182133) !important;
-        border-color: rgba(56, 189, 248, 0.28) !important;
-        color: #38bdf8 !important;
+        background: linear-gradient(145deg, #1a1a21, #18181e) !important;
+        border-color: rgba(216, 163, 72, 0.28) !important;
+        color: #d8a348 !important;
         box-shadow: 0 4px 14px rgba(0,0,0,0.35) !important;
     }
 
@@ -549,13 +549,13 @@ STYLES = """
         border-top: none !important;
         padding: 6px 0 !important;
         font-size: 0.72rem !important;
-        background: linear-gradient(145deg, #111723, #0d121c) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(145deg, #111115, #0e0e11) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
     }
     div:has(> .pos-card) + div button:hover {
-        background: linear-gradient(145deg, #14192b, #131a29) !important;
-        border-color: rgba(56, 189, 248, 0.28) !important;
-        color: #38bdf8 !important;
+        background: linear-gradient(145deg, #15151a, #141418) !important;
+        border-color: rgba(216, 163, 72, 0.28) !important;
+        color: #d8a348 !important;
     }
 
     /* Primary buttons (excluye secundarios Cancelar / Eliminar dentro de formularios) */
@@ -563,21 +563,27 @@ STYLES = """
     [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"],
     [data-testid="stFormSubmitButton"] button[data-testid="baseButton-primaryFormSubmit"],
     button[class*="baseButton-primary"]:not(.st-key-topbar_nav *) {
-        background: linear-gradient(135deg, #38bdf8 0%, #0284c7 100%) !important;
-        border: 1px solid rgba(56, 189, 248, 0.30) !important;
-        color: #ffffff !important;
-        font-weight: 700 !important;
-        letter-spacing: 0.2px !important;
-        box-shadow: 0 4px 14px rgba(0,0,0,0.3) !important;
+        background: #f4f3ee !important;
+        border: 1px solid #f4f3ee !important;
+        color: #09090b !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.01em !important;
+        box-shadow: none !important;
         animation: none !important;
+    }
+    button[kind="primary"]:not(.st-key-topbar_nav *) :is(p, span),
+    [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"] :is(p, span),
+    [data-testid="stFormSubmitButton"] button[data-testid="baseButton-primaryFormSubmit"] :is(p, span) {
+        color: #09090b !important;
     }
     button[kind="primary"]:not(.st-key-topbar_nav *):hover,
     [data-testid="stFormSubmitButton"] button[kind="primaryFormSubmit"]:hover,
     [data-testid="stFormSubmitButton"] button[data-testid="baseButton-primaryFormSubmit"]:hover,
     button[class*="baseButton-primary"]:not(.st-key-topbar_nav *):hover {
-        background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 100%) !important;
-        border-color: rgba(56, 189, 248, 0.39) !important;
-        box-shadow: 0 6px 16px rgba(0,0,0,0.4) !important;
+        background: #e7bc6a !important;
+        border-color: #e7bc6a !important;
+        color: #09090b !important;
+        box-shadow: none !important;
         transform: translateY(-1px) !important;
     }
 
@@ -586,8 +592,8 @@ STYLES = """
     .stForm,
     form,
     div[class*="stForm"] {
-        background: linear-gradient(160deg, rgba(13,17,27,0.85), rgba(9,12,19,0.95)) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(160deg, rgba(15, 15, 18, 0.85), rgba(11, 11, 14, 0.95)) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 14px !important;
         padding: 20px 24px !important;
         box-shadow: 0 6px 32px rgba(0,0,0,0.45) !important;
@@ -596,16 +602,16 @@ STYLES = """
 
     /* Universal Form Control Selectors */
     input, select, textarea, [data-baseweb="select"] {
-        background-color: #0d121c !important;
-        border: 1px solid rgba(100,116,139,0.15) !important;
+        background-color: #0e0e11 !important;
+        border: 1px solid rgba(113, 113, 122, 0.15) !important;
         border-radius: 8px !important;
-        color: #aab8ca !important;
-        font-family: 'Inter', sans-serif !important;
+        color: #a1a1aa !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     }
     input:focus, select:focus, textarea:focus, [data-baseweb="select"]:focus-within {
-        border-color: rgba(56, 189, 248, 0.35) !important;
-        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.06) !important;
+        border-color: rgba(216, 163, 72, 0.35) !important;
+        box-shadow: 0 0 0 3px rgba(216, 163, 72, 0.06) !important;
     }
 
     /* Form & Selectbox label typography - 100% harmonized with Ranking */
@@ -619,10 +625,10 @@ STYLES = """
         margin-bottom: 0.25rem !important;
         display: flex !important;
         align-items: center !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
     }
@@ -632,10 +638,10 @@ STYLES = """
     div[data-testid="stNumberInput"] label p,
     div[data-testid="stDateInput"] label p,
     div[data-testid="stTextInput"] label p {
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
         margin: 0 !important;
@@ -677,13 +683,13 @@ STYLES = """
     .st-key-btn_cartera_real button:hover,
     section[data-testid="stMain"] .st-key-btn_cartera_simulada div.stButton button:hover,
     section[data-testid="stMain"] .st-key-btn_cartera_real div.stButton button:hover {
-        background: rgba(56, 189, 248, 0.08) !important;
-        border-color: rgba(56, 189, 248, 0.34) !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        border-color: rgba(216, 163, 72, 0.34) !important;
     }
 
     .st-key-btn_cartera_simulada button:hover *,
     .st-key-btn_cartera_real button:hover * {
-        color: #f8fafc !important;
+        color: #f4f3ee !important;
     }
 
     /* CARTERA ACTIVA / SELECCIONADA (Resplandor Cyan Neón Sutil) */
@@ -693,9 +699,9 @@ STYLES = """
     section[data-testid="stMain"] .st-key-btn_cartera_real div.stButton button[kind="primary"],
     section[data-testid="stMain"] .st-key-btn_cartera_simulada div[data-testid="stButton"] button[data-testid="baseButton-primary"],
     section[data-testid="stMain"] .st-key-btn_cartera_real div[data-testid="stButton"] button[data-testid="baseButton-primary"] {
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.20) 0%, rgba(99, 102, 241, 0.12) 100%) !important;
-        border: 1.5px solid rgba(56, 189, 248, 0.65) !important;
-        box-shadow: 0 0 22px -6px rgba(56, 189, 248, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
+        background: linear-gradient(135deg, rgba(216, 163, 72, 0.20) 0%, rgba(216, 163, 72, 0.12) 100%) !important;
+        border: 1.5px solid rgba(216, 163, 72, 0.65) !important;
+        box-shadow: 0 0 22px -6px rgba(216, 163, 72, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.14) !important;
     }
 
     .st-key-btn_cartera_simulada button[kind="primary"] *,
@@ -717,11 +723,11 @@ STYLES = """
     section[data-testid="stMain"] .st-key-btn_filtro_ytd div.stButton button,
     section[data-testid="stMain"] .st-key-btn_filtro_1a div.stButton button,
     section[data-testid="stMain"] .st-key-btn_filtro_todo div.stButton button {
-        background: #111723 !important;
+        background: #111115 !important;
         border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        color: #64748b !important;
+        color: #71717a !important;
         font-weight: 600 !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         border-radius: 8px !important;
         font-size: 0.80rem !important;
         padding: 6px 12px !important;
@@ -735,7 +741,7 @@ STYLES = """
     .st-key-btn_filtro_ytd button *,
     .st-key-btn_filtro_1a button *,
     .st-key-btn_filtro_todo button * {
-        color: #64748b !important;
+        color: #71717a !important;
         font-weight: 600 !important;
     }
 
@@ -744,8 +750,8 @@ STYLES = """
     .st-key-btn_filtro_ytd button:hover,
     .st-key-btn_filtro_1a button:hover,
     .st-key-btn_filtro_todo button:hover {
-        background: rgba(56, 189, 248, 0.04) !important;
-        border-color: rgba(56, 189, 248, 0.2) !important;
+        background: rgba(216, 163, 72, 0.04) !important;
+        border-color: rgba(216, 163, 72, 0.2) !important;
     }
 
     .st-key-btn_filtro_1m button:hover *,
@@ -753,7 +759,7 @@ STYLES = """
     .st-key-btn_filtro_ytd button:hover *,
     .st-key-btn_filtro_1a button:hover *,
     .st-key-btn_filtro_todo button:hover * {
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
     }
 
     /* FILTRO DE TIEMPO ACTIVO (Idéntico a Cartera Simulada / Real: Cyan Glow + Borde Cyan Neón) */
@@ -777,9 +783,9 @@ STYLES = """
     section[data-testid="stMain"] .st-key-btn_filtro_ytd div[data-testid="stButton"] button[data-testid="baseButton-primary"],
     section[data-testid="stMain"] .st-key-btn_filtro_1a div[data-testid="stButton"] button[data-testid="baseButton-primary"],
     section[data-testid="stMain"] .st-key-btn_filtro_todo div[data-testid="stButton"] button[data-testid="baseButton-primary"] {
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.20) 0%, rgba(99, 102, 241, 0.12) 100%) !important;
-        border: 1.5px solid rgba(56, 189, 248, 0.60) !important;
-        box-shadow: 0 0 18px -5px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+        background: linear-gradient(135deg, rgba(216, 163, 72, 0.20) 0%, rgba(216, 163, 72, 0.12) 100%) !important;
+        border: 1.5px solid rgba(216, 163, 72, 0.60) !important;
+        box-shadow: 0 0 18px -5px rgba(216, 163, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
     }
 
     .st-key-btn_filtro_1m button[kind="primary"] *,
@@ -809,11 +815,11 @@ STYLES = """
     div[data-testid="stDialog"] .st-key-dlg_tipo_ingreso div.stButton button,
     div[data-testid="stDialog"] .st-key-dlg_tipo_retirada div.stButton button,
     div[data-testid="stDialog"] .st-key-dlg_tipo_comision div.stButton button {
-        background: #111723 !important;
+        background: #111115 !important;
         border: 1px solid rgba(255, 255, 255, 0.08) !important;
-        color: #64748b !important;
+        color: #71717a !important;
         font-weight: 600 !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         border-radius: 8px !important;
         font-size: 0.78rem !important;
         padding: 8px 4px !important;
@@ -828,7 +834,7 @@ STYLES = """
     .st-key-dlg_tipo_ingreso button *,
     .st-key-dlg_tipo_retirada button *,
     .st-key-dlg_tipo_comision button * {
-        color: #64748b !important;
+        color: #71717a !important;
         font-weight: 600 !important;
     }
 
@@ -838,8 +844,8 @@ STYLES = """
     .st-key-dlg_tipo_ingreso button:hover,
     .st-key-dlg_tipo_retirada button:hover,
     .st-key-dlg_tipo_comision button:hover {
-        background: rgba(56, 189, 248, 0.04) !important;
-        border-color: rgba(56, 189, 248, 0.2) !important;
+        background: rgba(216, 163, 72, 0.04) !important;
+        border-color: rgba(216, 163, 72, 0.2) !important;
     }
 
     .st-key-dlg_tipo_compra button:hover *,
@@ -848,7 +854,7 @@ STYLES = """
     .st-key-dlg_tipo_ingreso button:hover *,
     .st-key-dlg_tipo_retirada button:hover *,
     .st-key-dlg_tipo_comision button:hover * {
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
     }
 
     /* BOTÓN TIPO DE OPERACIÓN ACTIVO (Resplandor Cyan Neón Destacado) */
@@ -870,8 +876,8 @@ STYLES = """
     div[data-testid="stDialog"] .st-key-dlg_tipo_ingreso div.stButton button[data-testid="baseButton-primary"],
     div[data-testid="stDialog"] .st-key-dlg_tipo_retirada div.stButton button[data-testid="baseButton-primary"],
     div[data-testid="stDialog"] .st-key-dlg_tipo_comision div.stButton button[data-testid="baseButton-primary"] {
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(16, 185, 129, 0.10) 100%) !important;
-        border: 1.5px solid #38bdf8 !important;
+        background: linear-gradient(135deg, rgba(216, 163, 72, 0.18) 0%, rgba(63, 185, 132, 0.10) 100%) !important;
+        border: 1.5px solid #d8a348 !important;
         box-shadow: none !important;
     }
 
@@ -895,22 +901,22 @@ STYLES = """
     @keyframes glow-pulse-amber-cta {
         0%, 100% {
             box-shadow: none;
-            border-color: rgba(245, 158, 11, 0.45);
+            border-color: rgba(216, 163, 72, 0.45);
         }
         50% {
             box-shadow: none;
-            border-color: rgba(245, 158, 11, 0.95);
+            border-color: rgba(216, 163, 72, 0.95);
         }
     }
 
     .st-key-btn_cta_nueva_op button,
     section[data-testid="stMain"] .st-key-btn_cta_nueva_op div.stButton button,
     section[data-testid="stMain"] .st-key-btn_cta_nueva_op div[data-testid="stButton"] button {
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.14) 0%, rgba(245, 158, 11, 0.05) 100%) !important;
+        background: linear-gradient(135deg, rgba(216, 163, 72, 0.14) 0%, rgba(216, 163, 72, 0.05) 100%) !important;
         border-width: 1px !important;
         border-style: solid !important;
-        border-color: rgba(245, 158, 11, 0.45);
-        color: #fbbf24 !important;
+        border-color: rgba(216, 163, 72, 0.45);
+        color: #e7bc6a !important;
         font-weight: 700 !important;
         font-size: 0.92rem !important;
         letter-spacing: 0.02em !important;
@@ -922,27 +928,27 @@ STYLES = """
 
     .st-key-btn_cta_nueva_op button *,
     section[data-testid="stMain"] .st-key-btn_cta_nueva_op div.stButton button * {
-        color: #fbbf24 !important;
+        color: #e7bc6a !important;
         font-weight: 700 !important;
     }
 
     .st-key-btn_cta_nueva_op button:hover,
     section[data-testid="stMain"] .st-key-btn_cta_nueva_op div.stButton button:hover {
-        background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%) !important;
-        border-color: #fbbf24 !important;
-        box-shadow: 0 0 24px -5px rgba(245, 158, 11, 0.55) !important;
-        transform: translateY(-2px) !important;
+        background: #e7bc6a !important;
+        border-color: #e7bc6a !important;
+        box-shadow: none !important;
+        transform: translateY(-1px) !important;
     }
 
     .st-key-btn_cta_nueva_op button:hover * {
-        color: #ffffff !important;
+        color: #09090b !important;
     }
 
     /* Selector premium de tipos de operación en el formulario */
     form div[data-testid="stSegmentedControl"],
     div[data-testid="stForm"] div[data-testid="stSegmentedControl"] {
-        background: rgba(8,10,18,0.95) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: rgba(10, 10, 13, 0.95) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 12px !important;
         padding: 6px !important;
         margin-bottom: 12px !important;
@@ -975,21 +981,21 @@ STYLES = """
     /* --- EXPANDERS --- */
     div[data-testid="stExpander"],
     .stExpander {
-        background: linear-gradient(160deg, #111723, #0d121c) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(160deg, #111115, #0e0e11) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 12px !important;
         overflow: hidden !important;
         box-shadow: 0 4px 20px rgba(0,0,0,0.3) !important;
         transition: border-color 0.25s ease !important;
     }
     div[data-testid="stExpander"]:hover,
-    .stExpander:hover { border-color: rgba(56, 189, 248, 0.28) !important; }
+    .stExpander:hover { border-color: rgba(216, 163, 72, 0.28) !important; }
 
     /* --- DataFrames --- */
     div[data-testid="stDataFrame"],
     .stDataFrame {
-        background: linear-gradient(160deg, #131a29, #111723) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(160deg, #141418, #111115) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 8px !important;
     }
     /* Hover in DataFrame rows */
@@ -997,7 +1003,7 @@ STYLES = """
         background-color: rgba(255,255,255,0.02) !important;
     }
 
-    /* --- Typography (armonizada con Plus Jakarta Sans + Inter) --- */
+    /* --- Typography (armonizada con IBM Plex Sans + Inter) --- */
     h1, h2, h3, h4, h5, h6 {
         font-family: var(--sl-font-display) !important;
     }
@@ -1015,7 +1021,7 @@ STYLES = """
     /* --- GRADIENT DIVIDER (Harmonized glowing line with Ranking) --- */
     .grad-divider {
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.28), transparent);
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.28), transparent);
         margin: 24px 0 20px;
     }
 
@@ -1031,9 +1037,9 @@ STYLES = """
         display: inline-block !important;
         width: 3px !important;
         height: 1rem !important;
-        background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 55%, #6366f1 100%) !important;
+        background: linear-gradient(180deg, #e7bc6a 0%, #d8a348 55%, #d8a348 100%) !important;
         border-radius: 999px !important;
-        box-shadow: 0 0 10px rgba(56, 189, 248, 0.58) !important;
+        box-shadow: 0 0 10px rgba(216, 163, 72, 0.58) !important;
         flex-shrink: 0 !important;
     }
     .cartera-section-meta {
@@ -1043,12 +1049,12 @@ STYLES = """
         letter-spacing: 0.08em;
     }
     .active-counter-badge {
-        font-family: 'JetBrains Mono', monospace !important;
+        font-family: 'IBM Plex Mono', monospace !important;
         font-size: 0.72rem !important;
         font-weight: 700 !important;
-        color: #38bdf8 !important;
-        background: rgba(56, 189, 248, 0.08) !important;
-        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        color: #d8a348 !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        border: 1px solid rgba(216, 163, 72, 0.25) !important;
         border-radius: 6px !important;
         padding: 2px 8px !important;
         letter-spacing: 0.5px !important;
@@ -1057,7 +1063,7 @@ STYLES = """
 
     /* --- CHROMATIC SECTOR PILLS (Harmonized with Ranking) --- */
     .cartera-sec-pill {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.58rem;
         font-weight: 700;
         letter-spacing: 0.4px;
@@ -1068,17 +1074,17 @@ STYLES = """
         align-items: center;
         white-space: nowrap;
     }
-    .sec-tech    { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
-    .sec-fin     { background: rgba(251, 191, 36, 0.12); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
-    .sec-health  { background: rgba(52, 211, 153, 0.12); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
+    .sec-tech    { background: rgba(216, 163, 72, 0.12); color: #d8a348; border: 1px solid rgba(216, 163, 72, 0.3); }
+    .sec-fin     { background: rgba(231, 188, 106, 0.12); color: #e7bc6a; border: 1px solid rgba(231, 188, 106, 0.3); }
+    .sec-health  { background: rgba(63, 185, 132, 0.12); color: #3fb984; border: 1px solid rgba(63, 185, 132, 0.3); }
     .sec-energy  { background: rgba(251, 146, 60, 0.12); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.3); }
-    .sec-consume { background: rgba(192, 132, 252, 0.12); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.3); }
-    .sec-default { background: rgba(148, 163, 184, 0.10); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
+    .sec-consume { background: rgba(231, 188, 106, 0.12); color: #e7bc6a; border: 1px solid rgba(231, 188, 106, 0.3); }
+    .sec-default { background: rgba(161, 161, 170, 0.10); color: #a1a1aa; border: 1px solid rgba(161, 161, 170, 0.25); }
 
     /* --- TERMINAL EMPTY STATE SHELL (Harmonized with Ranking Inspector) --- */
     .cartera-empty-shell {
-        background: linear-gradient(180deg, #121826 0%, #0e1420 100%);
-        border: 1px dashed rgba(148, 163, 184, 0.22);
+        background: linear-gradient(180deg, #121216 0%, #0e0e11 100%);
+        border: 1px dashed rgba(161, 161, 170, 0.22);
         border-radius: 14px;
         padding: 32px 24px;
         text-align: center;
@@ -1092,16 +1098,16 @@ STYLES = """
         margin-bottom: 8px;
     }
     .cartera-empty-title {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 1.02rem;
         font-weight: 700;
-        color: #e2e8f0;
+        color: #e4e3dd;
         margin-bottom: 6px;
     }
     .cartera-empty-desc {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.82rem;
-        color: #64748b;
+        color: #71717a;
         max-width: 520px;
         margin: 0 auto;
         line-height: 1.5;
@@ -1124,30 +1130,30 @@ STYLES = """
         gap: 3px;
         transition: border-color 0.2s ease;
     }
-    .pnl-pill:hover { border-color: rgba(56, 189, 248, 0.28); }
+    .pnl-pill:hover { border-color: rgba(216, 163, 72, 0.28); }
     .pnl-pill-label {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.63rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.08em;
-        color: #78879c;
+        color: #71717a;
     }
     .pnl-pill-val {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'IBM Plex Mono', monospace;
         font-size: 0.96rem;
         font-weight: 700;
-        color: #e2e8f0;
+        color: #e4e3dd;
         font-variant-numeric: tabular-nums;
     }
-    .pnl-pill-val.pos { color: #34d399; }
-    .pnl-pill-val.neg { color: #f87171; }
-    .pnl-pill-val.div { color: #38bdf8; }
-    .pnl-pill-val.fee { color: #fbbf24; }
+    .pnl-pill-val.pos { color: #3fb984; }
+    .pnl-pill-val.neg { color: #e06c65; }
+    .pnl-pill-val.div { color: #d8a348; }
+    .pnl-pill-val.fee { color: #e7bc6a; }
 
     .order-preview-box {
-        background: rgba(15, 23, 42, 0.72);
-        border: 1px solid rgba(56, 189, 248, 0.22);
+        background: rgba(16, 16, 20, 0.72);
+        border: 1px solid rgba(216, 163, 72, 0.22);
         border-radius: 10px;
         padding: 10px 14px;
         margin: 8px 0 6px 0;
@@ -1156,16 +1162,16 @@ STYLES = """
         align-items: center;
         flex-wrap: wrap;
         gap: 8px;
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.80rem;
-        color: #cbd5e1;
+        color: #d4d4d8;
     }
     .order-preview-box.warn {
-        border-color: rgba(239, 68, 68, 0.45);
-        background: rgba(239, 68, 68, 0.08);
+        border-color: rgba(224, 108, 101, 0.45);
+        background: rgba(224, 108, 101, 0.08);
     }
     .order-preview-mono {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'IBM Plex Mono', monospace;
         font-weight: 700;
     }
 
@@ -1625,13 +1631,13 @@ def _renderizar_grafico_evolucion():
             extra_series_cap = [{
                 "label": "Capital Aportado",
                 "data": [float(v) for v in df_historial['capital_aportado'].tolist()],
-                "color": "#f59e0b",
+                "color": "#d8a348",
                 "dash": [6, 4],
                 "width": 1.6,
             }]
 
     # Color: verde si patrimonio subió, rojo si bajó
-    line_color = "#10B981" if prices[-1] >= prices[0] else "#EF4444"
+    line_color = "#3fb984" if prices[-1] >= prices[0] else "#e06c65"
 
     # Tick labels: 5 puntos equidistantes en el eje X
     n_ticks = min(5, len(labels))
@@ -1690,16 +1696,16 @@ def _renderizar_distribucion_cartera():
     tipo_cartera = st.session_state.get("tipo_cartera_activa", "SIMULADA")
     empresas = obtener_distribucion_empresas_filtrada(tipo_cartera)
 
-    # Paleta de colores satinada en concordancia con el tema Obsidian Slate
+    # Paleta institucional sobria — Obsidiana & Oro Bursátil (Financial Times / Bloomberg)
     PREMIUM_PALETTE = [
-        {"fill": "rgba(56, 189, 248, 0.16)", "line": "#38bdf8"},   # Azul Cielo Satinado
-        {"fill": "rgba(52, 211, 153, 0.16)", "line": "#34d399"},   # Esmeralda Suave
-        {"fill": "rgba(129, 140, 248, 0.16)", "line": "#818cf8"},  # Índigo
-        {"fill": "rgba(251, 191, 36, 0.16)", "line": "#fbbf24"},   # Ámbar Suave
-        {"fill": "rgba(96, 165, 250, 0.16)", "line": "#60a5fa"},   # Azul Acero
-        {"fill": "rgba(244, 114, 182, 0.16)", "line": "#f472b6"},  # Rosa Satinado
-        {"fill": "rgba(45, 212, 191, 0.16)", "line": "#2dd4bf"},   # Turquesa Suave
-        {"fill": "rgba(167, 139, 250, 0.16)", "line": "#a78bfa"}   # Lavanda
+        {"fill": "rgba(216, 163, 72, 0.20)", "line": "#d8a348"},  # Oro Bursátil
+        {"fill": "rgba(244, 243, 238, 0.14)", "line": "#d4d4d8"}, # Marfil Plata
+        {"fill": "rgba(63, 185, 132, 0.18)", "line": "#3fb984"},  # Esmeralda Sobria
+        {"fill": "rgba(196, 140, 82, 0.18)", "line": "#c48c52"},  # Bronce Cálido
+        {"fill": "rgba(138, 154, 173, 0.18)", "line": "#8a9aad"}, # Acero Neutro
+        {"fill": "rgba(224, 108, 101, 0.18)", "line": "#e06c65"}, # Coral Terracota
+        {"fill": "rgba(163, 148, 114, 0.18)", "line": "#a39472"}, # Arena Institucional
+        {"fill": "rgba(133, 133, 142, 0.20)", "line": "#a1a1aa"}  # Grafito
     ]
 
     sector_to_color = {}
@@ -1746,7 +1752,7 @@ def _renderizar_distribucion_cartera():
                     marker_line_width=1.5,
                     texttemplate='<b>%{x:.1f}%</b>',
                     textposition='outside',
-                    textfont=dict(family="JetBrains Mono, monospace", size=11, color=colors_line),
+                    textfont=dict(family="IBM Plex Mono, monospace", size=11, color=colors_line),
                     cliponaxis=False,
                     hovertemplate="<b>Sector:</b> %{customdata[1]}<br><b>Porcentaje:</b> %{x:.1f}%<br><b>Valor:</b> %{customdata[0]:,.2f} €<extra></extra>",
                     customdata=df_sectores[['valor', 'sector']].values
@@ -1760,13 +1766,13 @@ def _renderizar_distribucion_cartera():
                     showlegend=False,
                     height=250,
                     hoverlabel=dict(
-                        bgcolor="#131a29",
-                        bordercolor="rgba(148, 163, 184, 0.22)",
-                        font=dict(family="Inter, sans-serif", size=12, color="#f1f5f9")
+                        bgcolor="#141418",
+                        bordercolor="rgba(161, 161, 170, 0.22)",
+                        font=dict(family="IBM Plex Sans, sans-serif", size=12, color="#f4f3ee")
                     ),
                     xaxis=dict(
                         showgrid=True, 
-                        gridcolor="rgba(148, 163, 184, 0.07)",
+                        gridcolor="rgba(161, 161, 170, 0.07)",
                         zeroline=False,
                         showline=False,
                         ticks="",
@@ -1775,7 +1781,7 @@ def _renderizar_distribucion_cartera():
                         tickvals=[0, 20, 40, 60, 80, 100],
                         ticktext=["0%", "20%", "40%", "60%", "80%", "100%"],
                         fixedrange=True,
-                        tickfont=dict(family="Inter, sans-serif", size=10, color="#64748b")
+                        tickfont=dict(family="IBM Plex Sans, sans-serif", size=10, color="#71717a")
                     ),
                     yaxis=dict(
                         showgrid=False,
@@ -1785,7 +1791,7 @@ def _renderizar_distribucion_cartera():
                         ticks="",
                         title=None,
                         fixedrange=True,
-                        tickfont=dict(family="Inter, sans-serif", size=10.5, color="#94a3b8")
+                        tickfont=dict(family="IBM Plex Sans, sans-serif", size=10.5, color="#a1a1aa")
                     )
                 )
 
@@ -1843,7 +1849,7 @@ def _renderizar_distribucion_cartera():
                     marker_line_width=1.5,
                     texttemplate='<b>%{x:.1f}%</b>',
                     textposition='outside',
-                    textfont=dict(family="JetBrains Mono, monospace", size=11, color=colors_line),
+                    textfont=dict(family="IBM Plex Mono, monospace", size=11, color=colors_line),
                     cliponaxis=False,
                     hovertemplate="<b>Empresa:</b> %{customdata[2]} (%{customdata[0]})<br><b>Sector:</b> %{customdata[3]}<br><b>Porcentaje:</b> %{x:.1f}%<br><b>Valor:</b> %{customdata[1]:,.2f} €<extra></extra>",
                     customdata=df_empresas[['ticker', 'valor', 'nombre', 'sector']].values
@@ -1857,13 +1863,13 @@ def _renderizar_distribucion_cartera():
                     showlegend=False,
                     height=250,
                     hoverlabel=dict(
-                        bgcolor="#131a29",
-                        bordercolor="rgba(148, 163, 184, 0.22)",
-                        font=dict(family="Inter, sans-serif", size=12, color="#f1f5f9")
+                        bgcolor="#141418",
+                        bordercolor="rgba(161, 161, 170, 0.22)",
+                        font=dict(family="IBM Plex Sans, sans-serif", size=12, color="#f4f3ee")
                     ),
                     xaxis=dict(
                         showgrid=True, 
-                        gridcolor="rgba(148, 163, 184, 0.07)",
+                        gridcolor="rgba(161, 161, 170, 0.07)",
                         zeroline=False,
                         showline=False,
                         ticks="",
@@ -1872,7 +1878,7 @@ def _renderizar_distribucion_cartera():
                         tickvals=[0, 20, 40, 60, 80, 100],
                         ticktext=["0%", "20%", "40%", "60%", "80%", "100%"],
                         fixedrange=True,
-                        tickfont=dict(family="Inter, sans-serif", size=10, color="#64748b")
+                        tickfont=dict(family="IBM Plex Sans, sans-serif", size=10, color="#71717a")
                     ),
                     yaxis=dict(
                         showgrid=False,
@@ -1882,7 +1888,7 @@ def _renderizar_distribucion_cartera():
                         ticks="",
                         title=None,
                         fixedrange=True,
-                        tickfont=dict(family="Inter, sans-serif", size=10.5, color="#94a3b8")
+                        tickfont=dict(family="IBM Plex Sans, sans-serif", size=10.5, color="#a1a1aa")
                     )
                 )
 
@@ -2047,7 +2053,7 @@ def _renderizar_cards_posiciones():
             precio_break_even = coste_total_compra / pos['acciones'] if pos['acciones'] > 0 else 0.0
 
             # Determinar color según ganancia
-            color_ganancia = "#10b981" if ganancia_abs >= 0 else "#ef4444"
+            color_ganancia = "#3fb984" if ganancia_abs >= 0 else "#e06c65"
             signo = "+" if ganancia_abs >= 0 else ""
 
             # Determinar clase de alerta para el borde y el LED lateral (solo si hay cotización válida)
@@ -2249,13 +2255,13 @@ def _dialog_nueva_operacion():
     st.markdown("""
     <style>
         div[data-testid="stDialog"] > div {
-            background: #111723 !important;
-            border: 1px solid rgba(148, 163, 184, 0.12) !important;
+            background: #111115 !important;
+            border: 1px solid rgba(161, 161, 170, 0.12) !important;
             border-radius: 16px !important;
         }
         div[data-testid="stDialog"] h2 {
             color: #ffffff !important;
-            font-family: 'Inter', sans-serif !important;
+            font-family: 'IBM Plex Sans', sans-serif !important;
             font-weight: 700 !important;
         }
     </style>
@@ -2275,7 +2281,7 @@ def _dialog_nueva_operacion():
 
     tipo_operacion = st.session_state["tipo_operacion_dialog"]
 
-    st.markdown('<div style="font-family:Inter,sans-serif;font-size:0.75rem;font-weight:600;color:#64748b;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Tipo de Operación</div>', unsafe_allow_html=True)
+    st.markdown('<div style="font-family:Inter,sans-serif;font-size:0.75rem;font-weight:600;color:#71717a;text-transform:uppercase;letter-spacing:1px;margin-bottom:8px;">Tipo de Operación</div>', unsafe_allow_html=True)
 
     c1, c2, c3, c4, c5, c6 = st.columns(6)
 
@@ -2370,9 +2376,9 @@ def _dialog_nueva_operacion():
         insuf_c = coste_est_c > (liq_disp_c + 0.001)
         box_cls = "order-preview-box warn" if insuf_c else "order-preview-box"
         estado_txt = (
-            f'<span style="color:#f87171;font-weight:700;">Saldo insuficiente (máx. {max_acc_aseq:.2f} acc.)</span>'
+            f'<span style="color:#e06c65;font-weight:700;">Saldo insuficiente (máx. {max_acc_aseq:.2f} acc.)</span>'
             if insuf_c
-            else f'<span style="color:#34d399;">Saldo suficiente (máx. {max_acc_aseq:.2f} acc.)</span>'
+            else f'<span style="color:#3fb984;">Saldo suficiente (máx. {max_acc_aseq:.2f} acc.)</span>'
         )
         st.html(
             f'<div class="{box_cls}">'
@@ -2849,13 +2855,13 @@ def show():
 _DIALOG_CSS = """
 <style>
     div[data-testid="stDialog"] > div {
-        background: #111723 !important;
-        border: 1px solid rgba(148, 163, 184, 0.14) !important;
+        background: #111115 !important;
+        border: 1px solid rgba(161, 161, 170, 0.14) !important;
         border-radius: 16px !important;
     }
     div[data-testid="stDialog"] h2 {
         color: #ffffff !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-weight: 700 !important;
     }
 </style>

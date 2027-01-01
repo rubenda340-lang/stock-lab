@@ -229,35 +229,35 @@ def render_mini_list_row(row, metric_type):
     if metric_type == 'variacion':
         val = row['variacion']
         signo = "+" if val >= 0 else ""
-        color_badge = "#34d399" if val >= 0 else "#f87171"
-        bg_badge = "rgba(16, 185, 129, 0.12)" if val >= 0 else "rgba(239, 68, 68, 0.12)"
+        color_badge = "#3fb984" if val >= 0 else "#e06c65"
+        bg_badge = "rgba(63, 185, 132, 0.12)" if val >= 0 else "rgba(224, 108, 101, 0.12)"
         texto_badge = f"{signo}{val:.2f}%"
     elif metric_type == 'oportunidad':
         val = row['score_oportunidad']
-        color_badge = "#38bdf8"
-        bg_badge = "rgba(56, 189, 248, 0.10)"
+        color_badge = "#d8a348"
+        bg_badge = "rgba(216, 163, 72, 0.10)"
         texto_badge = f"{val:.1f}"
     else:  # calidad
         val = row['score_calidad']
-        color_badge = "#f59e0b"
-        bg_badge = "rgba(245, 158, 11, 0.10)"
+        color_badge = "#d8a348"
+        bg_badge = "rgba(216, 163, 72, 0.10)"
         texto_badge = f"{val:.1f}"
 
     # Build clean, single-line HTML — no leading whitespace that Streamlit could emit as stray text
     return (
         f'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:7px 0;margin:0;">'
         f'<div style="display:flex;flex-direction:column;gap:3px;overflow:hidden;min-width:0;flex:1;">'
-        f'<span style="font-family:\'Inter\',sans-serif;font-weight:700;font-size:0.82rem;color:#e8ecf1;line-height:1.2;'
+        f'<span style="font-family:\'Inter\',sans-serif;font-weight:700;font-size:0.82rem;color:#e4e3dd;line-height:1.2;'
         f'white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">'
         f'{ticker_limpio}</span>'
-        f'<span style="font-family:\'Inter\',sans-serif;font-size:0.71rem;color:#8c9ba5;line-height:1.2;'
+        f'<span style="font-family:\'Inter\',sans-serif;font-size:0.71rem;color:#a1a1aa;line-height:1.2;'
         f'white-space:nowrap;text-overflow:ellipsis;overflow:hidden;" title="{nombre_title_esc}">'
         f'{nombre_limpio_esc}</span>'
         f'</div>'
         f'<div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">'
-        f'<span style="font-family:\'JetBrains Mono\',monospace;font-weight:500;font-size:0.76rem;color:#94a3b8;white-space:nowrap;">'
+        f'<span style="font-family:\'IBM Plex Mono\',monospace;font-weight:500;font-size:0.76rem;color:#a1a1aa;white-space:nowrap;">'
         f'{precio_txt}</span>'
-        f'<span style="background:{bg_badge};color:{color_badge};font-family:\'JetBrains Mono\',monospace;'
+        f'<span style="background:{bg_badge};color:{color_badge};font-family:\'IBM Plex Mono\',monospace;'
         f'font-weight:700;font-size:0.70rem;padding:2px 6px;border-radius:4px;min-width:50px;text-align:right;white-space:nowrap;">'
         f'{texto_badge}</span>'
         f'</div>'
@@ -297,7 +297,7 @@ def show():
     .block-container {
         padding-top: 1.6rem !important;
         padding-bottom: 3rem !important;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     }
 
     /* ── Custom Scrollbar ───────────────────────────────────────────── */
@@ -306,11 +306,11 @@ def show():
         height: 6px !important;
     }
     ::-webkit-scrollbar-track {
-        background: #0d121c !important;
+        background: #0e0e11 !important;
         border-radius: 3px !important;
     }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.20) !important; border-radius: 999px !important; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.36) !important; }
+    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.20) !important; border-radius: 999px !important; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.36) !important; }
 
     /* ═══════════════════════════════════════════════════════════════════
        ✍️ GRADIENT HEADINGS — Bloomberg Premium Typography
@@ -320,8 +320,8 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #f8fafc !important;
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        color: #f4f3ee !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-weight: 800 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
@@ -332,8 +332,8 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #f1f5f9 !important;
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        color: #f4f3ee !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-weight: 700 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
@@ -344,16 +344,16 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #e2e8f0 !important;
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        color: #e4e3dd !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-weight: 600 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
     }
 
     h5, .stMarkdown h5 {
-        color: #f1f5f9 !important;
-        font-family: 'Inter', sans-serif !important;
+        color: #f4f3ee !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-weight: 700 !important;
     }
 
@@ -381,7 +381,7 @@ def show():
         left: 18% !important;
         right: 18% !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.55), transparent) !important;
         opacity: 0.65 !important;
         transition: opacity 240ms var(--sl-ease), left 240ms var(--sl-ease), right 240ms var(--sl-ease) !important;
     }
@@ -399,20 +399,20 @@ def show():
     }
 
     div[data-testid="stMetric"] label {
-        color: #78879c !important;
+        color: #71717a !important;
         font-size: 0.7rem !important;
         font-weight: 700 !important;
         text-transform: uppercase !important;
         letter-spacing: 1.2px !important;
         margin-bottom: 10px !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
     }
 
     div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
-        color: #f1f5f9 !important;
+        color: #f4f3ee !important;
         font-weight: 800 !important;
         font-size: 1.45rem !important;
-        font-family: 'JetBrains Mono', 'Inter', monospace !important;
+        font-family: 'IBM Plex Mono', 'IBM Plex Sans', monospace !important;
         margin-top: 6px !important;
         letter-spacing: -0.5px !important;
         text-shadow: none !important;
@@ -422,7 +422,7 @@ def show():
         font-size: 0.85rem !important;
         font-weight: 700 !important;
         margin-top: 6px !important;
-        font-family: 'JetBrains Mono', monospace !important;
+        font-family: 'IBM Plex Mono', monospace !important;
     }
 
     /* Positive delta */
@@ -443,8 +443,8 @@ def show():
 
     /* Plotly chart wrapper */
     div[data-testid="stPlotlyChart"] {
-        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 14px !important;
         padding: 8px !important;
         transition: all 0.3s ease !important;
@@ -453,14 +453,14 @@ def show():
     }
 
     div[data-testid="stPlotlyChart"]:hover {
-        border-color: rgba(56, 189, 248, 0.18) !important;
+        border-color: rgba(216, 163, 72, 0.18) !important;
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4) !important;
     }
 
     /* Altair / VegaLite chart wrapper */
     div[data-testid="stVegaLiteChart"] {
-        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 14px !important;
         padding: 16px !important;
         transition: all 0.3s ease !important;
@@ -468,7 +468,7 @@ def show():
     }
 
     div[data-testid="stVegaLiteChart"]:hover {
-        border-color: rgba(56, 189, 248, 0.18) !important;
+        border-color: rgba(216, 163, 72, 0.18) !important;
         box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
     }
 
@@ -476,8 +476,8 @@ def show():
        📦 CONTAINERS — Glassmorphic Panels (Destacadas sidebar)
        ═══════════════════════════════════════════════════════════════════ */
     div[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"] {
-        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 14px !important;
         padding: 12px 14px !important;
         transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
@@ -489,7 +489,7 @@ def show():
     div[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"]::before { display: none !important; }
 
     div[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"]:hover {
-        border-color: rgba(56, 189, 248, 0.28) !important;
+        border-color: rgba(216, 163, 72, 0.28) !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 12px 28px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
         transform: translateY(-2px) !important;
     }
@@ -513,18 +513,18 @@ def show():
     }
 
     div[data-testid="stSegmentedControl"] button:hover {
-        background: rgba(56, 189, 248, 0.09) !important;
-        color: #f8fafc !important;
-        border-color: rgba(56, 189, 248, 0.32) !important;
+        background: rgba(216, 163, 72, 0.09) !important;
+        color: #f4f3ee !important;
+        border-color: rgba(216, 163, 72, 0.32) !important;
     }
 
     div[data-testid="stSegmentedControl"] button[aria-checked="true"],
     div[data-testid="stSegmentedControl"] button[aria-pressed="true"],
     div[data-testid="stSegmentedControl"] button[kind="segmented_controlActive"] {
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.20), rgba(99, 102, 241, 0.14)) !important;
-        border-color: rgba(56, 189, 248, 0.50) !important;
-        color: #7dd3fc !important;
-        box-shadow: 0 0 16px -4px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+        background: linear-gradient(135deg, rgba(216, 163, 72, 0.20), rgba(216, 163, 72, 0.14)) !important;
+        border-color: rgba(216, 163, 72, 0.50) !important;
+        color: #e7bc6a !important;
+        box-shadow: 0 0 16px -4px rgba(216, 163, 72, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
     }
 
     /* Align segmented controls inside headers flush-right on a single crisp row (Streamlit 1.58 stButtonGroup) */
@@ -581,7 +581,7 @@ def show():
         height: 2px;
         border-radius: 999px;
         background: linear-gradient(90deg, var(--sl-accent-bright), var(--sl-accent), var(--sl-accent-deep));
-        box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+        box-shadow: 0 0 14px rgba(216, 163, 72, 0.65);
     }
     .st-key-dash_header_row div[data-testid="stSelectbox"] {
         margin-top: 5px !important;
@@ -595,9 +595,9 @@ def show():
     }
     .st-key-dash_header_row div[data-testid="stSelectbox"] [data-baseweb="select"] > div {
         min-height: 38px !important;
-        border-color: rgba(56, 189, 248, 0.28) !important;
+        border-color: rgba(216, 163, 72, 0.28) !important;
         border-radius: 10px !important;
-        box-shadow: 0 4px 16px rgba(2, 6, 23, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
     }
 
     /* Alineación vertical exacta de cabeceras y simetría total de separadores en Dashboard */
@@ -628,18 +628,18 @@ def show():
        ═══════════════════════════════════════════════════════════════════ */
 
     [data-baseweb="menu"] {
-        background-color: #111723 !important;
+        background-color: #111115 !important;
     }
 
     [data-baseweb="menu"] li {
-        color: #cbd5e1 !important;
+        color: #d4d4d8 !important;
         transition: all 0.2s ease !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
     }
 
     [data-baseweb="menu"] li:hover {
-        background-color: rgba(56, 189, 248, 0.08) !important;
-        color: #38bdf8 !important;
+        background-color: rgba(216, 163, 72, 0.08) !important;
+        color: #d8a348 !important;
     }
 
     /* Form & Selectbox label typography - 100% harmonized with Ranking, Cartera, Watchlist & Empresas */
@@ -653,10 +653,10 @@ def show():
         margin-bottom: 0.25rem !important;
         display: flex !important;
         align-items: center !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
     }
@@ -667,10 +667,10 @@ def show():
     div[data-testid="stTextInput"] label p,
     div[data-testid="stTextArea"] label p,
     div[data-testid="stCheckbox"] label p {
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
         margin: 0 !important;
@@ -682,36 +682,36 @@ def show():
        ═══════════════════════════════════════════════════════════════════ */
     div[data-testid="stAlert"] {
         border-radius: 12px !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-weight: 500 !important;
     }
 
     div[role="alert"]:has(> div > .stAlertContentInfo),
     .stAlert[data-baseweb="notification"][kind="info"] {
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.06), rgba(56, 189, 248, 0.02)) !important;
-        border-left: 4px solid #38bdf8 !important;
+        background: linear-gradient(135deg, rgba(216, 163, 72, 0.06), rgba(216, 163, 72, 0.02)) !important;
+        border-left: 4px solid #d8a348 !important;
         border-radius: 0 12px 12px 0 !important;
         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2) !important;
     }
 
     div[role="alert"]:has(> div > .stAlertContentSuccess),
     .stAlert[data-baseweb="notification"][kind="positive"] {
-        background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(16, 185, 129, 0.02)) !important;
-        border-left: 4px solid #10b981 !important;
+        background: linear-gradient(135deg, rgba(63, 185, 132, 0.06), rgba(63, 185, 132, 0.02)) !important;
+        border-left: 4px solid #3fb984 !important;
         border-radius: 0 12px 12px 0 !important;
     }
 
     div[role="alert"]:has(> div > .stAlertContentWarning),
     .stAlert[data-baseweb="notification"][kind="warning"] {
-        background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), rgba(245, 158, 11, 0.02)) !important;
-        border-left: 4px solid #f59e0b !important;
+        background: linear-gradient(135deg, rgba(216, 163, 72, 0.06), rgba(216, 163, 72, 0.02)) !important;
+        border-left: 4px solid #d8a348 !important;
         border-radius: 0 12px 12px 0 !important;
     }
 
     div[role="alert"]:has(> div > .stAlertContentError),
     .stAlert[data-baseweb="notification"][kind="negative"] {
-        background: linear-gradient(135deg, rgba(239, 68, 68, 0.06), rgba(239, 68, 68, 0.02)) !important;
-        border-left: 4px solid #ef4444 !important;
+        background: linear-gradient(135deg, rgba(224, 108, 101, 0.06), rgba(224, 108, 101, 0.02)) !important;
+        border-left: 4px solid #e06c65 !important;
         border-radius: 0 12px 12px 0 !important;
     }
 
@@ -719,7 +719,7 @@ def show():
     hr {
         border: none !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.16), transparent) !important;
         margin: 2rem 0 !important;
     }
 
@@ -727,25 +727,25 @@ def show():
        🌐 GLOBAL TEXT & MISC — Typography Polish
        ═══════════════════════════════════════════════════════════════════ */
     .stMarkdown p {
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
     }
 
     .stMarkdown strong {
-        color: #f1f5f9 !important;
+        color: #f4f3ee !important;
     }
 
     /* Caption text polish */
     .stCaption, [data-testid="stCaptionContainer"] {
-        color: #78879c !important;
-        font-family: 'Inter', sans-serif !important;
+        color: #71717a !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
     }
 
     /* Tooltip styling */
     div[data-testid="stTooltipContent"] {
-        background-color: #182133 !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background-color: #18181e !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 8px !important;
-        color: #cbd5e1 !important;
+        color: #d4d4d8 !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 12px 28px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
     }
 
@@ -829,7 +829,7 @@ def show():
         left: 16%;
         right: 16%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.42), transparent);
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.42), transparent);
         opacity: 0.65;
         transition: opacity 240ms var(--sl-ease), left 240ms var(--sl-ease), right 240ms var(--sl-ease);
         pointer-events: none;
@@ -886,12 +886,12 @@ def show():
         border-bottom: 1px solid var(--sl-border-subtle);
     }
     .active-counter-badge {
-        font-family: 'JetBrains Mono', monospace !important;
+        font-family: 'IBM Plex Mono', monospace !important;
         font-size: 0.72rem !important;
         font-weight: 700 !important;
-        color: #38bdf8 !important;
-        background: rgba(56, 189, 248, 0.08) !important;
-        border: 1px solid rgba(56, 189, 248, 0.25) !important;
+        color: #d8a348 !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        border: 1px solid rgba(216, 163, 72, 0.25) !important;
         border-radius: 6px !important;
         padding: 2px 8px !important;
         letter-spacing: 0.5px !important;
@@ -901,14 +901,14 @@ def show():
     /* ── Glowing Gradient Divider Line (100% simétrico arriba y abajo) ──── */
     .dash-divider {
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent);
+        background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.16), transparent);
         margin: 32px 0 32px !important;
     }
 
     /* ── Terminal Empty State Shell ──────────────────────────────────── */
     .dash-empty-shell {
-        background: linear-gradient(180deg, #121826 0%, #0e1420 100%);
-        border: 1px dashed rgba(148, 163, 184, 0.22);
+        background: linear-gradient(180deg, #121216 0%, #0e0e11 100%);
+        border: 1px dashed rgba(161, 161, 170, 0.22);
         border-radius: 16px;
         padding: 36px 28px;
         text-align: center;
@@ -922,14 +922,14 @@ def show():
         margin-bottom: 10px;
     }
     .dash-empty-title {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 1.05rem;
         font-weight: 700;
-        color: #e2e8f0;
+        color: #e4e3dd;
         margin-bottom: 6px;
     }
     .dash-empty-desc {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.84rem;
         color: var(--sl-text-secondary);
         max-width: 480px;
@@ -953,7 +953,7 @@ def show():
         left: 16%;
         right: 16%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.40), transparent);
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.40), transparent);
         opacity: 0.72;
         pointer-events: none;
     }
@@ -963,14 +963,14 @@ def show():
         justify-content: space-between;
         gap: 18px;
         padding: 14px 22px;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.08);
+        border-bottom: 1px solid rgba(161, 161, 170, 0.08);
         transition: background 180ms ease;
     }
     .dash-agenda-row:last-child {
         border-bottom: none;
     }
     .dash-agenda-row:hover {
-        background: rgba(56, 189, 248, 0.045);
+        background: rgba(216, 163, 72, 0.045);
     }
     .dash-agenda-left {
         display: flex;
@@ -984,9 +984,9 @@ def show():
         min-width: 48px;
         height: 48px;
         border-radius: 11px;
-        background: linear-gradient(180deg, rgba(15, 23, 42, 0.94), rgba(10, 15, 28, 0.98));
-        border: 1px solid rgba(148, 163, 184, 0.16);
-        box-shadow: 0 4px 12px rgba(2, 6, 23, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05);
+        background: linear-gradient(180deg, rgba(16, 16, 20, 0.94), rgba(12, 12, 15, 0.98));
+        border: 1px solid rgba(161, 161, 170, 0.16);
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.05);
         display: flex;
         flex-direction: column;
         align-items: center;
@@ -994,20 +994,20 @@ def show():
         flex-shrink: 0;
     }
     .dash-agenda-day {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'IBM Plex Mono', monospace;
         font-size: 1.04rem;
         font-weight: 700;
-        color: #f8fafc;
+        color: #f4f3ee;
         line-height: 1.05;
         letter-spacing: -0.02em;
     }
     .dash-agenda-mon {
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.59rem;
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 0.11em;
-        color: #94a3b8;
+        color: #a1a1aa;
         margin-top: 2px;
         line-height: 1;
     }
@@ -1022,17 +1022,17 @@ def show():
         gap: 8px 10px;
     }
     .dash-agenda-emp {
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.95rem;
         font-weight: 700;
-        color: #f8fafc;
+        color: #f4f3ee;
         letter-spacing: -0.015em;
     }
     .dash-agenda-cat {
         display: inline-flex;
         align-items: center;
         gap: 5px;
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.67rem;
         font-weight: 600;
         letter-spacing: 0.04em;
@@ -1042,9 +1042,9 @@ def show():
         white-space: nowrap;
     }
     .dash-agenda-desc {
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.82rem;
-        color: #94a3b8;
+        color: #a1a1aa;
         margin-top: 3px;
         line-height: 1.4;
     }
@@ -1055,7 +1055,7 @@ def show():
         flex-shrink: 0;
     }
     .dash-agenda-days {
-        font-family: 'JetBrains Mono', monospace;
+        font-family: 'IBM Plex Mono', monospace;
         font-size: 0.75rem;
         font-weight: 600;
         padding: 4px 10px;
@@ -1069,7 +1069,7 @@ def show():
         align-items: center;
         justify-content: center;
         gap: 6px;
-        font-family: 'Inter', sans-serif;
+        font-family: 'IBM Plex Sans', sans-serif;
         font-size: 0.73rem;
         font-weight: 600;
         padding: 4px 12px;
@@ -1171,10 +1171,12 @@ def show():
         total_watchlist = 0
         total_cartera = 0
 
-    # ── Tarjetas métricas institucionales ─────────────────────────────
+    # ── Tarjetas métricas institucionales (Obsidiana & Oro Bursátil) ──
+    _wl_acc = "#e7bc6a" if total_watchlist > 0 else "#f4f3ee"
+    _car_acc = "#e7bc6a" if total_cartera > 0 else "#f4f3ee"
     st.markdown(f"""
     <div class="sl-kpi-grid" style="--sl-columns:4">
-      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-accent)">
+      <div class="sl-kpi-card" style="--sl-kpi-accent:#e7bc6a">
         <div class="sl-kpi-value">
           {_html.escape(str(mercado_sel or "—"))}
         </div>
@@ -1183,7 +1185,7 @@ def show():
         </div>
         <div class="sl-kpi-caption">{_html.escape(str(_mercado_subtitulo))}</div>
       </div>
-      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-pos)">
+      <div class="sl-kpi-card" style="--sl-kpi-accent:#f4f3ee">
         <div class="sl-kpi-value">
           {total_empresas}
         </div>
@@ -1192,7 +1194,7 @@ def show():
         </div>
         <div class="sl-kpi-caption">Activos analizados en {_html.escape(str(mercado_sel or 'BME'))}</div>
       </div>
-      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-warn)">
+      <div class="sl-kpi-card" style="--sl-kpi-accent:{_wl_acc}">
         <div class="sl-kpi-value">
           {total_watchlist}
         </div>
@@ -1201,7 +1203,7 @@ def show():
         </div>
         <div class="sl-kpi-caption">Objetivos tácticos en radar</div>
       </div>
-      <div class="sl-kpi-card" style="--sl-kpi-accent:#b4a7fc">
+      <div class="sl-kpi-card" style="--sl-kpi-accent:{_car_acc}">
         <div class="sl-kpi-value">
           {total_cartera}
         </div>
@@ -1234,7 +1236,7 @@ def show():
             html_parts.append(render_mini_list_row(row, metric))
             if i < len(rows_list) - 1:
                 html_parts.append(
-                    "<div style='height:1px;background:rgba(148,163,184,0.08);margin:0;'></div>"
+                    "<div style='height:1px;background:rgba(161, 161, 170, 0.08);margin:0;'></div>"
                 )
         return "".join(html_parts)
 
@@ -1271,14 +1273,14 @@ def show():
         _n_planas = max(0, cant_cotizadas - _n_suben - _n_bajan)
         _amp_html = (
             f' <span style="display:inline-flex;align-items:center;gap:8px;margin-left:8px;'
-            f'padding:2px 10px;border-radius:999px;background:rgba(15,23,42,0.75);'
-            f'border:1px solid rgba(148,163,184,0.16);font-family:\'JetBrains Mono\',monospace;'
+            f'padding:2px 10px;border-radius:999px;background:rgba(16, 16, 20, 0.75);'
+            f'border:1px solid rgba(161, 161, 170, 0.16);font-family:\'IBM Plex Mono\',monospace;'
             f'font-size:0.71rem;font-weight:600;">'
-            f'<span style="color:#34d399;">▲ {_n_suben}</span>'
-            f'<span style="color:#64748b;">·</span>'
-            f'<span style="color:#94a3b8;">● {_n_planas}</span>'
-            f'<span style="color:#64748b;">·</span>'
-            f'<span style="color:#f87171;">▼ {_n_bajan}</span>'
+            f'<span style="color:#3fb984;">▲ {_n_suben}</span>'
+            f'<span style="color:#71717a;">·</span>'
+            f'<span style="color:#a1a1aa;">● {_n_planas}</span>'
+            f'<span style="color:#71717a;">·</span>'
+            f'<span style="color:#e06c65;">▼ {_n_bajan}</span>'
             f'</span>'
         )
     st.markdown(
@@ -1293,10 +1295,10 @@ def show():
         top_oportunidad = df_completo.sort_values("score_oportunidad", ascending=False).head(3) if "score_oportunidad" in df_completo.columns else pd.DataFrame()
         top_calidad     = df_completo.sort_values("score_calidad", ascending=False).head(3) if "score_calidad" in df_completo.columns else pd.DataFrame()
 
-        _empty_row_pos = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en positivo hoy</div>"
-        _empty_row_neg = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin valores en negativo hoy</div>"
-        _empty_row_op  = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de oportunidad</div>"
-        _empty_row_cal = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de calidad</div>"
+        _empty_row_pos = "<div style='color:#71717a;font-size:0.78rem;padding:12px 0;'>Sin valores en positivo hoy</div>"
+        _empty_row_neg = "<div style='color:#71717a;font-size:0.78rem;padding:12px 0;'>Sin valores en negativo hoy</div>"
+        _empty_row_op  = "<div style='color:#71717a;font-size:0.78rem;padding:12px 0;'>Sin datos de oportunidad</div>"
+        _empty_row_cal = "<div style='color:#71717a;font-size:0.78rem;padding:12px 0;'>Sin datos de calidad</div>"
 
         _card_gan = _build_top_card("🚀", "Top Ganadoras", _rows(top_ganadoras, 'variacion') if not top_ganadoras.empty else _empty_row_pos)
         _card_per = _build_top_card("🔻", "Top Perdedoras", _rows(top_perdedoras, 'variacion') if not top_perdedoras.empty else _empty_row_neg)
@@ -1312,7 +1314,7 @@ def show():
         )
         st.html(f'<div class="dash-card-grid">{_card_gan}{_card_per}{_card_opo}{_card_cal}</div>')
     else:
-        _empty_mkt = "<div style='color:#64748b;font-size:0.78rem;padding:12px 0;'>Sin datos de mercado</div>"
+        _empty_mkt = "<div style='color:#71717a;font-size:0.78rem;padding:12px 0;'>Sin datos de mercado</div>"
         st.html(
             '<div class="dash-card-grid">'
             + _build_top_card("🚀", "Top Ganadoras", _empty_mkt)
@@ -1467,8 +1469,8 @@ def show():
                     variacion_ibex = ((precio_actual_ibex - ref_val_ibex) / ref_val_ibex) * 100.0 if ref_val_ibex != 0 else 0.0
 
                 # ── Cabecera elegante: Título · Precio (pts) · Delta ─────────
-                color_delta = "#34d399" if variacion_ibex >= 0 else "#f87171"
-                bg_delta    = "rgba(52,211,153,0.12)" if variacion_ibex >= 0 else "rgba(248,113,113,0.12)"
+                color_delta = "#3fb984" if variacion_ibex >= 0 else "#e06c65"
+                bg_delta    = "rgba(63, 185, 132, 0.12)" if variacion_ibex >= 0 else "rgba(224, 108, 101, 0.12)"
                 signo_delta = "+" if variacion_ibex >= 0 else ""
                 precio_ibex_es = f"{precio_actual_ibex:,.2f}".replace(",", "X").replace(".", ",").replace("X", ".")
                 with col_graf_info:
@@ -1476,14 +1478,14 @@ def show():
                         f"""
 <div style='display:flex; align-items:center; gap:8px 12px; padding:4px 4px 18px 4px; flex-wrap:wrap;'>
   <span style='font-family:Inter,sans-serif; font-weight:600; font-size:1.05rem;
-               color:#94a3b8; letter-spacing:0.5px; white-space:nowrap;
+               color:#a1a1aa; letter-spacing:0.5px; white-space:nowrap;
                position:relative; top:1px;'>IBEX 35</span>
-  <span style='font-family:JetBrains Mono,monospace; font-weight:700; font-size:1.35rem;
+  <span style='font-family:IBM Plex Mono,monospace; font-weight:700; font-size:1.35rem;
                color:#ffffff; letter-spacing:-0.5px; white-space:nowrap;'
   >{precio_ibex_es}</span>
   <span style='font-family:Inter,sans-serif; font-weight:500; font-size:0.85rem;
-               color:#64748b; white-space:nowrap; position:relative; top:1px;'>pts</span>
-  <span style='font-family:JetBrains Mono,monospace; font-weight:700; font-size:0.88rem;
+               color:#71717a; white-space:nowrap; position:relative; top:1px;'>pts</span>
+  <span style='font-family:IBM Plex Mono,monospace; font-weight:700; font-size:0.88rem;
                color:{color_delta}; background:{bg_delta};
                padding:3px 9px; border-radius:6px;
                border:1px solid {color_delta}22;
@@ -1521,7 +1523,7 @@ def show():
                         text = dt.strftime('%Y')
                     tick_labels_map[label] = text
 
-                color_linea = "#10B981" if variacion_ibex >= 0 else "#EF4444"
+                color_linea = "#3fb984" if variacion_ibex >= 0 else "#e06c65"
 
                 render_stock_chart(
                     labels=df_ibex['Fecha_Hover'].tolist(),
@@ -1644,14 +1646,14 @@ def show():
 
     # Configuraciones de importancia y tipo de evento (sin iconos clipart)
     _imp_cfg = {
-        'alta':  {'emoji': '', 'color': '#f87171',
-                  'bg': 'rgba(239,68,68,0.12)',  'label': 'Alta'},
-        'media': {'emoji': '', 'color': '#34d399',
-                  'bg': 'rgba(16,185,129,0.12)', 'label': 'Media'},
-        'baja':  {'emoji': '', 'color': '#fbbf24',
-                  'bg': 'rgba(245,158,11,0.12)', 'label': 'Baja'},
-        'info':  {'emoji': '', 'color': '#38bdf8',
-                  'bg': 'rgba(56,189,248,0.10)',  'label': 'Info'},
+        'alta':  {'emoji': '', 'color': '#e06c65',
+                  'bg': 'rgba(224, 108, 101, 0.12)',  'label': 'Alta'},
+        'media': {'emoji': '', 'color': '#3fb984',
+                  'bg': 'rgba(63, 185, 132, 0.12)', 'label': 'Media'},
+        'baja':  {'emoji': '', 'color': '#e7bc6a',
+                  'bg': 'rgba(216, 163, 72, 0.12)', 'label': 'Baja'},
+        'info':  {'emoji': '', 'color': '#d8a348',
+                  'bg': 'rgba(216, 163, 72, 0.10)',  'label': 'Info'},
     }
     _tipo_cfg = {
         'resultados':   {'icono': ''},
@@ -1773,40 +1775,40 @@ def show():
         _badges = []
         if n_criticas:
             _badges.append(
-                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(239,68,68,0.12);color:#f87171;'
+                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(224, 108, 101, 0.12);color:#e06c65;'
                 f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
-                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(239,68,68,0.24);">'
-                f'<span style="width:6px;height:6px;border-radius:50%;background:#f87171;display:inline-block;"></span>'
+                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(224, 108, 101, 0.24);">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:#e06c65;display:inline-block;"></span>'
                 f'{n_criticas} crítica{"s" if n_criticas!=1 else ""}</span>'
             )
         if n_advertencias:
             _badges.append(
-                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(245,158,11,0.12);color:#fbbf24;'
+                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(216, 163, 72, 0.12);color:#e7bc6a;'
                 f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
-                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(245,158,11,0.24);">'
-                f'<span style="width:6px;height:6px;border-radius:50%;background:#fbbf24;display:inline-block;"></span>'
+                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(216, 163, 72, 0.24);">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:#e7bc6a;display:inline-block;"></span>'
                 f'{n_advertencias} moderada{"s" if n_advertencias != 1 else ""}</span>'
             )
         if n_positivas:
             _badges.append(
-                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(16,185,129,0.12);color:#34d399;'
+                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(63, 185, 132, 0.12);color:#3fb984;'
                 f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
-                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(16,185,129,0.24);">'
-                f'<span style="width:6px;height:6px;border-radius:50%;background:#34d399;display:inline-block;"></span>'
+                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(63, 185, 132, 0.24);">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:#3fb984;display:inline-block;"></span>'
                 f'{n_positivas} positiva{"s" if n_positivas != 1 else ""}</span>'
             )
         if n_informativas:
             _badges.append(
-                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(56,189,248,0.12);color:#38bdf8;'
+                f'<span style="display:inline-flex;align-items:center;gap:5px;background:rgba(216, 163, 72, 0.12);color:#d8a348;'
                 f'font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:700;'
-                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(56,189,248,0.24);">'
-                f'<span style="width:6px;height:6px;border-radius:50%;background:#38bdf8;display:inline-block;"></span>'
+                f'padding:2px 8px;border-radius:999px;border:1px solid rgba(216, 163, 72, 0.24);">'
+                f'<span style="width:6px;height:6px;border-radius:50%;background:#d8a348;display:inline-block;"></span>'
                 f'{n_informativas} informativa{"s" if n_informativas != 1 else ""}</span>'
             )
         _cuerpo_alerta = (
-            f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:1.3rem;'
-            f'font-weight:800;color:#e8ecf1;margin-bottom:6px;">{total_alertas}'
-            f'<span style="font-size:0.75rem;color:#64748b;font-weight:500;'
+            f'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:1.3rem;'
+            f'font-weight:800;color:#e4e3dd;margin-bottom:6px;">{total_alertas}'
+            f'<span style="font-size:0.75rem;color:#71717a;font-weight:500;'
             f'font-family:\'Inter\',sans-serif;"> alerta{"s" if total_alertas != 1 else ""} activa{"s" if total_alertas != 1 else ""}</span></div>'
             f'<div style="display:flex;gap:5px;flex-wrap:wrap;">'
             + " ".join(_badges) +
@@ -1830,9 +1832,9 @@ def show():
                 f'<div style="display:flex;justify-content:space-between;'
                 f'align-items:center;padding:3px 0;">'
                 f'<span style="font-family:\'Inter\',sans-serif;font-size:0.75rem;'
-                f'color:#c4cad4;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;" title="{_emp_ev_esc}">'
+                f'color:#d4d4d8;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:125px;" title="{_emp_ev_esc}">'
                 f'{_tipo["icono"]} {_emp_ev_esc}</span>'
-                f'<span style="font-family:\'JetBrains Mono\',monospace;'
+                f'<span style="font-family:\'IBM Plex Mono\',monospace;'
                 f'font-size:0.68rem;color:{_imp["color"]};font-weight:700;'
                 f'white-space:nowrap;flex-shrink:0;">{_html.escape(str(_ev["fecha_str"]))}</span>'
                 f'</div>'
@@ -1850,7 +1852,7 @@ def show():
     if _is_guest_dash():
         _cuerpo_cart = (
             '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-            'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+            'color:#e7bc6a;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
             '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
             'color:var(--sl-text-muted);">Inicia sesión para gestionar tu cartera</div>'
         )
@@ -1861,44 +1863,44 @@ def show():
                 pos_txt = f"{n_pos} {'abierta' if n_pos == 1 else 'abiertas'}"
                 if rent_pct is not None:
                     sgn_r = "+" if rent_pct >= 0 else ""
-                    clr_r = "#34d399" if rent_pct >= 0 else "#f87171"
+                    clr_r = "#3fb984" if rent_pct >= 0 else "#e06c65"
                     top_right = (
-                        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.84rem;'
+                        f'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:0.84rem;'
                         f'font-weight:700;color:{clr_r};">{sgn_r}{rent_pct:.2f}%</span>'
                     )
                 else:
                     top_right = (
-                        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.80rem;'
-                        f'font-weight:600;color:#cbd5e1;">{liq_val:,.2f} €</span>'
+                        f'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:0.80rem;'
+                        f'font-weight:600;color:#d4d4d8;">{liq_val:,.2f} €</span>'
                     )
                 if pnl_hoy_val is not None:
                     sgn_h = "+" if pnl_hoy_val >= 0 else ""
-                    clr_h = "#34d399" if pnl_hoy_val >= 0 else "#f87171"
+                    clr_h = "#3fb984" if pnl_hoy_val >= 0 else "#e06c65"
                     sub_right = (
-                        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.69rem;'
+                        f'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:0.69rem;'
                         f'color:{clr_h};">{sgn_h}{pnl_hoy_val:.2f}€ hoy</span>'
                     )
                 else:
                     sub_right = (
-                        f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.69rem;'
-                        f'color:#94a3b8;">{liq_val:,.2f}€ liq.</span>'
+                        f'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:0.69rem;'
+                        f'color:#a1a1aa;">{liq_val:,.2f}€ liq.</span>'
                     )
             else:
                 pos_txt = "Sin posiciones"
                 top_right = (
-                    f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.80rem;'
-                    f'font-weight:600;color:#cbd5e1;">{liq_val:,.2f} €</span>'
+                    f'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:0.80rem;'
+                    f'font-weight:600;color:#d4d4d8;">{liq_val:,.2f} €</span>'
                 )
                 sub_right = (
                     '<span style="font-family:\'Inter\',sans-serif;font-size:0.68rem;'
-                    'color:#64748b;">Liquidez</span>'
+                    'color:#71717a;">Liquidez</span>'
                 )
             return (
                 '<div style="padding:2px 0;">'
                 '<div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px;">'
                 f'<span style="display:inline-flex;align-items:center;gap:6px;">'
                 f'<span style="width:6px;height:6px;border-radius:50%;background:{dot_color};box-shadow:0 0 8px {dot_color}99;display:inline-block;flex-shrink:0;"></span>'
-                f'<span style="font-family:\'Inter\',sans-serif;font-size:0.80rem;font-weight:700;color:#f1f5f9;">{nombre}</span>'
+                f'<span style="font-family:\'Inter\',sans-serif;font-size:0.80rem;font-weight:700;color:#f4f3ee;">{nombre}</span>'
                 '</span>'
                 f'{top_right}'
                 '</div>'
@@ -1910,22 +1912,22 @@ def show():
             )
 
         _cuerpo_cart = (
-            _fila_cartera_html("Real", "#38bdf8", posiciones_real, liquidez_real, _rent_real, _pnl_real)
+            _fila_cartera_html("Real", "#d8a348", posiciones_real, liquidez_real, _rent_real, _pnl_real)
             + "<div style='height:1px;background:rgba(255,255,255,0.06);margin:8px 0;'></div>"
-            + _fila_cartera_html("Simulada", "#a78bfa", posiciones_sim, liquidez_sim, _rent_sim, _pnl_sim)
+            + _fila_cartera_html("Simulada", "#e7bc6a", posiciones_sim, liquidez_sim, _rent_sim, _pnl_sim)
         )
     _card_s3 = _mini_card("💼", "Mi Cartera", _cuerpo_cart)
 
     # — Tarjeta Watchlist ──────────────────────────────────────────────────────
     if total_watchlist > 0:
         _cuerpo_wl = (
-            f'<div style="font-family:\'JetBrains Mono\',monospace;font-size:1.3rem;'
-            f'font-weight:800;color:#e8ecf1;margin-bottom:4px;">{total_watchlist}'
-            f'<span style="font-size:0.75rem;color:#64748b;font-weight:500;'
+            f'<div style="font-family:\'IBM Plex Mono\',monospace;font-size:1.3rem;'
+            f'font-weight:800;color:#e4e3dd;margin-bottom:4px;">{total_watchlist}'
+            f'<span style="font-size:0.75rem;color:#71717a;font-weight:500;'
             f'font-family:\'Inter\',sans-serif;"> empresas</span></div>'
         )
         if _wl_con_obj > 0:
-            _clr_obj = "#34d399" if _wl_obj_alc > 0 else "#fbbf24"
+            _clr_obj = "#3fb984" if _wl_obj_alc > 0 else "#e7bc6a"
             _cuerpo_wl += (
                 f'<div style="display:flex;align-items:center;gap:6px;font-family:\'Inter\',sans-serif;font-size:0.75rem;'
                 f'color:{_clr_obj};margin-bottom:2px;">'
@@ -1946,7 +1948,7 @@ def show():
         if _is_guest_dash_wl():
             _cuerpo_wl = (
                 '<div style="font-family:\'Inter\',sans-serif;font-size:0.78rem;'
-                'color:#7dd3fc;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
+                'color:#e7bc6a;font-weight:600;margin-bottom:4px;">Disponible con cuenta gratuita</div>'
                 '<div style="font-family:\'Inter\',sans-serif;font-size:0.72rem;'
                 'color:var(--sl-text-muted);">Guarda precios objetivo y alertas</div>'
             )
@@ -1991,7 +1993,7 @@ def show():
             with col_al_hdr:
                 st.markdown(
                     f'<div class="sl-section-title">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
-                    f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+                    f'<span class="dash-hdr-sub" style="font-family:\'IBM Plex Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#a1a1aa;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
                     f'<span class="dash-hdr-sep">│ &nbsp;</span>Atención inmediata y niveles clave</span></div>',
                     unsafe_allow_html=True,
                 )
@@ -2007,7 +2009,7 @@ def show():
     else:
         st.markdown(
             f'<div class="sl-section-title">Centro de Alertas <span class="active-counter-badge">[ {badge_al_txt} ]</span> '
-            f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+            f'<span class="dash-hdr-sub" style="font-family:\'IBM Plex Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#a1a1aa;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
             f'<span class="dash-hdr-sep">│ &nbsp;</span>Atención inmediata y niveles clave</span></div>',
             unsafe_allow_html=True,
         )
@@ -2042,11 +2044,11 @@ def show():
             )
             _emp_al_esc = _html.escape(str(_alerta.get("empresa", "") or ""))
             _msg_al_esc = _html.escape(str(_alerta.get("mensaje", "") or ""))
-            _border_color = _alerta.get('color', '#38bdf8')
+            _border_color = _alerta.get('color', '#d8a348')
             _alerta_cards.append(
                 f'<div style="'
                 f'border-radius:12px;padding:16px 20px;margin:0;'
-                f'border:1px solid rgba(148,163,184,0.12);'
+                f'border:1px solid rgba(161, 161, 170, 0.12);'
                 f'border-left:3px solid {_border_color};'
                 f'background:var(--sl-surface-glass);'
                 f'box-shadow:var(--sl-shadow-card);'
@@ -2059,10 +2061,10 @@ def show():
                 f'font-size:0.92rem;color:#ffffff;margin-bottom:4px;letter-spacing:-0.2px;">'
                 f'{_emp_al_esc}</div>'
                 f'<div style="font-family:\'Inter\',sans-serif;font-size:0.83rem;'
-                f'color:#cbd5e1;line-height:1.5;">{_msg_al_esc}</div>'
+                f'color:#d4d4d8;line-height:1.5;">{_msg_al_esc}</div>'
                 f'</div></div>'
-                f'<span style="font-family:\'JetBrains Mono\',monospace;font-size:0.72rem;font-weight:600;'
-                f'color:#94a3b8;background:rgba(255,255,255,0.04);border:1px solid rgba(100,116,139,0.2);'
+                f'<span style="font-family:\'IBM Plex Mono\',monospace;font-size:0.72rem;font-weight:600;'
+                f'color:#a1a1aa;background:rgba(255,255,255,0.04);border:1px solid rgba(113, 113, 122, 0.2);'
                 f'padding:4px 10px;border-radius:6px;white-space:nowrap;flex-shrink:0;">'
                 f'{_meta_label}</span>'
                 f'</div></div>'
@@ -2077,7 +2079,7 @@ def show():
     badge_ev_txt = f"{cant_ev} {'evento corporativo' if cant_ev == 1 else 'eventos corporativos'}"
     st.markdown(
         f'<div class="sl-section-title">Próximos Eventos <span class="active-counter-badge">[ {badge_ev_txt} ]</span> '
-        f'<span class="dash-hdr-sub" style="font-family:\'Plus Jakarta Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#94a3b8;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
+        f'<span class="dash-hdr-sub" style="font-family:\'IBM Plex Sans\',sans-serif;font-size:0.70rem;font-weight:600;color:#a1a1aa;text-transform:uppercase;letter-spacing:1.2px;margin-left:8px;">'
         f'<span class="dash-hdr-sep">│ &nbsp;</span>Calendario corporativo táctico</span></div>',
         unsafe_allow_html=True
     )
@@ -2093,38 +2095,38 @@ def show():
         _cat_meta = {
             "resultados": {
                 "label": "Resultados",
-                "accent": "#f87171",
-                "color": "#fca5a5",
-                "bg": "rgba(239, 68, 68, 0.10)",
-                "border": "rgba(248, 113, 113, 0.24)",
+                "accent": "#e06c65",
+                "color": "#ea8b85",
+                "bg": "rgba(224, 108, 101, 0.10)",
+                "border": "rgba(224, 108, 101, 0.24)",
             },
             "dividendo": {
                 "label": "Dividendo",
-                "accent": "#34d399",
-                "color": "#6ee7b7",
-                "bg": "rgba(16, 185, 129, 0.10)",
-                "border": "rgba(52, 211, 153, 0.24)",
+                "accent": "#3fb984",
+                "color": "#5cc999",
+                "bg": "rgba(63, 185, 132, 0.10)",
+                "border": "rgba(63, 185, 132, 0.24)",
             },
             "ex_dividendo": {
                 "label": "Ex-Dividendo",
-                "accent": "#34d399",
-                "color": "#6ee7b7",
-                "bg": "rgba(16, 185, 129, 0.10)",
-                "border": "rgba(52, 211, 153, 0.24)",
+                "accent": "#3fb984",
+                "color": "#5cc999",
+                "bg": "rgba(63, 185, 132, 0.10)",
+                "border": "rgba(63, 185, 132, 0.24)",
             },
             "junta": {
                 "label": "Junta",
-                "accent": "#38bdf8",
-                "color": "#7dd3fc",
-                "bg": "rgba(56, 189, 248, 0.10)",
-                "border": "rgba(56, 189, 248, 0.24)",
+                "accent": "#d8a348",
+                "color": "#e7bc6a",
+                "bg": "rgba(216, 163, 72, 0.10)",
+                "border": "rgba(216, 163, 72, 0.24)",
             },
             "otro": {
                 "label": "Corporativo",
-                "accent": "#94a3b8",
-                "color": "#cbd5e1",
-                "bg": "rgba(148, 163, 184, 0.10)",
-                "border": "rgba(148, 163, 184, 0.22)",
+                "accent": "#a1a1aa",
+                "color": "#d4d4d8",
+                "bg": "rgba(161, 161, 170, 0.10)",
+                "border": "rgba(161, 161, 170, 0.22)",
             },
         }
         _filas_agenda = []
@@ -2134,16 +2136,16 @@ def show():
             _dias_val = int(_ev.get("dias", 0) or 0)
             if _dias_val <= 0:
                 _dias_label = "Hoy"
-                _days_style = "color:#fbbf24;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);"
+                _days_style = "color:#e7bc6a;background:rgba(216, 163, 72, 0.12);border:1px solid rgba(216, 163, 72, 0.32);"
             elif _dias_val == 1:
                 _dias_label = "Mañana"
-                _days_style = "color:#fbbf24;background:rgba(245,158,11,0.12);border:1px solid rgba(245,158,11,0.32);"
+                _days_style = "color:#e7bc6a;background:rgba(216, 163, 72, 0.12);border:1px solid rgba(216, 163, 72, 0.32);"
             elif _dias_val <= 14:
                 _dias_label = f"+{_dias_val}d"
-                _days_style = "color:#38bdf8;background:rgba(56,189,248,0.13);border:1px solid rgba(56,189,248,0.32);"
+                _days_style = "color:#d8a348;background:rgba(216, 163, 72, 0.13);border:1px solid rgba(216, 163, 72, 0.32);"
             else:
                 _dias_label = f"+{_dias_val}d"
-                _days_style = "color:#7dd3fc;background:rgba(56,189,248,0.08);border:1px solid rgba(56,189,248,0.22);"
+                _days_style = "color:#e7bc6a;background:rgba(216, 163, 72, 0.08);border:1px solid rgba(216, 163, 72, 0.22);"
 
             _f_obj = _ev.get("fecha")
             if hasattr(_f_obj, "day") and hasattr(_f_obj, "month"):

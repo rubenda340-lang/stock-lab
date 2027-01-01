@@ -218,10 +218,10 @@ def render_banner_adsense_discreto() -> None:
     st.html(
         f"""
         <div style="margin:26px auto 4px auto;max-width:970px;padding:10px 12px 8px 12px;
-                    border-radius:12px;background:rgba(15,23,38,0.55);
-                    border:1px solid rgba(148,163,184,0.11);text-align:center;">
-          <div style="font-family:'Inter',sans-serif;font-size:0.62rem;letter-spacing:0.12em;
-                      text-transform:uppercase;color:#64748b;margin-bottom:6px;">
+                    border-radius:6px;background:#0e0e11;
+                    border:1px solid #222227;text-align:center;">
+          <div style="font-family:'IBM Plex Mono',monospace;font-size:0.62rem;letter-spacing:0.12em;
+                      text-transform:uppercase;color:#71717a;margin-bottom:6px;">
             Publicidad
           </div>
           <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={client_id}"

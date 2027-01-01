@@ -39,61 +39,62 @@ if "db_initialized" not in st.session_state:
 #     Se gestiona centralizadamente en la sección 3b (tras inyectar el diseño del Loading Terminal).
 
 
-# 3. Estilos CSS Globales - Sistema de Diseño StockLab Obsidian Neon (Institutional Fintech)
+# 3. Estilos CSS Globales - Sistema de Diseño StockLab Obsidiana & Oro Bursátil
 st.markdown("""
 <style>
     /* 0. Carga centralizada de tipografías (una sola vez, evita FOUT en cambio de pestañas) */
-    @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+    @import url('https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600;700&display=swap');
 
-    /* 0b. Design Tokens Centralizados — Obsidian Neon Institutional */
+    /* 0b. Design Tokens Centralizados — Obsidiana & Oro Bursátil */
     :root {
-        --sl-font-display: 'Plus Jakarta Sans', 'Inter', system-ui, sans-serif;
-        --sl-font-body: 'Inter', system-ui, sans-serif;
-        --sl-font-mono: 'JetBrains Mono', 'Consolas', monospace;
+        --sl-font-display: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        --sl-font-serif: 'Newsreader', Georgia, serif;
+        --sl-font-body: 'IBM Plex Sans', system-ui, -apple-system, sans-serif;
+        --sl-font-mono: 'IBM Plex Mono', 'Consolas', monospace;
         --sl-nav-height: 76px;
         --sl-gutter: clamp(1rem, 3vw, 3.25rem);
 
-        --sl-bg-canvas: #080c15;
-        --sl-bg-surface: #0f1726;
-        --sl-bg-elevated: #162236;
-        --sl-bg-sunken: #0b111e;
-        --sl-bg-topbar: rgba(8, 12, 22, 0.94);
-        --sl-surface-glass: linear-gradient(155deg, rgba(22, 34, 54, 0.90) 0%, rgba(13, 21, 35, 0.97) 100%);
-        --sl-surface-glass-hover: linear-gradient(155deg, rgba(26, 40, 64, 0.95) 0%, rgba(16, 25, 42, 0.99) 100%);
+        --sl-bg-canvas: #09090b;
+        --sl-bg-surface: #0f0f12;
+        --sl-bg-elevated: #16161b;
+        --sl-bg-sunken: #0b0b0e;
+        --sl-bg-topbar: rgba(9, 9, 11, 0.94);
+        --sl-surface-glass: linear-gradient(180deg, #111115 0%, #0d0d10 100%);
+        --sl-surface-glass-hover: linear-gradient(180deg, #16161c 0%, #101014 100%);
 
-        --sl-border-subtle: rgba(148, 163, 184, 0.09);
-        --sl-border-default: rgba(148, 163, 184, 0.15);
-        --sl-border-hover: rgba(56, 189, 248, 0.40);
-        --sl-border-focus: rgba(56, 189, 248, 0.62);
+        --sl-border-subtle: rgba(255, 255, 255, 0.065);
+        --sl-border-default: #222227;
+        --sl-border-hover: rgba(216, 163, 72, 0.44);
+        --sl-border-focus: rgba(216, 163, 72, 0.72);
 
-        --sl-text-primary: #eef2f8;
-        --sl-text-heading: #f8fafc;
-        --sl-text-secondary: #a3b4cc;
-        --sl-text-muted: #7c90ad;
+        --sl-text-primary: #e4e3dd;
+        --sl-text-heading: #f4f3ee;
+        --sl-text-secondary: #a1a1aa;
+        --sl-text-muted: #71717a;
 
-        --sl-accent: #38bdf8;
-        --sl-accent-bright: #7dd3fc;
-        --sl-accent-deep: #6366f1;
-        --sl-accent-soft: rgba(56, 189, 248, 0.11);
-        --sl-accent-border: rgba(56, 189, 248, 0.34);
-        --sl-accent-glow: rgba(56, 189, 248, 0.26);
+        --sl-accent: #d8a348;
+        --sl-accent-bright: #e7bc6a;
+        --sl-accent-deep: #9e7227;
+        --sl-accent-soft: rgba(216, 163, 72, 0.10);
+        --sl-accent-border: rgba(216, 163, 72, 0.36);
+        --sl-accent-glow: rgba(216, 163, 72, 0.22);
 
-        --sl-pos: #34d399;
-        --sl-pos-soft: rgba(16, 185, 129, 0.11);
-        --sl-neg: #f87171;
-        --sl-neg-soft: rgba(239, 68, 68, 0.11);
-        --sl-warn: #fbbf24;
-        --sl-warn-soft: rgba(245, 158, 11, 0.11);
-        --sl-violet: #a78bfa;
-        --sl-violet-soft: rgba(167, 139, 250, 0.12);
+        --sl-pos: #3fb984;
+        --sl-pos-soft: rgba(63, 185, 132, 0.11);
+        --sl-neg: #e06c65;
+        --sl-neg-soft: rgba(224, 108, 101, 0.11);
+        --sl-warn: #d8a348;
+        --sl-warn-soft: rgba(216, 163, 72, 0.11);
+        --sl-violet: #d8a348;
+        --sl-violet-soft: rgba(216, 163, 72, 0.10);
 
-        --sl-radius-sm: 8px;
-        --sl-radius-md: 10px;
-        --sl-radius-lg: 14px;
-        --sl-radius-xl: 18px;
+        --sl-radius-sm: 4px;
+        --sl-radius-md: 6px;
+        --sl-radius-lg: 8px;
+        --sl-radius-xl: 10px;
 
-        --sl-shadow-card: 0 4px 16px -4px rgba(0, 0, 0, 0.44), inset 0 1px 0 rgba(255, 255, 255, 0.06);
-        --sl-shadow-hover: 0 8px 24px -6px rgba(0, 0, 0, 0.56), 0 0 22px -8px rgba(56, 189, 248, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        --sl-shadow-card: 0 2px 12px rgba(0, 0, 0, 0.36);
+        --sl-shadow-hover: 0 10px 24px -8px rgba(0, 0, 0, 0.58);
         --sl-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
@@ -135,8 +136,8 @@ st.markdown("""
         background: var(--sl-bg-topbar) !important;
         backdrop-filter: blur(6px);
         -webkit-backdrop-filter: blur(6px);
-        border-bottom: 1px solid rgba(148, 163, 184, 0.14);
-        box-shadow: 0 4px 20px rgba(2, 6, 23, 0.42), inset 0 -1px 0 rgba(56, 189, 248, 0.08);
+        border-bottom: 1px solid #222227;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.45);
         transform: translateZ(0);
         will-change: transform;
         contain: layout style;
@@ -162,11 +163,11 @@ st.markdown("""
     .st-key-topbar_nav::after {
         content: "";
         position: absolute;
-        left: 18%;
-        right: 18%;
+        left: 22%;
+        right: 22%;
         bottom: -1px;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.42), rgba(99, 102, 241, 0.32), transparent);
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.28), transparent);
         pointer-events: none;
     }
     .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
@@ -185,15 +186,15 @@ st.markdown("""
         margin-left: auto !important;
     }
     .st-key-topbar_nav .st-key-topbar_btn_cuenta button {
-        background: rgba(15, 23, 42, 0.72) !important;
-        border: 1px solid rgba(148, 163, 184, 0.24) !important;
-        color: #e2e8f0 !important;
+        background: #121216 !important;
+        border: 1px solid #2b2b32 !important;
+        color: #e4e3dd !important;
         padding: 0 12px !important;
     }
     .st-key-topbar_nav .st-key-topbar_btn_cuenta button:hover {
-        border-color: rgba(56, 189, 248, 0.52) !important;
-        background: rgba(56, 189, 248, 0.10) !important;
-        color: #ffffff !important;
+        border-color: rgba(216, 163, 72, 0.56) !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        color: #f4f3ee !important;
     }
     /* Los bloques de Streamlit que envuelven la barra ya aportan tres huecos. */
     .topbar-spacer {
@@ -221,29 +222,26 @@ st.markdown("""
         transform: translateY(-50%);
         width: 36px;
         height: 36px;
-        border-radius: 10px;
-        border: 1px solid rgba(56, 189, 248, 0.42);
+        border-radius: 6px;
+        border: 1px solid rgba(216, 163, 72, 0.56);
         background:
-            linear-gradient(#7dd3fc, #38bdf8) 8px 20px / 4px 7px no-repeat,
-            linear-gradient(#a5f3fc, #38bdf8) 15px 14px / 4px 13px no-repeat,
-            linear-gradient(#d8fff8, #67e8f9) 22px 8px / 4px 19px no-repeat,
-            linear-gradient(145deg, #1b3b4e, #0e1e31);
-        box-shadow: 0 0 18px -4px rgba(56, 189, 248, 0.42), inset 0 1px 0 rgba(255,255,255,0.16);
-        transition: box-shadow 240ms var(--sl-ease), border-color 240ms var(--sl-ease);
+            linear-gradient(#9e7227, #9e7227) 8px 20px / 4px 7px no-repeat,
+            linear-gradient(#d8a348, #d8a348) 15px 14px / 4px 13px no-repeat,
+            linear-gradient(#f3d999, #f3d999) 22px 8px / 4px 19px no-repeat,
+            #121215;
+        box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+        transition: border-color 220ms var(--sl-ease);
     }
     .stocklab-logo-title {
-        background: linear-gradient(180deg, #ffffff 20%, #d8e6f8 100%);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-        font: 800 1.36rem/1.05 var(--sl-font-display);
-        letter-spacing: -.048em;
+        color: #f4f3ee;
+        font: 700 1.28rem/1.05 var(--sl-font-display);
+        letter-spacing: -.035em;
     }
     .stocklab-logo-subtitle {
         margin-top: 3px;
-        color: var(--sl-text-muted);
-        font: 600 .54rem/1 var(--sl-font-body);
-        letter-spacing: .18em;
+        color: #85858e;
+        font: 500 .52rem/1 var(--sl-font-mono);
+        letter-spacing: .16em;
     }
     @media (max-width: 1120px) {
         .st-key-topbar_nav [data-testid="stHorizontalBlock"] {
@@ -255,8 +253,8 @@ st.markdown("""
         }
         .stocklab-logo-container { padding-left: 40px; }
         .stocklab-logo-container::before { width: 32px; height: 32px; }
-        .stocklab-logo-title { font-size: 1.18rem; }
-        .stocklab-logo-subtitle { font-size: .48rem; letter-spacing: .12em; }
+        .stocklab-logo-title { font-size: 1.14rem; }
+        .stocklab-logo-subtitle { font-size: .46rem; letter-spacing: .12em; }
     }
 
     /* La barra comparte los mismos estados en las seis vistas. */
@@ -272,17 +270,17 @@ st.markdown("""
         background: transparent !important;
         color: var(--sl-text-secondary) !important;
         border: 1px solid transparent !important;
-        border-radius: var(--sl-radius-md) !important;
+        border-radius: 5px !important;
         box-shadow: none !important;
         transform: none !important;
         animation: none !important;
         overflow: visible !important;
-        transition: background 200ms var(--sl-ease), border-color 200ms var(--sl-ease), color 200ms var(--sl-ease), box-shadow 200ms var(--sl-ease) !important;
+        transition: background 180ms var(--sl-ease), border-color 180ms var(--sl-ease), color 180ms var(--sl-ease) !important;
     }
     section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button :is(p, span) {
-        font: 600 clamp(.76rem, 1.15vw, .87rem)/1.2 var(--sl-font-body) !important;
+        font: 500 clamp(.76rem, 1.12vw, .86rem)/1.2 var(--sl-font-body) !important;
         color: inherit !important;
-        letter-spacing: -.012em !important;
+        letter-spacing: -.008em !important;
         white-space: nowrap;
         text-transform: none !important;
     }
@@ -290,39 +288,42 @@ st.markdown("""
     section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button::after { content: none !important; }
     section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button:hover {
         color: var(--sl-text-heading) !important;
-        background: rgba(56, 189, 248, 0.07) !important;
-        border-color: rgba(148, 163, 184, 0.22) !important;
+        background: rgba(255, 255, 255, 0.035) !important;
+        border-color: #28282f !important;
     }
     section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button:is([kind="primary"], [data-testid="baseButton-primary"]) {
-        color: #e0f6ff !important;
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.12)) !important;
-        border-color: rgba(56, 189, 248, 0.46) !important;
-        box-shadow: 0 0 20px -6px rgba(56, 189, 248, 0.45), inset 0 1px 0 rgba(224, 246, 255, 0.18) !important;
+        color: #f4f3ee !important;
+        background: #141418 !important;
+        border-color: rgba(216, 163, 72, 0.36) !important;
+        box-shadow: none !important;
+    }
+    section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button:is([kind="primary"], [data-testid="baseButton-primary"]) :is(p, span) {
+        font-weight: 600 !important;
     }
     section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button:is([kind="primary"], [data-testid="baseButton-primary"])::after {
         content: "" !important;
         position: absolute !important;
-        left: 22% !important;
-        right: 22% !important;
+        left: 20% !important;
+        right: 20% !important;
         bottom: -1px !important;
         height: 2px !important;
-        border-radius: 999px !important;
-        background: linear-gradient(90deg, transparent, #38bdf8, #818cf8, transparent) !important;
-        box-shadow: 0 0 10px rgba(56, 189, 248, 0.75) !important;
+        border-radius: 1px !important;
+        background: #d8a348 !important;
+        box-shadow: none !important;
     }
     section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button:focus-visible {
         outline: 2px solid var(--sl-accent-bright) !important;
         outline-offset: 2px !important;
     }
     section[data-testid="stMain"] .st-key-topbar_nav .st-key-topbar_btn_cuenta div[data-testid="stButton"] button {
-        background: rgba(15, 23, 42, 0.72) !important;
-        border: 1px solid rgba(148, 163, 184, 0.26) !important;
-        color: #e2e8f0 !important;
+        background: #121216 !important;
+        border: 1px solid #2b2b32 !important;
+        color: #e4e3dd !important;
     }
     section[data-testid="stMain"] .st-key-topbar_nav .st-key-topbar_btn_cuenta div[data-testid="stButton"] button:hover {
-        border-color: rgba(56, 189, 248, 0.54) !important;
-        background: rgba(56, 189, 248, 0.10) !important;
-        color: #ffffff !important;
+        border-color: rgba(216, 163, 72, 0.56) !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        color: #f4f3ee !important;
     }
 
     /* Ajustes exclusivamente móviles (<= 780px): 0 impacto en escritorio */
@@ -372,14 +373,14 @@ st.markdown("""
             height: 32px !important;
             min-height: 32px !important;
             padding: 0 6px !important;
-            border-radius: 8px !important;
-            background: rgba(15, 23, 42, 0.44) !important;
-            border-color: rgba(148, 163, 184, 0.11) !important;
+            border-radius: 5px !important;
+            background: #121216 !important;
+            border-color: #222227 !important;
             overflow: hidden !important;
         }
         section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button:is([kind="primary"], [data-testid="baseButton-primary"]) {
-            background: linear-gradient(135deg, rgba(56, 189, 248, 0.22), rgba(99, 102, 241, 0.15)) !important;
-            border-color: rgba(56, 189, 248, 0.50) !important;
+            background: #18181d !important;
+            border-color: rgba(216, 163, 72, 0.48) !important;
             overflow: visible !important;
         }
         section[data-testid="stMain"] .st-key-topbar_nav div[data-testid="stButton"] button > div {
@@ -397,8 +398,8 @@ st.markdown("""
             height: 30px !important;
             min-height: 30px !important;
             padding: 0 8px !important;
-            background: rgba(15, 23, 42, 0.80) !important;
-            border-color: rgba(148, 163, 184, 0.28) !important;
+            background: #141418 !important;
+            border-color: #2e2e36 !important;
         }
         .stocklab-logo-container {
             height: 30px;
@@ -408,12 +409,12 @@ st.markdown("""
             display: block;
             width: 28px;
             height: 28px;
-            border-radius: 8px;
+            border-radius: 5px;
             background:
-                linear-gradient(#7dd3fc, #38bdf8) 6px 15px / 3px 6px no-repeat,
-                linear-gradient(#a5f3fc, #38bdf8) 12px 10px / 3px 11px no-repeat,
-                linear-gradient(#d8fff8, #67e8f9) 18px 6px / 3px 15px no-repeat,
-                linear-gradient(145deg, #1b3b4e, #0e1e31);
+                linear-gradient(#9e7227, #9e7227) 6px 15px / 3px 6px no-repeat,
+                linear-gradient(#d8a348, #d8a348) 12px 10px / 3px 11px no-repeat,
+                linear-gradient(#f3d999, #f3d999) 18px 6px / 3px 15px no-repeat,
+                #121215;
         }
         .stocklab-logo-title {
             font-size: 1.08rem;
@@ -443,7 +444,7 @@ st.markdown("""
         background-image: none !important;
         scroll-behavior: auto !important;
     }
-    /* Iluminación ambiental rasterizada en una capa fija GPU (0 ms de repintado al hacer scroll) */
+    /* Iluminación ambiental discreta sobre obsidiana mate (0 ms de repintado al hacer scroll) */
     section[data-testid="stMain"]::before {
         content: "";
         position: fixed;
@@ -451,8 +452,7 @@ st.markdown("""
         pointer-events: none;
         z-index: 0;
         background-image:
-            radial-gradient(ellipse 68% 420px at 14% 0%, rgba(56, 189, 248, 0.095), transparent 76%),
-            radial-gradient(ellipse 52% 360px at 88% 4%, rgba(99, 102, 241, 0.075), transparent 74%);
+            radial-gradient(ellipse 68% 300px at 50% 0%, rgba(216, 163, 72, 0.032), transparent 72%);
         transform: translateZ(0);
     }
     section[data-testid="stMain"] > * {
@@ -474,29 +474,29 @@ st.markdown("""
         position: absolute;
         bottom: -1px;
         left: 0;
-        width: 4rem;
+        width: 3.5rem;
         height: 2px;
-        border-radius: 999px;
-        background: linear-gradient(90deg, var(--sl-accent-bright), var(--sl-accent), var(--sl-accent-deep));
-        box-shadow: 0 0 14px rgba(56, 189, 248, 0.65);
+        border-radius: 1px;
+        background: #d8a348;
+        box-shadow: none;
     }
     [data-testid="stMain"] .sl-page-header .sl-page-title {
         margin: 0 !important;
         padding: 0 !important;
-        background: linear-gradient(180deg, #ffffff 22%, #cbd5e1 100%) !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        background-clip: text !important;
-        color: var(--sl-text-heading) !important;
-        font: 800 clamp(1.7rem, 2.65vw, 2.35rem)/1.15 var(--sl-font-display) !important;
-        letter-spacing: -.042em !important;
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        -webkit-text-fill-color: #f4f3ee !important;
+        background-clip: initial !important;
+        color: #f4f3ee !important;
+        font: 500 clamp(1.85rem, 2.7vw, 2.4rem)/1.12 var(--sl-font-serif) !important;
+        letter-spacing: -.022em !important;
     }
     [data-testid="stMain"] .sl-page-header .sl-page-subtitle {
         margin: 0 !important;
         padding: 0 !important;
         color: var(--sl-text-secondary) !important;
-        font: 450 .92rem/1.55 var(--sl-font-body) !important;
-        letter-spacing: -.005em !important;
+        font: 400 .90rem/1.55 var(--sl-font-body) !important;
+        letter-spacing: 0 !important;
     }
     [data-testid="stMain"] .sl-section-title {
         display: flex !important;
@@ -505,18 +505,18 @@ st.markdown("""
         gap: .45rem .7rem !important;
         margin: 1.25rem 0 .9rem !important;
         color: var(--sl-text-heading) !important;
-        font: 700 1.08rem/1.35 var(--sl-font-display) !important;
+        font: 600 1.04rem/1.35 var(--sl-font-display) !important;
         padding: 0 !important;
-        letter-spacing: -.024em !important;
+        letter-spacing: -.018em !important;
     }
     .sl-section-title::before {
         content: "" !important;
         display: inline-block !important;
-        width: 3px !important;
-        height: 1rem !important;
-        border-radius: 999px !important;
-        background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 55%, #6366f1 100%) !important;
-        box-shadow: 0 0 10px rgba(56, 189, 248, 0.58) !important;
+        width: 2.5px !important;
+        height: 0.95rem !important;
+        border-radius: 1px !important;
+        background: #d8a348 !important;
+        box-shadow: none !important;
         flex-shrink: 0 !important;
     }
     .sl-kpi-grid {
@@ -527,63 +527,57 @@ st.markdown("""
         contain: layout style;
     }
     .sl-kpi-card {
-        --sl-kpi-accent: var(--sl-accent-bright);
+        --sl-kpi-accent: #e7bc6a;
         min-width: 0;
         position: relative;
         text-align: center;
         padding: clamp(1.1rem, 1.8vw, 1.55rem) 1rem;
         border: 1px solid var(--sl-border-default);
         border-radius: var(--sl-radius-lg);
-        background:
-            radial-gradient(ellipse 85% 65% at 50% -12%, color-mix(in srgb, var(--sl-kpi-accent) 13%, transparent), transparent 72%),
-            var(--sl-surface-glass);
+        background: #0f0f12;
         box-shadow: var(--sl-shadow-card);
         overflow: hidden;
-        transition: transform 240ms var(--sl-ease), border-color 240ms var(--sl-ease), box-shadow 240ms var(--sl-ease), background 240ms var(--sl-ease);
+        transition: transform 200ms var(--sl-ease), border-color 200ms var(--sl-ease), background 200ms var(--sl-ease);
     }
     .sl-kpi-card::before {
         content: "";
         position: absolute;
         top: 0;
-        left: 16%;
-        right: 16%;
-        height: 1.5px;
-        background: linear-gradient(90deg, transparent, var(--sl-kpi-accent), transparent);
-        opacity: 0.78;
-        transition: opacity 240ms var(--sl-ease), left 240ms var(--sl-ease), right 240ms var(--sl-ease);
+        left: 0;
+        right: 0;
+        height: 2px;
+        background: var(--sl-kpi-accent);
+        opacity: 0.55;
+        transition: opacity 200ms var(--sl-ease);
     }
     .sl-kpi-card:hover {
-        transform: translateY(-3px);
-        border-color: color-mix(in srgb, var(--sl-kpi-accent) 44%, rgba(148, 163, 184, 0.2));
-        box-shadow:
-            0 8px 24px rgba(0, 0, 0, 0.40),
-            0 0 28px -8px color-mix(in srgb, var(--sl-kpi-accent) 34%, transparent),
-            inset 0 1px 0 rgba(255, 255, 255, 0.09);
+        transform: translateY(-2px);
+        background: #131317;
+        border-color: color-mix(in srgb, var(--sl-kpi-accent) 46%, #2a2a32);
+        box-shadow: var(--sl-shadow-hover);
     }
     .sl-kpi-card:hover::before {
-        left: 8%;
-        right: 8%;
         opacity: 1;
     }
     .sl-kpi-value {
         color: var(--sl-kpi-accent);
-        font: 700 clamp(1.6rem, 2.5vw, 2.22rem)/1.18 var(--sl-font-mono);
+        font: 600 clamp(1.6rem, 2.5vw, 2.22rem)/1.18 var(--sl-font-mono);
         font-variant-numeric: tabular-nums;
-        letter-spacing: -.045em;
+        letter-spacing: -.04em;
         overflow-wrap: anywhere;
-        text-shadow: 0 0 22px color-mix(in srgb, var(--sl-kpi-accent) 28%, transparent);
+        text-shadow: none;
     }
     .sl-kpi-label {
         margin-top: .68rem;
-        color: var(--sl-text-primary);
-        font: 650 .71rem/1.4 var(--sl-font-body);
+        color: #d4d4d8;
+        font: 600 .69rem/1.4 var(--sl-font-mono);
         text-transform: uppercase;
-        letter-spacing: .09em;
+        letter-spacing: .10em;
     }
     .sl-kpi-caption {
         margin-top: .28rem;
         color: var(--sl-text-muted);
-        font: 450 .78rem/1.4 var(--sl-font-body);
+        font: 400 .78rem/1.4 var(--sl-font-body);
     }
     @media (max-width: 740px) {
         .sl-page-header { flex-direction: column; gap: .45rem; }
@@ -625,9 +619,9 @@ st.markdown("""
         left: 0 !important;
         width: 100vw !important;
         height: calc(100vh - var(--sl-nav-height)) !important;
-        background: rgba(8, 12, 21, 0.96) !important;
-        backdrop-filter: blur(14px) !important;
-        -webkit-backdrop-filter: blur(14px) !important;
+        background: rgba(9, 9, 11, 0.96) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
         z-index: 99990 !important;
         pointer-events: none !important;
         display: flex !important;
@@ -646,8 +640,8 @@ st.markdown("""
         left: 0 !important;
         width: 100% !important;
         height: 2px !important;
-        background: linear-gradient(90deg, transparent 0%, rgba(56, 189, 248, 0.92) 45%, rgba(99, 102, 241, 0.82) 58%, transparent 100%) !important;
-        box-shadow: 0 0 14px rgba(56, 189, 248, 0.65) !important;
+        background: linear-gradient(90deg, transparent 0%, #d8a348 48%, #f3d999 56%, transparent 100%) !important;
+        box-shadow: none !important;
         animation: sl-beam-loop 1.25s ease-in-out infinite !important;
     }
     @keyframes sl-beam-loop {
@@ -660,21 +654,19 @@ st.markdown("""
         animation: sl-badge-breathe 1.3s ease-in-out infinite !important;
     }
     @keyframes sl-badge-breathe {
-        0%, 100% { opacity: 0.86; transform: scale(0.99); }
-        50%      { opacity: 1; transform: scale(1.015); }
+        0%, 100% { opacity: 0.88; transform: scale(0.992); }
+        50%      { opacity: 1; transform: scale(1.008); }
     }
 
     .sl-transition-badge {
         display: inline-flex !important;
         align-items: center !important;
-        gap: 15px !important;
-        padding: 15px 30px !important;
-        background: linear-gradient(145deg, rgba(19, 30, 48, 0.95), rgba(11, 17, 30, 0.97)) !important;
-        border: 1px solid rgba(56, 189, 248, 0.36) !important;
-        border-radius: 999px !important;
-        box-shadow: 0 18px 46px rgba(0, 0, 0, 0.58), 0 0 36px -6px rgba(56, 189, 248, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
-        backdrop-filter: blur(14px) !important;
-        -webkit-backdrop-filter: blur(14px) !important;
+        gap: 14px !important;
+        padding: 14px 26px !important;
+        background: #0f0f12 !important;
+        border: 1px solid #2a2a31 !important;
+        border-radius: 8px !important;
+        box-shadow: 0 20px 48px rgba(0, 0, 0, 0.72) !important;
         animation: sl-badge-pulse 0.36s var(--sl-ease) forwards !important;
         user-select: none !important;
     }
@@ -683,12 +675,12 @@ st.markdown("""
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        width: 38px !important;
-        height: 38px !important;
-        border-radius: 50% !important;
-        background: rgba(56, 189, 248, 0.15) !important;
-        border: 1px solid rgba(56, 189, 248, 0.42) !important;
-        box-shadow: 0 0 16px rgba(56, 189, 248, 0.35) !important;
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 6px !important;
+        background: rgba(216, 163, 72, 0.10) !important;
+        border: 1px solid rgba(216, 163, 72, 0.36) !important;
+        box-shadow: none !important;
         flex-shrink: 0 !important;
     }
 
@@ -701,36 +693,36 @@ st.markdown("""
     }
 
     .sl-badge-brand {
-        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
-        font-size: 1.12rem !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-size: 1.06rem !important;
         font-weight: 700 !important;
-        letter-spacing: -0.015em !important;
-        color: #f8fafc !important;
+        letter-spacing: -0.02em !important;
+        color: #f4f3ee !important;
     }
 
     .sl-badge-status {
-        font-family: 'JetBrains Mono', monospace !important;
-        font-size: 0.90rem !important;
+        font-family: 'IBM Plex Mono', monospace !important;
+        font-size: 0.84rem !important;
         font-weight: 600 !important;
         letter-spacing: 0.10em !important;
-        color: #38bdf8 !important;
+        color: #e7bc6a !important;
         text-transform: uppercase !important;
     }
 
     @media (max-width: 640px) {
         .sl-transition-badge {
             gap: 12px !important;
-            padding: 12px 22px !important;
+            padding: 12px 20px !important;
         }
         .sl-transition-badge-icon {
             width: 32px !important;
             height: 32px !important;
         }
         .sl-badge-brand {
-            font-size: 0.98rem !important;
+            font-size: 0.96rem !important;
         }
         .sl-badge-status {
-            font-size: 0.78rem !important;
+            font-size: 0.76rem !important;
         }
     }
 
@@ -782,9 +774,9 @@ st.markdown("""
         width: 100vw !important;
         height: 100dvh !important;
         min-height: 100dvh !important;
-        background: rgba(11, 15, 23, 0.84) !important;
-        backdrop-filter: blur(16px) !important;
-        -webkit-backdrop-filter: blur(16px) !important;
+        background: rgba(9, 9, 11, 0.92) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
         z-index: 999999 !important;
         display: flex !important;
         flex-direction: column !important;
@@ -796,7 +788,7 @@ st.markdown("""
         pointer-events: all !important;
     }
 
-    /* 4. Caja Flotante Central del Terminal — Glassmorphic con emblema StockLab centrado en el anillo */
+    /* 4. Caja Flotante Central del Terminal — Obsidiana & Oro con emblema StockLab */
     div[data-testid="stSpinner"] > div {
         display: flex !important;
         flex-direction: column !important;
@@ -804,18 +796,19 @@ st.markdown("""
         justify-content: center !important;
         gap: 0 !important;
         background:
-            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231b3b4e'/%3E%3Cstop offset='100%25' stop-color='%230e1e31'/%3E%3C/linearGradient%3E%3ClinearGradient id='b1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a5f3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d8fff8'/%3E%3Cstop offset='100%25' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0.75' y='0.75' width='34.5' height='34.5' rx='9.5' fill='url(%23bg)' stroke='%2338bdf8' stroke-opacity='0.48' stroke-width='1.2'/%3E%3Crect x='8.5' y='20' width='4' height='7.5' rx='1.4' fill='url(%23b1)'/%3E%3Crect x='16' y='14' width='4' height='13.5' rx='1.4' fill='url(%23b2)'/%3E%3Crect x='23.5' y='8' width='4' height='19.5' rx='1.4' fill='url(%23b3)'/%3E%3C/svg%3E") center 48px / 34px 34px no-repeat,
-            linear-gradient(155deg, rgba(22, 34, 54, 0.95) 0%, rgba(12, 19, 32, 0.98) 100%) !important;
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Crect x='0.75' y='0.75' width='34.5' height='34.5' rx='6' fill='%23121215' stroke='%23d8a348' stroke-opacity='0.60' stroke-width='1.2'/%3E%3Crect x='8.5' y='20' width='4' height='7.5' rx='1' fill='%239e7227'/%3E%3Crect x='16' y='14' width='4' height='13.5' rx='1' fill='%23d8a348'/%3E%3Crect x='23.5' y='8' width='4' height='19.5' rx='1' fill='%23f3d999'/%3E%3C/svg%3E") center 48px / 34px 34px no-repeat,
+            #0f0f12 !important;
         background-origin: padding-box !important;
-        border: 1px solid rgba(56, 189, 248, 0.28) !important;
-        border-radius: 18px !important;
+        border: 1px solid #26262d !important;
+        border-top: 2px solid #d8a348 !important;
+        border-radius: 10px !important;
         padding: 34px 36px !important;
         max-width: 440px !important;
         width: 100% !important;
         text-align: center !important;
         position: relative !important;
         box-sizing: border-box !important;
-        box-shadow: 0 28px 68px rgba(0, 0, 0, 0.65), 0 0 36px -10px rgba(56, 189, 248, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+        box-shadow: 0 28px 64px rgba(0, 0, 0, 0.78) !important;
     }
 
     /* Ocultar icono/círculo nativo pequeño de Streamlit */
@@ -834,7 +827,7 @@ st.markdown("""
         padding: 0 !important;
     }
 
-    /* 5. Anillo Giratorio Satinado (Sky + Indigo Neon) rodeando el logo de StockLab */
+    /* 5. Anillo Giratorio Oro Bursátil rodeando el emblema de StockLab */
     div[data-testid="stSpinner"] > div::before {
         content: '' !important;
         display: block !important;
@@ -842,10 +835,10 @@ st.markdown("""
         height: 62px !important;
         box-sizing: border-box !important;
         border-radius: 50% !important;
-        border: 2.5px solid rgba(148, 163, 184, 0.14) !important;
-        border-top: 2.5px solid #38bdf8 !important;
-        border-right: 2.5px solid #818cf8 !important;
-        box-shadow: 0 0 22px rgba(56, 189, 248, 0.28) !important;
+        border: 2px solid rgba(255, 255, 255, 0.08) !important;
+        border-top: 2px solid #d8a348 !important;
+        border-right: 2px solid #f3d999 !important;
+        box-shadow: none !important;
         animation: sl-terminal-spin 0.85s cubic-bezier(0.5, 0.15, 0.45, 0.85) infinite !important;
         margin: 0 auto 18px auto !important;
         order: -2 !important;
@@ -855,11 +848,11 @@ st.markdown("""
     div[data-testid="stSpinner"] > div::after {
         content: 'STOCKLAB TERMINAL' !important;
         display: block !important;
-        font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
+        font-family: 'IBM Plex Mono', monospace !important;
         font-size: 0.65rem !important;
-        font-weight: 700 !important;
+        font-weight: 600 !important;
         letter-spacing: 0.20em !important;
-        color: #64748b !important;
+        color: #85858e !important;
         text-transform: uppercase !important;
         margin-bottom: 6px !important;
         order: -1 !important;
@@ -870,8 +863,8 @@ st.markdown("""
     div[data-testid="stSpinner"] > div span,
     div[data-testid="stSpinner"] > div div,
     div[data-testid="stSpinner"] > div p {
-        font-family: 'Inter', system-ui, -apple-system, sans-serif !important;
-        color: #e2e8f0 !important;
+        font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif !important;
+        color: #f4f3ee !important;
         font-size: 0.94rem !important;
         font-weight: 500 !important;
         letter-spacing: -0.01em !important;
@@ -1039,7 +1032,7 @@ st.html("""
                 '<div class="sl-transition-beam"></div>' +
                 '<div class="sl-transition-badge">' +
                     '<div class="sl-transition-badge-icon">' +
-                        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
+                        '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8a348" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' +
                             '<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>' +
                         '</svg>' +
                     '</div>' +
@@ -1070,7 +1063,7 @@ if es_cambio_de_area:
         f'<div class="sl-transition-beam"></div>'
         f'<div class="sl-transition-badge">'
         f'<div class="sl-transition-badge-icon">'
-        f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
+        f'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#d8a348" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">'
         f'<polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>'
         f'</svg></div>'
         f'<div class="sl-transition-badge-text">'
@@ -1170,7 +1163,7 @@ except Exception:
     _url_apoyo = ""
 
 _link_apoyo_footer = (
-    f' · <a href="{_url_apoyo}" target="_blank" rel="noopener" style="color:#fbbf24;text-decoration:none;font-weight:600;">Apoyar StockLab</a>'
+    f' · <a href="{_url_apoyo}" target="_blank" rel="noopener" style="color:#e7bc6a;text-decoration:none;font-weight:600;">Apoyar StockLab</a>'
     if _url_apoyo
     else ""
 )
@@ -1180,10 +1173,10 @@ _static_prefix = "" if is_cloud_auth_enabled() else "/app/static"
 _portal_href = "/" if is_cloud_auth_enabled() else "/app/static/inicio.html"
 st.markdown(
     f"""
-    <div style="margin-top:3.2rem;padding-top:1.1rem;border-top:1px solid rgba(148,163,184,0.10);
+    <div style="margin-top:3.2rem;padding-top:1.1rem;border-top:1px solid #222227;
                 display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;
-                font-family:'Inter',sans-serif;font-size:0.72rem;color:#64748b;letter-spacing:0.01em;">
-        <span>StockLab · Plataforma de seguimiento y análisis bursátil · <a href="{_portal_href}" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Portal y Guías</a> · <a href="{_static_prefix}/guia-bolsa-espanola.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Guía Bolsa y Brókers</a> · <a href="{_static_prefix}/sobre-stocklab.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Sobre StockLab</a> · <a href="{_static_prefix}/privacidad.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Privacidad</a> · <a href="{_static_prefix}/condiciones.html" target="_blank" rel="noopener" style="color:#7dd3fc;text-decoration:none;">Condiciones</a>{_link_apoyo_footer}</span>
+                font-family:'IBM Plex Sans',sans-serif;font-size:0.73rem;color:#71717a;letter-spacing:0.005em;">
+        <span>StockLab · Plataforma de seguimiento y análisis bursátil · <a href="{_portal_href}" target="_blank" rel="noopener" style="color:#e7bc6a;text-decoration:none;">Portal y Guías</a> · <a href="{_static_prefix}/guia-bolsa-espanola.html" target="_blank" rel="noopener" style="color:#e7bc6a;text-decoration:none;">Guía Bolsa y Brókers</a> · <a href="{_static_prefix}/sobre-stocklab.html" target="_blank" rel="noopener" style="color:#e7bc6a;text-decoration:none;">Sobre StockLab</a> · <a href="{_static_prefix}/privacidad.html" target="_blank" rel="noopener" style="color:#e7bc6a;text-decoration:none;">Privacidad</a> · <a href="{_static_prefix}/condiciones.html" target="_blank" rel="noopener" style="color:#e7bc6a;text-decoration:none;">Condiciones</a>{_link_apoyo_footer}</span>
         <span>Aviso informativo: los datos, métricas y señales no constituyen asesoramiento financiero ni recomendación de inversión.</span>
     </div>
     """,
@@ -1207,7 +1200,7 @@ st.markdown("""
         font-variant-numeric: tabular-nums !important;
     }
 
-    /* Jerarquía tipográfica 100% homogénea en las 6 áreas (Plus Jakarta Sans en títulos) */
+    /* Jerarquía tipográfica 100% homogénea en las 6 áreas (IBM Plex Sans + Newsreader) */
     section[data-testid="stMain"] h1:not(.sl-page-title),
     section[data-testid="stMain"] .stMarkdown h1:not(.sl-page-title),
     section[data-testid="stMain"] h2:not(.sl-section-title),
@@ -1221,15 +1214,15 @@ st.markdown("""
         text-shadow: none !important;
         font-family: var(--sl-font-display) !important;
         color: var(--sl-text-heading) !important;
-        letter-spacing: -0.025em !important;
+        letter-spacing: -0.022em !important;
     }
     section[data-testid="stMain"] h2:not(.sl-section-title),
     section[data-testid="stMain"] .stMarkdown h2:not(.sl-section-title) {
-        color: #f1f5f9 !important;
+        color: #f4f3ee !important;
     }
     section[data-testid="stMain"] h3,
     section[data-testid="stMain"] .stMarkdown h3 {
-        color: #e2e8f0 !important;
+        color: #e4e3dd !important;
     }
 
     /* Títulos de página y sección idénticos en las 6 áreas (autoridad de cascada final) */
@@ -1302,16 +1295,17 @@ st.markdown("""
         transform: translateY(0.5px);
     }
     section[data-testid="stMain"] .sl-page-header .sl-page-title {
-        background: linear-gradient(180deg, #ffffff 22%, #cbd5e1 100%) !important;
-        -webkit-background-clip: text !important;
-        -webkit-text-fill-color: transparent !important;
-        background-clip: text !important;
-        font: 800 clamp(1.7rem, 2.65vw, 2.35rem)/1.15 var(--sl-font-display) !important;
-        letter-spacing: -0.042em !important;
+        background: none !important;
+        -webkit-background-clip: initial !important;
+        -webkit-text-fill-color: #f4f3ee !important;
+        background-clip: initial !important;
+        color: #f4f3ee !important;
+        font: 500 clamp(1.85rem, 2.7vw, 2.4rem)/1.12 var(--sl-font-serif) !important;
+        letter-spacing: -0.022em !important;
     }
     section[data-testid="stMain"] .sl-page-header .sl-page-subtitle {
         color: var(--sl-text-secondary) !important;
-        font: 450 0.92rem/1.55 var(--sl-font-body) !important;
+        font: 400 0.90rem/1.55 var(--sl-font-body) !important;
     }
     section[data-testid="stMain"] .sl-section-title {
         display: flex !important;
@@ -1319,17 +1313,17 @@ st.markdown("""
         align-items: center !important;
         gap: 0.45rem 0.7rem !important;
         color: var(--sl-text-heading) !important;
-        font: 700 1.08rem/1.35 var(--sl-font-display) !important;
-        letter-spacing: -0.024em !important;
+        font: 600 1.04rem/1.35 var(--sl-font-display) !important;
+        letter-spacing: -0.018em !important;
     }
     section[data-testid="stMain"] .sl-section-title::before {
         content: "" !important;
         display: inline-block !important;
-        width: 3px !important;
-        height: 1rem !important;
-        border-radius: 999px !important;
-        background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 55%, #6366f1 100%) !important;
-        box-shadow: 0 0 10px rgba(56, 189, 248, 0.58) !important;
+        width: 2.5px !important;
+        height: 0.95rem !important;
+        border-radius: 1px !important;
+        background: #d8a348 !important;
+        box-shadow: none !important;
         flex-shrink: 0 !important;
     }
 
@@ -1340,102 +1334,102 @@ st.markdown("""
         align-items: center !important;
         font-family: var(--sl-font-mono) !important;
         font-size: 0.70rem !important;
-        font-weight: 700 !important;
-        color: #7dd3fc !important;
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.13), rgba(99, 102, 241, 0.08)) !important;
-        border: 1px solid rgba(56, 189, 248, 0.30) !important;
-        border-radius: 999px !important;
-        padding: 2px 10px !important;
+        font-weight: 600 !important;
+        color: #e7bc6a !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        border: 1px solid rgba(216, 163, 72, 0.30) !important;
+        border-radius: 4px !important;
+        padding: 2px 9px !important;
         letter-spacing: 0.04em !important;
         margin-left: 6px !important;
-        box-shadow: 0 0 14px -5px rgba(56, 189, 248, 0.36) !important;
+        box-shadow: none !important;
         vertical-align: middle !important;
     }
 
-    /* Pestañas internas armonizadas con resplandor neón sutil */
+    /* Pestañas internas armonizadas en Obsidiana & Oro */
     [data-testid="stMain"] .stTabs [data-baseweb="tab-list"] {
-        background: linear-gradient(180deg, rgba(13, 20, 34, 0.88), rgba(9, 14, 24, 0.96)) !important;
+        background: #0d0d10 !important;
         border: 1px solid var(--sl-border-default) !important;
-        border-radius: 13px !important;
-        padding: 5px !important;
-        gap: 6px !important;
-        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.36), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+        border-radius: 7px !important;
+        padding: 4px !important;
+        gap: 4px !important;
+        box-shadow: none !important;
     }
     [data-testid="stMain"] .stTabs [data-baseweb="tab"] {
         color: var(--sl-text-secondary) !important;
         font-family: var(--sl-font-display) !important;
-        font-weight: 600 !important;
-        border-radius: 9px !important;
+        font-weight: 500 !important;
+        border-radius: 5px !important;
         border: 1px solid transparent !important;
-        transition: color 200ms var(--sl-ease), background 200ms var(--sl-ease), border-color 200ms var(--sl-ease), box-shadow 200ms var(--sl-ease) !important;
+        transition: color 180ms var(--sl-ease), background 180ms var(--sl-ease), border-color 180ms var(--sl-ease) !important;
     }
     [data-testid="stMain"] .stTabs [data-baseweb="tab"]:hover {
         color: var(--sl-text-heading) !important;
-        background: rgba(56, 189, 248, 0.06) !important;
-        border-color: rgba(148, 163, 184, 0.16) !important;
+        background: rgba(255, 255, 255, 0.035) !important;
+        border-color: #2b2b32 !important;
     }
     [data-testid="stMain"] .stTabs [data-baseweb="tab"][aria-selected="true"] {
-        color: #e0f6ff !important;
-        font-weight: 700 !important;
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.11)) !important;
-        border-color: rgba(56, 189, 248, 0.38) !important;
-        box-shadow: 0 0 18px -6px rgba(56, 189, 248, 0.40), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
+        color: #f4f3ee !important;
+        font-weight: 600 !important;
+        background: #17171c !important;
+        border-color: rgba(216, 163, 72, 0.42) !important;
+        box-shadow: none !important;
     }
 
     /* ── Armonización Global de Desplegables (st.selectbox) y Buscadores Spotlight ── */
     div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-        background: linear-gradient(180deg, rgba(15, 23, 38, 0.90), rgba(10, 15, 27, 0.95)) !important;
-        border: 1px solid rgba(148, 163, 184, 0.18) !important;
-        border-radius: 11px !important;
+        background: #0e0e11 !important;
+        border: 1px solid #26262c !important;
+        border-radius: 6px !important;
         min-height: 42px !important;
-        transition: border-color 180ms ease, box-shadow 180ms ease, background 180ms ease !important;
+        transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease !important;
     }
     div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
-        border-color: rgba(56, 189, 248, 0.38) !important;
+        border-color: rgba(216, 163, 72, 0.42) !important;
     }
     div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:focus-within {
-        border-color: rgba(56, 189, 248, 0.62) !important;
-        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14), 0 8px 24px -12px rgba(56, 189, 248, 0.35) !important;
+        border-color: rgba(216, 163, 72, 0.72) !important;
+        box-shadow: 0 0 0 2px rgba(216, 163, 72, 0.14) !important;
     }
     div[data-testid="stSelectbox"] div[data-baseweb="select"] input::placeholder {
-        color: #64748b !important;
+        color: #71717a !important;
         opacity: 1 !important;
     }
 
     /* Menú desplegable flotante unificado en toda la app */
     div[data-baseweb="popover"]:has(ul[role="listbox"]),
     div[data-baseweb="popover"]:has(ul[data-testid="stSelectboxVirtualDropdown"]) {
-        background: #0c1322 !important;
-        border: 1px solid rgba(56, 189, 248, 0.28) !important;
-        border-radius: 12px !important;
-        box-shadow: 0 20px 52px -12px rgba(0, 0, 0, 0.85), 0 0 28px -12px rgba(56, 189, 248, 0.30) !important;
+        background: #111115 !important;
+        border: 1px solid #2e2e36 !important;
+        border-radius: 7px !important;
+        box-shadow: 0 18px 44px rgba(0, 0, 0, 0.84) !important;
         overflow: hidden !important;
     }
     div[data-baseweb="popover"] ul[role="listbox"],
     div[data-baseweb="popover"] ul[data-testid="stSelectboxVirtualDropdown"] {
-        background: #0c1322 !important;
-        padding: 6px !important;
+        background: #111115 !important;
+        padding: 5px !important;
     }
     div[data-baseweb="popover"] li[role="option"] {
         background: transparent !important;
-        color: #cbd5e1 !important;
+        color: #d4d4d8 !important;
         font-family: var(--sl-font-body) !important;
         font-size: 0.85rem !important;
         font-weight: 500 !important;
-        border-radius: 8px !important;
+        border-radius: 4px !important;
         padding: 8px 12px !important;
         margin: 1px 0 !important;
         min-height: 36px !important;
-        transition: background 140ms ease, color 140ms ease !important;
+        transition: background 120ms ease, color 120ms ease !important;
     }
     div[data-baseweb="popover"] li[role="option"]:hover {
-        background: rgba(56, 189, 248, 0.13) !important;
-        color: #f8fafc !important;
+        background: rgba(216, 163, 72, 0.12) !important;
+        color: #f4f3ee !important;
     }
     div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.20), rgba(99, 102, 241, 0.14)) !important;
-        color: #e0f6ff !important;
-        font-weight: 650 !important;
+        background: rgba(216, 163, 72, 0.18) !important;
+        color: #f3d999 !important;
+        font-weight: 600 !important;
     }
 
     /* Buscadores Spotlight de empresas (Empresas, Ranking Inspector, Watchlist) */
@@ -1443,18 +1437,18 @@ st.markdown("""
     .st-key-sl_spotlight_search_rank div[data-testid="stSelectbox"] div[data-baseweb="select"] > div,
     .st-key-sl_spotlight_search_wl div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
         min-height: 46px !important;
-        border-radius: 12px !important;
-        border-color: rgba(56, 189, 248, 0.24) !important;
+        border-radius: 6px !important;
+        border-color: rgba(216, 163, 72, 0.28) !important;
         padding-left: 34px !important;
         background:
-            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2338bdf8' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") 14px center / 15px 15px no-repeat,
-            linear-gradient(180deg, rgba(16, 25, 42, 0.94), rgba(10, 16, 28, 0.98)) !important;
-        box-shadow: 0 6px 20px -10px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+            url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%23d8a348' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.3-4.3'/%3E%3C/svg%3E") 14px center / 15px 15px no-repeat,
+            #0f0f12 !important;
+        box-shadow: none !important;
     }
     .st-key-sl_spotlight_search div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
     .st-key-sl_spotlight_search_rank div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover,
     .st-key-sl_spotlight_search_wl div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
-        border-color: rgba(56, 189, 248, 0.48) !important;
+        border-color: rgba(216, 163, 72, 0.56) !important;
     }
     [data-testid="stMain"] .stTabs [data-baseweb="tab-highlight"],
     [data-testid="stMain"] .stTabs [data-baseweb="tab-border"] {
@@ -1466,26 +1460,26 @@ st.markdown("""
     section[data-testid="stMain"] :not(.st-key-ia_prompt_box) .stMultiSelect [data-baseweb="select"] {
         background-color: var(--sl-bg-sunken) !important;
         border: 1px solid var(--sl-border-default) !important;
-        border-radius: 10px !important;
-        transition: border-color 200ms var(--sl-ease), box-shadow 200ms var(--sl-ease), background-color 200ms var(--sl-ease) !important;
+        border-radius: 6px !important;
+        transition: border-color 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease), background-color 180ms var(--sl-ease) !important;
     }
     section[data-testid="stMain"] :not(.st-key-ia_prompt_box) .stSelectbox [data-baseweb="select"]:hover,
     section[data-testid="stMain"] :not(.st-key-ia_prompt_box) .stMultiSelect [data-baseweb="select"]:hover {
-        border-color: rgba(56, 189, 248, 0.32) !important;
+        border-color: rgba(216, 163, 72, 0.38) !important;
     }
     section[data-testid="stMain"] :not(.st-key-ia_prompt_box) .stSelectbox [data-baseweb="select"]:focus-within,
     section[data-testid="stMain"] :not(.st-key-ia_prompt_box) .stMultiSelect [data-baseweb="select"]:focus-within {
-        border-color: rgba(56, 189, 248, 0.56) !important;
-        box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.12) !important;
+        border-color: rgba(216, 163, 72, 0.68) !important;
+        box-shadow: 0 0 0 2px rgba(216, 163, 72, 0.14) !important;
     }
 
     /* Popover y menús desplegables oscuros (sin backdrop-filter ni alteración de geometría virtualizada) */
     [data-baseweb="popover"] [data-baseweb="menu"],
     div[data-baseweb="popover"] ul[role="listbox"] {
-        background: #0f1726 !important;
-        border: 1px solid rgba(56, 189, 248, 0.26) !important;
-        border-radius: 12px !important;
-        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72) !important;
+        background: #111115 !important;
+        border: 1px solid #2e2e36 !important;
+        border-radius: 7px !important;
+        box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78) !important;
     }
     [data-baseweb="menu"] li,
     div[data-baseweb="popover"] li[role="option"] {
@@ -1493,18 +1487,18 @@ st.markdown("""
     }
     [data-baseweb="menu"] li:hover,
     div[data-baseweb="popover"] li[role="option"]:hover {
-        background-color: rgba(56, 189, 248, 0.13) !important;
-        color: #7dd3fc !important;
+        background-color: rgba(216, 163, 72, 0.12) !important;
+        color: #f3d999 !important;
     }
 
-    /* Expanders uniformes con resplandor sutil al pasar el ratón */
+    /* Expanders uniformes en Obsidiana */
     div[data-testid="stExpander"],
     details[data-testid="stExpander"] {
-        background: var(--sl-surface-glass) !important;
+        background: #0f0f12 !important;
         border: 1px solid var(--sl-border-default) !important;
         border-radius: var(--sl-radius-lg) !important;
         box-shadow: var(--sl-shadow-card) !important;
-        transition: border-color 220ms var(--sl-ease), box-shadow 220ms var(--sl-ease) !important;
+        transition: border-color 180ms var(--sl-ease), box-shadow 180ms var(--sl-ease) !important;
     }
     div[data-testid="stExpander"]:hover,
     details[data-testid="stExpander"]:hover {
@@ -1518,23 +1512,23 @@ st.markdown("""
         height: 6px !important;
     }
     ::-webkit-scrollbar-track {
-        background: #080c15 !important;
+        background: #09090b !important;
     }
     ::-webkit-scrollbar-thumb {
-        background: rgba(148, 163, 184, 0.22) !important;
+        background: #27272d !important;
         border-radius: 999px !important;
     }
     ::-webkit-scrollbar-thumb:hover {
-        background: rgba(56, 189, 248, 0.45) !important;
+        background: rgba(216, 163, 72, 0.55) !important;
     }
 
-    /* Separadores hairline con sutil luz central cian en las 6 vistas */
+    /* Separadores hairline institucionales en las 6 vistas */
     hr, .stDivider hr,
     .dash-divider, .wl-divider, .emp-divider,
     .ranking-divider, .grad-divider, .ia-divider {
         border: none !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent 0%, rgba(148, 163, 184, 0.16) 22%, rgba(56, 189, 248, 0.28) 50%, rgba(148, 163, 184, 0.16) 78%, transparent 100%) !important;
+        background: linear-gradient(90deg, transparent 0%, #24242a 20%, rgba(216, 163, 72, 0.28) 50%, #24242a 80%, transparent 100%) !important;
     }
 </style>
 """, unsafe_allow_html=True)

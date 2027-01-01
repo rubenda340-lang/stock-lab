@@ -23,6 +23,7 @@ import streamlit as st
 _MADRID_TZ = ZoneInfo("Europe/Madrid")
 _BME_OPEN = dt.time(9, 0)
 _BME_CLOSE = dt.time(17, 45)
+_BME_HALF_CLOSE = dt.time(14, 15)  # 24 dic y 31 dic (cierre oficial 14:00 + margen subasta)
 
 _AUTO_REFRESH_INTERVAL_S = 300      # 5 minutos (alineado con TTL de precios)
 _AUTO_REFRESH_MAX_DURATION_S = 3600  # Auto-pausa a los 60 min (protege Cloud Run gratis)
@@ -40,12 +41,25 @@ def ahora_madrid() -> dt.datetime:
 
 
 def esta_mercado_bme_abierto(ahora: dt.datetime | None = None) -> bool:
-    """True en horario continuo BME con margen de subasta de cierre (L–V 09:00–17:45 Madrid)."""
+    """True en horario hábil BME (respeta fines de semana, festivos oficiales y medias sesiones 24/31 dic)."""
     now = ahora or ahora_madrid()
     if now.weekday() >= 5:
         return False
+    hoy = now.date()
+    es_media_sesion = False
+    try:
+        from services.robot_engine import es_dia_habil_bme, es_media_sesion_bme
+        if not es_dia_habil_bme(hoy):
+            return False
+        es_media_sesion = es_media_sesion_bme(hoy)
+    except Exception:
+        # Fallback mínimo por si el módulo no estuviera disponible
+        if (hoy.month, hoy.day) in {(1, 1), (5, 1), (12, 25), (12, 26)}:
+            return False
+        es_media_sesion = (hoy.month == 12 and hoy.day in (24, 31))
+    cierre = _BME_HALF_CLOSE if es_media_sesion else _BME_CLOSE
     t = now.time()
-    return _BME_OPEN <= t <= _BME_CLOSE
+    return _BME_OPEN <= t <= cierre
 
 
 def marcar_actualizacion_precios(momento: dt.datetime | None = None) -> None:
@@ -109,10 +123,10 @@ def _inyectar_css_barra_live() -> None:
         .st-key-sl_live_bar {
             margin: -4px 0 10px 0 !important;
             padding: 6px 12px !important;
-            border-radius: 11px !important;
-            background: rgba(13, 21, 35, 0.72) !important;
-            border: 1px solid rgba(148, 163, 184, 0.13) !important;
-            box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
+            border-radius: 6px !important;
+            background: #0e0e11 !important;
+            border: 1px solid #222227 !important;
+            box-shadow: none !important;
         }
         .st-key-sl_live_bar > div[data-testid="stVerticalBlock"] {
             gap: 0 !important;
@@ -131,9 +145,9 @@ def _inyectar_css_barra_live() -> None:
             align-items: center;
             flex-wrap: wrap;
             gap: 8px 10px;
-            font-family: 'Inter', system-ui, sans-serif;
+            font-family: 'IBM Plex Sans', system-ui, sans-serif;
             font-size: 0.76rem;
-            color: #94a3b8;
+            color: #a1a1aa;
             line-height: 1.3;
         }
         .sl-live-dot {
@@ -144,29 +158,29 @@ def _inyectar_css_barra_live() -> None:
             flex-shrink: 0;
         }
         .sl-live-dot-open {
-            background: #34d399;
-            box-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+            background: #3fb984;
+            box-shadow: 0 0 6px rgba(63, 185, 132, 0.55);
         }
         .sl-live-dot-closed {
-            background: #64748b;
+            background: #52525b;
         }
         .sl-live-mkt {
             font-weight: 600;
-            color: #cbd5e1;
+            color: #e4e3dd;
         }
         .sl-live-time {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.73rem;
-            color: #7dd3fc;
-            background: rgba(56, 189, 248, 0.09);
-            border: 1px solid rgba(56, 189, 248, 0.24);
-            border-radius: 999px;
+            font-family: 'IBM Plex Mono', monospace;
+            font-size: 0.72rem;
+            color: #e7bc6a;
+            background: rgba(216, 163, 72, 0.08);
+            border: 1px solid rgba(216, 163, 72, 0.28);
+            border-radius: 4px;
             padding: 1px 8px;
             white-space: nowrap;
         }
         .sl-live-pause-note {
             font-size: 0.71rem;
-            color: #fbbf24;
+            color: #d8a348;
         }
         .st-key-sl_live_bar div[data-testid="stToggle"],
         .st-key-sl_live_bar div[data-testid="stCheckbox"] {
@@ -183,9 +197,10 @@ def _inyectar_css_barra_live() -> None:
         }
         .st-key-sl_live_bar div[data-testid="stToggle"] p,
         .st-key-sl_live_bar div[data-testid="stCheckbox"] p {
-            font-size: 0.76rem !important;
-            font-weight: 600 !important;
-            color: #cbd5e1 !important;
+            font-family: 'IBM Plex Mono', monospace !important;
+            font-size: 0.74rem !important;
+            font-weight: 500 !important;
+            color: #d4d4d8 !important;
             white-space: nowrap !important;
             line-height: 1.15 !important;
         }
@@ -193,18 +208,19 @@ def _inyectar_css_barra_live() -> None:
             height: 30px !important;
             min-height: 30px !important;
             padding: 0 11px !important;
-            border-radius: 8px !important;
-            background: rgba(15, 23, 42, 0.82) !important;
-            border: 1px solid rgba(56, 189, 248, 0.30) !important;
-            color: #e0f2fe !important;
+            border-radius: 5px !important;
+            background: #141418 !important;
+            border: 1px solid #2e2e35 !important;
+            color: #f4f3ee !important;
+            font-family: 'IBM Plex Sans', sans-serif !important;
             font-size: 0.76rem !important;
             font-weight: 600 !important;
             box-shadow: none !important;
         }
         .st-key-sl_live_bar .st-key-sl_btn_refresh_now button:hover {
-            border-color: rgba(56, 189, 248, 0.62) !important;
-            background: rgba(56, 189, 248, 0.14) !important;
-            color: #ffffff !important;
+            border-color: rgba(216, 163, 72, 0.56) !important;
+            background: rgba(216, 163, 72, 0.10) !important;
+            color: #e7bc6a !important;
         }
         @media (max-width: 780px) {
             .st-key-sl_live_bar {
@@ -288,7 +304,7 @@ def _render_contenido_barra(mercado_abierto: bool) -> None:
     mkt_txt = "BME abierto" if mercado_abierto else "BME cerrado"
     extra_html = ""
     if auto_on and min_restantes is not None:
-        extra_html = f'<span style="color:#34d399;font-size:0.72rem;font-weight:600;">· En directo ({min_restantes} min)</span>'
+        extra_html = f'<span style="color:#3fb984;font-size:0.72rem;font-weight:600;">· En directo ({min_restantes} min)</span>'
     elif pausado_nota and mercado_abierto:
         extra_html = '<span class="sl-live-pause-note">· Auto-pausado tras 60 min</span>'
 

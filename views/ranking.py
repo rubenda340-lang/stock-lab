@@ -928,18 +928,18 @@ CSS_RANKING = """
     .block-container {
         padding-top: 1.6rem !important;
         padding-bottom: 3rem !important;
-        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     }
     ::-webkit-scrollbar { width: 5px !important; height: 5px !important; }
-    ::-webkit-scrollbar-track { background: #0d121c !important; }
-    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.20) !important; border-radius: 999px !important; }
+    ::-webkit-scrollbar-track { background: #0e0e11 !important; }
+    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.20) !important; border-radius: 999px !important; }
 
     /* --- KPI METRICS (Mi Cartera Secondary KPI Card Style) --- */
     section[data-testid="stMain"] div[data-testid="stMetric"],
     section[data-testid="stMain"] [data-testid="metric-container"],
     section[data-testid="stMain"] .stMetric {
-        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 12px !important;
         padding: 12px 16px !important;
         min-height: 90px !important;
@@ -957,7 +957,7 @@ CSS_RANKING = """
     }
     section[data-testid="stMain"] div[data-testid="stMetric"]:hover,
     section[data-testid="stMain"] .stMetric:hover {
-        border-color: rgba(56, 189, 248, 0.28) !important;
+        border-color: rgba(216, 163, 72, 0.28) !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.30), 0 12px 28px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
     }
     section[data-testid="stMain"] div[data-testid="stMetric"]:hover::before,
@@ -967,21 +967,21 @@ CSS_RANKING = """
 
     section[data-testid="stMain"] div[data-testid="stMetric"] label,
     section[data-testid="stMain"] .stMetric label {
-        color: #78879c !important;
+        color: #71717a !important;
         font-size: 0.68rem !important;
         font-weight: 600 !important;
         text-transform: uppercase !important;
         letter-spacing: 0.08em !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         margin-bottom: 4px !important;
     }
 
     section[data-testid="stMain"] div[data-testid="stMetric"] div[data-testid="stMetricValue"],
     section[data-testid="stMain"] .stMetric div[data-testid="stMetricValue"] {
-        color: #38bdf8 !important;
+        color: #d8a348 !important;
         font-weight: 800 !important;
         font-size: 1.35rem !important;
-        font-family: 'JetBrains Mono', monospace !important;
+        font-family: 'IBM Plex Mono', monospace !important;
         letter-spacing: -0.5px !important;
         text-shadow: none !important;
     }
@@ -993,11 +993,11 @@ CSS_RANKING = """
     }
 
     section[data-testid="stMain"] div[data-testid="stSelectbox"] > div > div {
-        background-color: #0d121c !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background-color: #0e0e11 !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 10px !important;
-        color: #cbd5e1 !important;
-        font-family: 'Inter', sans-serif !important;
+        color: #d4d4d8 !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.86rem !important;
         height: 42px !important;
         min-height: 42px !important;
@@ -1007,7 +1007,7 @@ CSS_RANKING = """
         transition: border-color 0.2s ease, box-shadow 0.2s ease !important;
     }
     section[data-testid="stMain"] div[data-testid="stSelectbox"] > div > div:focus-within {
-        border-color: rgba(56, 189, 248, 0.35) !important;
+        border-color: rgba(216, 163, 72, 0.35) !important;
         box-shadow: none !important;
     }
 
@@ -1018,19 +1018,19 @@ CSS_RANKING = """
         overflow: hidden !important;
     }
     div[data-baseweb="menu"] {
-        background-color: #111723 !important;
-        border: 1px solid rgba(56, 189, 248, 0.18) !important;
+        background-color: #111115 !important;
+        border: 1px solid rgba(216, 163, 72, 0.18) !important;
         border-radius: 12px !important;
     }
     div[data-baseweb="menu"] li {
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.84rem !important;
-        color: #cbd5e1 !important;
+        color: #d4d4d8 !important;
         transition: background 0.15s ease, color 0.15s ease !important;
     }
     div[data-baseweb="menu"] li:hover {
-        background-color: rgba(56, 189, 248, 0.08) !important;
-        color: #38bdf8 !important;
+        background-color: rgba(216, 163, 72, 0.08) !important;
+        color: #d8a348 !important;
     }
     /* Widget label typography - 100% unified across all 4 filter columns */
     div[data-testid="stHorizontalBlock"]:has(.st-key-ranking_filter_watchlist) label[data-testid="stWidgetLabel"] {
@@ -1038,19 +1038,19 @@ CSS_RANKING = """
         margin-bottom: 0.25rem !important;
         display: flex !important;
         align-items: center !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
     }
 
     div[data-testid="stHorizontalBlock"]:has(.st-key-ranking_filter_watchlist) label[data-testid="stWidgetLabel"] p {
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
         margin: 0 !important;
@@ -1076,8 +1076,8 @@ CSS_RANKING = """
     }
     .st-key-ranking_filter_watchlist div[data-testid="stCheckbox"] {
         margin: 0 !important;
-        background-color: #0d121c !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background-color: #0e0e11 !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 10px !important;
         padding: 0 14px !important;
         height: 42px !important;
@@ -1093,19 +1093,19 @@ CSS_RANKING = """
         cursor: pointer !important;
     }
     .st-key-ranking_filter_watchlist div[data-testid="stCheckbox"]:hover {
-        border-color: rgba(245, 158, 11, 0.45) !important;
-        background: rgba(245, 158, 11, 0.05) !important;
+        border-color: rgba(216, 163, 72, 0.45) !important;
+        background: rgba(216, 163, 72, 0.05) !important;
     }
     .st-key-ranking_filter_watchlist div[data-testid="stCheckbox"]:has(input:checked) {
-        border-color: rgba(245, 158, 11, 0.6) !important;
-        background: rgba(245, 158, 11, 0.12) !important;
+        border-color: rgba(216, 163, 72, 0.6) !important;
+        background: rgba(216, 163, 72, 0.12) !important;
         box-shadow: none !important;
     }
     .st-key-ranking_filter_watchlist div[data-testid="stCheckbox"] label {
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         font-weight: 600 !important;
         font-size: 0.84rem !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         margin: 0 !important;
         cursor: pointer !important;
         display: flex !important;
@@ -1119,16 +1119,16 @@ CSS_RANKING = """
         margin: 0 !important;
         padding: 0 !important;
         font-size: 0.84rem !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         line-height: 1 !important;
     }
     .st-key-ranking_filter_watchlist div[data-testid="stCheckbox"]:has(input:checked) label span,
     .st-key-ranking_filter_watchlist div[data-testid="stCheckbox"]:has(input:checked) label p {
-        color: #fbbf24 !important;
+        color: #e7bc6a !important;
         font-weight: 700 !important;
     }
     .st-key-ranking_filter_watchlist div[data-testid="stCheckbox"] input[type="checkbox"] {
-        accent-color: #f59e0b !important;
+        accent-color: #d8a348 !important;
         width: 16px !important;
         height: 16px !important;
         cursor: pointer !important;
@@ -1173,7 +1173,7 @@ CSS_RANKING = """
     }
     .kpi-card:hover {
         transform: translateY(-3px);
-        border-color: color-mix(in srgb, var(--kpi-color) 46%, rgba(148, 163, 184, 0.2));
+        border-color: color-mix(in srgb, var(--kpi-color) 46%, rgba(161, 161, 170, 0.2));
         box-shadow:
             0 8px 24px rgba(0, 0, 0, 0.40),
             0 0 26px -8px var(--kpi-glow),
@@ -1245,24 +1245,24 @@ CSS_RANKING = """
     }
 
     .kpi-card.empresas {
-        --kpi-color: #38bdf8;
-        --kpi-glow: rgba(56, 189, 248, 0.45);
-        --kpi-glow-light: rgba(56, 189, 248, 0.12);
+        --kpi-color: #d8a348;
+        --kpi-glow: rgba(216, 163, 72, 0.45);
+        --kpi-glow-light: rgba(216, 163, 72, 0.12);
     }
     .kpi-card.score {
-        --kpi-color: #fbbf24;
-        --kpi-glow: rgba(251, 191, 36, 0.45);
-        --kpi-glow-light: rgba(251, 191, 36, 0.12);
+        --kpi-color: #e7bc6a;
+        --kpi-glow: rgba(231, 188, 106, 0.45);
+        --kpi-glow-light: rgba(231, 188, 106, 0.12);
     }
     .kpi-card.calidad {
-        --kpi-color: #34d399;
-        --kpi-glow: rgba(52, 211, 153, 0.45);
-        --kpi-glow-light: rgba(52, 211, 153, 0.12);
+        --kpi-color: #3fb984;
+        --kpi-glow: rgba(63, 185, 132, 0.45);
+        --kpi-glow-light: rgba(63, 185, 132, 0.12);
     }
     .kpi-card.oportunidad {
-        --kpi-color: #22d3ee;
-        --kpi-glow: rgba(34, 211, 238, 0.45);
-        --kpi-glow-light: rgba(34, 211, 238, 0.12);
+        --kpi-color: #e7bc6a;
+        --kpi-glow: rgba(231, 188, 106, 0.45);
+        --kpi-glow-light: rgba(231, 188, 106, 0.12);
     }
 
     /* --- TWIN MARKET MOVERS CARDS --- */
@@ -1286,20 +1286,20 @@ CSS_RANKING = """
         transition: transform 220ms var(--sl-ease), border-color 220ms var(--sl-ease), box-shadow 220ms var(--sl-ease);
     }
     .mover-card.bull {
-        border-left: 3px solid #34d399;
+        border-left: 3px solid #3fb984;
     }
     .mover-card.bull:hover {
         transform: translateY(-2px);
-        border-color: rgba(52, 211, 153, 0.42);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 24px -8px rgba(52, 211, 153, 0.28);
+        border-color: rgba(63, 185, 132, 0.42);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 24px -8px rgba(63, 185, 132, 0.28);
     }
     .mover-card.bear {
-        border-left: 3px solid #f87171;
+        border-left: 3px solid #e06c65;
     }
     .mover-card.bear:hover {
         transform: translateY(-2px);
-        border-color: rgba(248, 113, 113, 0.42);
-        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 24px -8px rgba(248, 113, 113, 0.28);
+        border-color: rgba(224, 108, 101, 0.42);
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.38), 0 0 24px -8px rgba(224, 108, 101, 0.28);
     }
     .mover-left {
         display: flex;
@@ -1316,14 +1316,14 @@ CSS_RANKING = """
         font-size: 0.85rem;
     }
     .mover-card.bull .mover-badge-icon {
-        background: rgba(16, 185, 129, 0.12);
-        color: #34d399;
-        border: 1px solid rgba(16, 185, 129, 0.25);
+        background: rgba(63, 185, 132, 0.12);
+        color: #3fb984;
+        border: 1px solid rgba(63, 185, 132, 0.25);
     }
     .mover-card.bear .mover-badge-icon {
-        background: rgba(239, 68, 68, 0.12);
-        color: #f87171;
-        border: 1px solid rgba(239, 68, 68, 0.25);
+        background: rgba(224, 108, 101, 0.12);
+        color: #e06c65;
+        border: 1px solid rgba(224, 108, 101, 0.25);
     }
     .mover-info {
         display: flex;
@@ -1336,13 +1336,13 @@ CSS_RANKING = """
         text-transform: uppercase;
         letter-spacing: 1.2px;
     }
-    .mover-card.bull .mover-tag { color: #34d399; }
-    .mover-card.bear .mover-tag { color: #f87171; }
+    .mover-card.bull .mover-tag { color: #3fb984; }
+    .mover-card.bear .mover-tag { color: #e06c65; }
     .mover-name {
         font-family: var(--sl-font-body);
         font-size: 0.84rem;
         font-weight: 600;
-        color: #e2e8f0;
+        color: #e4e3dd;
     }
     .mover-ticker {
         font-family: var(--sl-font-mono);
@@ -1358,21 +1358,21 @@ CSS_RANKING = """
         border-radius: 6px;
     }
     .mover-card.bull .mover-pct {
-        color: #34d399;
-        background: rgba(16, 185, 129, 0.08);
-        border: 1px solid rgba(16, 185, 129, 0.2);
+        color: #3fb984;
+        background: rgba(63, 185, 132, 0.08);
+        border: 1px solid rgba(63, 185, 132, 0.2);
     }
     .mover-card.bear .mover-pct {
-        color: #f87171;
-        background: rgba(239, 68, 68, 0.08);
-        border: 1px solid rgba(239, 68, 68, 0.2);
+        color: #e06c65;
+        background: rgba(224, 108, 101, 0.08);
+        border: 1px solid rgba(224, 108, 101, 0.2);
     }
 
     /* --- Divider --- */
     .ranking-divider, hr {
         border: none !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.16), transparent) !important;
         margin: 20px 0 !important;
         width: 100% !important;
     }
@@ -1387,9 +1387,9 @@ CSS_RANKING = """
         margin-left: 10px;
         padding: 2px 9px;
         border-radius: 6px;
-        background: rgba(56, 189, 248, 0.08);
-        border: 1px solid rgba(56, 189, 248, 0.20);
-        color: #22d3ee;
+        background: rgba(216, 163, 72, 0.08);
+        border: 1px solid rgba(216, 163, 72, 0.20);
+        color: #e7bc6a;
         font-family: var(--sl-font-mono);
         font-size: 0.70rem;
         font-weight: 700;
@@ -1413,16 +1413,16 @@ CSS_RANKING = """
         height: 6px;
     }
     .ranking-wrapper::-webkit-scrollbar-track {
-        background: rgba(11, 14, 22, 0.7);
+        background: rgba(13, 13, 16, 0.7);
     }
-    .ranking-wrapper::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.20) !important; border-radius: 999px !important; }
-    .ranking-wrapper::-webkit-scrollbar-thumb:hover { background: rgba(56, 189, 248, 0.42) !important; }
+    .ranking-wrapper::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.20) !important; border-radius: 999px !important; }
+    .ranking-wrapper::-webkit-scrollbar-thumb:hover { background: rgba(216, 163, 72, 0.42) !important; }
     .ranking-wrapper::before {
         content: '';
         position: absolute;
         top: 0; left: 14%; right: 14%;
         height: 1.5px;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), rgba(99, 102, 241, 0.38), transparent);
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.55), rgba(216, 163, 72, 0.38), transparent);
         opacity: 0.75;
         pointer-events: none;
         z-index: 12;
@@ -1438,14 +1438,14 @@ CSS_RANKING = """
 
     /* Sticky Header — Terminal Style (100% opaque to prevent scroll bleed) */
     table.rnk-table thead tr {
-        background: #111b2c;
+        background: #121216;
     }
     table.rnk-table thead th {
         position: sticky;
         top: 0;
         z-index: 10;
-        background: #111b2c !important;
-        box-shadow: inset 0 -1px 0 rgba(56, 189, 248, 0.24), 0 2px 8px rgba(0, 0, 0, 0.35);
+        background: #121216 !important;
+        box-shadow: inset 0 -1px 0 rgba(216, 163, 72, 0.24), 0 2px 8px rgba(0, 0, 0, 0.35);
         color: var(--sl-text-secondary);
         text-transform: uppercase;
         font-size: 0.64rem;
@@ -1470,21 +1470,21 @@ CSS_RANKING = """
         contain-intrinsic-size: 0 44px;
     }
     table.rnk-table tbody tr:nth-child(even) {
-        background: rgba(148, 163, 184, 0.03);
+        background: rgba(161, 161, 170, 0.03);
     }
     table.rnk-table tbody tr:hover {
-        background: rgba(56, 189, 248, 0.09) !important;
-        border-bottom-color: rgba(56, 189, 248, 0.16) !important;
+        background: rgba(216, 163, 72, 0.09) !important;
+        border-bottom-color: rgba(216, 163, 72, 0.16) !important;
     }
     table.rnk-table tbody td {
         padding: 9px 5px;
-        color: #9fb0c7;
+        color: #a1a1aa;
         font-size: 0.80rem;
         vertical-align: middle;
         white-space: nowrap;
         font-family: var(--sl-font-body);
     }
-    table.rnk-table tbody tr:hover td { color: #f1f5f9; }
+    table.rnk-table tbody tr:hover td { color: #f4f3ee; }
     table.rnk-table tbody td:first-child {
         padding-left: 10px;
         position: relative;
@@ -1495,13 +1495,13 @@ CSS_RANKING = """
 
     /* Podio Top 1, 2, 3 LED lateral indicator */
     table.rnk-table tbody tr.rank-gold td:first-child {
-        box-shadow: inset 3px 0 0 #f59e0b !important;
+        box-shadow: inset 3px 0 0 #d8a348 !important;
     }
     table.rnk-table tbody tr.rank-silver td:first-child {
-        box-shadow: inset 3px 0 0 #94a3b8 !important;
+        box-shadow: inset 3px 0 0 #a1a1aa !important;
     }
     table.rnk-table tbody tr.rank-bronze td:first-child {
-        box-shadow: inset 3px 0 0 #b45309 !important;
+        box-shadow: inset 3px 0 0 #9e7227 !important;
     }
 
     /* Rank number */
@@ -1511,29 +1511,29 @@ CSS_RANKING = """
         font-family: var(--sl-font-mono);
         font-size: 0.75rem; font-weight: 700;
     }
-    .rnk-num.gold   { background: rgba(245,158,11,0.15); color: #fbbf24; border: 1px solid rgba(245,158,11,0.3); }
-    .rnk-num.silver { background: rgba(148,163,184,0.12); color: #cbd5e1; border: 1px solid rgba(148,163,184,0.25); }
-    .rnk-num.bronze { background: rgba(180,83,9,0.15);   color: #d97706; border: 1px solid rgba(180,83,9,0.3); }
+    .rnk-num.gold   { background: rgba(216, 163, 72, 0.15); color: #e7bc6a; border: 1px solid rgba(216, 163, 72, 0.3); }
+    .rnk-num.silver { background: rgba(161, 161, 170, 0.12); color: #d4d4d8; border: 1px solid rgba(161, 161, 170, 0.25); }
+    .rnk-num.bronze { background: rgba(180,83,9,0.15);   color: #b58430; border: 1px solid rgba(180,83,9,0.3); }
     .rnk-num.normal { background: rgba(255,255,255,0.03); color: var(--sl-text-muted); }
 
     /* Ticker badge (Mi Cartera Style) */
     .rnk-ticker {
         display: inline-flex; align-items: center;
-        background: rgba(16,185,129,0.08);
-        color: #34d399; padding: 2px 6px; border-radius: 6px;
+        background: rgba(63, 185, 132, 0.08);
+        color: #3fb984; padding: 2px 6px; border-radius: 6px;
         font-family: var(--sl-font-mono);
         font-size: 0.73rem; font-weight: 700;
-        border: 1px solid rgba(16,185,129,0.18);
+        border: 1px solid rgba(63, 185, 132, 0.18);
         letter-spacing: 0.3px;
     }
 
     /* Position change indicator */
-    .chg-up   { color: #34d399; font-weight: 700; font-family: var(--sl-font-mono); font-size: 0.75rem; }
-    .chg-down { color: #f87171; font-weight: 700; font-family: var(--sl-font-mono); font-size: 0.75rem; }
+    .chg-up   { color: #3fb984; font-weight: 700; font-family: var(--sl-font-mono); font-size: 0.75rem; }
+    .chg-down { color: #e06c65; font-weight: 700; font-family: var(--sl-font-mono); font-size: 0.75rem; }
     .chg-flat { color: var(--sl-text-muted); font-weight: 600; font-family: var(--sl-font-mono); font-size: 0.75rem; }
 
     /* Company name */
-    .rnk-name { display: inline-block; color: #e2e8f0; font-weight: 500; font-size: 0.81rem; max-width: 112px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
+    .rnk-name { display: inline-block; color: #e4e3dd; font-weight: 500; font-size: 0.81rem; max-width: 112px; overflow: hidden; text-overflow: ellipsis; vertical-align: middle; }
 
     /* Score badges (Refined and lightweight) */
     .score-badge {
@@ -1544,16 +1544,16 @@ CSS_RANKING = """
         min-width: 40px;
     }
     .score-calidad {
-        background: rgba(16,185,129,0.10);
-        color: #34d399; border: 1px solid rgba(16,185,129,0.22);
+        background: rgba(63, 185, 132, 0.10);
+        color: #3fb984; border: 1px solid rgba(63, 185, 132, 0.22);
     }
     .score-oportunidad {
-        background: rgba(56, 189, 248, 0.08);
-        color: #22d3ee; border: 1px solid rgba(56, 189, 248, 0.20);
+        background: rgba(216, 163, 72, 0.08);
+        color: #e7bc6a; border: 1px solid rgba(216, 163, 72, 0.20);
     }
     .score-final {
-        background: rgba(245,158,11,0.12);
-        color: #fbbf24; border: 1px solid rgba(245,158,11,0.30);
+        background: rgba(216, 163, 72, 0.12);
+        color: #e7bc6a; border: 1px solid rgba(216, 163, 72, 0.30);
         font-weight: 800;
     }
 
@@ -1572,26 +1572,26 @@ CSS_RANKING = """
         font-family: var(--sl-font-body);
         border: 1px solid transparent;
     }
-    .sec-tech    { background: rgba(56, 189, 248, 0.08); color: #38bdf8; border-color: rgba(56, 189, 248, 0.22); }
-    .sec-fin     { background: rgba(251, 191, 36, 0.08); color: #fbbf24; border-color: rgba(251, 191, 36, 0.22); }
-    .sec-health  { background: rgba(52, 211, 153, 0.08); color: #34d399; border-color: rgba(52, 211, 153, 0.22); }
+    .sec-tech    { background: rgba(216, 163, 72, 0.08); color: #d8a348; border-color: rgba(216, 163, 72, 0.22); }
+    .sec-fin     { background: rgba(231, 188, 106, 0.08); color: #e7bc6a; border-color: rgba(231, 188, 106, 0.22); }
+    .sec-health  { background: rgba(63, 185, 132, 0.08); color: #3fb984; border-color: rgba(63, 185, 132, 0.22); }
     .sec-energy  { background: rgba(249, 115, 22, 0.08); color: #fb923c; border-color: rgba(249, 115, 22, 0.22); }
-    .sec-consume { background: rgba(167, 139, 250, 0.08); color: #c084fc; border-color: rgba(167, 139, 250, 0.22); }
-    .sec-default { background: rgba(148, 163, 184, 0.06); color: #94a3b8; border-color: rgba(148, 163, 184, 0.16); }
+    .sec-consume { background: rgba(216, 163, 72, 0.08); color: #e7bc6a; border-color: rgba(216, 163, 72, 0.22); }
+    .sec-default { background: rgba(161, 161, 170, 0.06); color: #a1a1aa; border-color: rgba(161, 161, 170, 0.16); }
 
     /* Price */
     .rnk-price {
         font-family: var(--sl-font-mono);
-        color: #e2e8f0; font-weight: 600; font-size: 0.85rem;
+        color: #e4e3dd; font-weight: 600; font-size: 0.85rem;
     }
 
     /* Var diaria */
     .var-pos {
-        color: #34d399; font-weight: 700; font-family: var(--sl-font-mono);
+        color: #3fb984; font-weight: 700; font-family: var(--sl-font-mono);
         font-size: 0.82rem;
     }
     .var-neg {
-        color: #f87171; font-weight: 700; font-family: var(--sl-font-mono);
+        color: #e06c65; font-weight: 700; font-family: var(--sl-font-mono);
         font-size: 0.82rem;
     }
 
@@ -1602,48 +1602,48 @@ CSS_RANKING = """
        ⚡ ACCIONES RÁPIDAS DEL INSPECTOR (Estilo Terminal de Trading)
        ════════════════════════════════════════════════════════════════ */
     .st-key-inspector_actions div[data-testid="column"]:nth-child(1) button {
-        background: rgba(245, 158, 11, 0.08) !important;
-        border: 1px solid rgba(245, 158, 11, 0.35) !important;
-        color: #fbbf24 !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        border: 1px solid rgba(216, 163, 72, 0.35) !important;
+        color: #e7bc6a !important;
         font-weight: 700 !important;
         border-radius: 10px !important;
         font-family: var(--sl-font-body) !important;
         transition: all 0.2s ease !important;
     }
     .st-key-inspector_actions div[data-testid="column"]:nth-child(1) button:hover {
-        background: rgba(245, 158, 11, 0.18) !important;
-        border-color: rgba(245, 158, 11, 0.65) !important;
-        box-shadow: 0 0 18px -5px rgba(245, 158, 11, 0.45) !important;
+        background: rgba(216, 163, 72, 0.18) !important;
+        border-color: rgba(216, 163, 72, 0.65) !important;
+        box-shadow: 0 0 18px -5px rgba(216, 163, 72, 0.45) !important;
         transform: translateY(-1px) !important;
     }
     .st-key-inspector_actions div[data-testid="column"]:nth-child(2) button {
-        background: rgba(56, 189, 248, 0.08) !important;
-        border: 1px solid rgba(56, 189, 248, 0.30) !important;
-        color: #38bdf8 !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        border: 1px solid rgba(216, 163, 72, 0.30) !important;
+        color: #d8a348 !important;
         font-weight: 700 !important;
         border-radius: 10px !important;
         font-family: var(--sl-font-body) !important;
         transition: all 200ms var(--sl-ease) !important;
     }
     .st-key-inspector_actions div[data-testid="column"]:nth-child(2) button:hover {
-        background: rgba(56, 189, 248, 0.18) !important;
-        border-color: rgba(56, 189, 248, 0.58) !important;
-        box-shadow: 0 0 18px -5px rgba(56, 189, 248, 0.45) !important;
+        background: rgba(216, 163, 72, 0.18) !important;
+        border-color: rgba(216, 163, 72, 0.58) !important;
+        box-shadow: 0 0 18px -5px rgba(216, 163, 72, 0.45) !important;
         transform: translateY(-1px) !important;
     }
     .st-key-inspector_actions div[data-testid="column"]:nth-child(3) button {
-        background: rgba(16, 185, 129, 0.08) !important;
-        border: 1px solid rgba(16, 185, 129, 0.35) !important;
-        color: #34d399 !important;
+        background: rgba(63, 185, 132, 0.08) !important;
+        border: 1px solid rgba(63, 185, 132, 0.35) !important;
+        color: #3fb984 !important;
         font-weight: 700 !important;
         border-radius: 10px !important;
         font-family: var(--sl-font-body) !important;
         transition: all 200ms var(--sl-ease) !important;
     }
     .st-key-inspector_actions div[data-testid="column"]:nth-child(3) button:hover {
-        background: rgba(16, 185, 129, 0.18) !important;
-        border-color: rgba(16, 185, 129, 0.65) !important;
-        box-shadow: 0 0 18px -5px rgba(16, 185, 129, 0.45) !important;
+        background: rgba(63, 185, 132, 0.18) !important;
+        border-color: rgba(63, 185, 132, 0.65) !important;
+        box-shadow: 0 0 18px -5px rgba(63, 185, 132, 0.45) !important;
         transform: translateY(-1px) !important;
     }
 
@@ -1665,8 +1665,8 @@ CSS_RANKING = """
        🔍  INSPECTOR EMPTY STATE CANVAS (Terminal Style)
        ════════════════════════════════════════════════════════════════ */
     .insp-empty-shell {
-        background: linear-gradient(160deg, rgba(17,20,32,0.65) 0%, rgba(12,15,26,0.7) 55%, rgba(9,12,20,0.75) 100%);
-        border: 1px dashed rgba(148, 163, 184, 0.22);
+        background: linear-gradient(160deg, rgba(18, 18, 22, 0.65) 0%, rgba(13, 13, 16, 0.7) 55%, rgba(11, 11, 14, 0.75) 100%);
+        border: 1px dashed rgba(161, 161, 170, 0.22);
         border-radius: 14px;
         padding: 42px 28px 36px;
         margin-top: 14px;
@@ -1686,14 +1686,14 @@ CSS_RANKING = """
         position: absolute;
         top: 0; left: 20%; right: 20%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.35), transparent);
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.35), transparent);
     }
     .insp-empty-icon-wrap {
         width: 64px;
         height: 64px;
         border-radius: 16px;
-        background: linear-gradient(135deg, rgba(56, 189, 248, 0.1) 0%, rgba(16,185,129,0.08) 100%);
-        border: 1px solid rgba(56, 189, 248, 0.25);
+        background: linear-gradient(135deg, rgba(216, 163, 72, 0.1) 0%, rgba(63, 185, 132, 0.08) 100%);
+        border: 1px solid rgba(216, 163, 72, 0.25);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -1705,7 +1705,7 @@ CSS_RANKING = """
         font-family: var(--sl-font-body);
         font-size: 1.15rem;
         font-weight: 700;
-        color: #f1f5f9;
+        color: #f4f3ee;
         letter-spacing: -0.3px;
         margin-bottom: 8px;
     }
@@ -1726,7 +1726,7 @@ CSS_RANKING = """
         margin-bottom: 16px;
     }
     .insp-empty-pill {
-        background: rgba(14, 18, 28, 0.7);
+        background: rgba(16, 16, 20, 0.7);
         border: 1px solid rgba(255, 255, 255, 0.05);
         border-radius: 10px;
         padding: 12px 14px;
@@ -1737,7 +1737,7 @@ CSS_RANKING = """
         transition: border-color 0.2s ease, transform 0.2s ease;
     }
     .insp-empty-pill:hover {
-        border-color: rgba(56, 189, 248, 0.3);
+        border-color: rgba(216, 163, 72, 0.3);
         transform: translateY(-2px);
     }
     .insp-empty-pill-tag {
@@ -1746,13 +1746,13 @@ CSS_RANKING = """
         font-weight: 700;
         text-transform: uppercase;
         letter-spacing: 1.2px;
-        color: #38bdf8;
+        color: #d8a348;
     }
     .insp-empty-pill-name {
         font-family: var(--sl-font-body);
         font-size: 0.78rem;
         font-weight: 600;
-        color: #cbd5e1;
+        color: #d4d4d8;
     }
     .insp-empty-hint {
         font-family: var(--sl-font-mono);
@@ -1768,15 +1768,15 @@ CSS_RANKING = """
         position: absolute;
         top: 0; left: 16%; right: 16%;
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.31), transparent);
+        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.31), transparent);
         opacity: 0.5;
     }
 
     .insp-header {
         display: flex; align-items: center; justify-content: space-between;
         padding: 18px 24px;
-        border-bottom: 1px solid rgba(148, 163, 184, 0.12);
-        background: rgba(11,14,22,0.5);
+        border-bottom: 1px solid rgba(161, 161, 170, 0.12);
+        background: rgba(13, 13, 16, 0.5);
     }
     .insp-company-name {
         font-size: 1.25rem; font-weight: 800; color: #ffffff;
@@ -1785,10 +1785,10 @@ CSS_RANKING = """
     }
     .insp-ticker-pill {
         display: inline-flex; align-items: center;
-        background: rgba(16,185,129,0.12);
-        color: #34d399; padding: 2px 9px; border-radius: 6px;
+        background: rgba(63, 185, 132, 0.12);
+        color: #3fb984; padding: 2px 9px; border-radius: 6px;
         font-family: var(--sl-font-mono); font-size: 0.76rem; font-weight: 700;
-        border: 1px solid rgba(16,185,129,0.22); letter-spacing: 0.5px;
+        border: 1px solid rgba(63, 185, 132, 0.22); letter-spacing: 0.5px;
         width: fit-content; margin-top: 4px;
     }
     .insp-price-block {
@@ -1799,17 +1799,17 @@ CSS_RANKING = """
         color: #ffffff;
     }
     .insp-var-pos {
-        color: #34d399; font-size: 0.78rem; font-weight: 700;
+        color: #3fb984; font-size: 0.78rem; font-weight: 700;
         font-family: var(--sl-font-mono);
-        background: rgba(16,185,129,0.1);
-        border: 1px solid rgba(16,185,129,0.2);
+        background: rgba(63, 185, 132, 0.1);
+        border: 1px solid rgba(63, 185, 132, 0.2);
         padding: 3px 10px; border-radius: 6px;
     }
     .insp-var-neg {
-        color: #f87171; font-size: 0.78rem; font-weight: 700;
+        color: #e06c65; font-size: 0.78rem; font-weight: 700;
         font-family: var(--sl-font-mono);
-        background: rgba(239,68,68,0.1);
-        border: 1px solid rgba(239,68,68,0.2);
+        background: rgba(224, 108, 101, 0.1);
+        border: 1px solid rgba(224, 108, 101, 0.2);
         padding: 3px 10px; border-radius: 6px;
     }
 
@@ -1824,7 +1824,7 @@ CSS_RANKING = """
     }
     .insp-panel-title {
         font-size: 0.70rem !important; font-weight: 700 !important; text-transform: uppercase !important;
-        letter-spacing: 1.2px !important; color: #94a3b8 !important;
+        letter-spacing: 1.2px !important; color: #a1a1aa !important;
         margin-bottom: 14px !important; display: flex !important; align-items: center !important; gap: 8px !important;
         font-family: var(--sl-font-display) !important;
     }
@@ -1838,13 +1838,13 @@ CSS_RANKING = """
         display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
     }
     .score-card {
-        background: rgba(11,14,22,0.6);
+        background: rgba(13, 13, 16, 0.6);
         border-radius: 10px; padding: 12px 14px;
         border: 1px solid rgba(255,255,255,0.04);
         text-align: center;
         transition: border-color 0.2s ease;
     }
-    .score-card:hover { border-color: rgba(56, 189, 248, 0.18); }
+    .score-card:hover { border-color: rgba(216, 163, 72, 0.18); }
     .score-card-label {
         font-size: 0.60rem; font-weight: 700; text-transform: uppercase;
         letter-spacing: 1.1px; color: var(--sl-text-muted); margin-bottom: 6px;
@@ -1854,9 +1854,9 @@ CSS_RANKING = """
         font-family: var(--sl-font-mono); font-size: 1.45rem; font-weight: 800;
     }
     .score-card-sub { font-size: 0.66rem; color: var(--sl-text-muted); margin-top: 2px; font-family: var(--sl-font-body); }
-    .sc-final   { color: #fbbf24; }
-    .sc-calidad { color: #34d399; }
-    .sc-opor    { color: #22d3ee; }
+    .sc-final   { color: #e7bc6a; }
+    .sc-calidad { color: #3fb984; }
+    .sc-opor    { color: #e7bc6a; }
 
     /* Progress bar system (Mi Cartera PnL style) */
     .cbar-wrap { margin-bottom: 12px; }
@@ -1864,7 +1864,7 @@ CSS_RANKING = """
         display: flex; justify-content: space-between; align-items: baseline;
         margin-bottom: 5px;
     }
-    .cbar-label { font-size: 0.80rem; font-weight: 600; color: #94a3b8; font-family: var(--sl-font-body); }
+    .cbar-label { font-size: 0.80rem; font-weight: 600; color: #a1a1aa; font-family: var(--sl-font-body); }
     .cbar-desc  { font-size: 0.68rem; color: var(--sl-text-muted); margin-top: 2px; font-family: var(--sl-font-body); }
     .cbar-reason { font-size: 0.64rem; color: var(--sl-text-muted); margin-top: 3px; font-family: var(--sl-font-body); font-style: italic; letter-spacing: 0.01em; opacity: 0.85; }
     .cbar-val   { font-family: var(--sl-font-mono); font-size: 0.80rem; font-weight: 700; }
@@ -1876,10 +1876,10 @@ CSS_RANKING = """
         height: 100%; border-radius: 4px;
         transition: width 0.4s ease;
     }
-    .cf-gold   { background: linear-gradient(90deg, #b45309, #fbbf24); }
-    .cf-green  { background: linear-gradient(90deg, #047857, #34d399); }
-    .cf-cyan   { background: linear-gradient(90deg, #0e7490, #22d3ee); }
-    .cf-violet { background: linear-gradient(90deg, #6d28d9, #a78bfa); }
+    .cf-gold   { background: linear-gradient(90deg, #9e7227, #e7bc6a); }
+    .cf-green  { background: linear-gradient(90deg, #047857, #3fb984); }
+    .cf-cyan   { background: linear-gradient(90deg, #9e7227, #e7bc6a); }
+    .cf-violet { background: linear-gradient(90deg, #9e7227, #e7bc6a); }
 
     /* Sub-metric grid */
     .sub-grid {
@@ -1891,13 +1891,13 @@ CSS_RANKING = """
         display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px;
     }
     .ratio-card {
-        background: rgba(11,14,22,0.6);
+        background: rgba(13, 13, 16, 0.6);
         border: 1px solid rgba(255,255,255,0.04);
         border-radius: 10px; padding: 12px 10px;
         text-align: center;
         transition: border-color 0.2s ease;
     }
-    .ratio-card:hover { border-color: rgba(56, 189, 248, 0.18); }
+    .ratio-card:hover { border-color: rgba(216, 163, 72, 0.18); }
     .ratio-key {
         font-size: 0.58rem; font-weight: 700; text-transform: uppercase;
         letter-spacing: 1.2px; color: var(--sl-text-muted); margin-bottom: 6px;
@@ -1905,18 +1905,18 @@ CSS_RANKING = """
     }
     .ratio-val {
         font-family: var(--sl-font-mono); font-size: 1.1rem;
-        font-weight: 700; color: #e2e8f0;
+        font-weight: 700; color: #e4e3dd;
     }
     .ratio-val.na { color: var(--sl-text-muted); font-style: italic; font-size: 0.85rem; }
     .ratio-note { font-size: 0.62rem; color: var(--sl-text-muted); margin-top: 3px; font-family: var(--sl-font-body); }
 
     /* Resumen box */
     .insp-resumen {
-        background: rgba(9,12,18,0.7);
-        border-left: 3px solid rgba(56, 189, 248, 0.35);
+        background: rgba(11, 11, 14, 0.7);
+        border-left: 3px solid rgba(216, 163, 72, 0.35);
         border-radius: 0 8px 8px 0;
         padding: 12px 16px;
-        font-size: 0.82rem; font-style: italic; color: #94a3b8;
+        font-size: 0.82rem; font-style: italic; color: #a1a1aa;
         line-height: 1.5; margin-top: 14px;
         font-family: var(--sl-font-body);
     }
@@ -1945,9 +1945,9 @@ CSS_RANKING = """
     /* Action buttons in inspector (matching Mi Cartera) */
     div[data-testid="column"]:not(.st-key-topbar_nav *) button,
     .stButton:not(.st-key-topbar_nav *) button {
-        background: linear-gradient(145deg, #182133, #131a29) !important;
-        border: 1px solid rgba(100,116,139,0.18) !important;
-        color: #8fa0b5 !important;
+        background: linear-gradient(145deg, #18181e, #141418) !important;
+        border: 1px solid rgba(113, 113, 122, 0.18) !important;
+        color: #a1a1aa !important;
         border-radius: 8px !important;
         padding: 8px 14px !important;
         font-weight: 600 !important;
@@ -1956,8 +1956,8 @@ CSS_RANKING = """
     }
     div[data-testid="column"]:not(.st-key-topbar_nav *) button:hover,
     .stButton:not(.st-key-topbar_nav *) button:hover {
-        background: linear-gradient(145deg, #1c273d, #182133) !important;
-        border-color: rgba(56, 189, 248, 0.35) !important;
+        background: linear-gradient(145deg, #1c1c23, #18181e) !important;
+        border-color: rgba(216, 163, 72, 0.35) !important;
         color: #ffffff !important;
         box-shadow: none !important;
     }
@@ -1974,10 +1974,10 @@ CSS_RANKING = """
         margin-bottom: 0.25rem !important;
         display: flex !important;
         align-items: center !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
         line-height: 1.4 !important;
@@ -1998,8 +1998,8 @@ CSS_RANKING = """
     }
     .st-key-ranking_filter_dividendo div[data-testid="stCheckbox"] {
         margin: 0 !important;
-        background-color: #0d121c !important;
-        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        background-color: #0e0e11 !important;
+        border: 1px solid rgba(161, 161, 170, 0.12) !important;
         border-radius: 10px !important;
         padding: 0 14px !important;
         height: 42px !important;
@@ -2014,18 +2014,18 @@ CSS_RANKING = """
         cursor: pointer !important;
     }
     .st-key-ranking_filter_dividendo div[data-testid="stCheckbox"]:hover {
-        border-color: rgba(52, 211, 153, 0.45) !important;
-        background: rgba(52, 211, 153, 0.05) !important;
+        border-color: rgba(63, 185, 132, 0.45) !important;
+        background: rgba(63, 185, 132, 0.05) !important;
     }
     .st-key-ranking_filter_dividendo div[data-testid="stCheckbox"]:has(input:checked) {
-        border-color: rgba(52, 211, 153, 0.6) !important;
-        background: rgba(52, 211, 153, 0.12) !important;
+        border-color: rgba(63, 185, 132, 0.6) !important;
+        background: rgba(63, 185, 132, 0.12) !important;
     }
     .st-key-ranking_filter_dividendo div[data-testid="stCheckbox"] label {
-        color: #94a3b8 !important;
+        color: #a1a1aa !important;
         font-weight: 600 !important;
         font-size: 0.84rem !important;
-        font-family: 'Inter', sans-serif !important;
+        font-family: 'IBM Plex Sans', sans-serif !important;
         margin: 0 !important;
         cursor: pointer !important;
         display: flex !important;
@@ -2043,11 +2043,11 @@ CSS_RANKING = """
     }
     .st-key-ranking_filter_dividendo div[data-testid="stCheckbox"]:has(input:checked) label span,
     .st-key-ranking_filter_dividendo div[data-testid="stCheckbox"]:has(input:checked) label p {
-        color: #34d399 !important;
+        color: #3fb984 !important;
         font-weight: 700 !important;
     }
     .st-key-ranking_filter_dividendo div[data-testid="stCheckbox"] input[type="checkbox"] {
-        accent-color: #10b981 !important;
+        accent-color: #3fb984 !important;
         width: 16px !important;
         height: 16px !important;
         margin: 0 !important;
@@ -2057,15 +2057,15 @@ CSS_RANKING = """
         min-height: 42px !important;
         max-height: 42px !important;
         border-radius: 10px !important;
-        background: rgba(56, 189, 248, 0.08) !important;
-        border: 1px solid rgba(56, 189, 248, 0.28) !important;
-        color: #38bdf8 !important;
+        background: rgba(216, 163, 72, 0.08) !important;
+        border: 1px solid rgba(216, 163, 72, 0.28) !important;
+        color: #d8a348 !important;
         font-weight: 600 !important;
         font-size: 0.82rem !important;
     }
     .st-key-ranking_export_csv button:hover {
-        background: rgba(56, 189, 248, 0.16) !important;
-        border-color: rgba(56, 189, 248, 0.55) !important;
+        background: rgba(216, 163, 72, 0.16) !important;
+        border-color: rgba(216, 163, 72, 0.55) !important;
         color: #ffffff !important;
     }
 
@@ -2081,9 +2081,9 @@ CSS_RANKING = """
         font-weight: 700;
         letter-spacing: 0.2px;
     }
-    .cov-high { background: rgba(16,185,129,0.10); color: #34d399; border: 1px solid rgba(16,185,129,0.24); }
-    .cov-mid  { background: rgba(56,189,248,0.10); color: #38bdf8; border: 1px solid rgba(56,189,248,0.24); }
-    .cov-low  { background: rgba(245,158,11,0.12); color: #fbbf24; border: 1px solid rgba(245,158,11,0.28); }
+    .cov-high { background: rgba(63, 185, 132, 0.10); color: #3fb984; border: 1px solid rgba(63, 185, 132, 0.24); }
+    .cov-mid  { background: rgba(216, 163, 72, 0.10); color: #d8a348; border: 1px solid rgba(216, 163, 72, 0.24); }
+    .cov-low  { background: rgba(216, 163, 72, 0.12); color: #e7bc6a; border: 1px solid rgba(216, 163, 72, 0.28); }
 
     .insp-meta-row {
         display: flex;
@@ -2103,26 +2103,26 @@ CSS_RANKING = """
         letter-spacing: 0.3px;
     }
     .insp-meta-pill.model-fin {
-        background: rgba(251,191,36,0.10);
-        color: #fbbf24;
-        border: 1px solid rgba(251,191,36,0.25);
+        background: rgba(231, 188, 106, 0.10);
+        color: #e7bc6a;
+        border: 1px solid rgba(231, 188, 106, 0.25);
     }
     .insp-meta-pill.model-std {
-        background: rgba(56,189,248,0.08);
-        color: #38bdf8;
-        border: 1px solid rgba(56,189,248,0.22);
+        background: rgba(216, 163, 72, 0.08);
+        color: #d8a348;
+        border: 1px solid rgba(216, 163, 72, 0.22);
     }
     .insp-ajustes {
         margin-top: 10px;
         padding: 9px 13px;
-        background: rgba(245, 158, 11, 0.06);
-        border: 1px solid rgba(245, 158, 11, 0.20);
+        background: rgba(216, 163, 72, 0.06);
+        border: 1px solid rgba(216, 163, 72, 0.20);
         border-radius: 8px;
         font-size: 0.74rem;
-        color: #cbd5e1;
+        color: #d4d4d8;
         line-height: 1.45;
     }
-    .insp-ajustes b { color: #fbbf24; }
+    .insp-ajustes b { color: #e7bc6a; }
 
     /* --- 1 vs 1 Comparator Table --- */
     .cmp-shell {
@@ -2138,20 +2138,20 @@ CSS_RANKING = """
         font-family: var(--sl-font-body);
     }
     table.cmp-table thead th {
-        background: #111b2c;
-        color: #94a3b8;
+        background: #121216;
+        color: #a1a1aa;
         font-size: 0.72rem;
         text-transform: uppercase;
         letter-spacing: 0.06em;
         padding: 11px 14px;
-        border-bottom: 1px solid rgba(56,189,248,0.22);
+        border-bottom: 1px solid rgba(216, 163, 72, 0.22);
         text-align: center;
     }
     table.cmp-table thead th:first-child { text-align: left; }
     table.cmp-table tbody td {
         padding: 8px 14px;
         font-size: 0.80rem;
-        color: #cbd5e1;
+        color: #d4d4d8;
         border-bottom: 1px solid rgba(255,255,255,0.04);
         text-align: center;
         font-family: var(--sl-font-mono);
@@ -2159,12 +2159,12 @@ CSS_RANKING = """
     table.cmp-table tbody td:first-child {
         text-align: left;
         font-family: var(--sl-font-body);
-        color: #94a3b8;
+        color: #a1a1aa;
         font-weight: 600;
     }
     table.cmp-table tbody tr.cmp-sec td {
-        background: rgba(56,189,248,0.05);
-        color: #38bdf8;
+        background: rgba(216, 163, 72, 0.05);
+        color: #d8a348;
         font-family: var(--sl-font-body);
         font-size: 0.68rem;
         font-weight: 700;
@@ -2172,13 +2172,13 @@ CSS_RANKING = """
         letter-spacing: 0.1em;
         padding: 6px 14px;
     }
-    .cmp-win { color: #34d399 !important; font-weight: 800 !important; }
+    .cmp-win { color: #3fb984 !important; font-weight: 800 !important; }
     .cmp-verdict {
         padding: 11px 16px;
-        background: rgba(16,185,129,0.06);
-        border-top: 1px solid rgba(16,185,129,0.18);
+        background: rgba(63, 185, 132, 0.06);
+        border-top: 1px solid rgba(63, 185, 132, 0.18);
         font-size: 0.80rem;
-        color: #e2e8f0;
+        color: #e4e3dd;
         display: flex;
         justify-content: space-between;
         align-items: center;
@@ -2378,7 +2378,7 @@ def show():
         )
     with col4:
         with st.container(key="ranking_filter_watchlist"):
-            st.html('<label data-testid="stWidgetLabel" style="min-height:1.5rem;margin-bottom:0.25rem;display:flex;align-items:center;"><div data-testid="stMarkdownContainer"><p style="font-family:\'Inter\',sans-serif;font-size:0.76rem;font-weight:600;color:#94a3b8;letter-spacing:0.05em;text-transform:uppercase;margin:0;line-height:1.4;">WATCHLIST</p></div></label>')
+            st.html('<label data-testid="stWidgetLabel" style="min-height:1.5rem;margin-bottom:0.25rem;display:flex;align-items:center;"><div data-testid="stMarkdownContainer"><p style="font-family:\'Inter\',sans-serif;font-size:0.76rem;font-weight:600;color:#a1a1aa;letter-spacing:0.05em;text-transform:uppercase;margin:0;line-height:1.4;">WATCHLIST</p></div></label>')
             solo_watchlist = st.checkbox("Solo Watchlist", value=False)
 
     # ── FILTROS RÁPIDOS DE CALIDAD Y EXPORTACIÓN ──────────────────────
@@ -2400,7 +2400,7 @@ def show():
         )
     with f2_col3:
         with st.container(key="ranking_filter_dividendo"):
-            st.html('<label data-testid="stWidgetLabel" style="min-height:1.5rem;margin-bottom:0.25rem;display:flex;align-items:center;"><div data-testid="stMarkdownContainer"><p style="font-family:\'Inter\',sans-serif;font-size:0.76rem;font-weight:600;color:#94a3b8;letter-spacing:0.05em;text-transform:uppercase;margin:0;line-height:1.4;">DIVIDENDO</p></div></label>')
+            st.html('<label data-testid="stWidgetLabel" style="min-height:1.5rem;margin-bottom:0.25rem;display:flex;align-items:center;"><div data-testid="stMarkdownContainer"><p style="font-family:\'Inter\',sans-serif;font-size:0.76rem;font-weight:600;color:#a1a1aa;letter-spacing:0.05em;text-transform:uppercase;margin:0;line-height:1.4;">DIVIDENDO</p></div></label>')
             solo_dividendo = st.checkbox("Solo con dividendo", value=False, key="ranking_chk_dividendo")
     
     # ── FILTRADO Y ORDENACIÓN ─────────────────────────────────────────
@@ -2435,7 +2435,7 @@ def show():
 
     with f2_col4:
         with st.container(key="ranking_export_csv"):
-            st.html('<label data-testid="stWidgetLabel" style="min-height:1.5rem;margin-bottom:0.25rem;display:flex;align-items:center;"><div data-testid="stMarkdownContainer"><p style="font-family:\'Inter\',sans-serif;font-size:0.76rem;font-weight:600;color:#94a3b8;letter-spacing:0.05em;text-transform:uppercase;margin:0;line-height:1.4;">EXPORTACIÓN</p></div></label>')
+            st.html('<label data-testid="stWidgetLabel" style="min-height:1.5rem;margin-bottom:0.25rem;display:flex;align-items:center;"><div data-testid="stMarkdownContainer"><p style="font-family:\'Inter\',sans-serif;font-size:0.76rem;font-weight:600;color:#a1a1aa;letter-spacing:0.05em;text-transform:uppercase;margin:0;line-height:1.4;">EXPORTACIÓN</p></div></label>')
             df_export = pd.DataFrame([
                 {
                     "Posicion": i + 1,
@@ -2677,10 +2677,10 @@ def show():
         else:
             txt_var = f"<span class='var-neg'>{emp['var']:.2f}%</span>"
 
-        badge_wl = "<span class='star-badge' style='color:#fbbf24;font-size:0.85rem;'>&#9733;</span>" if emp["watchlist"] else ""
+        badge_wl = "<span class='star-badge' style='color:#e7bc6a;font-size:0.85rem;'>&#9733;</span>" if emp["watchlist"] else ""
         # [V7] Badge de datos incompletos: ~ junto al ticker si no hay fuente real
         badge_fallback = ("<span title='Datos no disponibles en ninguna fuente' "
-                         "style='font-size:0.68rem;color:#f59e0b;opacity:0.75;"
+                         "style='font-size:0.68rem;color:#d8a348;opacity:0.75;"
                          "vertical-align:super;margin-left:2px;'>~</span>"
                          if emp.get('data_source') == 'fallback' else "")
 
@@ -2736,7 +2736,7 @@ def show():
     # Empty state visual si ningún activo coincide con los filtros
     if not html_filas:
         html_filas = (
-            '<tr><td colspan="12" style="text-align:center;padding:36px 16px;color:#818cf8;'
+            '<tr><td colspan="12" style="text-align:center;padding:36px 16px;color:#e7bc6a;'
             'font-size:0.95rem;background:rgba(255,255,255,0.02);">'
             'No se encontraron activos que coincidan con los filtros seleccionados.</td></tr>'
         )
@@ -2841,7 +2841,7 @@ def show():
             var_display    = f"{var_arrow} {var_sign}{variacion:.2f}%"
 
             # ─── helper: bar HTML [V8.4] soporte 'unavailable' + 'reason' ──────
-            def bar_html(label, val, max_val, desc, color_cls="cf-green", val_color="#34d399", unavailable=False, reason=""):
+            def bar_html(label, val, max_val, desc, color_cls="cf-green", val_color="#3fb984", unavailable=False, reason=""):
                 reason_line = f'<div class="cbar-reason">{reason}</div>' if reason else ''
                 if unavailable:
                     return (f'<div class="cbar-wrap">'
@@ -2935,9 +2935,9 @@ def show():
   <!-- PANEL 2: Score global bar -->
   <div class="insp-panel">
     <div class="insp-panel-title">Desglose de Ponderación</div>
-    {bar_html("Score StockLab Final", p_score_final, 100, "Ponderación 60% Calidad + 40% Oportunidad", "cf-gold", "#f59e0b")}
-    {bar_html("Calidad Empresarial", p_calidad, 100, "Solidez intrínseca del negocio (curvas suaves calibradas)", "cf-green", "#34d399")}
-    {bar_html("Oportunidad de Inversión", p_oportunidad, 100, "Valoración + Momentum técnico multi-sesión + Momentum fundamental", "cf-cyan", "#22d3ee")}
+    {bar_html("Score StockLab Final", p_score_final, 100, "Ponderación 60% Calidad + 40% Oportunidad", "cf-gold", "#d8a348")}
+    {bar_html("Calidad Empresarial", p_calidad, 100, "Solidez intrínseca del negocio (curvas suaves calibradas)", "cf-green", "#3fb984")}
+    {bar_html("Oportunidad de Inversión", p_oportunidad, 100, "Valoración + Momentum técnico multi-sesión + Momentum fundamental", "cf-cyan", "#e7bc6a")}
     <div class="insp-resumen">{emp_sel['resumen']}</div>
     {_ajustes_html}
   </div>
@@ -2947,12 +2947,12 @@ def show():
     <div class="insp-panel-title">Auditoría de Calidad Empresarial (base 95 pts escalada a 100)</div>
     <div class="sub-grid">
       <div>
-        {bar_html("Calidad del Negocio", desglose_calidad['calidad_negocio'], 40, "ROE · Margen Operativo calibrado · Crecimiento", "cf-green", "#34d399", reason=desglose_calidad.get('_reason_calidad_negocio', ''))}
-        {bar_html(_lbl_fort, desglose_calidad['fortaleza_financiera'], 30, _desc_fort, "cf-cyan", "#22d3ee", unavailable=_sin_fort, reason=desglose_calidad.get('_reason_fortaleza_financiera', ''))}
+        {bar_html("Calidad del Negocio", desglose_calidad['calidad_negocio'], 40, "ROE · Margen Operativo calibrado · Crecimiento", "cf-green", "#3fb984", reason=desglose_calidad.get('_reason_calidad_negocio', ''))}
+        {bar_html(_lbl_fort, desglose_calidad['fortaleza_financiera'], 30, _desc_fort, "cf-cyan", "#e7bc6a", unavailable=_sin_fort, reason=desglose_calidad.get('_reason_fortaleza_financiera', ''))}
       </div>
       <div>
-        {bar_html("Dividendos / Asignación", desglose_calidad['dividendos'], 10, "Yield & Payout sostenible o Reinversión", "cf-gold", "#fbbf24", unavailable=_sin_div, reason=desglose_calidad.get('_reason_dividendos', ''))}
-        {bar_html("Ventaja Competitiva", desglose_calidad['ventaja_competitiva'], 15, "Market Cap · Foso Operativo · Moat ROA/ROE", "cf-violet", "#a78bfa", reason=desglose_calidad.get('_reason_ventaja_competitiva', ''))}
+        {bar_html("Dividendos / Asignación", desglose_calidad['dividendos'], 10, "Yield & Payout sostenible o Reinversión", "cf-gold", "#e7bc6a", unavailable=_sin_div, reason=desglose_calidad.get('_reason_dividendos', ''))}
+        {bar_html("Ventaja Competitiva", desglose_calidad['ventaja_competitiva'], 15, "Market Cap · Foso Operativo · Moat ROA/ROE", "cf-violet", "#e7bc6a", reason=desglose_calidad.get('_reason_ventaja_competitiva', ''))}
       </div>
     </div>
   </div>
@@ -2962,11 +2962,11 @@ def show():
     <div class="insp-panel-title">Auditoría de Oportunidad de Inversión</div>
     <div class="sub-grid">
       <div>
-        {bar_html("Valoración Fundamental", desglose_oportunidad['valoracion'], 40, _desc_val, "cf-gold", "#fbbf24", reason=desglose_oportunidad.get('_reason_valoracion', ''))}
-        {bar_html("Momentum Técnico", desglose_oportunidad['momentum_tecnico'], 30, "SMA50/20 · Mom 20d · RSI 14 · Máx 52s", "cf-cyan", "#22d3ee", reason=desglose_oportunidad.get('_reason_momentum_tecnico', ''))}
+        {bar_html("Valoración Fundamental", desglose_oportunidad['valoracion'], 40, _desc_val, "cf-gold", "#e7bc6a", reason=desglose_oportunidad.get('_reason_valoracion', ''))}
+        {bar_html("Momentum Técnico", desglose_oportunidad['momentum_tecnico'], 30, "SMA50/20 · Mom 20d · RSI 14 · Máx 52s", "cf-cyan", "#e7bc6a", reason=desglose_oportunidad.get('_reason_momentum_tecnico', ''))}
       </div>
       <div>
-        {bar_html("Momentum Fundamental", desglose_oportunidad['momentum_fundamental'], 30, "Ingresos · Beneficios · Margen neto", "cf-violet", "#a78bfa", reason=desglose_oportunidad.get('_reason_momentum_fundamental', ''))}
+        {bar_html("Momentum Fundamental", desglose_oportunidad['momentum_fundamental'], 30, "Ingresos · Beneficios · Margen neto", "cf-violet", "#e7bc6a", reason=desglose_oportunidad.get('_reason_momentum_fundamental', ''))}
       </div>
     </div>
   </div>
@@ -3002,10 +3002,10 @@ def show():
 """
             # [V8.5] Banner transparente de cobertura de datos
             if emp_sel.get('data_source') == 'fallback':
-                st.markdown('<div style="margin:4px 0 10px;padding:10px 16px;background:rgba(245,158,11,0.08);border:1px solid rgba(245,158,11,0.25);border-radius:10px;font-size:0.79rem;color:#fbbf24;"><b>&#9888; Datos insuficientes:</b> Este activo no dispone de fundamentales verificados. El score de Calidad no es representativo.</div>', unsafe_allow_html=True)
+                st.markdown('<div style="margin:4px 0 10px;padding:10px 16px;background:rgba(216, 163, 72, 0.08);border:1px solid rgba(216, 163, 72, 0.25);border-radius:10px;font-size:0.79rem;color:#e7bc6a;"><b>&#9888; Datos insuficientes:</b> Este activo no dispone de fundamentales verificados. El score de Calidad no es representativo.</div>', unsafe_allow_html=True)
             elif cobertura_sel['faltantes']:
                 _falt_txt = ", ".join(cobertura_sel['faltantes'])
-                st.markdown(f'<div style="margin:4px 0 10px;padding:10px 16px;background:rgba(56,189,248,0.07);border:1px solid rgba(56,189,248,0.22);border-radius:10px;font-size:0.79rem;color:#93c5fd;"><b>&#8505; Cobertura {cobertura_sel["nivel"]} ({cobertura_sel["disponibles"]}/{cobertura_sel["total"]}):</b> Sin dato en fuente para <i>{_falt_txt}</i>. Los pilares afectados usan valor neutro conservador.</div>', unsafe_allow_html=True)
+                st.markdown(f'<div style="margin:4px 0 10px;padding:10px 16px;background:rgba(216, 163, 72, 0.07);border:1px solid rgba(216, 163, 72, 0.22);border-radius:10px;font-size:0.79rem;color:#e7bc6a;"><b>&#8505; Cobertura {cobertura_sel["nivel"]} ({cobertura_sel["disponibles"]}/{cobertura_sel["total"]}):</b> Sin dato en fuente para <i>{_falt_txt}</i>. Los pilares afectados usan valor neutro conservador.</div>', unsafe_allow_html=True)
             flat_html = "".join(line.strip() for line in p1_html.splitlines())
             st.html(flat_html)
             
@@ -3013,7 +3013,7 @@ def show():
             st.markdown("<br>", unsafe_allow_html=True)
             st.markdown(
                 "<div style='font-size:0.72rem;font-weight:700;text-transform:uppercase;"
-                "letter-spacing:1.4px;color:#94a3b8;margin-bottom:10px;'>Acciones Rápidas</div>",
+                "letter-spacing:1.4px;color:#a1a1aa;margin-bottom:10px;'>Acciones Rápidas</div>",
                 unsafe_allow_html=True
             )
             
@@ -3205,7 +3205,7 @@ def show():
                             f'<tbody>{filas_cmp}</tbody>'
                             '</table>'
                             f'<div class="cmp-verdict"><span>{veredicto}</span>'
-                            f'<span style="color:#94a3b8;font-size:0.73rem;">En verde: mejor valor en cada métrica</span></div>'
+                            f'<span style="color:#a1a1aa;font-size:0.73rem;">En verde: mejor valor en cada métrica</span></div>'
                             '</div>'
                         )
                         st.html(cmp_html)
