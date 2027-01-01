@@ -1176,8 +1176,8 @@ _link_apoyo_footer = (
 )
 
 # 6c. Pie institucional discreto — Aviso informativo y de responsabilidad
-_static_prefix = "" if is_cloud_auth_enabled() else "/app/static"
-_portal_href = "/" if is_cloud_auth_enabled() else "/app/static/inicio.html"
+_static_prefix = "" if _is_cloud_auth() else "/app/static"
+_portal_href = "/" if _is_cloud_auth() else "/app/static/inicio.html"
 st.markdown(
     f"""
     <div style="margin-top:3.2rem;padding-top:1.1rem;border-top:1px solid rgba(148,163,184,0.10);

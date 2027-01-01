@@ -23,6 +23,7 @@ import streamlit as st
 _MADRID_TZ = ZoneInfo("Europe/Madrid")
 _BME_OPEN = dt.time(9, 0)
 _BME_CLOSE = dt.time(17, 45)
+_BME_HALF_CLOSE = dt.time(14, 15)  # 24 dic y 31 dic (cierre oficial 14:00 + margen subasta)
 
 _AUTO_REFRESH_INTERVAL_S = 300      # 5 minutos (alineado con TTL de precios)
 _AUTO_REFRESH_MAX_DURATION_S = 3600  # Auto-pausa a los 60 min (protege Cloud Run gratis)
@@ -40,12 +41,24 @@ def ahora_madrid() -> dt.datetime:
 
 
 def esta_mercado_bme_abierto(ahora: dt.datetime | None = None) -> bool:
-    """True en horario continuo BME con margen de subasta de cierre (L–V 09:00–17:45 Madrid)."""
+    """True en horario hábil BME (respeta fines de semana, festivos oficiales y medias sesiones 24/31 dic)."""
     now = ahora or ahora_madrid()
     if now.weekday() >= 5:
         return False
+    hoy = now.date()
+    es_media_sesion = False
+    try:
+        from services.robot_engine import es_dia_habil_bme, es_media_sesion_bme
+        if not es_dia_habil_bme(hoy):
+            return False
+        es_media_sesion = es_media_sesion_bme(hoy)
+    except Exception:
+        if (hoy.month, hoy.day) in {(1, 1), (5, 1), (12, 25), (12, 26)}:
+            return False
+        es_media_sesion = (hoy.month == 12 and hoy.day in (24, 31))
+    cierre = _BME_HALF_CLOSE if es_media_sesion else _BME_CLOSE
     t = now.time()
-    return _BME_OPEN <= t <= _BME_CLOSE
+    return _BME_OPEN <= t <= cierre
 
 
 def marcar_actualizacion_precios(momento: dt.datetime | None = None) -> None:
