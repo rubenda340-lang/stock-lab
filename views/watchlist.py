@@ -85,23 +85,23 @@ def _calcular_prioridad(precio_actual, objetivo, tipo_objetivo) -> tuple:
     p_act = _to_float(precio_actual, positivo=True)
     p_obj = _to_float(objetivo, positivo=True)
     if p_act is None or p_obj is None:
-        return ("baja", "Sin Objetivo", "#71717a", "rgba(82, 82, 91, 0.15)", "")
+        return ("baja", "Sin Objetivo", "#64748b", "rgba(75,85,99,0.15)", "")
 
     if tipo_objetivo == "COMPRA_EN_CAIDA":
         if p_act <= p_obj:
-            return ("alcanzado", "Objetivo Alcanzado", "#3fb984", "rgba(63, 185, 132, 0.22)", "")
+            return ("alcanzado", "Objetivo Alcanzado", "#34d399", "rgba(16,185,129,0.22)", "")
         distancia = ((p_act - p_obj) / p_act) * 100
     else:  # COMPRA_EN_RUPTURA
         if p_act >= p_obj:
-            return ("alcanzado", "Objetivo Alcanzado", "#3fb984", "rgba(63, 185, 132, 0.22)", "")
+            return ("alcanzado", "Objetivo Alcanzado", "#34d399", "rgba(16,185,129,0.22)", "")
         distancia = ((p_obj - p_act) / p_obj) * 100
 
     if distancia <= 3:
-        return ("alta", "Alta Prioridad", "#e7bc6a", "rgba(216, 163, 72, 0.18)", "")
+        return ("alta", "Alta Prioridad", "#fbbf24", "rgba(250,204,21,0.18)", "")
     elif distancia <= 10:
-        return ("media", "Media Prioridad", "#d8a348", "rgba(216, 163, 72, 0.15)", "")
+        return ("media", "Media Prioridad", "#f59e0b", "rgba(245,158,11,0.15)", "")
     else:
-        return ("baja", "Baja Prioridad", "#71717a", "rgba(113, 113, 122, 0.12)", "")
+        return ("baja", "Baja Prioridad", "#64748b", "rgba(100,116,139,0.12)", "")
 
 
 def _calcular_progreso_objetivo(precio_actual, precio_adicion, objetivo, tipo_objetivo) -> dict:
@@ -306,13 +306,13 @@ def _dialog_editar_watchlist():
         """
         <style>
             div[data-testid="stDialog"] > div {
-                background: #111115 !important;
-                border: 1px solid rgba(161, 161, 170, 0.14) !important;
+                background: #111723 !important;
+                border: 1px solid rgba(148, 163, 184, 0.14) !important;
                 border-radius: 16px !important;
             }
             div[data-testid="stDialog"] h2 {
                 color: #ffffff !important;
-                font-family: 'IBM Plex Sans', sans-serif !important;
+                font-family: 'Inter', sans-serif !important;
                 font-weight: 700 !important;
             }
         </style>
@@ -394,12 +394,12 @@ def _render_header_kpis(metricas: dict):
     """Renderiza la cabecera de KPIs como dashboard HTML premium."""
     rent = metricas.get("rentabilidad_media")
     rent_str = f"{'+' if rent >= 0 else ''}{rent:.1f}%" if rent is not None else "—"
-    rent_color = "#3fb984" if (rent or 0) >= 0 else "#e06c65"
+    rent_color = "#10b981" if (rent or 0) >= 0 else "#ef4444"
 
     st.markdown(f"""
 <div class="sl-kpi-grid" style="--sl-columns:4;">
 
-  <div class="sl-kpi-card" style="--sl-kpi-accent:#f4f3ee;">
+  <div class="sl-kpi-card" style="--sl-kpi-accent:#38bdf8;">
     <div class="sl-kpi-value">
       {metricas['total']}
     </div>
@@ -409,7 +409,7 @@ def _render_header_kpis(metricas: dict):
     <div class="sl-kpi-caption">Monitorizadas activamente</div>
   </div>
 
-  <div class="sl-kpi-card" style="--sl-kpi-accent:#e7bc6a;">
+  <div class="sl-kpi-card" style="--sl-kpi-accent:#fbbf24;">
     <div class="sl-kpi-value">{metricas['objetivos_tiro']}</div>
     <div class="sl-kpi-label">
       Objetivos a Tiro
@@ -417,7 +417,7 @@ def _render_header_kpis(metricas: dict):
     <div class="sl-kpi-caption">Distancia &lt; 3%</div>
   </div>
 
-  <div class="sl-kpi-card" style="--sl-kpi-accent:#3fb984;">
+  <div class="sl-kpi-card" style="--sl-kpi-accent:#34d399;">
     <div class="sl-kpi-value">
       {metricas['objetivos_alcanzados']}
     </div>
@@ -461,10 +461,10 @@ def _render_activity_feed(df: pd.DataFrame, mapa_nombres: dict):
         if nivel == "alcanzado" and p_obj is not None:
             items.append({
                 "icon": "",
-                "color": "#3fb984",
-                "bg": "rgba(63, 185, 132, 0.06)",
-                "border": "rgba(63, 185, 132, 0.2)",
-                "mensaje": f"<b style='color:#e4e3dd'>{nombre}</b> ({ticker}) ha alcanzado el precio objetivo de <b style='color:#3fb984'>{p_obj:.2f}€</b>",
+                "color": "#10b981",
+                "bg": "rgba(16,185,129,0.06)",
+                "border": "rgba(16,185,129,0.2)",
+                "mensaje": f"<b style='color:#e8ecf1'>{nombre}</b> ({ticker}) ha alcanzado el precio objetivo de <b style='color:#34d399'>{p_obj:.2f}€</b>",
                 "prioridad": 0,
             })
         elif nivel == "alta" and p_obj is not None:
@@ -473,10 +473,10 @@ def _render_activity_feed(df: pd.DataFrame, mapa_nombres: dict):
             if dist is not None:
                 items.append({
                     "icon": "",
-                    "color": "#e7bc6a",
-                    "bg": "rgba(216, 163, 72, 0.05)",
-                    "border": "rgba(216, 163, 72, 0.2)",
-                    "mensaje": f"<b style='color:#e4e3dd'>{nombre}</b> ({ticker}) está a sólo <b style='color:#f3d999'>{dist:.1f}%</b> del objetivo — Alta prioridad",
+                    "color": "#facc15",
+                    "bg": "rgba(250,204,21,0.05)",
+                    "border": "rgba(250,204,21,0.2)",
+                    "mensaje": f"<b style='color:#e8ecf1'>{nombre}</b> ({ticker}) está a sólo <b style='color:#fde047'>{dist:.1f}%</b> del objetivo — Alta prioridad",
                     "prioridad": 1,
                 })
         elif nivel == "media" and p_obj is not None:
@@ -485,21 +485,21 @@ def _render_activity_feed(df: pd.DataFrame, mapa_nombres: dict):
             if dist is not None and dist <= 5.0:
                 items.append({
                     "icon": "",
-                    "color": "#d8a348",
-                    "bg": "rgba(216, 163, 72, 0.05)",
-                    "border": "rgba(216, 163, 72, 0.2)",
-                    "mensaje": f"<b style='color:#e4e3dd'>{nombre}</b> ({ticker}) se acerca al objetivo ({dist:.1f}% restante)",
+                    "color": "#f59e0b",
+                    "bg": "rgba(245,158,11,0.05)",
+                    "border": "rgba(245,158,11,0.2)",
+                    "mensaje": f"<b style='color:#e8ecf1'>{nombre}</b> ({ticker}) se acerca al objetivo ({dist:.1f}% restante)",
                     "prioridad": 2,
                 })
 
         if var_dia is not None and abs(var_dia) >= 2.0:
-            dir_color = "#3fb984" if var_dia > 0 else "#e06c65"
+            dir_color = "#34d399" if var_dia > 0 else "#f87171"
             items.append({
                 "icon": "",
                 "color": dir_color,
                 "bg": f"rgba({'16,185,129' if var_dia > 0 else '239,68,68'},0.04)",
                 "border": f"rgba({'16,185,129' if var_dia > 0 else '239,68,68'},0.12)",
-                "mensaje": f"<b style='color:#e4e3dd'>{ticker}</b> con variación significativa de <b style='color:{dir_color}'>{var_dia:+.2f}%</b> en la sesión de hoy",
+                "mensaje": f"<b style='color:#e8ecf1'>{ticker}</b> con variación significativa de <b style='color:{dir_color}'>{var_dia:+.2f}%</b> en la sesión de hoy",
                 "prioridad": 3,
             })
 
@@ -512,18 +512,18 @@ def _render_activity_feed(df: pd.DataFrame, mapa_nombres: dict):
     for item in items_sorted:
         items_html += (
             f'<div class="wl-activity-row" style="display:flex;align-items:center;gap:12px;padding:13px 16px;'
-            f'background:rgba(13, 13, 16, 0.72);border:1px solid {item["border"]};border-left:3px solid {item["color"]};border-radius:10px;'
+            f'background:rgba(11, 17, 30, 0.72);border:1px solid {item["border"]};border-left:3px solid {item["color"]};border-radius:10px;'
             f'margin-bottom:8px;transition:transform 200ms var(--sl-ease), border-color 200ms var(--sl-ease), background 200ms var(--sl-ease);">'
             f'<span style="width:7px;height:7px;border-radius:50%;background:{item["color"]};box-shadow:0 0 8px {item["color"]}88;flex-shrink:0;display:inline-block;"></span>'
-            f'<span style="font-size:0.86rem;color:#d4d4d8;line-height:1.45;font-family:var(--sl-font-body);padding-top:1px;">{item["mensaje"]}</span>'
+            f'<span style="font-size:0.86rem;color:#d6e0ee;line-height:1.45;font-family:var(--sl-font-body);padding-top:1px;">{item["mensaje"]}</span>'
             f'</div>'
         )
 
     activity_html = (
         f'<div class="wl-activity-panel" style="background:var(--sl-surface-glass);border:1px solid var(--sl-border-default);border-radius:var(--sl-radius-lg);padding:22px 24px 16px;margin-bottom:28px;box-shadow:var(--sl-shadow-card);position:relative;overflow:hidden;">'
-        f'<div style="position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(216, 163, 72, 0.48),transparent);"></div>'
-        f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.10em;color:#e7bc6a;margin-bottom:14px;display:flex;align-items:center;gap:8px;font-family:var(--sl-font-display);">'
-        f'<span style="width:7px;height:7px;background:#d8a348;border-radius:50%;display:inline-block;box-shadow:0 0 10px rgba(216, 163, 72, 0.85);"></span>'
+        f'<div style="position:absolute;top:0;left:16%;right:16%;height:1px;background:linear-gradient(90deg,transparent,rgba(56,189,248,0.48),transparent);"></div>'
+        f'<div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.10em;color:#7dd3fc;margin-bottom:14px;display:flex;align-items:center;gap:8px;font-family:var(--sl-font-display);">'
+        f'<span style="width:7px;height:7px;background:#38bdf8;border-radius:50%;display:inline-block;box-shadow:0 0 10px rgba(56,189,248,0.85);"></span>'
         f'Actividad Reciente'
         f'</div>'
         f'{items_html}'
@@ -566,16 +566,16 @@ def _render_tarjeta_empresa(
     if precio_actual is not None and precio_adicion is not None:
         var_adicion = ((precio_actual - precio_adicion) / precio_adicion) * 100
         var_str = f"{'+' if var_adicion >= 0 else ''}{var_adicion:.2f}%"
-        var_color = "#3fb984" if var_adicion >= 0 else "#e06c65"
+        var_color = "#10b981" if var_adicion >= 0 else "#ef4444"
     else:
-        var_str, var_color = "N/A", "#71717a"
+        var_str, var_color = "N/A", "#64748b"
 
     # ── Variación diaria ─────────────────────────────────────────────────
     if variacion is not None:
         var_dia_str = f"{'+' if variacion >= 0 else ''}{variacion:.2f}%"
-        var_dia_color = "#3fb984" if variacion >= 0 else "#e06c65"
+        var_dia_color = "#10b981" if variacion >= 0 else "#ef4444"
     else:
-        var_dia_str, var_dia_color = "—", "#71717a"
+        var_dia_str, var_dia_color = "—", "#64748b"
 
     # ── Precios formateados (4 decimales automáticos para penny stocks < 1 €) ──
     precio_str = _fmt_precio_wl(precio_actual) if precio_actual is not None else "—"
@@ -589,30 +589,30 @@ def _render_tarjeta_empresa(
 
     # Color de la barra según estado
     if nivel == "alcanzado":
-        barra_color = "linear-gradient(90deg, #3fb984, #3fb984)"
+        barra_color = "linear-gradient(90deg, #10b981, #34d399)"
     elif nivel == "alta":
-        barra_color = "linear-gradient(90deg, #e7bc6a, #f3d999)"
+        barra_color = "linear-gradient(90deg, #facc15, #fde047)"
     elif nivel == "media":
-        barra_color = "linear-gradient(90deg, #d8a348, #f3d999)"
+        barra_color = "linear-gradient(90deg, #f59e0b, #fcd34d)"
     else:
-        barra_color = "linear-gradient(90deg, #52525b, #71717a)"
+        barra_color = "linear-gradient(90deg, #4b5563, #6b7280)"
 
     # ── Badge de estrategia ──────────────────────────────────────────────
     if nivel == "alcanzado":
         badge_texto = "Objetivo Alcanzado"
-        badge_bg = "rgba(63, 185, 132, 0.12)"
-        badge_border = "rgba(63, 185, 132, 0.35)"
-        badge_color = "#3fb984"
+        badge_bg = "rgba(16,185,129,0.12)"
+        badge_border = "rgba(16,185,129,0.35)"
+        badge_color = "#34d399"
     elif tipo_obj == "COMPRA_EN_CAIDA":
         badge_texto = "Esperando corrección"
-        badge_bg = "rgba(216, 163, 72, 0.10)"
-        badge_border = "rgba(216, 163, 72, 0.24)"
-        badge_color = "#e7bc6a"
+        badge_bg = "rgba(56,189,248,0.10)"
+        badge_border = "rgba(56,189,248,0.24)"
+        badge_color = "#7dd3fc"
     else:
         badge_texto = "Compra por ruptura"
-        badge_bg = "rgba(216, 163, 72, 0.10)"
-        badge_border = "rgba(216, 163, 72, 0.24)"
-        badge_color = "#e7bc6a"
+        badge_bg = "rgba(139,92,246,0.10)"
+        badge_border = "rgba(139,92,246,0.24)"
+        badge_color = "#a78bfa"
 
     # ── Días en seguimiento (soporta ISO UTC de Supabase y fechas YYYY-MM-DD sin falsas horas) ──
     try:
@@ -657,25 +657,25 @@ def _render_tarjeta_empresa(
 
     # ── Borde sutil dinámico según prioridad ─────────────────────────────
     if nivel == "alcanzado":
-        border_color = "rgba(63, 185, 132, 0.28)"
+        border_color = "rgba(16,185,129,0.28)"
         card_glow = "0 1px 2px rgba(0,0,0,0.24), 0 8px 24px -8px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.04)"
         hover_glow = "0 4px 14px rgba(0,0,0,0.32), 0 14px 30px -10px rgba(0,0,0,0.42)"
-        accent_gradient = "linear-gradient(180deg, #3fb984, #3fb984)"
+        accent_gradient = "linear-gradient(180deg, #10b981, #34d399)"
     elif nivel == "alta":
-        border_color = "rgba(231, 188, 106, 0.26)"
+        border_color = "rgba(251,191,36,0.26)"
         card_glow = "0 1px 2px rgba(0,0,0,0.24), 0 8px 24px -8px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.04)"
         hover_glow = "0 4px 14px rgba(0,0,0,0.32), 0 14px 30px -10px rgba(0,0,0,0.42)"
-        accent_gradient = "linear-gradient(180deg, #e7bc6a, #f3d999)"
+        accent_gradient = "linear-gradient(180deg, #fbbf24, #fde047)"
     elif nivel == "media":
-        border_color = "rgba(216, 163, 72, 0.22)"
+        border_color = "rgba(245,158,11,0.22)"
         card_glow = "0 1px 2px rgba(0,0,0,0.24), 0 8px 24px -8px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.04)"
         hover_glow = "0 4px 14px rgba(0,0,0,0.32), 0 14px 30px -10px rgba(0,0,0,0.42)"
-        accent_gradient = "linear-gradient(180deg, #d8a348, #e7bc6a)"
+        accent_gradient = "linear-gradient(180deg, #f59e0b, #fbbf24)"
     else:
-        border_color = "rgba(161, 161, 170, 0.12)"
+        border_color = "rgba(148,163,184,0.12)"
         card_glow = "0 1px 2px rgba(0,0,0,0.24), 0 8px 24px -8px rgba(0,0,0,0.34), inset 0 1px 0 rgba(255,255,255,0.04)"
         hover_glow = "0 4px 14px rgba(0,0,0,0.32), 0 14px 30px -10px rgba(0,0,0,0.42)"
-        accent_gradient = "linear-gradient(180deg, rgba(216, 163, 72, 0.45), rgba(231, 188, 106, 0.20))"
+        accent_gradient = "linear-gradient(180deg, rgba(56,189,248,0.45), rgba(96,165,250,0.20))"
 
     # ── Renderizado de la tarjeta HTML ───────────────────────────────────
     barra_html = ""
@@ -683,15 +683,15 @@ def _render_tarjeta_empresa(
         barra_html = f"""
       <div style="margin-top:20px;">
         <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-          <span style="font-size:0.70rem; color:#71717a; text-transform:uppercase; letter-spacing:0.06em; font-weight:600;">
+          <span style="font-size:0.70rem; color:#78879c; text-transform:uppercase; letter-spacing:0.06em; font-weight:600;">
             Progreso al objetivo
           </span>
-          <span style="font-size:0.78rem; font-weight:700; color:{color_prioridad}; font-family:'IBM Plex Mono',monospace; font-variant-numeric:tabular-nums;">
+          <span style="font-size:0.78rem; font-weight:700; color:{color_prioridad}; font-family:'JetBrains Mono',monospace; font-variant-numeric:tabular-nums;">
             {pct:.1f}%
           </span>
         </div>
         <div style="
-          background: rgba(161, 161, 170, 0.10);
+          background: rgba(148,163,184,0.10);
           border-radius: 999px;
           height: 5px;
           overflow: hidden;
@@ -705,7 +705,7 @@ def _render_tarjeta_empresa(
             transition: width 0.5s cubic-bezier(0.2,0.8,0.2,1);
           "></div>
         </div>
-        <div style="font-size:0.76rem; color:#71717a; margin-top:8px;">{texto_distancia}</div>
+        <div style="font-size:0.76rem; color:#78879c; margin-top:8px;">{texto_distancia}</div>
       </div>"""
 
     # Micro-píldoras de contexto integrado (Calidad Ranking V8.5 + En Cartera)
@@ -744,7 +744,7 @@ def _render_tarjeta_empresa(
         f'<div style="display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:20px;">'
         f'<div>'
         f'<div style="display:flex;align-items:center;gap:10px;margin-bottom:6px;flex-wrap:wrap;">'
-        f'<span style="font-size:1.30rem;font-weight:800;color:#f4f3ee;font-family:var(--sl-font-mono);letter-spacing:-0.02em;">{ticker_corto}</span>'
+        f'<span style="font-size:1.30rem;font-weight:800;color:#f8fafc;font-family:var(--sl-font-mono);letter-spacing:-0.02em;">{ticker_corto}</span>'
         f'<span class="wl-sec-pill {sec_cls}">{sec_txt_esc}</span>'
         f'<span style="background:{badge_bg};border:1px solid {badge_border};color:{badge_color};font-size:0.68rem;font-weight:600;padding:3px 10px;border-radius:999px;letter-spacing:0.01em;">{badge_texto}</span>'
         f'{prio_pill_html}'
@@ -756,7 +756,7 @@ def _render_tarjeta_empresa(
         f'<div style="display:flex;align-items:flex-end;flex-wrap:wrap;gap:12px 24px;margin-bottom:20px;">'
         f'<div>'
         f'<div style="font-size:0.66rem;color:var(--sl-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:4px;">Precio Actual</div>'
-        f'<div style="font-size:1.95rem;font-weight:700;color:#f4f3ee;font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.03em;line-height:1;">{precio_str}</div>'
+        f'<div style="font-size:1.95rem;font-weight:700;color:#f8fafc;font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;letter-spacing:-0.03em;line-height:1;">{precio_str}</div>'
         f'</div>'
         f'<div style="padding-bottom:3px;">'
         f'<div style="font-size:1.02rem;font-weight:600;color:{var_dia_color};font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;margin-bottom:2px;">{var_dia_str} <span style="font-size:0.74rem;color:var(--sl-text-muted);font-weight:500;">Hoy</span></div>'
@@ -764,8 +764,8 @@ def _render_tarjeta_empresa(
         f'</div>'
         f'</div>'
         f'<div class="wl-card-details">'
-        f'<div><div style="font-size:0.64rem;color:var(--sl-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:5px;">Objetivo</div><div style="font-size:1.02rem;font-weight:600;color:#e4e3dd;font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;">{objetivo_str}</div></div>'
-        f'<div><div style="font-size:0.64rem;color:var(--sl-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:5px;">A&#241;adida a</div><div style="font-size:1.02rem;font-weight:600;color:#e4e3dd;font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;">{precio_adicion_str}</div></div>'
+        f'<div><div style="font-size:0.64rem;color:var(--sl-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:5px;">Objetivo</div><div style="font-size:1.02rem;font-weight:600;color:#e2e8f0;font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;">{objetivo_str}</div></div>'
+        f'<div><div style="font-size:0.64rem;color:var(--sl-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:5px;">A&#241;adida a</div><div style="font-size:1.02rem;font-weight:600;color:#e2e8f0;font-family:var(--sl-font-mono);font-variant-numeric:tabular-nums;">{precio_adicion_str}</div></div>'
         f'<div><div style="font-size:0.64rem;color:var(--sl-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:5px;">Motivo</div><div style="font-size:0.85rem;color:var(--sl-text-secondary);font-style:italic;line-height:1.4;">{motivo}</div></div>'
         f'<div style="text-align:right;"><div style="font-size:0.64rem;color:var(--sl-text-muted);text-transform:uppercase;letter-spacing:0.08em;font-weight:600;margin-bottom:5px;">En seguimiento</div><div style="font-size:0.80rem;color:var(--sl-text-muted);">{dias_str}</div></div>'
         f'</div>'
@@ -813,15 +813,15 @@ def show():
     .block-container {
         padding-top: 1.6rem !important;
         padding-bottom: 4rem !important;
-        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
         max-width: 100% !important;
     }
 
     /* ── Custom Scrollbar ───────────────────────────────────────────── */
     ::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
-    ::-webkit-scrollbar-track { background: #0e0e11 !important; border-radius: 3px !important; }
-    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.20) !important; border-radius: 999px !important; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.36) !important; }
+    ::-webkit-scrollbar-track { background: #0d121c !important; border-radius: 3px !important; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.20) !important; border-radius: 999px !important; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.36) !important; }
 
     /* ═══════════════════════════════════════════════════════════════════
        ✍️ GRADIENT HEADINGS — Bloomberg Premium Typography
@@ -831,8 +831,8 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #f4f3ee !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #f8fafc !important;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
         font-weight: 800 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
@@ -843,8 +843,8 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #f4f3ee !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #f1f5f9 !important;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
         font-weight: 700 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
@@ -855,8 +855,8 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #e4e3dd !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #e2e8f0 !important;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
         font-weight: 600 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
@@ -866,14 +866,14 @@ def show():
        🔘 BUTTONS — Gradient Action Buttons
        ═══════════════════════════════════════════════════════════════════ */
     section[data-testid="stMain"] div[data-testid="stButton"]:not(.st-key-topbar_nav *) button {
-        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
-        color: #d4d4d8 !important;
+        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        color: #cbd5e1 !important;
         border-radius: 10px !important;
         padding: 10px 16px !important;
         font-weight: 600 !important;
         font-size: 0.85rem !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         transition: all 0.2s cubic-bezier(0.25,0.46,0.45,0.94) !important;
         position: relative !important;
         overflow: hidden !important;
@@ -892,8 +892,8 @@ def show():
     section[data-testid="stMain"] div[data-testid="stButton"]:not(.st-key-topbar_nav *) button:hover::after { left: 100% !important; }
 
     section[data-testid="stMain"] div[data-testid="stButton"]:not(.st-key-topbar_nav *) button:hover {
-        background: linear-gradient(180deg, #18181e 0%, #131317 100%) !important;
-        border-color: rgba(216, 163, 72, 0.3) !important;
+        background: linear-gradient(180deg, #182133 0%, #131b2b 100%) !important;
+        border-color: rgba(56, 189, 248, 0.3) !important;
         color: #ffffff !important;
         box-shadow: 0 4px 16px rgba(0,0,0,0.3) !important;
         transform: translateY(-1px) !important;
@@ -905,9 +905,9 @@ def show():
 
     /* Primary / Buy buttons — Emerald */
     section[data-testid="stMain"] div[data-testid="stButton"]:not(.st-key-topbar_nav *) button[kind="primary"] {
-        background: linear-gradient(135deg, #3fb984 0%, #059669 50%, #047857 100%) !important;
+        background: linear-gradient(135deg, #10b981 0%, #059669 50%, #047857 100%) !important;
         background-size: 200% 200% !important;
-        border: 1px solid rgba(63, 185, 132, 0.4) !important;
+        border: 1px solid rgba(16,185,129,0.4) !important;
         color: #ffffff !important;
         font-weight: 700 !important;
         box-shadow: 0 4px 16px rgba(0,0,0,0.3) !important;
@@ -915,9 +915,9 @@ def show():
     }
 
     section[data-testid="stMain"] div[data-testid="stButton"]:not(.st-key-topbar_nav *) button[kind="primary"]:hover {
-        background: linear-gradient(135deg, #3fb984 0%, #3fb984 50%, #059669 100%) !important;
+        background: linear-gradient(135deg, #34d399 0%, #10b981 50%, #059669 100%) !important;
         background-size: 200% 200% !important;
-        border-color: rgba(63, 185, 132, 0.6) !important;
+        border-color: rgba(52,211,153,0.6) !important;
         box-shadow: 0 8px 32px rgba(0,0,0,0.35) !important;
         transform: translateY(-2px) !important;
     }
@@ -926,8 +926,8 @@ def show():
        📑 EXPANDER — Glassmorphic Add Form Panel
        ═══════════════════════════════════════════════════════════════════ */
     div[data-testid="stExpander"] {
-        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 14px !important;
         overflow: hidden !important;
         transition: all 0.3s ease !important;
@@ -937,18 +937,18 @@ def show():
     }
 
     div[data-testid="stExpander"]:hover {
-        border-color: rgba(216, 163, 72, 0.28) !important;
+        border-color: rgba(56, 189, 248, 0.28) !important;
         box-shadow: 0 6px 24px rgba(0,0,0,0.5) !important;
     }
 
     div[data-testid="stExpander"] summary {
-        color: #d4d4d8 !important;
+        color: #cbd5e1 !important;
         font-weight: 600 !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         padding: 16px 20px !important;
     }
 
-    div[data-testid="stExpander"] summary:hover { color: #d8a348 !important; }
+    div[data-testid="stExpander"] summary:hover { color: #38bdf8 !important; }
 
     /* ═══════════════════════════════════════════════════════════════════
        📝 FORM INPUTS — Dark Terminal Style
@@ -958,38 +958,38 @@ def show():
     div[data-testid="stNumberInput"] input,
     div[data-testid="stTextInput"] input,
     div[data-testid="stTextArea"] textarea {
-        background-color: #0e0e11 !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background-color: #0d121c !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 10px !important;
-        color: #f4f3ee !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #f1f5f9 !important;
+        font-family: 'Inter', sans-serif !important;
         transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
     }
 
     div[data-testid="stNumberInput"] input:focus,
     div[data-testid="stTextInput"] input:focus,
     div[data-testid="stTextArea"] textarea:focus {
-        border-color: #d8a348 !important;
+        border-color: #38bdf8 !important;
         box-shadow: none !important;
         outline: none !important;
     }
 
     [data-baseweb="popover"] {
-        background-color: #111115 !important;
-        border: 1px solid rgba(216, 163, 72, 0.18) !important;
+        background-color: #111723 !important;
+        border: 1px solid rgba(56, 189, 248, 0.18) !important;
         border-radius: 12px !important;
         box-shadow: 0 16px 40px rgba(0,0,0,0.85) !important;
     }
 
-    [data-baseweb="menu"] { background-color: #111115 !important; }
+    [data-baseweb="menu"] { background-color: #111723 !important; }
     [data-baseweb="menu"] li {
-        color: #d4d4d8 !important;
+        color: #cbd5e1 !important;
         transition: all 0.2s ease !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
     }
     [data-baseweb="menu"] li:hover {
-        background-color: rgba(216, 163, 72, 0.08) !important;
-        color: #d8a348 !important;
+        background-color: rgba(56, 189, 248, 0.08) !important;
+        color: #38bdf8 !important;
     }
 
     /* Form & Selectbox label typography - 100% harmonized with Ranking & Cartera */
@@ -1003,10 +1003,10 @@ def show():
         margin-bottom: 0.25rem !important;
         display: flex !important;
         align-items: center !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #a1a1aa !important;
+        color: #94a3b8 !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
     }
@@ -1017,10 +1017,10 @@ def show():
     div[data-testid="stTextInput"] label p,
     div[data-testid="stTextArea"] label p,
     div[data-testid="stCheckbox"] label p {
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #a1a1aa !important;
+        color: #94a3b8 !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
         margin: 0 !important;
@@ -1028,8 +1028,8 @@ def show():
     }
 
     div[data-testid="stRadio"] label {
-        color: #d4d4d8 !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #cbd5e1 !important;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 500 !important;
     }
 
@@ -1043,28 +1043,28 @@ def show():
     hr {
         border: none !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.16), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent) !important;
         margin: 2.5rem 0 !important;
     }
 
     /* ── Global Text ─────────────────────────────────────────────────── */
     section[data-testid="stMain"] div[data-testid="stMarkdownContainer"] p {
-        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
         letter-spacing: -0.2px !important;
     }
 
-    .stMarkdown strong { color: #f4f3ee !important; }
+    .stMarkdown strong { color: #f1f5f9 !important; }
 
     section[data-testid="stMain"] .stCaption,
     section[data-testid="stMain"] [data-testid="stCaptionContainer"] {
-        color: #71717a !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #78879c !important;
+        font-family: 'Inter', sans-serif !important;
     }
 
     /* ── Alerts ──────────────────────────────────────────────────────── */
     div[data-testid="stAlert"] {
         border-radius: 12px !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 500 !important;
     }
 
@@ -1078,12 +1078,12 @@ def show():
         overflow-wrap: anywhere;
     }
     .active-counter-badge {
-        font-family: 'IBM Plex Mono', monospace !important;
+        font-family: 'JetBrains Mono', monospace !important;
         font-size: 0.72rem !important;
         font-weight: 700 !important;
-        color: #d8a348 !important;
-        background: rgba(216, 163, 72, 0.08) !important;
-        border: 1px solid rgba(216, 163, 72, 0.25) !important;
+        color: #38bdf8 !important;
+        background: rgba(56, 189, 248, 0.08) !important;
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
         border-radius: 6px !important;
         padding: 2px 8px !important;
         letter-spacing: 0.5px !important;
@@ -1092,7 +1092,7 @@ def show():
 
     /* ── Chromatic Sector Pills ───────────────────────────────────────── */
     .wl-sec-pill {
-        font-family: 'IBM Plex Sans', sans-serif;
+        font-family: 'Inter', sans-serif;
         font-size: 0.58rem;
         font-weight: 700;
         letter-spacing: 0.4px;
@@ -1103,17 +1103,17 @@ def show():
         align-items: center;
         white-space: nowrap;
     }
-    .sec-tech    { background: rgba(216, 163, 72, 0.12); color: #d8a348; border: 1px solid rgba(216, 163, 72, 0.3); }
-    .sec-fin     { background: rgba(231, 188, 106, 0.12); color: #e7bc6a; border: 1px solid rgba(231, 188, 106, 0.3); }
-    .sec-health  { background: rgba(63, 185, 132, 0.12); color: #3fb984; border: 1px solid rgba(63, 185, 132, 0.3); }
+    .sec-tech    { background: rgba(56, 189, 248, 0.12); color: #38bdf8; border: 1px solid rgba(56, 189, 248, 0.3); }
+    .sec-fin     { background: rgba(251, 191, 36, 0.12); color: #fbbf24; border: 1px solid rgba(251, 191, 36, 0.3); }
+    .sec-health  { background: rgba(52, 211, 153, 0.12); color: #34d399; border: 1px solid rgba(52, 211, 153, 0.3); }
     .sec-energy  { background: rgba(251, 146, 60, 0.12); color: #fb923c; border: 1px solid rgba(251, 146, 60, 0.3); }
-    .sec-consume { background: rgba(231, 188, 106, 0.12); color: #e7bc6a; border: 1px solid rgba(231, 188, 106, 0.3); }
-    .sec-default { background: rgba(161, 161, 170, 0.10); color: #a1a1aa; border: 1px solid rgba(161, 161, 170, 0.25); }
+    .sec-consume { background: rgba(192, 132, 252, 0.12); color: #c084fc; border: 1px solid rgba(192, 132, 252, 0.3); }
+    .sec-default { background: rgba(148, 163, 184, 0.10); color: #94a3b8; border: 1px solid rgba(148, 163, 184, 0.25); }
 
     /* ── Glowing Gradient Divider Line ─────────────────────────────────── */
     .wl-divider {
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.16), transparent);
+        background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent);
         margin: 24px 0 20px;
     }
 
@@ -1133,14 +1133,14 @@ def show():
         margin-bottom: 12px;
     }
     .wl-empty-title {
-        font-family: 'IBM Plex Sans', sans-serif;
+        font-family: 'Inter', sans-serif;
         font-size: 1.15rem;
         font-weight: 700;
-        color: #e4e3dd;
+        color: #e2e8f0;
         margin-bottom: 8px;
     }
     .wl-empty-desc {
-        font-family: 'IBM Plex Sans', sans-serif;
+        font-family: 'Inter', sans-serif;
         font-size: 0.90rem;
         color: var(--sl-text-secondary);
         max-width: 520px;
@@ -1151,8 +1151,8 @@ def show():
     /* ── Watchlist Activity & Asset Card Hover Micro-Interactions ────── */
     .wl-activity-row:hover {
         transform: translateX(3px);
-        background: rgba(22, 22, 27, 0.85) !important;
-        border-color: rgba(216, 163, 72, 0.28) !important;
+        background: rgba(20, 31, 50, 0.85) !important;
+        border-color: rgba(56, 189, 248, 0.28) !important;
     }
     .wl-asset-card:hover {
         transform: translateY(-2px);
@@ -1164,8 +1164,8 @@ def show():
     div[class*="st-key-btn_ficha_"] button,
     section[data-testid="stMain"] div[class*="st-key-btn_ficha_"] div.stButton button {
         background: var(--sl-surface-glass) !important;
-        border: 1px solid rgba(216, 163, 72, 0.30) !important;
-        color: #e7bc6a !important;
+        border: 1px solid rgba(56, 189, 248, 0.30) !important;
+        color: #7dd3fc !important;
         font-weight: 600 !important;
         font-size: 0.80rem !important;
         border-radius: 9px !important;
@@ -1174,17 +1174,17 @@ def show():
     }
     div[class*="st-key-btn_ficha_"] button:hover,
     section[data-testid="stMain"] div[class*="st-key-btn_ficha_"] div.stButton button:hover {
-        background: rgba(216, 163, 72, 0.14) !important;
-        border-color: rgba(216, 163, 72, 0.60) !important;
-        box-shadow: 0 0 18px -5px rgba(216, 163, 72, 0.45) !important;
+        background: rgba(56, 189, 248, 0.14) !important;
+        border-color: rgba(56, 189, 248, 0.60) !important;
+        box-shadow: 0 0 18px -5px rgba(56, 189, 248, 0.45) !important;
         color: #ffffff !important;
         transform: translateY(-1px) !important;
     }
     div[class*="st-key-btn_comprar_"] button,
     section[data-testid="stMain"] div[class*="st-key-btn_comprar_"] div.stButton button {
-        background: linear-gradient(135deg, rgba(63, 185, 132, 0.18) 0%, rgba(45, 148, 105, 0.25) 100%) !important;
-        border: 1px solid rgba(63, 185, 132, 0.45) !important;
-        color: #3fb984 !important;
+        background: linear-gradient(135deg, rgba(16,185,129,0.18) 0%, rgba(5,150,105,0.25) 100%) !important;
+        border: 1px solid rgba(52, 211, 153, 0.45) !important;
+        color: #34d399 !important;
         font-weight: 700 !important;
         font-size: 0.80rem !important;
         border-radius: 9px !important;
@@ -1193,17 +1193,17 @@ def show():
     }
     div[class*="st-key-btn_comprar_"] button:hover,
     section[data-testid="stMain"] div[class*="st-key-btn_comprar_"] div.stButton button:hover {
-        background: linear-gradient(135deg, #3fb984 0%, #059669 100%) !important;
-        border-color: #3fb984 !important;
-        box-shadow: 0 0 18px -4px rgba(63, 185, 132, 0.50) !important;
+        background: linear-gradient(135deg, #10b981 0%, #059669 100%) !important;
+        border-color: #34d399 !important;
+        box-shadow: 0 0 18px -4px rgba(52, 211, 153, 0.50) !important;
         color: #ffffff !important;
         transform: translateY(-1px) !important;
     }
     div[class*="st-key-btn_quitar_"] button,
     section[data-testid="stMain"] div[class*="st-key-btn_quitar_"] div.stButton button {
-        background: linear-gradient(145deg, rgba(24, 21, 18, 0.9), rgba(18, 16, 14, 0.95)) !important;
-        border: 1px solid rgba(224, 108, 101, 0.28) !important;
-        color: #e06c65 !important;
+        background: linear-gradient(145deg, rgba(28, 21, 31, 0.9), rgba(19, 16, 25, 0.95)) !important;
+        border: 1px solid rgba(248, 113, 113, 0.28) !important;
+        color: #f87171 !important;
         font-weight: 600 !important;
         font-size: 0.80rem !important;
         border-radius: 9px !important;
@@ -1212,9 +1212,9 @@ def show():
     }
     div[class*="st-key-btn_quitar_"] button:hover,
     section[data-testid="stMain"] div[class*="st-key-btn_quitar_"] div.stButton button:hover {
-        background: rgba(224, 108, 101, 0.16) !important;
-        border-color: rgba(224, 108, 101, 0.65) !important;
-        box-shadow: 0 0 18px -5px rgba(224, 108, 101, 0.45) !important;
+        background: rgba(239, 68, 68, 0.16) !important;
+        border-color: rgba(248, 113, 113, 0.65) !important;
+        box-shadow: 0 0 18px -5px rgba(248, 113, 113, 0.45) !important;
         color: #ffffff !important;
         transform: translateY(-1px) !important;
     }
@@ -1222,8 +1222,8 @@ def show():
     div[class*="st-key-btn_editar_wl_"] button,
     section[data-testid="stMain"] div[class*="st-key-btn_editar_wl_"] div.stButton button {
         background: var(--sl-surface-glass) !important;
-        border: 1px solid rgba(231, 188, 106, 0.30) !important;
-        color: #e7bc6a !important;
+        border: 1px solid rgba(251, 191, 36, 0.30) !important;
+        color: #fbbf24 !important;
         font-weight: 600 !important;
         font-size: 0.80rem !important;
         border-radius: 9px !important;
@@ -1232,9 +1232,9 @@ def show():
     }
     div[class*="st-key-btn_editar_wl_"] button:hover,
     section[data-testid="stMain"] div[class*="st-key-btn_editar_wl_"] div.stButton button:hover {
-        background: rgba(231, 188, 106, 0.14) !important;
-        border-color: rgba(231, 188, 106, 0.60) !important;
-        box-shadow: 0 0 18px -5px rgba(231, 188, 106, 0.42) !important;
+        background: rgba(251, 191, 36, 0.14) !important;
+        border-color: rgba(251, 191, 36, 0.60) !important;
+        box-shadow: 0 0 18px -5px rgba(251, 191, 36, 0.42) !important;
         color: #ffffff !important;
         transform: translateY(-1px) !important;
     }
@@ -1250,14 +1250,14 @@ def show():
         border-radius: 999px;
         letter-spacing: 0.04em;
     }
-    .wl-q-high { background: rgba(63, 185, 132, 0.10); color: #3fb984; border: 1px solid rgba(63, 185, 132, 0.28); }
-    .wl-q-mid  { background: rgba(216, 163, 72, 0.10); color: #d8a348; border: 1px solid rgba(216, 163, 72, 0.28); }
-    .wl-q-low  { background: rgba(216, 163, 72, 0.10); color: #e7bc6a; border: 1px solid rgba(216, 163, 72, 0.28); }
+    .wl-q-high { background: rgba(16,185,129,0.10); color: #34d399; border: 1px solid rgba(16,185,129,0.28); }
+    .wl-q-mid  { background: rgba(56,189,248,0.10); color: #38bdf8; border: 1px solid rgba(56,189,248,0.28); }
+    .wl-q-low  { background: rgba(245,158,11,0.10); color: #fbbf24; border: 1px solid rgba(245,158,11,0.28); }
     .wl-in-port {
-        background: rgba(216, 163, 72, 0.14);
-        color: #f3d999;
-        border: 1px solid rgba(231, 188, 106, 0.34);
-        font-family: 'IBM Plex Sans', sans-serif;
+        background: rgba(99,102,241,0.14);
+        color: #a5b4fc;
+        border: 1px solid rgba(129,140,248,0.34);
+        font-family: 'Inter', sans-serif;
         text-transform: uppercase;
     }
 
@@ -1265,24 +1265,24 @@ def show():
         height: 40px !important;
         min-height: 40px !important;
         border-radius: 10px !important;
-        background: rgba(216, 163, 72, 0.08) !important;
-        border: 1px solid rgba(216, 163, 72, 0.28) !important;
-        color: #d8a348 !important;
+        background: rgba(56, 189, 248, 0.08) !important;
+        border: 1px solid rgba(56, 189, 248, 0.28) !important;
+        color: #38bdf8 !important;
         font-weight: 600 !important;
         font-size: 0.80rem !important;
     }
     .st-key-wl_export_csv button:hover {
-        background: rgba(216, 163, 72, 0.16) !important;
-        border-color: rgba(216, 163, 72, 0.55) !important;
+        background: rgba(56, 189, 248, 0.16) !important;
+        border-color: rgba(56, 189, 248, 0.55) !important;
         color: #ffffff !important;
     }
 
     /* ── Tooltip ─────────────────────────────────────────────────────── */
     div[data-testid="stTooltipContent"] {
-        background-color: #111115 !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background-color: #111723 !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 8px !important;
-        color: #d4d4d8 !important;
+        color: #cbd5e1 !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 12px 28px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
     }
 

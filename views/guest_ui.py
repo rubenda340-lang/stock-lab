@@ -21,11 +21,15 @@ def _inyectar_estilos_guest_lock() -> None:
                 max-width: 720px;
                 margin: 18px auto 14px auto;
                 padding: 28px 28px 24px 28px;
-                border-radius: 8px;
-                background: #0f0f12;
-                border: 1px solid #24242b;
-                border-top: 2px solid #d8a348;
-                box-shadow: 0 20px 48px rgba(0, 0, 0, 0.65);
+                border-radius: 18px;
+                background:
+                    radial-gradient(ellipse 72% 140px at 50% -18%, rgba(56, 189, 248, 0.14), transparent 72%),
+                    linear-gradient(168deg, rgba(16, 24, 41, 0.92) 0%, rgba(9, 14, 25, 0.97) 100%);
+                border: 1px solid rgba(148, 163, 184, 0.18);
+                box-shadow:
+                    0 24px 54px -20px rgba(0, 0, 0, 0.72),
+                    0 0 36px -18px rgba(56, 189, 248, 0.24),
+                    inset 0 1px 0 rgba(255, 255, 255, 0.08);
                 text-align: center;
                 overflow: hidden;
                 box-sizing: border-box;
@@ -36,59 +40,66 @@ def _inyectar_estilos_guest_lock() -> None:
                 padding: 20px 22px 18px 22px;
             }
             .sl-guest-lock-card::before {
-                content: none;
+                content: "";
+                position: absolute;
+                top: 0;
+                left: 16%;
+                right: 16%;
+                height: 1px;
+                background: linear-gradient(90deg, transparent, rgba(125, 211, 252, 0.65), rgba(129, 140, 248, 0.45), transparent);
+                pointer-events: none;
             }
             .sl-guest-lock-icon {
-                width: 44px;
-                height: 44px;
+                width: 46px;
+                height: 46px;
                 margin: 0 auto 14px auto;
-                border-radius: 7px;
+                border-radius: 13px;
                 display: inline-flex;
                 align-items: center;
                 justify-content: center;
-                background: rgba(216, 163, 72, 0.09);
-                border: 1px solid rgba(216, 163, 72, 0.36);
-                color: #e7bc6a;
-                box-shadow: none;
+                background: linear-gradient(145deg, rgba(56, 189, 248, 0.16), rgba(99, 102, 241, 0.12));
+                border: 1px solid rgba(56, 189, 248, 0.36);
+                color: #7dd3fc;
+                box-shadow: 0 0 24px -6px rgba(56, 189, 248, 0.45);
             }
             .sl-guest-lock-card.compact .sl-guest-lock-icon {
                 width: 38px;
                 height: 38px;
                 margin-bottom: 10px;
-                border-radius: 6px;
+                border-radius: 11px;
             }
             .sl-guest-lock-eyebrow {
                 display: inline-flex;
                 align-items: center;
                 gap: 6px;
-                padding: 3px 10px;
-                border-radius: 4px;
-                background: rgba(216, 163, 72, 0.08);
-                border: 1px solid rgba(216, 163, 72, 0.30);
-                font-family: 'IBM Plex Mono', monospace;
+                padding: 3px 11px;
+                border-radius: 999px;
+                background: rgba(56, 189, 248, 0.10);
+                border: 1px solid rgba(56, 189, 248, 0.28);
+                font-family: 'JetBrains Mono', monospace;
                 font-size: 0.65rem;
-                font-weight: 600;
+                font-weight: 700;
                 letter-spacing: 0.10em;
                 text-transform: uppercase;
-                color: #e7bc6a;
+                color: #7dd3fc;
                 margin-bottom: 12px;
             }
             .sl-guest-lock-title {
-                font-family: 'Newsreader', Georgia, serif;
-                font-size: 1.42rem;
-                font-weight: 500;
-                letter-spacing: -0.02em;
-                color: #f4f3ee;
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+                font-size: 1.28rem;
+                font-weight: 800;
+                letter-spacing: -0.03em;
+                color: #f8fafc;
                 margin: 0 0 8px 0;
                 line-height: 1.25;
             }
             .sl-guest-lock-card.compact .sl-guest-lock-title {
-                font-size: 1.18rem;
+                font-size: 1.08rem;
             }
             .sl-guest-lock-desc {
-                font-family: 'IBM Plex Sans', sans-serif;
+                font-family: 'Inter', sans-serif;
                 font-size: 0.88rem;
-                color: #a1a1aa;
+                color: #9cb0c9;
                 line-height: 1.58;
                 max-width: 560px;
                 margin: 0 auto 16px auto;
@@ -109,25 +120,25 @@ def _inyectar_estilos_guest_lock() -> None:
                 align-items: flex-start;
                 gap: 8px;
                 padding: 10px 12px;
-                border-radius: 6px;
-                background: #0b0b0e;
-                border: 1px solid #222227;
-                font-family: 'IBM Plex Sans', sans-serif;
+                border-radius: 11px;
+                background: rgba(8, 13, 24, 0.62);
+                border: 1px solid rgba(148, 163, 184, 0.11);
+                font-family: 'Inter', sans-serif;
                 font-size: 0.78rem;
-                color: #d4d4d8;
+                color: #cbd5e1;
                 line-height: 1.42;
             }
             .sl-guest-lock-check {
-                color: #e7bc6a;
-                font-weight: 700;
+                color: #34d399;
+                font-weight: 800;
                 flex-shrink: 0;
                 margin-top: 1px;
             }
             .sl-guest-lock-note {
                 margin-top: 12px;
-                font-family: 'IBM Plex Sans', sans-serif;
+                font-family: 'Inter', sans-serif;
                 font-size: 0.74rem;
-                color: #71717a;
+                color: #6b7f9d;
             }
             div[class*="st-key-sl_guest_cta_"] {
                 max-width: 340px !important;
@@ -139,31 +150,28 @@ def _inyectar_estilos_guest_lock() -> None:
                 height: 44px !important;
                 min-height: 44px !important;
                 padding: 0 20px !important;
-                border-radius: 6px !important;
-                background: #f4f3ee !important;
+                border-radius: 12px !important;
+                background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 52%, #6366f1 100%) !important;
                 background-size: 100% 100% !important;
-                border: 1px solid #f4f3ee !important;
-                color: #09090b !important;
-                font-family: 'IBM Plex Sans', sans-serif !important;
+                border: 1px solid rgba(125, 211, 252, 0.55) !important;
+                color: #ffffff !important;
+                font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
                 font-size: 0.88rem !important;
-                font-weight: 600 !important;
-                letter-spacing: -0.008em !important;
-                box-shadow: none !important;
-                transition: transform 160ms ease, background 160ms ease, border-color 160ms ease !important;
+                font-weight: 700 !important;
+                letter-spacing: -0.01em !important;
+                box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
+                transition: transform 180ms ease, box-shadow 180ms ease, filter 180ms ease !important;
                 animation: none !important;
-            }
-            section[data-testid="stMain"] div[class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button p,
-            section[data-testid="stMain"] div[class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button span {
-                color: #09090b !important;
             }
             section[data-testid="stMain"] div[class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button:hover,
             section[data-testid="stMain"] div[class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button[kind="primary"]:hover,
             section[data-testid="stMain"] div[data-testid="stElementContainer"][class*="st-key-sl_guest_cta_"] div[data-testid="stButton"] button[kind="primary"]:hover {
-                background: #e7bc6a !important;
-                border-color: #e7bc6a !important;
-                color: #09090b !important;
+                background: linear-gradient(135deg, #38bdf8 0%, #3b82f6 52%, #6366f1 100%) !important;
+                border-color: rgba(186, 230, 253, 0.72) !important;
+                color: #ffffff !important;
                 transform: translateY(-1px) !important;
-                box-shadow: none !important;
+                filter: brightness(1.05) !important;
+                box-shadow: 0 14px 30px -8px rgba(56, 189, 248, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.28) !important;
             }
             @media (max-width: 780px) {
                 .sl-guest-lock-card {

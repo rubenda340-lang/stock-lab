@@ -43,25 +43,25 @@ def render_csv_download_button(
             min-height: 38px !important;
             padding: 0 14px !important;
             box-sizing: border-box !important;
-            border-radius: 6px !important;
-            background: #131317 !important;
-            border: 1px solid #2b2b33 !important;
-            color: #e4e3dd !important;
+            border-radius: 10px !important;
+            background: linear-gradient(180deg, rgba(22, 31, 49, 0.92) 0%, rgba(13, 19, 32, 0.96) 100%) !important;
+            border: 1px solid rgba(148, 163, 184, 0.22) !important;
+            color: #e2e8f0 !important;
             text-decoration: none !important;
-            font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif !important;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
             font-size: 0.82rem !important;
             font-weight: 600 !important;
-            letter-spacing: -0.008em !important;
-            box-shadow: none !important;
-            transition: border-color 160ms ease, background 160ms ease, color 160ms ease, transform 140ms ease !important;
+            letter-spacing: -0.01em !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.24), inset 0 1px 0 rgba(255, 255, 255, 0.06) !important;
+            transition: border-color 180ms ease, background 180ms ease, color 180ms ease, box-shadow 180ms ease, transform 160ms ease !important;
             cursor: pointer !important;
             white-space: nowrap !important;
         }
         .sl-csv-dl-btn:hover:not(:disabled) {
-            border-color: rgba(216, 163, 72, 0.56) !important;
-            background: rgba(216, 163, 72, 0.09) !important;
-            color: #e7bc6a !important;
-            box-shadow: none !important;
+            border-color: rgba(56, 189, 248, 0.52) !important;
+            background: linear-gradient(180deg, rgba(26, 41, 66, 0.96) 0%, rgba(14, 24, 41, 0.98) 100%) !important;
+            color: #7dd3fc !important;
+            box-shadow: 0 6px 18px -6px rgba(56, 189, 248, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
             transform: translateY(-1px) !important;
         }
         .sl-csv-dl-btn:disabled {

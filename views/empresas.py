@@ -325,7 +325,7 @@ def _mostrar_grafico_historico(ticker, df, periodo_seleccionado, extra_series=No
         ref_inicio = float(df_df['Open'].iloc[0]) if periodo_seleccionado == "1D" else float(df_df['Close'].iloc[0])
         variacion_periodo = ((precio_actual - ref_inicio) / ref_inicio) * 100.0 if ref_inicio != 0 else 0.0
 
-        color_linea = "#3fb984" if variacion_periodo >= 0 else "#e06c65"
+        color_linea = "#10B981" if variacion_periodo >= 0 else "#EF4444"
 
         render_stock_chart(
             labels=df_df['Fecha_Hover'].tolist(),
@@ -532,8 +532,8 @@ def _mostrar_ficha(empresa):
         if partes_cart:
             det_c = " · ".join(partes_cart)
             cartera_badge_html = (
-                f"<span class='meta-badge' style='background:rgba(216, 163, 72, 0.14);color:#f3d999;"
-                f"border:1px solid rgba(231, 188, 106, 0.34);' title='Posición abierta en Mi Cartera: {det_c}'>"
+                f"<span class='meta-badge' style='background:rgba(99,102,241,0.14);color:#a5b4fc;"
+                f"border:1px solid rgba(129,140,248,0.34);' title='Posición abierta en Mi Cartera: {det_c}'>"
                 f"En Cartera · {partes_cart[0]}</span>"
             )
     except Exception:
@@ -575,13 +575,13 @@ def _mostrar_ficha(empresa):
                                     mot_w = _html.escape(str(r_wl.get("motivo") or "Sin motivo"))
                                     obj_txt_w = f"{_fmt_price(p_obj_w, suffix=' €')} ({est_w})" if (p_obj_w is not None and not pd.isna(p_obj_w) and float(p_obj_w) > 0) else "Sin objetivo"
                                     wl_det_html = (
-                                        f"<div style='font-size:0.78rem;color:#a1a1aa;margin-bottom:10px;line-height:1.45;'>"
+                                        f"<div style='font-size:0.78rem;color:#94a3b8;margin-bottom:10px;line-height:1.45;'>"
                                         f"<b>Objetivo:</b> {obj_txt_w}<br><b>Motivo:</b> <i>{mot_w}</i></div>"
                                     )
                         except Exception:
                             wl_det_html = ""
                         st.markdown(
-                            f"<div style='font-family:Inter,sans-serif;font-size:0.84rem;color:#d4d4d8;margin-bottom:8px;'>"
+                            f"<div style='font-family:Inter,sans-serif;font-size:0.84rem;color:#cbd5e1;margin-bottom:8px;'>"
                             f"<b>{_html.escape(str(nombre_empresa))}</b> ({ticker}) forma parte de tu Watchlist.</div>"
                             f"{wl_det_html}",
                             unsafe_allow_html=True,
@@ -598,9 +598,9 @@ def _mostrar_ficha(empresa):
                         if _is_guest_emp():
                             st.markdown(
                                 "<div style='padding:10px 6px 8px 6px;text-align:center;'>"
-                                "<div style='font-family:IBM Plex Sans,Inter,sans-serif;font-weight:700;font-size:0.95rem;color:#f4f3ee;margin-bottom:6px;'>"
+                                "<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-weight:700;font-size:0.95rem;color:#f8fafc;margin-bottom:6px;'>"
                                 "Función privada · Requiere cuenta</div>"
-                                "<div style='font-family:Inter,sans-serif;font-size:0.80rem;color:#a1a1aa;line-height:1.5;margin-bottom:10px;'>"
+                                "<div style='font-family:Inter,sans-serif;font-size:0.80rem;color:#9cb0c9;line-height:1.5;margin-bottom:10px;'>"
                                 "Inicia sesión o crea una cuenta gratuita para guardar empresas en tu Watchlist y recibir avisos automáticos por correo.</div>"
                                 "</div>",
                                 unsafe_allow_html=True,
@@ -610,10 +610,10 @@ def _mostrar_ficha(empresa):
                                 st.rerun()
                         else:
                             st.markdown(
-                                f"<div style='font-family:IBM Plex Sans,Inter,sans-serif;font-size:1.05rem;font-weight:700;color:#f4f3ee;margin-bottom:8px;'>"
+                                f"<div style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:1.05rem;font-weight:700;color:#f8fafc;margin-bottom:8px;'>"
                                 f"Añadir a Watchlist</div>"
-                                f"<div style='font-family:IBM Plex Mono,monospace;font-size:0.85rem;color:#d8a348;margin-bottom:14px;'>"
-                                f"{ticker} <span style='font-family:Inter,sans-serif;color:#a1a1aa;'>· {_html.escape(str(nombre_empresa))}</span></div>",
+                                f"<div style='font-family:JetBrains Mono,monospace;font-size:0.85rem;color:#38bdf8;margin-bottom:14px;'>"
+                                f"{ticker} <span style='font-family:Inter,sans-serif;color:#94a3b8;'>· {_html.escape(str(nombre_empresa))}</span></div>",
                                 unsafe_allow_html=True
                             )
 
@@ -1020,9 +1020,9 @@ def _mostrar_ficha(empresa):
     except Exception:
         moneda_hdr, precio_hdr, variacion_hdr = 'EUR', None, None
 
-    color_delta = "#3fb984" if (variacion_hdr or 0) >= 0 else "#e06c65"
+    color_delta = "#34d399" if (variacion_hdr or 0) >= 0 else "#f87171"
     signo_delta = "+" if (variacion_hdr or 0) >= 0 else ""
-    separador = "<span class='emp-hdr-sep'>&nbsp;&nbsp;<span style='color:rgba(113, 113, 122, 0.3); font-weight:300; margin:0 6px;'>│</span>&nbsp;&nbsp;</span>"
+    separador = "<span class='emp-hdr-sep'>&nbsp;&nbsp;<span style='color:rgba(100,116,139,0.3); font-weight:300; margin:0 6px;'>│</span>&nbsp;&nbsp;</span>"
     str_precio = (_fmt_price(precio_hdr, suffix=f" {moneda_hdr}", use_comma=True)
                  if precio_hdr is not None else "—")
     str_delta  = f"{signo_delta}{variacion_hdr:.2f}%" if variacion_hdr is not None else ""
@@ -1051,24 +1051,24 @@ def _mostrar_ficha(empresa):
     _market_strip_slot.markdown(
         f"<div class='emp-market-strip' style='display:flex; align-items:center; gap:6px; padding:2px 0; flex-wrap:wrap;'>"
         f"<span style='font-family:Inter,sans-serif; font-weight:600; font-size:1.05rem; "
-        f"color:#a1a1aa; white-space:nowrap; letter-spacing:0.3px;'>Datos de Mercado</span>"
+        f"color:#94a3b8; white-space:nowrap; letter-spacing:0.3px;'>Datos de Mercado</span>"
         f"{separador}"
-        f"<span style='font-family:IBM Plex Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.25rem; "
-        f"color:#f4f3ee; white-space:nowrap;'>{str_precio}</span>"
+        f"<span style='font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.25rem; "
+        f"color:#f1f5f9; white-space:nowrap;'>{str_precio}</span>"
         f"{separador}"
-        f"<span style='font-family:IBM Plex Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.05rem; "
+        f"<span style='font-family:JetBrains Mono,monospace; font-variant-numeric:tabular-nums; font-weight:700; font-size:1.05rem; "
         f"color:{color_delta}; white-space:nowrap;'>{str_delta}</span>"
         f"{separador}"
-        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#71717a; white-space:nowrap;'>"
-        f"  <span style='color:#3fb984; font-weight:700;'>▲</span> Máx: <span style='font-family:IBM Plex Mono,monospace; color:#d4d4d8; font-weight:600;'>{str_high}</span>"
+        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
+        f"  <span style='color:#34d399; font-weight:700;'>▲</span> Máx: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_high}</span>"
         f"</span>"
         f"{separador}"
-        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#71717a; white-space:nowrap;'>"
-        f"  <span style='color:#e06c65; font-weight:700;'>▼</span> Mín: <span style='font-family:IBM Plex Mono,monospace; color:#d4d4d8; font-weight:600;'>{str_low}</span>"
+        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
+        f"  <span style='color:#f87171; font-weight:700;'>▼</span> Mín: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_low}</span>"
         f"</span>"
         f"{separador}"
-        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#71717a; white-space:nowrap;'>"
-        f"  Vol: <span style='font-family:IBM Plex Mono,monospace; color:#d4d4d8; font-weight:600;'>{str_vol}</span>"
+        f"<span style='font-family:Inter,sans-serif; font-size:0.85rem; color:#6b7a8d; white-space:nowrap;'>"
+        f"  Vol: <span style='font-family:JetBrains Mono,monospace; color:#cbd5e1; font-weight:600;'>{str_vol}</span>"
         f"</span>"
         f"</div>",
         unsafe_allow_html=True
@@ -1116,7 +1116,7 @@ def _mostrar_ficha(empresa):
                     extra_series_chart.append({
                         "label": "SMA 20",
                         "data": [round(float(v), 4) if pd.notna(v) else None for v in s20.values],
-                        "color": "#e7bc6a",
+                        "color": "#38bdf8",
                         "width": 1.4,
                     })
                 if ver_sma50 and len(s_src) >= 50:
@@ -1124,7 +1124,7 @@ def _mostrar_ficha(empresa):
                     extra_series_chart.append({
                         "label": "SMA 50",
                         "data": [round(float(v), 4) if pd.notna(v) else None for v in s50.values],
-                        "color": "#a1a1aa",
+                        "color": "#f59e0b",
                         "dash": [6, 4],
                         "width": 1.5,
                     })
@@ -1145,16 +1145,16 @@ def _mostrar_ficha(empresa):
     if any(x is not None for x in (rsi_v, d50_v, vol_v, p52_v)):
         rsi_txt = f"{rsi_v:.1f}" if rsi_v is not None else "N/A"
         rsi_tag = "Sobrecompra" if (rsi_v is not None and rsi_v > 70) else ("Sobreventa" if (rsi_v is not None and rsi_v < 30) else "Neutro")
-        rsi_col = "#e06c65" if (rsi_v is not None and rsi_v > 70) else ("#3fb984" if (rsi_v is not None and rsi_v < 30) else "#d8a348")
+        rsi_col = "#f87171" if (rsi_v is not None and rsi_v > 70) else ("#34d399" if (rsi_v is not None and rsi_v < 30) else "#38bdf8")
 
         d50_txt = f"{d50_v:+.1f}%" if d50_v is not None else "N/A"
-        d50_col = "#3fb984" if (d50_v is not None and d50_v >= 0) else "#e06c65"
+        d50_col = "#34d399" if (d50_v is not None and d50_v >= 0) else "#f87171"
 
         vol_txt = f"{vol_v:.1f}%" if vol_v is not None else "N/A"
-        vol_col = "#e06c65" if (vol_v is not None and vol_v > 35) else ("#e7bc6a" if (vol_v is not None and vol_v > 22) else "#3fb984")
+        vol_col = "#f87171" if (vol_v is not None and vol_v > 35) else ("#fbbf24" if (vol_v is not None and vol_v > 22) else "#34d399")
 
         p52_txt = f"{p52_v:.0f}%" if p52_v is not None else "N/A"
-        p52_col = "#3fb984" if (p52_v is not None and p52_v >= 75) else ("#d8a348" if (p52_v is not None and p52_v >= 35) else "#e7bc6a")
+        p52_col = "#34d399" if (p52_v is not None and p52_v >= 75) else ("#38bdf8" if (p52_v is not None and p52_v >= 35) else "#fbbf24")
 
         st.markdown(
             "<div style='display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:10px 0 4px 0;'>"
@@ -1171,7 +1171,7 @@ def _mostrar_ficha(empresa):
         from views.ranking import _calcular_cobertura_fundamental
         _cov_emp = _calcular_cobertura_fundamental(info_scoring, sector_val)
         _cov_badge_txt = f"Datos: {_cov_emp['disponibles']}/{_cov_emp['total']} · {_cov_emp['nivel']}"
-        _cov_col = "#3fb984" if _cov_emp["nivel"] == "Alta" else ("#d8a348" if _cov_emp["nivel"] == "Media" else "#e7bc6a")
+        _cov_col = "#34d399" if _cov_emp["nivel"] == "Alta" else ("#38bdf8" if _cov_emp["nivel"] == "Media" else "#fbbf24")
         _cov_pills_html = (
             f' <span class="active-counter-badge" style="color:{_cov_col};border-color:{_cov_col}44;background:{_cov_col}14;">{_cov_badge_txt}</span>'
         )
@@ -1204,11 +1204,11 @@ def _mostrar_ficha(empresa):
 
             # Tarjeta global simétrica: diagnóstico a la izquierda, puntuación luminosa a la derecha
             score_val = score_data['score_global']
-            score_color = "#3fb984" if score_val >= 70 else "#e7bc6a" if score_val >= 45 else "#e06c65"
+            score_color = "#34d399" if score_val >= 70 else "#fbbf24" if score_val >= 45 else "#f87171"
             score_tag = "Solidez Alta" if score_val >= 70 else ("Equilibrada" if score_val >= 45 else "Exigente")
             st.markdown(
                 f"<div class='score-global-pill' style='justify-content:space-between;flex-wrap:wrap;padding:18px 24px;"
-                f" border-color:rgba(161, 161, 170, 0.16);background:linear-gradient(135deg,{score_color}12, #111115 62%);"
+                f" border-color:rgba(148,163,184,0.16);background:linear-gradient(135deg,{score_color}12, #111723 62%);"
                 f" box-shadow: var(--sl-shadow-card);'>"
                 f"<div style='display:flex;align-items:center;gap:14px;min-width:0;flex:1;'>"
                 f"<span style='width:10px;height:10px;border-radius:50%;background:{score_color};box-shadow:0 0 12px {score_color}99;flex-shrink:0;display:inline-block;'></span>"
@@ -1217,7 +1217,7 @@ def _mostrar_ficha(empresa):
                 f"<span class='score-label' style='flex:none;'>Evaluación Global StockLab</span>"
                 f"<span style='font-size:0.68rem;font-weight:700;padding:2px 9px;border-radius:999px;color:{score_color};background:{score_color}18;border:1px solid {score_color}40;'>{score_tag}</span>"
                 f"</div>"
-                f"<div style='font-family:Inter,sans-serif;font-size:0.82rem;color:#d4d4d8;line-height:1.45;'>{resumen_txt}</div>"
+                f"<div style='font-family:Inter,sans-serif;font-size:0.82rem;color:#cbd5e1;line-height:1.45;'>{resumen_txt}</div>"
                 f"</div>"
                 f"</div>"
                 f"<div style='display:flex;align-items:baseline;gap:6px;flex-shrink:0;'>"
@@ -1230,11 +1230,11 @@ def _mostrar_ficha(empresa):
 
             # 5 Tarjetas Ejecutivas de Pilares Fundamentales con mayor respiro visual
             pilares = [
-                {"label": "Calidad Negocio", "val": score_data['calidad'], "max": 30, "color": "#3fb984"},
-                {"label": "Valoración",       "val": score_data['val'],     "max": 25, "color": "#e7bc6a"},
-                {"label": "Momentum",         "val": score_data['mom'],     "max": 20, "color": "#d8a348"},
-                {"label": "Dividendos",       "val": score_data['div'],     "max": 15, "color": "#3fb984"},
-                {"label": "Seguridad",        "val": score_data['seg'],     "max": 10, "color": "#e7bc6a"},
+                {"label": "Calidad Negocio", "val": score_data['calidad'], "max": 30, "color": "#34d399"},
+                {"label": "Valoración",       "val": score_data['val'],     "max": 25, "color": "#fbbf24"},
+                {"label": "Momentum",         "val": score_data['mom'],     "max": 20, "color": "#38bdf8"},
+                {"label": "Dividendos",       "val": score_data['div'],     "max": 15, "color": "#10b981"},
+                {"label": "Seguridad",        "val": score_data['seg'],     "max": 10, "color": "#a78bfa"},
             ]
 
             cards_html = []
@@ -1248,14 +1248,14 @@ def _mostrar_ficha(empresa):
                     f'<div style="display:flex;align-items:center;gap:7px;margin-bottom:10px;">'
                     f'<span style="width:6px;height:6px;border-radius:50%;background:{p["color"]};display:inline-block;flex-shrink:0;"></span>'
                     f'<span style="font-family:\'Inter\',sans-serif;font-size:0.68rem;font-weight:600;'
-                    f'color:#a1a1aa;text-transform:uppercase;letter-spacing:0.06em;">{p["label"]}</span>'
+                    f'color:#94a3b8;text-transform:uppercase;letter-spacing:0.06em;">{p["label"]}</span>'
                     f'</div>'
                     f'<div style="display:flex;align-items:baseline;gap:4px;margin-bottom:10px;">'
-                    f'<span style="font-family:\'IBM Plex Mono\',monospace;font-variant-numeric:tabular-nums;font-size:1.50rem;font-weight:700;'
+                    f'<span style="font-family:\'JetBrains Mono\',monospace;font-variant-numeric:tabular-nums;font-size:1.50rem;font-weight:700;'
                     f'color:{p["color"]};line-height:1;">{p["val"]:.1f}</span>'
-                    f'<span style="font-family:\'Inter\',sans-serif;font-size:0.75rem;color:#71717a;font-weight:500;">/{p["max"]} pts</span>'
+                    f'<span style="font-family:\'Inter\',sans-serif;font-size:0.75rem;color:#64748b;font-weight:500;">/{p["max"]} pts</span>'
                     f'</div>'
-                    f'<div style="height:4px;background:rgba(161, 161, 170, 0.12);border-radius:999px;overflow:hidden;">'
+                    f'<div style="height:4px;background:rgba(148,163,184,0.12);border-radius:999px;overflow:hidden;">'
                     f'<div style="width:{pct}%;height:100%;background:{p["color"]};border-radius:999px;"></div>'
                     f'</div>'
                     f'</div>'
@@ -1293,7 +1293,7 @@ def _mostrar_ficha(empresa):
     if not noticias_unicas:
         st.markdown(
             '<div style="padding:18px 20px;border-radius:12px;background:var(--sl-surface-glass);'
-            'border:1px solid var(--sl-border-default);color:#a1a1aa;font-size:0.84rem;">'
+            'border:1px solid var(--sl-border-default);color:#94a3b8;font-size:0.84rem;">'
             'No se han encontrado titulares recientes disponibles para esta compañía.</div>',
             unsafe_allow_html=True,
         )
@@ -1313,7 +1313,7 @@ def _mostrar_ficha(empresa):
         pct_neu = round(n_neu / n_tot * 100.0, 1)
         pct_neg = max(0.0, round(100.0 - pct_pos - pct_neu, 1))
 
-        sent_col = "#3fb984" if sent_lbl == "Favorable" else ("#e06c65" if sent_lbl == "Desfavorable" else "#d8a348")
+        sent_col = "#34d399" if sent_lbl == "Favorable" else ("#f87171" if sent_lbl == "Desfavorable" else "#38bdf8")
         sent_desc = (
             "Predominio de titulares constructivos recientes"
             if sent_lbl == "Favorable"
@@ -1324,23 +1324,23 @@ def _mostrar_ficha(empresa):
         gauge_html = (
             f"<div class='emp-sent-panel' style='--sent-accent:{sent_col};'>"
             f"<div>"
-            f"<div style='font-family:Inter,sans-serif;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#71717a;margin-bottom:8px;'>Pulso Mediático</div>"
+            f"<div style='font-family:Inter,sans-serif;font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.12em;color:#7c92b0;margin-bottom:8px;'>Pulso Mediático</div>"
             f"<div style='display:flex;align-items:center;gap:9px;margin-bottom:6px;'>"
             f"<span style='width:9px;height:9px;border-radius:50%;background:{sent_col};box-shadow:0 0 12px {sent_col}bb;flex-shrink:0;display:inline-block;'></span>"
-            f"<span style='font-family:IBM Plex Sans,Inter,sans-serif;font-size:1.32rem;font-weight:800;color:{sent_col};letter-spacing:-0.02em;'>{_html.escape(sent_lbl)}</span>"
+            f"<span style='font-family:Plus Jakarta Sans,Inter,sans-serif;font-size:1.32rem;font-weight:800;color:{sent_col};letter-spacing:-0.02em;'>{_html.escape(sent_lbl)}</span>"
             f"</div>"
-            f"<div style='font-family:Inter,sans-serif;font-size:0.78rem;color:#a1a1aa;line-height:1.45;margin-bottom:16px;'>{sent_desc}</div>"
+            f"<div style='font-family:Inter,sans-serif;font-size:0.78rem;color:#94a3b8;line-height:1.45;margin-bottom:16px;'>{sent_desc}</div>"
             f"</div>"
             f"<div>"
-            f"<div style='display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(161, 161, 170, 0.12);gap:2px;margin-bottom:14px;'>"
-            f"<div style='width:{pct_pos}%;background:#3fb984;border-radius:999px;'></div>"
-            f"<div style='width:{pct_neu}%;background:#71717a;border-radius:999px;'></div>"
-            f"<div style='width:{pct_neg}%;background:#e06c65;border-radius:999px;'></div>"
+            f"<div style='display:flex;height:7px;border-radius:999px;overflow:hidden;background:rgba(148,163,184,0.12);gap:2px;margin-bottom:14px;'>"
+            f"<div style='width:{pct_pos}%;background:#34d399;border-radius:999px;'></div>"
+            f"<div style='width:{pct_neu}%;background:#64748b;border-radius:999px;'></div>"
+            f"<div style='width:{pct_neg}%;background:#f87171;border-radius:999px;'></div>"
             f"</div>"
-            f"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;border-top:1px solid rgba(161, 161, 170, 0.10);'>"
-            f"<div><div style='font-family:IBM Plex Mono,monospace;font-size:1.02rem;font-weight:800;color:#3fb984;'>{n_pos}</div><div style='font-size:0.68rem;color:#71717a;'>Positivas</div></div>"
-            f"<div><div style='font-family:IBM Plex Mono,monospace;font-size:1.02rem;font-weight:800;color:#d4d4d8;'>{n_neu}</div><div style='font-size:0.68rem;color:#71717a;'>Neutrales</div></div>"
-            f"<div><div style='font-family:IBM Plex Mono,monospace;font-size:1.02rem;font-weight:800;color:#e06c65;'>{n_neg}</div><div style='font-size:0.68rem;color:#71717a;'>Negativas</div></div>"
+            f"<div style='display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-top:10px;border-top:1px solid rgba(148,163,184,0.10);'>"
+            f"<div><div style='font-family:JetBrains Mono,monospace;font-size:1.02rem;font-weight:800;color:#34d399;'>{n_pos}</div><div style='font-size:0.68rem;color:#7c92b0;'>Positivas</div></div>"
+            f"<div><div style='font-family:JetBrains Mono,monospace;font-size:1.02rem;font-weight:800;color:#cbd5e1;'>{n_neu}</div><div style='font-size:0.68rem;color:#7c92b0;'>Neutrales</div></div>"
+            f"<div><div style='font-family:JetBrains Mono,monospace;font-size:1.02rem;font-weight:800;color:#f87171;'>{n_neg}</div><div style='font-size:0.68rem;color:#7c92b0;'>Negativas</div></div>"
             f"</div>"
             f"</div>"
             f"</div>"
@@ -1354,7 +1354,7 @@ def _mostrar_ficha(empresa):
             fecha_n = _html.escape(str(n_item.get("fecha") or ""))
             enlace = str(n_item.get("link") or n_item.get("enlace") or "").strip()
             sent_n = str(n_item.get("sentimiento") or "Neutral")
-            c_s = "#3fb984" if sent_n == "Positivo" else ("#e06c65" if sent_n == "Negativo" else "#a1a1aa")
+            c_s = "#34d399" if sent_n == "Positivo" else ("#f87171" if sent_n == "Negativo" else "#94a3b8")
             has_link = enlace.startswith(("http://", "https://"))
             meta_txt = f"{fuente} · {fecha_n}" if fecha_n else fuente
             inner = (
@@ -1362,7 +1362,7 @@ def _mostrar_ficha(empresa):
                 f"<span style='width:7px;height:7px;border-radius:50%;background:{c_s};box-shadow:0 0 8px {c_s}88;margin-top:7px;flex-shrink:0;display:inline-block;'></span>"
                 f"<div style='min-width:0;flex:1;'>"
                 f"<div class='emp-news-row-title'>{tit}</div>"
-                f"<div style='font-family:Inter,sans-serif;font-size:0.74rem;color:#71717a;margin-top:3px;'>{meta_txt}</div>"
+                f"<div style='font-family:Inter,sans-serif;font-size:0.74rem;color:#7c92b0;margin-top:3px;'>{meta_txt}</div>"
                 f"</div>"
                 f"</div>"
                 f"<div style='display:flex;align-items:center;gap:10px;flex-shrink:0;'>"
@@ -1460,7 +1460,7 @@ def _mostrar_listado(empresas):
     
     st.markdown(f"""
     <div class="sl-kpi-grid" style="--sl-columns:3">
-      <div class="sl-kpi-card" style="--sl-kpi-accent:#e7bc6a">
+      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-accent)">
         <div class="sl-kpi-value">
           {total_empresas}
         </div>
@@ -1469,7 +1469,7 @@ def _mostrar_listado(empresas):
         </div>
         <div class="sl-kpi-caption">Total registradas en base de datos</div>
       </div>
-      <div class="sl-kpi-card" style="--sl-kpi-accent:#f4f3ee">
+      <div class="sl-kpi-card" style="--sl-kpi-accent:var(--sl-warn)">
         <div class="sl-kpi-value">
           {total_ibex}
         </div>
@@ -1478,7 +1478,7 @@ def _mostrar_listado(empresas):
         </div>
         <div class="sl-kpi-caption">Ponderación selectivo español</div>
       </div>
-      <div class="sl-kpi-card" style="--sl-kpi-accent:#d4d4d8">
+      <div class="sl-kpi-card" style="--sl-kpi-accent:#b4a7fc">
         <div class="sl-kpi-value">
           {sectores_unicos}
         </div>
@@ -1583,14 +1583,14 @@ def show():
     .block-container {
         padding-top: 1.6rem !important;
         padding-bottom: 3rem !important;
-        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif !important;
     }
 
     /* ── Custom Scrollbar ───────────────────────────────────────────── */
     ::-webkit-scrollbar { width: 6px !important; height: 6px !important; }
-    ::-webkit-scrollbar-track { background: #0e0e11 !important; border-radius: 3px !important; }
-    ::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.20) !important; border-radius: 999px !important; }
-    ::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.36) !important; }
+    ::-webkit-scrollbar-track { background: #0d121c !important; border-radius: 3px !important; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.20) !important; border-radius: 999px !important; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.36) !important; }
 
     /* ═══════════════════════════════════════════════════════════════════
        ✍️ GRADIENT HEADINGS — Bloomberg Premium Typography
@@ -1600,8 +1600,8 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #f4f3ee !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #f8fafc !important;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
         font-weight: 800 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
@@ -1612,8 +1612,8 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #f4f3ee !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #f1f5f9 !important;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
         font-weight: 700 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
@@ -1624,16 +1624,16 @@ def show():
         -webkit-background-clip: initial !important;
         -webkit-text-fill-color: initial !important;
         background-clip: initial !important;
-        color: #e4e3dd !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #e2e8f0 !important;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
         font-weight: 600 !important;
         letter-spacing: -0.025em !important;
         text-shadow: none !important;
     }
 
     h4, .stMarkdown h4, h5, .stMarkdown h5 {
-        color: #f4f3ee !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #f1f5f9 !important;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 700 !important;
     }
 
@@ -1641,8 +1641,8 @@ def show():
        📊 TARJETAS KPI — Métricas con Brillo Eléctrico
        ═══════════════════════════════════════════════════════════════════ */
     div[data-testid="stMetric"] {
-        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 12px !important;
         padding: 20px 18px !important;
         transition: all 0.25s ease !important;
@@ -1655,7 +1655,7 @@ def show():
     div[data-testid="stMetric"]::before { display: none !important; }
 
     div[data-testid="stMetric"]:hover {
-        border-color: rgba(216, 163, 72, 0.28) !important;
+        border-color: rgba(56, 189, 248, 0.28) !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 12px 28px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
         transform: translateY(-2px) !important;
     }
@@ -1663,20 +1663,20 @@ def show():
     div[data-testid="stMetric"]:hover::before { display: none !important; }
 
     div[data-testid="stMetric"] label {
-        color: #71717a !important;
+        color: #78879c !important;
         font-size: 0.7rem !important;
         font-weight: 700 !important;
         text-transform: uppercase !important;
         letter-spacing: 1.2px !important;
         margin-bottom: 10px !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
     }
 
     div[data-testid="stMetric"] div[data-testid="stMetricValue"] {
-        color: #f4f3ee !important;
+        color: #f1f5f9 !important;
         font-weight: 800 !important;
         font-size: 1.45rem !important;
-        font-family: 'IBM Plex Mono', 'IBM Plex Sans', monospace !important;
+        font-family: 'JetBrains Mono', 'Inter', monospace !important;
         margin-top: 6px !important;
         letter-spacing: -0.5px !important;
         text-shadow: none !important;
@@ -1686,15 +1686,15 @@ def show():
         font-size: 0.85rem !important;
         font-weight: 700 !important;
         margin-top: 6px !important;
-        font-family: 'IBM Plex Mono', monospace !important;
+        font-family: 'JetBrains Mono', monospace !important;
     }
 
     /* ═══════════════════════════════════════════════════════════════════
        📈 CHART CONTAINERS — Seamless Graph Integration
        ═══════════════════════════════════════════════════════════════════ */
     div[data-testid="stPlotlyChart"] {
-        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 14px !important;
         padding: 8px !important;
         transition: all 0.3s ease !important;
@@ -1703,7 +1703,7 @@ def show():
     }
 
     div[data-testid="stPlotlyChart"]:hover {
-        border-color: rgba(216, 163, 72, 0.18) !important;
+        border-color: rgba(56, 189, 248, 0.18) !important;
         box-shadow: 0 6px 24px rgba(0, 0, 0, 0.4) !important;
     }
 
@@ -1711,8 +1711,8 @@ def show():
        📦 CONTAINERS — Glassmorphic Panels
        ═══════════════════════════════════════════════════════════════════ */
     div[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"] {
-        background: linear-gradient(180deg, #141418 0%, #111115 100%) !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background: linear-gradient(180deg, #131a29 0%, #101623 100%) !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 14px !important;
         transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94) !important;
         box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px -8px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04) !important;
@@ -1720,7 +1720,7 @@ def show():
     }
 
     div[data-testid="stVerticalBlock"] > div[data-testid="stVerticalBlockBorderWrapper"]:hover {
-        border-color: rgba(216, 163, 72, 0.28) !important;
+        border-color: rgba(56, 189, 248, 0.28) !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 12px 28px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
     }
 
@@ -1728,26 +1728,26 @@ def show():
        🔀 SEGMENTED CONTROL — Period Toggle
        ═══════════════════════════════════════════════════════════════════ */
     div[data-testid="stSegmentedControl"] button {
-        background: #0e0e11 !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
-        color: #71717a !important;
+        background: #0d121c !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
+        color: #78879c !important;
         font-weight: 600 !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         transition: all 0.3s ease !important;
         border-radius: 8px !important;
         font-size: 0.82rem !important;
     }
 
     div[data-testid="stSegmentedControl"] button:hover {
-        background: rgba(216, 163, 72, 0.06) !important;
-        color: #d4d4d8 !important;
-        border-color: rgba(216, 163, 72, 0.2) !important;
+        background: rgba(56, 189, 248, 0.06) !important;
+        color: #cbd5e1 !important;
+        border-color: rgba(56, 189, 248, 0.2) !important;
     }
 
     div[data-testid="stSegmentedControl"] button[aria-checked="true"] {
-        background: linear-gradient(135deg, rgba(216, 163, 72, 0.12), rgba(63, 185, 132, 0.08)) !important;
-        border-color: rgba(216, 163, 72, 0.3) !important;
-        color: #d8a348 !important;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(16, 185, 129, 0.08)) !important;
+        border-color: rgba(56, 189, 248, 0.3) !important;
+        color: #38bdf8 !important;
         box-shadow: none !important;
     }
 
@@ -1755,29 +1755,29 @@ def show():
        📝 FORM INPUTS / SELECTS — Dark Terminal Inputs
        ═══════════════════════════════════════════════════════════════════ */
     .stSelectbox [data-baseweb="select"] {
-        background-color: #0e0e11 !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background-color: #0d121c !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 10px !important;
-        color: #f4f3ee !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #f1f5f9 !important;
+        font-family: 'Inter', sans-serif !important;
         transition: border-color 0.3s ease, box-shadow 0.3s ease !important;
     }
 
     .stSelectbox [data-baseweb="select"]:focus-within {
-        border-color: rgba(216, 163, 72, 0.31) !important;
+        border-color: rgba(56, 189, 248, 0.31) !important;
         box-shadow: none !important;
     }
 
     [data-baseweb="popover"] {
-        background-color: #111115 !important;
-        border: 1px solid rgba(216, 163, 72, 0.18) !important;
+        background-color: #111723 !important;
+        border: 1px solid rgba(56, 189, 248, 0.18) !important;
         border-radius: 12px !important;
         box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85) !important;
     }
 
-    [data-baseweb="menu"] { background-color: #111115 !important; }
-    [data-baseweb="menu"] li { color: #d4d4d8 !important; transition: all 0.2s ease !important; font-family: 'IBM Plex Sans', sans-serif !important; }
-    [data-baseweb="menu"] li:hover { background-color: rgba(216, 163, 72, 0.08) !important; color: #d8a348 !important; }
+    [data-baseweb="menu"] { background-color: #111723 !important; }
+    [data-baseweb="menu"] li { color: #cbd5e1 !important; transition: all 0.2s ease !important; font-family: 'Inter', sans-serif !important; }
+    [data-baseweb="menu"] li:hover { background-color: rgba(56, 189, 248, 0.08) !important; color: #38bdf8 !important; }
 
     /* Form & Selectbox label typography - 100% harmonized with Ranking, Cartera & Watchlist */
     section[data-testid="stMain"] div[data-testid="stSelectbox"] label[data-testid="stWidgetLabel"],
@@ -1790,10 +1790,10 @@ def show():
         margin-bottom: 0.25rem !important;
         display: flex !important;
         align-items: center !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #a1a1aa !important;
+        color: #94a3b8 !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
     }
@@ -1804,10 +1804,10 @@ def show():
     div[data-testid="stTextInput"] label p,
     div[data-testid="stTextArea"] label p,
     div[data-testid="stCheckbox"] label p {
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.76rem !important;
         font-weight: 600 !important;
-        color: #a1a1aa !important;
+        color: #94a3b8 !important;
         letter-spacing: 0.05em !important;
         text-transform: uppercase !important;
         margin: 0 !important;
@@ -1819,14 +1819,14 @@ def show():
        ═══════════════════════════════════════════════════════════════════ */
     .stTabs [data-baseweb="tab-list"] {
         gap: 6px !important;
-        background: rgba(16, 16, 20, 0.5) !important;
+        background: rgba(15, 18, 25, 0.5) !important;
         border-radius: 12px !important;
         padding: 4px !important;
     }
 
     .stTabs [data-baseweb="tab"] {
-        color: #71717a !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #78879c !important;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 600 !important;
         border-radius: 10px !important;
         transition: all 0.3s ease !important;
@@ -1834,18 +1834,18 @@ def show():
     }
 
     .stTabs [data-baseweb="tab"]:hover {
-        background: rgba(216, 163, 72, 0.05) !important;
-        color: #d4d4d8 !important;
+        background: rgba(56, 189, 248, 0.05) !important;
+        color: #cbd5e1 !important;
     }
 
     .stTabs [data-baseweb="tab"][aria-selected="true"] {
-        background: linear-gradient(135deg, rgba(216, 163, 72, 0.1), rgba(63, 185, 132, 0.06)) !important;
-        color: #d8a348 !important;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.1), rgba(16, 185, 129, 0.06)) !important;
+        color: #38bdf8 !important;
         border-bottom-color: transparent !important;
     }
 
     .stTabs [data-baseweb="tab-highlight"] {
-        background-color: #d8a348 !important;
+        background-color: #38bdf8 !important;
         border-radius: 2px !important;
         height: 2px !important;
     }
@@ -1854,20 +1854,20 @@ def show():
        📂 EXPANDERS — Sector Drawers
        ═══════════════════════════════════════════════════════════════════ */
     details[data-testid="stExpander"] {
-        background: linear-gradient(160deg, rgba(24, 24, 29, 0.5), rgba(16, 16, 20, 0.7)) !important;
-        border: 1px solid rgba(113, 113, 122, 0.1) !important;
+        background: linear-gradient(160deg, rgba(22, 26, 37, 0.5), rgba(15, 18, 25, 0.7)) !important;
+        border: 1px solid rgba(100, 116, 139, 0.1) !important;
         border-radius: 14px !important;
         transition: all 0.3s ease !important;
     }
 
     details[data-testid="stExpander"]:hover {
-        border-color: rgba(216, 163, 72, 0.15) !important;
+        border-color: rgba(56, 189, 248, 0.15) !important;
         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2) !important;
     }
 
     details[data-testid="stExpander"] summary {
-        color: #d4d4d8 !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #cbd5e1 !important;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 600 !important;
     }
 
@@ -1878,12 +1878,12 @@ def show():
     div[data-testid="stPopover"] > button,
     div[data-testid="column"] div[data-testid="stButton"] button {
         height: 48px !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.94rem !important;
         font-weight: 600 !important;
-        color: #e4e3dd !important;
-        border: 1px solid rgba(216, 163, 72, 0.18) !important;
-        background: linear-gradient(135deg, rgba(24, 24, 29, 0.8), rgba(16, 16, 20, 0.9)) !important;
+        color: #e2e8f0 !important;
+        border: 1px solid rgba(56, 189, 248, 0.18) !important;
+        background: linear-gradient(135deg, rgba(22, 26, 37, 0.8), rgba(15, 18, 25, 0.9)) !important;
         border-radius: 10px !important;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25) !important;
         transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
@@ -1896,21 +1896,21 @@ def show():
 
     div[data-testid="stPopover"] > button:hover,
     div[data-testid="column"] div[data-testid="stButton"] button:hover {
-        border-color: rgba(216, 163, 72, 0.39) !important;
-        background: linear-gradient(135deg, rgba(216, 163, 72, 0.08), rgba(63, 185, 132, 0.05)) !important;
+        border-color: rgba(56, 189, 248, 0.39) !important;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(16, 185, 129, 0.05)) !important;
         box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
         transform: translateY(-1px) !important;
-        color: #d8a348 !important;
+        color: #38bdf8 !important;
     }
 
 
     .active-counter-badge {
-        font-family: 'IBM Plex Mono', monospace !important;
+        font-family: 'JetBrains Mono', monospace !important;
         font-size: 0.72rem !important;
         font-weight: 700 !important;
-        color: #d8a348 !important;
-        background: rgba(216, 163, 72, 0.08) !important;
-        border: 1px solid rgba(216, 163, 72, 0.25) !important;
+        color: #38bdf8 !important;
+        background: rgba(56, 189, 248, 0.08) !important;
+        border: 1px solid rgba(56, 189, 248, 0.25) !important;
         border-radius: 6px !important;
         padding: 2px 8px !important;
         letter-spacing: 0.5px !important;
@@ -1920,14 +1920,14 @@ def show():
     /* ── Glowing Gradient Divider Line ─────────────────────────────────── */
     .emp-divider {
         height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.16), transparent);
+        background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent);
         margin: 24px 0 20px;
     }
 
     /* ── Terminal Empty State Shell ──────────────────────────────────── */
     .emp-empty-shell {
-        background: linear-gradient(180deg, #121216 0%, #0e0e11 100%);
-        border: 1px dashed rgba(161, 161, 170, 0.22);
+        background: linear-gradient(180deg, #121826 0%, #0e1420 100%);
+        border: 1px dashed rgba(148, 163, 184, 0.22);
         border-radius: 16px;
         padding: 48px 32px;
         text-align: center;
@@ -1941,14 +1941,14 @@ def show():
         margin-bottom: 12px;
     }
     .emp-empty-title {
-        font-family: 'IBM Plex Sans', sans-serif;
+        font-family: 'Inter', sans-serif;
         font-size: 1.15rem;
         font-weight: 700;
-        color: #e4e3dd;
+        color: #e2e8f0;
         margin-bottom: 8px;
     }
     .emp-empty-desc {
-        font-family: 'IBM Plex Sans', sans-serif;
+        font-family: 'Inter', sans-serif;
         font-size: 0.86rem;
         color: var(--sl-text-secondary);
         max-width: 520px;
@@ -1982,7 +1982,7 @@ def show():
         left: 18% !important;
         right: 18% !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.55), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent) !important;
         opacity: 0.45 !important;
         transition: opacity 220ms var(--sl-ease), left 220ms var(--sl-ease), right 220ms var(--sl-ease) !important;
     }
@@ -2039,7 +2039,7 @@ def show():
         padding: 2px 8px;
         border-radius: 999px;
         background: var(--sl-warn-soft);
-        border: 1px solid rgba(231, 188, 106, 0.25);
+        border: 1px solid rgba(251, 191, 36, 0.25);
         color: var(--sl-warn) !important;
         font: 700 0.67rem/1.4 var(--sl-font-body);
         letter-spacing: 0.04em;
@@ -2059,7 +2059,7 @@ def show():
     }
 
     .stButton > button:not([kind]) {
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         border-radius: 10px !important;
         transition: all 0.3s ease !important;
     }
@@ -2069,36 +2069,36 @@ def show():
        ═══════════════════════════════════════════════════════════════════ */
     div[data-testid="stAlert"] {
         border-radius: 12px !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-weight: 500 !important;
     }
 
     div[role="alert"]:has(> div > .stAlertContentInfo),
     .stAlert[data-baseweb="notification"][kind="info"] {
-        background: linear-gradient(135deg, rgba(216, 163, 72, 0.06), rgba(216, 163, 72, 0.02)) !important;
-        border-left: 4px solid #d8a348 !important;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.06), rgba(56, 189, 248, 0.02)) !important;
+        border-left: 4px solid #38bdf8 !important;
         border-radius: 0 12px 12px 0 !important;
         box-shadow: 0 2px 12px rgba(0, 0, 0, 0.2) !important;
     }
 
     div[role="alert"]:has(> div > .stAlertContentSuccess),
     .stAlert[data-baseweb="notification"][kind="positive"] {
-        background: linear-gradient(135deg, rgba(63, 185, 132, 0.06), rgba(63, 185, 132, 0.02)) !important;
-        border-left: 4px solid #3fb984 !important;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.06), rgba(16, 185, 129, 0.02)) !important;
+        border-left: 4px solid #10b981 !important;
         border-radius: 0 12px 12px 0 !important;
     }
 
     div[role="alert"]:has(> div > .stAlertContentWarning),
     .stAlert[data-baseweb="notification"][kind="warning"] {
-        background: linear-gradient(135deg, rgba(216, 163, 72, 0.06), rgba(216, 163, 72, 0.02)) !important;
-        border-left: 4px solid #d8a348 !important;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.06), rgba(245, 158, 11, 0.02)) !important;
+        border-left: 4px solid #f59e0b !important;
         border-radius: 0 12px 12px 0 !important;
     }
 
     div[role="alert"]:has(> div > .stAlertContentError),
     .stAlert[data-baseweb="notification"][kind="negative"] {
-        background: linear-gradient(135deg, rgba(224, 108, 101, 0.06), rgba(224, 108, 101, 0.02)) !important;
-        border-left: 4px solid #e06c65 !important;
+        background: linear-gradient(135deg, rgba(239, 68, 68, 0.06), rgba(239, 68, 68, 0.02)) !important;
+        border-left: 4px solid #ef4444 !important;
         border-radius: 0 12px 12px 0 !important;
     }
 
@@ -2106,29 +2106,29 @@ def show():
     hr {
         border: none !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.16), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent) !important;
         margin: 1.2rem 0 !important;
     }
 
     /* ═══════════════════════════════════════════════════════════════════
        🌐 GLOBAL TEXT & MISC — Typography Polish
        ═══════════════════════════════════════════════════════════════════ */
-    .stMarkdown p { font-family: 'IBM Plex Sans', sans-serif !important; }
-    .stMarkdown strong { color: #f4f3ee !important; }
-    .stCaption, [data-testid="stCaptionContainer"] { color: #71717a !important; font-family: 'IBM Plex Sans', sans-serif !important; }
+    .stMarkdown p { font-family: 'Inter', sans-serif !important; }
+    .stMarkdown strong { color: #f1f5f9 !important; }
+    .stCaption, [data-testid="stCaptionContainer"] { color: #78879c !important; font-family: 'Inter', sans-serif !important; }
 
     div[data-testid="stTooltipContent"] {
-        background-color: #18181e !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background-color: #182133 !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 8px !important;
-        color: #d4d4d8 !important;
+        color: #cbd5e1 !important;
         box-shadow: 0 4px 14px rgba(0, 0, 0, 0.32), 0 12px 28px -10px rgba(0, 0, 0, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
     }
 
     /* ── Popover (Watchlist modal) — Unified dark interior ──────────── */
     div[data-testid="stPopover"] > div {
-        background: linear-gradient(160deg, #141418, #111115) !important;
-        border: 1px solid rgba(161, 161, 170, 0.12) !important;
+        background: linear-gradient(160deg, #131a29, #111723) !important;
+        border: 1px solid rgba(148, 163, 184, 0.12) !important;
         border-radius: 14px !important;
         box-shadow: 0 12px 48px rgba(0, 0, 0, 0.6) !important;
     }
@@ -2148,29 +2148,26 @@ def show():
     div[data-testid="stPopover"] .stSelectbox [data-baseweb="select"],
     div[data-testid="stPopover"] .stNumberInput input,
     div[data-testid="stPopover"] .stTextInput input {
-        background-color: #111115 !important;
-        border: 1px solid rgba(113, 113, 122, 0.2) !important;
+        background-color: #111723 !important;
+        border: 1px solid rgba(100, 116, 139, 0.2) !important;
         border-radius: 10px !important;
-        color: #f4f3ee !important;
+        color: #f1f5f9 !important;
     }
 
     div[data-testid="stPopover"] .stRadio label {
-        color: #d4d4d8 !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #cbd5e1 !important;
+        font-family: 'Inter', sans-serif !important;
     }
 
     div[data-testid="stPopover"] [class*="st-key-wl_guest_cta_"] div[data-testid="stButton"] button,
     div[data-testid="stPopover"] [class*="st-key-wl_guest_cta_"] div[data-testid="stButton"] button[kind="primary"] {
-        background: #f4f3ee !important;
-        border: 1px solid #f4f3ee !important;
-        color: #09090b !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
-        font-weight: 600 !important;
-        border-radius: 6px !important;
-        box-shadow: none !important;
-    }
-    div[data-testid="stPopover"] [class*="st-key-wl_guest_cta_"] div[data-testid="stButton"] button p {
-        color: #09090b !important;
+        background: linear-gradient(135deg, #0ea5e9 0%, #3b82f6 52%, #6366f1 100%) !important;
+        border: 1px solid rgba(125, 211, 252, 0.55) !important;
+        color: #ffffff !important;
+        font-family: 'Plus Jakarta Sans', 'Inter', sans-serif !important;
+        font-weight: 700 !important;
+        border-radius: 12px !important;
+        box-shadow: 0 10px 26px -8px rgba(14, 165, 233, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.22) !important;
     }
 
     /* ── Botones destacados en Ficha de Empresa (Watchlist sin flecha + Cartera) ── */
@@ -2185,49 +2182,42 @@ def show():
         display: none !important;
     }
     .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"] {
-        background: rgba(216, 163, 72, 0.10) !important;
-        border: 1px solid rgba(216, 163, 72, 0.48) !important;
-        color: #e7bc6a !important;
-        font-weight: 600 !important;
-        border-radius: 6px !important;
-        box-shadow: none !important;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.16), rgba(217, 119, 6, 0.09)) !important;
+        border: 1px solid rgba(251, 191, 36, 0.46) !important;
+        color: #fde68a !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 20px -8px rgba(251, 191, 36, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     }
     .st-key-emp_cta_watchlist button[data-testid="stPopoverButton"]:hover {
-        background: rgba(216, 163, 72, 0.20) !important;
-        border-color: #e7bc6a !important;
-        color: #f4f3ee !important;
-        box-shadow: none !important;
+        background: linear-gradient(135deg, rgba(245, 158, 11, 0.26), rgba(217, 119, 6, 0.16)) !important;
+        border-color: rgba(252, 211, 77, 0.72) !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 24px -6px rgba(251, 191, 36, 0.58) !important;
     }
     .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"] {
-        background: rgba(63, 185, 132, 0.12) !important;
-        border: 1px solid rgba(63, 185, 132, 0.48) !important;
-        color: #3fb984 !important;
-        font-weight: 600 !important;
-        border-radius: 6px !important;
-        box-shadow: none !important;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.16), rgba(5, 150, 105, 0.10)) !important;
+        border: 1px solid rgba(52, 211, 153, 0.48) !important;
+        color: #6ee7b7 !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 20px -8px rgba(52, 211, 153, 0.42), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     }
     .st-key-emp_cta_watchlist_active button[data-testid="stPopoverButton"]:hover {
-        background: rgba(63, 185, 132, 0.20) !important;
-        border-color: #3fb984 !important;
-        color: #f4f3ee !important;
+        background: linear-gradient(135deg, rgba(16, 185, 129, 0.26), rgba(5, 150, 105, 0.16)) !important;
+        border-color: rgba(110, 231, 183, 0.72) !important;
+        color: #ffffff !important;
     }
     .st-key-emp_cta_cartera div[data-testid="stButton"] button {
-        background: #f4f3ee !important;
-        border: 1px solid #f4f3ee !important;
-        color: #09090b !important;
-        font-weight: 600 !important;
-        border-radius: 6px !important;
-        box-shadow: none !important;
-    }
-    .st-key-emp_cta_cartera div[data-testid="stButton"] button p,
-    .st-key-emp_cta_cartera div[data-testid="stButton"] button span {
-        color: #09090b !important;
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.22), rgba(99, 102, 241, 0.18)) !important;
+        border: 1px solid rgba(56, 189, 248, 0.50) !important;
+        color: #e0f2fe !important;
+        font-weight: 700 !important;
+        box-shadow: 0 0 20px -8px rgba(56, 189, 248, 0.48), inset 0 1px 0 rgba(255, 255, 255, 0.10) !important;
     }
     .st-key-emp_cta_cartera div[data-testid="stButton"] button:hover {
-        background: #e7bc6a !important;
-        border-color: #e7bc6a !important;
-        color: #09090b !important;
-        box-shadow: none !important;
+        background: linear-gradient(135deg, rgba(14, 165, 233, 0.34), rgba(99, 102, 241, 0.28)) !important;
+        border-color: rgba(125, 211, 252, 0.78) !important;
+        color: #ffffff !important;
+        box-shadow: 0 0 24px -6px rgba(56, 189, 248, 0.62) !important;
     }
 
     /* ── Selector de periodos alineado a la derecha en escritorio (igual que IBEX 35 en Dashboard) ── */
@@ -2283,7 +2273,7 @@ def show():
        🏢 COMPANY HEADER CARD — Premium Badge Layout
        ═══════════════════════════════════════════════════════════════════ */
     .empresa-header-card {
-        background: radial-gradient(ellipse 75% 75% at 92% 0%, rgba(216, 163, 72, 0.14), transparent 58%), var(--sl-surface-glass) !important;
+        background: radial-gradient(ellipse 75% 75% at 92% 0%, rgba(56, 189, 248, 0.14), transparent 58%), var(--sl-surface-glass) !important;
         border: 1px solid var(--sl-border-default) !important;
         border-radius: var(--sl-radius-xl) !important;
         padding: 26px 30px !important;
@@ -2302,7 +2292,7 @@ def show():
         left: 14% !important;
         right: 14% !important;
         height: 1.5px !important;
-        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.65), rgba(216, 163, 72, 0.45), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.65), rgba(99, 102, 241, 0.45), transparent) !important;
     }
 
     .empresa-header-top {
@@ -2314,16 +2304,16 @@ def show():
     }
 
     .ticker-badge {
-        background: linear-gradient(135deg, rgba(216, 163, 72, 0.15), rgba(216, 163, 72, 0.08)) !important;
-        border: 1px solid rgba(216, 163, 72, 0.38) !important;
-        color: #e7bc6a !important;
+        background: linear-gradient(135deg, rgba(56, 189, 248, 0.15), rgba(99, 102, 241, 0.08)) !important;
+        border: 1px solid rgba(56, 189, 248, 0.38) !important;
+        color: #7dd3fc !important;
         font-family: var(--sl-font-mono) !important;
         font-size: 0.85rem !important;
         font-weight: 700 !important;
         padding: 4px 12px !important;
         border-radius: 8px !important;
         letter-spacing: 1.2px !important;
-        box-shadow: 0 0 14px -4px rgba(216, 163, 72, 0.35) !important;
+        box-shadow: 0 0 14px -4px rgba(56, 189, 248, 0.35) !important;
         white-space: nowrap !important;
         flex-shrink: 0 !important;
     }
@@ -2333,16 +2323,16 @@ def show():
         font-size: clamp(1.25rem, 2.1vw, 1.65rem) !important;
         overflow-wrap: anywhere;
         font-weight: 800 !important;
-        color: #f4f3ee !important;
+        color: #f1f5f9 !important;
         letter-spacing: -0.5px !important;
         flex: 1 !important;
         min-width: 0 !important;
     }
 
     .empresa-subline {
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.9rem !important;
-        color: #a1a1aa !important;
+        color: #94a3b8 !important;
         line-height: 1.4 !important;
         margin-bottom: 12px !important;
     }
@@ -2357,10 +2347,10 @@ def show():
     .meta-badge {
         display: inline-flex !important;
         align-items: center !important;
-        background: rgba(22, 22, 27, 0.9) !important;
-        border: 1px solid rgba(113, 113, 122, 0.2) !important;
-        color: #a1a1aa !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        background: rgba(22, 27, 40, 0.9) !important;
+        border: 1px solid rgba(100,116,139,0.2) !important;
+        color: #94a3b8 !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.74rem !important;
         font-weight: 600 !important;
         padding: 4px 12px !important;
@@ -2371,15 +2361,15 @@ def show():
     }
 
     .ibex-badge {
-        background: linear-gradient(135deg, rgba(231, 188, 106, 0.1), rgba(231, 188, 106, 0.05)) !important;
-        border-color: rgba(231, 188, 106, 0.35) !important;
-        color: #e7bc6a !important;
+        background: linear-gradient(135deg, rgba(251,191,36,0.1), rgba(251,191,36,0.05)) !important;
+        border-color: rgba(251,191,36,0.35) !important;
+        color: #fbbf24 !important;
         text-shadow: none !important;
     }
 
     .empresa-desc {
-        color: #a1a1aa !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        color: #94a3b8 !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.9rem !important;
         line-height: 1.7 !important;
         margin: 0 !important;
@@ -2390,7 +2380,7 @@ def show():
     .emp-sec-pill {
         display: inline-flex !important;
         align-items: center !important;
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.72rem !important;
         font-weight: 600 !important;
         padding: 4px 12px !important;
@@ -2398,12 +2388,12 @@ def show():
         letter-spacing: 0.3px !important;
         white-space: nowrap !important;
     }
-    .sec-tech    { background: rgba(216, 163, 72, 0.12) !important; color: #d8a348 !important; border: 1px solid rgba(216, 163, 72, 0.35) !important; }
-    .sec-fin     { background: rgba(231, 188, 106, 0.12) !important; color: #e7bc6a !important; border: 1px solid rgba(231, 188, 106, 0.35) !important; }
-    .sec-health  { background: rgba(63, 185, 132, 0.12) !important; color: #3fb984 !important; border: 1px solid rgba(63, 185, 132, 0.35) !important; }
+    .sec-tech    { background: rgba(56, 189, 248, 0.12) !important; color: #38bdf8 !important; border: 1px solid rgba(56, 189, 248, 0.35) !important; }
+    .sec-fin     { background: rgba(251, 191, 36, 0.12) !important; color: #fbbf24 !important; border: 1px solid rgba(251, 191, 36, 0.35) !important; }
+    .sec-health  { background: rgba(52, 211, 153, 0.12) !important; color: #34d399 !important; border: 1px solid rgba(52, 211, 153, 0.35) !important; }
     .sec-energy  { background: rgba(251, 146, 60, 0.12) !important; color: #fb923c !important; border: 1px solid rgba(251, 146, 60, 0.35) !important; }
-    .sec-consume { background: rgba(231, 188, 106, 0.12) !important; color: #e7bc6a !important; border: 1px solid rgba(231, 188, 106, 0.35) !important; }
-    .sec-default { background: rgba(113, 113, 122, 0.12) !important; color: #a1a1aa !important; border: 1px solid rgba(113, 113, 122, 0.30) !important; }
+    .sec-consume { background: rgba(192, 132, 252, 0.12) !important; color: #c084fc !important; border: 1px solid rgba(192, 132, 252, 0.35) !important; }
+    .sec-default { background: rgba(100, 116, 139, 0.12) !important; color: #94a3b8 !important; border: 1px solid rgba(100, 116, 139, 0.30) !important; }
 
     /* ═══════════════════════════════════════════════════════════════════
        📂 KEY METRICS STRIP — Compact KPIs Strip
@@ -2445,7 +2435,7 @@ def show():
         left: 20% !important;
         right: 20% !important;
         height: 1px !important;
-        background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.45), transparent) !important;
+        background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.45), transparent) !important;
         opacity: 0.55 !important;
         transition: opacity 220ms var(--sl-ease) !important;
     }
@@ -2458,16 +2448,16 @@ def show():
     .metric-mini-card:hover::before { opacity: 1 !important; }
 
     .metric-mini-label {
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.68rem !important;
         font-weight: 700 !important;
         text-transform: uppercase !important;
         letter-spacing: 1.1px !important;
-        color: #a1a1aa !important;
+        color: #94a3b8 !important;
     }
 
     .metric-mini-value {
-        font-family: 'IBM Plex Mono', monospace !important;
+        font-family: 'JetBrains Mono', monospace !important;
         font-size: 1.15rem !important;
         font-weight: 800 !important;
         color: #ffffff !important;
@@ -2489,17 +2479,17 @@ def show():
     }
 
     .score-label {
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.72rem !important;
         font-weight: 700 !important;
         text-transform: uppercase !important;
         letter-spacing: 1.2px !important;
-        color: #71717a !important;
+        color: #78879c !important;
         flex: 1 !important;
     }
 
     .score-number {
-        font-family: 'IBM Plex Mono', monospace !important;
+        font-family: 'JetBrains Mono', monospace !important;
         font-size: 2.1rem !important;
         font-weight: 800 !important;
         letter-spacing: -1.5px !important;
@@ -2507,10 +2497,10 @@ def show():
     }
 
     .score-denom {
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.9rem !important;
         font-weight: 500 !important;
-        color: #71717a !important;
+        color: #64748b !important;
         align-self: flex-end !important;
         margin-bottom: 4px !important;
     }
@@ -2567,34 +2557,34 @@ def show():
         gap: 14px !important;
         padding: 14px 18px !important;
         text-decoration: none !important;
-        border-bottom: 1px solid rgba(161, 161, 170, 0.08) !important;
+        border-bottom: 1px solid rgba(148, 163, 184, 0.08) !important;
         transition: background 160ms ease !important;
     }
     .emp-news-row:last-child {
         border-bottom: none !important;
     }
     .emp-news-row:hover {
-        background: rgba(216, 163, 72, 0.055) !important;
+        background: rgba(56, 189, 248, 0.055) !important;
     }
     .emp-news-row-title {
-        font-family: 'IBM Plex Sans', sans-serif !important;
+        font-family: 'Inter', sans-serif !important;
         font-size: 0.87rem !important;
         font-weight: 600 !important;
-        color: #f4f3ee !important;
+        color: #f1f5f9 !important;
         line-height: 1.42 !important;
         transition: color 160ms ease !important;
     }
     .emp-news-row:hover .emp-news-row-title {
-        color: #e7bc6a !important;
+        color: #7dd3fc !important;
     }
     .emp-news-arrow {
-        color: #71717a !important;
+        color: #64748b !important;
         font-size: 0.88rem !important;
         font-weight: 700 !important;
         transition: color 160ms ease, transform 160ms ease !important;
     }
     .emp-news-row:hover .emp-news-arrow {
-        color: #d8a348 !important;
+        color: #38bdf8 !important;
         transform: translate(2px, -2px) !important;
     }
     @media (max-width: 600px) {

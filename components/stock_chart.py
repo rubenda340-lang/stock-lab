@@ -156,11 +156,11 @@ def render_stock_chart(
     y_max_chart = ymax + y_pad
 
     _lc_up      = line_color.upper()
-    is_green    = _lc_up in ("#10B981", "#3FB984", "#34D399")
-    is_gold     = _lc_up in ("#D8A348", "#E7BC6A", "#F59E0B", "#38BDF8", "#0EA5E9", "#06B6D4")
+    is_green    = _lc_up == "#10B981"
+    is_cyan     = _lc_up in ("#38BDF8", "#0EA5E9", "#06B6D4")
     fill_color  = (
-        "rgba(63, 185, 132, 0.06)" if is_green
-        else ("rgba(216, 163, 72, 0.06)" if is_gold else "rgba(224, 108, 101, 0.06)")
+        "rgba(16, 185, 129, 0.05)" if is_green
+        else ("rgba(56, 189, 248, 0.05)" if is_cyan else "rgba(239, 68, 68, 0.05)")
     )
     main_label_js = json.dumps(main_label or "Precio")
 
@@ -275,26 +275,26 @@ const crosshairPlugin = {{
 
     // Línea vertical sutil (1px, dashed, semitransparente)
     ctx.beginPath();
-    ctx.strokeStyle = 'rgba(161, 161, 170, 0.28)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.28)';
     ctx.lineWidth = 1;
     ctx.setLineDash([4, 4]);
     ctx.moveTo(x, chartArea.top);
     ctx.lineTo(x, chartArea.bottom);
     ctx.stroke();
 
-    // Punto (círculo) limpio en el dato más cercano
+    // Punto (círculo) con halo neón sutil en el dato más cercano
     if (y !== null) {{
       ctx.setLineDash([]);
       ctx.beginPath();
-      ctx.arc(x, y, 8, 0, Math.PI * 2);
-      ctx.fillStyle = lineColor + '2a';
+      ctx.arc(x, y, 8.5, 0, Math.PI * 2);
+      ctx.fillStyle = lineColor + '2e';
       ctx.fill();
       ctx.beginPath();
       ctx.arc(x, y, 4.5, 0, Math.PI * 2);
       ctx.fillStyle = lineColor;
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#f4f3ee';
+      ctx.strokeStyle = '#f8fafc';
       ctx.stroke();
     }}
 
@@ -316,7 +316,7 @@ const refLinePlugin = {{
 
     ctx.save();
     ctx.beginPath();
-    ctx.strokeStyle = 'rgba(161, 161, 170, 0.26)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.26)';
     ctx.lineWidth = 1;
     ctx.setLineDash([5, 4]);
     ctx.moveTo(chartArea.left, yPixel);
@@ -354,12 +354,12 @@ const measurePlugin = {{
     ctx.rect(chartArea.left, chartArea.top, chartArea.right - chartArea.left, chartArea.bottom - chartArea.top);
     ctx.clip();
 
-    ctx.fillStyle = 'rgba(216, 163, 72, 0.08)';
+    ctx.fillStyle = 'rgba(56, 189, 248, 0.07)';
     ctx.fillRect(Math.min(xStart, xEnd), chartArea.top, Math.abs(xEnd - xStart), chartArea.bottom - chartArea.top);
 
     // 2. Líneas verticales discontinuas
     ctx.beginPath();
-    ctx.strokeStyle = 'rgba(216, 163, 72, 0.45)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.42)';
     ctx.lineWidth = 1.1;
     ctx.setLineDash([4, 4]);
     ctx.moveTo(xStart, chartArea.top);
@@ -376,7 +376,7 @@ const measurePlugin = {{
       ctx.fillStyle = lineColor;
       ctx.fill();
       ctx.lineWidth = 2;
-      ctx.strokeStyle = '#f4f3ee';
+      ctx.strokeStyle = '#ffffff';
       ctx.stroke();
     }});
 
@@ -393,7 +393,7 @@ const measurePlugin = {{
     const diffVal = valB - valA;
     const diffPct = (diffVal / valA) * 100;
     const sign    = diffVal >= 0 ? '+' : '';
-    const colorText = diffVal >= 0 ? '#3fb984' : '#e06c65';
+    const colorText = diffVal >= 0 ? '#34d399' : '#f87171';
 
     const labelText = "Rango: ";
     const valText   = `${{sign}}${{diffVal.toLocaleString('es-ES', {{minimumFractionDigits: numDecimals, maximumFractionDigits: numDecimals}})}} ${{currency}}`;
@@ -401,7 +401,7 @@ const measurePlugin = {{
     const dateText  = `  ${{dateA}} — ${{dateB}}`;
 
     ctx.save();
-    ctx.font = '500 12px "IBM Plex Sans", sans-serif';
+    ctx.font = '500 12px Inter, sans-serif';
     const textWidth = ctx.measureText(labelText + valText + pctText + dateText).width;
     const boxWidth  = textWidth + 20;
     const boxHeight = 26;
@@ -415,13 +415,13 @@ const measurePlugin = {{
     // Dibujar cajita
     ctx.beginPath();
     if (typeof ctx.roundRect === 'function') {{
-      ctx.roundRect(boxX, boxY, boxWidth, boxHeight, 5);
+      ctx.roundRect(boxX, boxY, boxWidth, boxHeight, 8);
     }} else {{
       ctx.rect(boxX, boxY, boxWidth, boxHeight);
     }}
-    ctx.fillStyle = 'rgba(15, 15, 18, 0.96)';
+    ctx.fillStyle = 'rgba(17, 23, 35, 0.94)';
     ctx.fill();
-    ctx.strokeStyle = 'rgba(216, 163, 72, 0.34)';
+    ctx.strokeStyle = 'rgba(148, 163, 184, 0.20)';
     ctx.lineWidth = 1;
     ctx.stroke();
 
@@ -430,23 +430,23 @@ const measurePlugin = {{
     let currentX = boxX + 10;
     const centerY = boxY + boxHeight / 2;
 
-    ctx.fillStyle = '#85858e';
-    ctx.font = '500 12px "IBM Plex Sans", sans-serif';
+    ctx.fillStyle = '#64748b';
+    ctx.font = '500 12px Inter, sans-serif';
     ctx.fillText(labelText, currentX, centerY);
     currentX += ctx.measureText(labelText).width;
 
     ctx.fillStyle = colorText;
-    ctx.font = '600 12px "IBM Plex Mono", monospace';
+    ctx.font = '700 12px JetBrains Mono, monospace';
     ctx.fillText(valText, currentX, centerY);
     currentX += ctx.measureText(valText).width;
 
     ctx.fillStyle = colorText;
-    ctx.font = '600 12px "IBM Plex Mono", monospace';
+    ctx.font = '700 12px JetBrains Mono, monospace';
     ctx.fillText(pctText, currentX, centerY);
     currentX += ctx.measureText(pctText).width;
 
-    ctx.fillStyle = '#d4d4d8';
-    ctx.font = '500 12px "IBM Plex Sans", sans-serif';
+    ctx.fillStyle = '#cbd5e1';
+    ctx.font = '500 12px Inter, sans-serif';
     ctx.fillText(dateText, currentX, centerY);
 
     ctx.restore();
@@ -469,24 +469,24 @@ Chart.Tooltip.positioners.customTop = function(elements, eventPosition) {{
 const canvasEl = document.getElementById('ibexChart');
 const ctx      = canvasEl.getContext('2d');
 
-// Gradiente de relleno multicapa sobrio (Obsidiana & Oro Bursátil)
+// Gradiente de relleno multicapa suave (estilo editorial Obsidian Slate)
 const gradient = ctx.createLinearGradient(0, 0, 0, {height});
 const lcUp     = (lineColor || '').toUpperCase();
-if (lcUp === '#10B981' || lcUp === '#3FB984' || lcUp === '#34D399') {{
-  gradient.addColorStop(0,    'rgba(63, 185, 132, 0.20)');
-  gradient.addColorStop(0.32, 'rgba(63, 185, 132, 0.10)');
-  gradient.addColorStop(0.68, 'rgba(63, 185, 132, 0.03)');
-  gradient.addColorStop(1,    'rgba(63, 185, 132, 0.00)');
-}} else if (lcUp === '#D8A348' || lcUp === '#E7BC6A' || lcUp === '#F59E0B' || lcUp === '#38BDF8' || lcUp === '#0EA5E9' || lcUp === '#06B6D4') {{
-  gradient.addColorStop(0,    'rgba(216, 163, 72, 0.22)');
-  gradient.addColorStop(0.32, 'rgba(216, 163, 72, 0.10)');
-  gradient.addColorStop(0.68, 'rgba(216, 163, 72, 0.03)');
-  gradient.addColorStop(1,    'rgba(216, 163, 72, 0.00)');
+if (lcUp === '#10B981') {{
+  gradient.addColorStop(0,    'rgba(16, 185, 129, 0.22)');
+  gradient.addColorStop(0.30, 'rgba(16, 185, 129, 0.12)');
+  gradient.addColorStop(0.65, 'rgba(16, 185, 129, 0.04)');
+  gradient.addColorStop(1,    'rgba(16, 185, 129, 0.00)');
+}} else if (lcUp === '#38BDF8' || lcUp === '#0EA5E9' || lcUp === '#06B6D4') {{
+  gradient.addColorStop(0,    'rgba(56, 189, 248, 0.22)');
+  gradient.addColorStop(0.30, 'rgba(56, 189, 248, 0.11)');
+  gradient.addColorStop(0.65, 'rgba(56, 189, 248, 0.04)');
+  gradient.addColorStop(1,    'rgba(56, 189, 248, 0.00)');
 }} else {{
-  gradient.addColorStop(0,    'rgba(224, 108, 101, 0.19)');
-  gradient.addColorStop(0.32, 'rgba(224, 108, 101, 0.09)');
-  gradient.addColorStop(0.68, 'rgba(224, 108, 101, 0.025)');
-  gradient.addColorStop(1,    'rgba(224, 108, 101, 0.00)');
+  gradient.addColorStop(0,    'rgba(239, 68, 68, 0.20)');
+  gradient.addColorStop(0.30, 'rgba(239, 68, 68, 0.11)');
+  gradient.addColorStop(0.65, 'rgba(239, 68, 68, 0.03)');
+  gradient.addColorStop(1,    'rgba(239, 68, 68, 0.00)');
 }}
 
 // Filtrar las etiquetas del eje X: solo mostrar las del mapa de ticks
@@ -539,8 +539,8 @@ const chart = new Chart(ctx, {{
         position: 'top',
         align: 'end',
         labels: {{
-          color: '#a1a1aa',
-          font: {{ family: '"IBM Plex Sans", sans-serif', size: 10, weight: '500' }},
+          color: '#94a3b8',
+          font: {{ family: 'Inter, sans-serif', size: 10, weight: '500' }},
           boxWidth: 14,
           boxHeight: 2,
           padding: 10,
@@ -550,10 +550,10 @@ const chart = new Chart(ctx, {{
         enabled: (ctx) => !(dragStartIndex !== null && dragEndIndex !== null),
         position: 'customTop',
         yAlign: 'top',
-        backgroundColor: 'rgba(15, 15, 18, 0.96)',
-        borderColor: 'rgba(216, 163, 72, 0.34)',
+        backgroundColor: 'rgba(13, 20, 34, 0.96)',
+        borderColor: 'rgba(56, 189, 248, 0.30)',
         borderWidth: 1,
-        cornerRadius: 6,
+        cornerRadius: 8,
         callbacks: {{
           title: (items) => items[0].label,
           label: (item) => {{
@@ -563,10 +563,10 @@ const chart = new Chart(ctx, {{
             return item.dataset.label ? item.dataset.label + ': ' + txt : txt;
           }},
         }},
-        titleColor: '#a1a1aa',
-        titleFont: {{ family: '"IBM Plex Sans", sans-serif', size: 11, weight: '500' }},
-        bodyColor: '#f4f3ee',
-        bodyFont: {{ family: '"IBM Plex Mono", monospace', size: 13.5, weight: '600' }},
+        titleColor: '#94a3b8',
+        titleFont: {{ family: 'Inter, sans-serif', size: 11, weight: '500' }},
+        bodyColor: '#f8fafc',
+        bodyFont: {{ family: 'JetBrains Mono, monospace', size: 13.5, weight: '700' }},
         padding: 10,
         caretSize: 0,
         displayColors: extraSeries.length > 0,
@@ -579,8 +579,8 @@ const chart = new Chart(ctx, {{
         grid: {{ display: false, drawBorder: false }},
         border: {{ display: false }},
         ticks: {{
-          color: '#85858e',
-          font: {{ family: '"IBM Plex Mono", monospace', size: 10.5, weight: '500' }},
+          color: '#78879c',
+          font: {{ family: 'Inter, sans-serif', size: 11, weight: '500' }},
           maxRotation: 0,
           autoSkip: false,
           callback: function(value, index) {{
@@ -594,13 +594,13 @@ const chart = new Chart(ctx, {{
         max: yMax,
         position: 'left',
         grid: {{
-          color: 'rgba(255, 255, 255, 0.05)',
+          color: 'rgba(148, 163, 184, 0.06)',
           drawBorder: false,
         }},
         border: {{ display: false, dash: [2, 2] }},
         ticks: {{
-          color: '#85858e',
-          font: {{ family: '"IBM Plex Mono", monospace', size: 10.5, weight: '500' }},
+          color: '#78879c',
+          font: {{ family: 'Inter, sans-serif', size: 11, weight: '500' }},
           count: 5,
           callback: (v) => v.toLocaleString('es-ES', {{minimumFractionDigits: numDecimals, maximumFractionDigits: numDecimals, useGrouping: 'always'}}),
         }},

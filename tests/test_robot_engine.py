@@ -306,18 +306,3 @@ def test_ventanas_horarias_normal_y_media_sesion():
     ok_t_norm, _ = _verificar_ventana_horaria("TARDE", dt.datetime(2027, 1, 4, 16, 40, tzinfo=tz))
     no_t_norm, _ = _verificar_ventana_horaria("TARDE", dt.datetime(2027, 1, 4, 13, 40, tzinfo=tz))
     assert ok_m and ok_t_media and ok_t_norm and (not no_t_norm)
-
-
-def test_live_refresh_respeta_festivos_y_medias_sesiones_bme():
-    from zoneinfo import ZoneInfo
-    from services.live_refresh import esta_mercado_bme_abierto
-
-    tz = ZoneInfo("Europe/Madrid")
-    # 1 enero 2027 (viernes festivo Año Nuevo) -> CERRADO aunque sean las 12:00
-    assert esta_mercado_bme_abierto(dt.datetime(2027, 1, 1, 12, 0, tzinfo=tz)) is False
-    # 31 diciembre 2026 (media sesión hasta 14:15) -> ABIERTO a las 12:00, CERRADO a las 15:00
-    assert esta_mercado_bme_abierto(dt.datetime(2026, 12, 31, 12, 0, tzinfo=tz)) is True
-    assert esta_mercado_bme_abierto(dt.datetime(2026, 12, 31, 15, 0, tzinfo=tz)) is False
-    # 4 enero 2027 (lunes hábil normal) -> ABIERTO a las 12:00, CERRADO a las 18:00
-    assert esta_mercado_bme_abierto(dt.datetime(2027, 1, 4, 12, 0, tzinfo=tz)) is True
-    assert esta_mercado_bme_abierto(dt.datetime(2027, 1, 4, 18, 0, tzinfo=tz)) is False

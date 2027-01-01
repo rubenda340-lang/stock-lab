@@ -204,7 +204,7 @@ div[data-testid="stElementContainer"]:has(.ia-section-header) {
 /* ── Divisor con Glowing Gradient ──────────────────────────────────── */
 .ia-divider {
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(161, 161, 170, 0.16), transparent);
+    background: linear-gradient(90deg, transparent, rgba(148, 163, 184, 0.16), transparent);
     margin: 32px 0 26px;
 }
 
@@ -214,14 +214,14 @@ div[data-testid="stForm"]:has(.ia-prompt-form),
 .st-key-ia_form {
     position: relative !important;
     background:
-        radial-gradient(ellipse 65% 120% at 50% -30%, rgba(216, 163, 72, 0.12), transparent 72%),
+        radial-gradient(ellipse 65% 120% at 50% -30%, rgba(56, 189, 248, 0.12), transparent 72%),
         var(--sl-surface-glass) !important;
-    border: 1px solid rgba(216, 163, 72, 0.36) !important;
+    border: 1px solid rgba(56, 189, 248, 0.36) !important;
     border-radius: 18px !important;
     padding: 8px 12px 8px 16px !important;
     margin: 26px auto 10px auto !important;
     max-width: 880px !important;
-    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.42), 0 0 28px -10px rgba(216, 163, 72, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    box-shadow: 0 6px 26px rgba(0, 0, 0, 0.42), 0 0 28px -10px rgba(56, 189, 248, 0.26), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
     transition: border-color 220ms var(--sl-ease), box-shadow 220ms var(--sl-ease), transform 220ms var(--sl-ease) !important;
     box-sizing: border-box !important;
 }
@@ -231,8 +231,8 @@ div[data-testid="stForm"]:has(.ia-prompt-form):hover,
 .st-key-ia_form:hover,
 div[data-testid="stForm"]:has(.ia-prompt-form):focus-within,
 .st-key-ia_form:focus-within {
-    border-color: rgba(216, 163, 72, 0.62) !important;
-    box-shadow: 0 0 0 3px rgba(216, 163, 72, 0.14), 0 0 36px -8px rgba(216, 163, 72, 0.36), 0 12px 34px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.11) !important;
+    border-color: rgba(56, 189, 248, 0.62) !important;
+    box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.14), 0 0 36px -8px rgba(56, 189, 248, 0.36), 0 12px 34px rgba(0, 0, 0, 0.50), inset 0 1px 0 rgba(255, 255, 255, 0.11) !important;
 }
 
 /* Forzar centrado vertical estricto en el eje Y y distribución equilibrada */
@@ -372,9 +372,9 @@ div[data-testid="stForm"]:has(.ia-prompt-form) div[data-testid="stTextInput"] in
     border: none !important;
     box-shadow: none !important;
     outline: none !important;
-    color: #f4f3ee !important;
+    color: #f1f5f9 !important;
     font-size: 0.92rem !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-family: 'Inter', sans-serif !important;
     padding: 0 4px !important;
     height: 100% !important;
     box-sizing: border-box !important;
@@ -383,7 +383,7 @@ div[data-testid="stForm"]:has(.ia-prompt-form) div[data-testid="stTextInput"] in
 .st-key-ia_prompt_box div[data-testid="stTextInput"] input::placeholder,
 div[data-testid="stForm"]:has(.ia-prompt-form) div[data-testid="stTextInput"] input::placeholder,
 .st-key-ia_form div[data-testid="stTextInput"] input::placeholder {
-    color: #71717a !important;
+    color: #64748b !important;
     font-size: 0.88rem !important;
     font-style: normal !important;
 }
@@ -405,9 +405,9 @@ div[data-testid="stForm"]:has(.ia-prompt-form) button,
 .st-key-ia_form button[kind="secondaryFormSubmit"],
 .st-key-ia_form button[kind="primaryFormSubmit"],
 .st-key-ia_form button {
-    background: rgba(216, 163, 72, 0.08) !important;
-    border: 1px solid rgba(216, 163, 72, 0.28) !important;
-    color: #d8a348 !important;
+    background: rgba(56, 189, 248, 0.08) !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    color: #38bdf8 !important;
     font-size: 0.85rem !important;
     font-weight: 700 !important;
     border-radius: 50% !important;
@@ -430,11 +430,11 @@ div[data-testid="stForm"]:has(.ia-prompt-form) button,
 .st-key-ia_prompt_box button:hover,
 div[data-testid="stForm"]:has(.ia-prompt-form) button:hover,
 .st-key-ia_form button:hover {
-    background: #e7bc6a !important;
-    border-color: #e7bc6a !important;
-    color: #09090b !important;
-    transform: scale(1.06) !important;
-    box-shadow: none !important;
+    background: linear-gradient(135deg, #38bdf8, #6366f1) !important;
+    border-color: #7dd3fc !important;
+    color: #ffffff !important;
+    transform: scale(1.08) !important;
+    box-shadow: 0 0 18px rgba(56, 189, 248, 0.55) !important;
 }
 .st-key-ia_prompt_box button div[data-testid="stMarkdownContainer"],
 .st-key-ia_prompt_box button p,
@@ -485,8 +485,8 @@ div[data-testid="stForm"]:has(.ia-prompt-form) div[data-testid="stFormSubmitButt
 
 /* Control interno real de BaseWeb: píldora translúcida cian idéntica al diseño original */
 .st-key-ia_prompt_box div[data-testid="stSelectbox"] div[data-baseweb="select"] > div {
-    background: rgba(216, 163, 72, 0.08) !important;
-    border: 1px solid rgba(216, 163, 72, 0.28) !important;
+    background: rgba(56, 189, 248, 0.08) !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
     border-radius: 9px !important;
     height: 34px !important;
     min-height: 34px !important;
@@ -503,8 +503,8 @@ div[data-testid="stForm"]:has(.ia-prompt-form) div[data-testid="stFormSubmitButt
     box-shadow: none !important;
 }
 .st-key-ia_prompt_box div[data-testid="stSelectbox"] div[data-baseweb="select"] > div:hover {
-    background: rgba(216, 163, 72, 0.14) !important;
-    border-color: rgba(216, 163, 72, 0.39) !important;
+    background: rgba(56, 189, 248, 0.14) !important;
+    border-color: rgba(56, 189, 248, 0.39) !important;
     box-shadow: none !important;
 }
 
@@ -542,10 +542,10 @@ div[data-testid="stForm"]:has(.ia-prompt-form) div[data-testid="stFormSubmitButt
 
 /* Texto del modelo seleccionado — centrado vertical exacto */
 .st-key-ia_prompt_box div[data-testid="stSelectbox"] div[data-baseweb="select"] * {
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: 'JetBrains Mono', monospace !important;
     font-size: 0.74rem !important;
     font-weight: 700 !important;
-    color: #e7bc6a !important;
+    color: #7dd3fc !important;
     letter-spacing: 0.3px !important;
     background: transparent !important;
     vertical-align: middle !important;
@@ -564,8 +564,8 @@ div[data-testid="stForm"]:has(.ia-prompt-form) div[data-testid="stFormSubmitButt
 
 /* Flechita SVG dentro del select */
 .st-key-ia_prompt_box div[data-testid="stSelectbox"] svg {
-    fill: #d8a348 !important;
-    color: #d8a348 !important;
+    fill: #38bdf8 !important;
+    color: #38bdf8 !important;
     width: 14px !important;
     height: 14px !important;
     display: block !important;
@@ -578,14 +578,14 @@ div[data-baseweb="popover"]:has(ul[role="listbox"]) {
     border: none !important;
 }
 div[data-baseweb="popover"] ul[role="listbox"] {
-    background: #101014 !important;
-    border: 1px solid rgba(216, 163, 72, 0.28) !important;
+    background: #101829 !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
     border-radius: 12px !important;
     box-shadow: 0 14px 36px rgba(0, 0, 0, 0.72) !important;
 }
 div[data-baseweb="popover"] li[role="option"] {
     background: transparent !important;
-    color: #d4d4d8 !important;
+    color: #cbd5e1 !important;
     font-family: var(--sl-font-body) !important;
     font-size: 0.82rem !important;
     font-weight: 500 !important;
@@ -594,8 +594,8 @@ div[data-baseweb="popover"] li[role="option"] {
 }
 div[data-baseweb="popover"] li[role="option"]:hover,
 div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
-    background: rgba(216, 163, 72, 0.16) !important;
-    color: #e7bc6a !important;
+    background: rgba(56, 189, 248, 0.16) !important;
+    color: #7dd3fc !important;
     box-shadow: none !important;
 }
 
@@ -610,7 +610,7 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
     max-height: 34px !important;
     box-sizing: border-box !important;
     border-radius: 9px !important;
-    font-family: 'IBM Plex Mono', monospace !important;
+    font-family: 'JetBrains Mono', monospace !important;
     font-size: 0.76rem !important;
     font-weight: 700 !important;
     letter-spacing: 0.5px !important;
@@ -622,14 +622,14 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
     transition: all 0.2s ease !important;
 }
 .ia-model-badge.gemini {
-    background: rgba(216, 163, 72, 0.08) !important;
-    border: 1px solid rgba(216, 163, 72, 0.28) !important;
-    color: #e7bc6a !important;
+    background: rgba(56, 189, 248, 0.08) !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    color: #7dd3fc !important;
 }
 .ia-model-badge.reglas {
-    background: rgba(231, 188, 106, 0.08) !important;
-    border: 1px solid rgba(231, 188, 106, 0.28) !important;
-    color: #e7bc6a !important;
+    background: rgba(251, 191, 36, 0.08) !important;
+    border: 1px solid rgba(251, 191, 36, 0.28) !important;
+    color: #fbbf24 !important;
 }
 
 /* ── Barra de Uso Diario de IA (0% a 100%) ────────────────────────── */
@@ -637,15 +637,15 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
     max-width: 860px;
     margin: -6px auto 18px auto !important;
     padding: 8px 14px 10px 14px;
-    background: rgba(15, 15, 18, 0.88);
-    border: 1px solid rgba(161, 161, 170, 0.14);
+    background: rgba(13, 19, 32, 0.88);
+    border: 1px solid rgba(148, 163, 184, 0.14);
     border-radius: 10px;
     box-sizing: border-box;
     transition: border-color 0.2s ease, background-color 0.2s ease;
 }
 .ia-usage-wrap:hover {
-    border-color: rgba(216, 163, 72, 0.26);
-    background: rgba(15, 15, 18, 0.78);
+    border-color: rgba(56, 189, 248, 0.26);
+    background: rgba(13, 17, 29, 0.78);
     box-shadow: 0 4px 15px rgba(0, 0, 0, 0.35);
 }
 .ia-usage-meta {
@@ -653,7 +653,7 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
     align-items: center;
     justify-content: space-between;
     margin-bottom: 7px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
 }
 .ia-usage-left {
     display: flex;
@@ -665,31 +665,31 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
     height: 7px;
     border-radius: 50%;
     display: inline-block;
-    background: #d8a348;
-    box-shadow: 0 0 7px #d8a348;
+    background: #38bdf8;
+    box-shadow: 0 0 7px #38bdf8;
 }
 .ia-usage-dot-status.aviso {
-    background: #d8a348;
-    box-shadow: 0 0 7px #d8a348;
+    background: #f59e0b;
+    box-shadow: 0 0 7px #f59e0b;
 }
 .ia-usage-dot-status.limite {
-    background: #e06c65;
-    box-shadow: 0 0 7px #e06c65;
+    background: #ef4444;
+    box-shadow: 0 0 7px #ef4444;
 }
 .ia-usage-title {
     font-size: 0.75rem;
     font-weight: 700;
-    color: #e4e3dd;
+    color: #e2e8f0;
     letter-spacing: 0.4px;
     text-transform: uppercase;
 }
 .ia-usage-model-tag {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
     font-weight: 600;
-    color: #e7bc6a;
-    background: rgba(216, 163, 72, 0.08);
-    border: 1px solid rgba(216, 163, 72, 0.20);
+    color: #7dd3fc;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.20);
     padding: 1px 7px;
     border-radius: 5px;
 }
@@ -699,27 +699,27 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
     gap: 10px;
 }
 .ia-usage-detail {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.68rem;
-    color: #a1a1aa;
+    color: #94a3b8;
 }
 .ia-usage-pct {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.76rem;
     font-weight: 800;
-    color: #d8a348;
+    color: #38bdf8;
     padding: 1px 7px;
-    background: rgba(216, 163, 72, 0.10);
+    background: rgba(56, 189, 248, 0.10);
     border-radius: 5px;
     letter-spacing: 0.3px;
 }
 .ia-usage-pct.aviso {
-    color: #e7bc6a;
-    background: rgba(231, 188, 106, 0.12);
+    color: #fbbf24;
+    background: rgba(251, 191, 36, 0.12);
 }
 .ia-usage-pct.limite {
-    color: #e06c65;
-    background: rgba(224, 108, 101, 0.15);
+    color: #f87171;
+    background: rgba(248, 113, 113, 0.15);
 }
 .ia-usage-track {
     width: 100%;
@@ -732,23 +732,23 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
 .ia-usage-fill {
     height: 100%;
     border-radius: 999px;
-    background: linear-gradient(90deg, #d8a348 0%, #e7bc6a 55%, #3fb984 100%);
-    box-shadow: 0 0 12px rgba(216, 163, 72, 0.55);
+    background: linear-gradient(90deg, #38bdf8 0%, #818cf8 55%, #34d399 100%);
+    box-shadow: 0 0 12px rgba(56, 189, 248, 0.55);
     transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1), background 0.3s ease;
 }
 .ia-usage-fill.aviso {
-    background: linear-gradient(90deg, #d8a348 0%, #e7bc6a 100%);
-    box-shadow: 0 0 12px rgba(216, 163, 72, 0.50);
+    background: linear-gradient(90deg, #f59e0b 0%, #fbbf24 100%);
+    box-shadow: 0 0 12px rgba(245, 158, 11, 0.50);
 }
 .ia-usage-fill.limite {
-    background: linear-gradient(90deg, #e06c65 0%, #e06c65 100%);
-    box-shadow: 0 0 12px rgba(224, 108, 101, 0.55);
+    background: linear-gradient(90deg, #f43f5e 0%, #ef4444 100%);
+    box-shadow: 0 0 12px rgba(239, 68, 68, 0.55);
 }
 
 /* ── Tarjetas de Preguntas Frecuentes ─────────────────────────────── */
 .ia-faq-label {
     text-align: center;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.82rem;
     font-weight: 600;
     color: var(--sl-text-secondary);
@@ -760,7 +760,7 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
     background: var(--sl-surface-glass) !important;
     border: 1px solid var(--sl-border-default) !important;
     border-radius: var(--sl-radius-lg) !important;
-    color: #d4d4d8 !important;
+    color: #d6e0ee !important;
     font-family: var(--sl-font-body) !important;
     font-size: 0.80rem !important;
     font-weight: 600 !important;
@@ -785,7 +785,7 @@ div[data-baseweb="popover"] li[role="option"][aria-selected="true"] {
     left: 18% !important;
     right: 18% !important;
     height: 1px !important;
-    background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.55), transparent) !important;
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.55), transparent) !important;
     opacity: 0.4 !important;
     transition: opacity 220ms var(--sl-ease), left 220ms var(--sl-ease), right 220ms var(--sl-ease) !important;
 }
@@ -807,27 +807,27 @@ div[data-testid="stSegmentedControl"] {
     display: flex !important;
     justify-content: center !important;
     margin: 0 auto 16px auto !important;
-    background: #111115 !important;
-    border: 1px solid rgba(216, 163, 72, 0.18) !important;
+    background: #111723 !important;
+    border: 1px solid rgba(56, 189, 248, 0.18) !important;
     border-radius: 12px !important;
     padding: 3px !important;
     width: fit-content !important;
 }
 div[data-testid="stSegmentedControl"] button {
     border-radius: 9px !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-family: 'Inter', sans-serif !important;
     font-weight: 600 !important;
     font-size: 0.82rem !important;
     padding: 6px 18px !important;
-    color: #a1a1aa !important;
+    color: #94a3b8 !important;
     border: none !important;
     transition: all 0.2s ease !important;
 }
 div[data-testid="stSegmentedControl"] button[aria-selected="true"] {
-    background: rgba(216, 163, 72, 0.16) !important;
-    color: #d8a348 !important;
+    background: rgba(56, 189, 248, 0.16) !important;
+    color: #38bdf8 !important;
     box-shadow: none !important;
-    border: 1px solid rgba(216, 163, 72, 0.30) !important;
+    border: 1px solid rgba(56, 189, 248, 0.30) !important;
 }
 
 /* ── Mensajes del Chat ────────────────────────────────────────────── */
@@ -841,7 +841,7 @@ div[data-baseweb="modal"] {
     bottom: 0 !important;
     width: 100vw !important;
     height: 100vh !important;
-    background-color: rgba(0, 0, 0, 0.84) !important;
+    background-color: rgba(3, 6, 14, 0.84) !important;
     backdrop-filter: blur(8px) !important;
     -webkit-backdrop-filter: blur(8px) !important;
     display: flex !important;
@@ -855,8 +855,8 @@ div[data-baseweb="modal"] {
 div[data-testid="stDialog"] > div,
 div[data-testid="stDialog"] div[role="dialog"],
 div[data-baseweb="modal"] > div:last-child {
-    background: #0e0e11 !important;
-    border: 1px solid rgba(216, 163, 72, 0.25) !important;
+    background: #0d121c !important;
+    border: 1px solid rgba(56, 189, 248, 0.25) !important;
     border-radius: 18px !important;
     box-shadow: 0 25px 85px rgba(0, 0, 0, 0.96) !important;
     padding: 24px 30px !important;
@@ -871,7 +871,7 @@ div[data-baseweb="modal"] > div:last-child {
 
 div[data-testid="stDialog"] h2 {
     color: #ffffff !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-family: 'Inter', sans-serif !important;
     font-weight: 700 !important;
     font-size: 1.15rem !important;
     letter-spacing: -0.3px !important;
@@ -886,8 +886,8 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
 
 /* ── Cabecera Exclusiva del Modal de Inspección de Radar ───────────── */
 .ia-radar-modal-header {
-    background: linear-gradient(135deg, rgba(216, 163, 72, 0.08) 0%, rgba(16, 16, 20, 0.7) 100%);
-    border: 1px solid rgba(216, 163, 72, 0.22);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.08) 0%, rgba(15, 23, 42, 0.7) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.22);
     border-radius: 12px;
     padding: 12px 18px;
     margin-bottom: 18px;
@@ -903,23 +903,23 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     gap: 2px;
 }
 .ia-radar-modal-subtag {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.65rem;
     font-weight: 700;
-    color: #d8a348;
+    color: #38bdf8;
     letter-spacing: 1.2px;
     text-transform: uppercase;
 }
 .ia-radar-modal-title {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     color: #ffffff;
     font-size: 1.22rem;
     font-weight: 700;
     letter-spacing: -0.3px;
 }
 .ia-radar-modal-ticker {
-    color: #71717a;
-    font-family: 'IBM Plex Mono', monospace;
+    color: #64748b;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.95rem;
     font-weight: 500;
     margin-left: 6px;
@@ -930,8 +930,8 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     gap: 12px;
 }
 .ia-radar-stat-box {
-    background: rgba(12, 12, 15, 0.85);
-    border: 1px solid rgba(161, 161, 170, 0.12);
+    background: rgba(11, 15, 25, 0.85);
+    border: 1px solid rgba(148, 163, 184, 0.12);
     border-radius: 8px;
     padding: 6px 14px;
     display: flex;
@@ -939,24 +939,24 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     align-items: flex-end;
 }
 .ia-radar-stat-lbl {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.58rem;
     font-weight: 700;
-    color: #71717a;
+    color: #64748b;
     letter-spacing: 0.8px;
     text-transform: uppercase;
 }
 .ia-radar-stat-val {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 1.05rem;
     font-weight: 800;
-    color: #f4f3ee;
+    color: #f1f5f9;
 }
 
 /* ── Tarjeta de Diagnóstico Institucional (Panel derecho del modal) ── */
 .ia-diag-card {
-    background: linear-gradient(165deg, #111115 0%, #0e0e11 100%);
-    border: 1px solid rgba(216, 163, 72, 0.18);
+    background: linear-gradient(165deg, #111723 0%, #0d121c 100%);
+    border: 1px solid rgba(56, 189, 248, 0.18);
     border-radius: 14px;
     padding: 18px 20px;
     box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5);
@@ -965,13 +965,13 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     gap: 14px;
 }
 .ia-diag-card.alcista {
-    border-top: 3px solid #3fb984;
+    border-top: 3px solid #10b981;
 }
 .ia-diag-card.bajista {
-    border-top: 3px solid #e06c65;
+    border-top: 3px solid #ef4444;
 }
 .ia-diag-card.lateral {
-    border-top: 3px solid #d8a348;
+    border-top: 3px solid #f59e0b;
 }
 
 .ia-diag-header {
@@ -982,14 +982,14 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 .ia-diag-title {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 1.05rem;
     font-weight: 700;
     color: #ffffff;
     letter-spacing: -0.2px;
 }
 .ia-diag-badge {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.75rem;
     font-weight: 800;
     letter-spacing: 0.6px;
@@ -997,21 +997,21 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     border-radius: 6px;
 }
 .ia-diag-badge.alcista {
-    background: rgba(63, 185, 132, 0.15);
-    color: #3fb984;
-    border: 1px solid rgba(63, 185, 132, 0.35);
+    background: rgba(16, 185, 129, 0.15);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.35);
     box-shadow: none;
 }
 .ia-diag-badge.bajista {
-    background: rgba(224, 108, 101, 0.15);
-    color: #e06c65;
-    border: 1px solid rgba(224, 108, 101, 0.35);
+    background: rgba(239, 68, 68, 0.15);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.35);
     box-shadow: none;
 }
 .ia-diag-badge.lateral {
-    background: rgba(216, 163, 72, 0.15);
-    color: #e7bc6a;
-    border: 1px solid rgba(216, 163, 72, 0.35);
+    background: rgba(245, 158, 11, 0.15);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.35);
     box-shadow: none;
 }
 
@@ -1021,8 +1021,8 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     gap: 8px;
 }
 .ia-diag-mini-kpi {
-    background: rgba(12, 12, 15, 0.9);
-    border: 1px solid rgba(161, 161, 170, 0.12);
+    background: rgba(11, 15, 25, 0.9);
+    border: 1px solid rgba(148, 163, 184, 0.12);
     border-radius: 8px;
     padding: 8px 10px;
     display: flex;
@@ -1031,51 +1031,51 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     text-align: center;
 }
 .ia-diag-mini-kpi .mini-lbl {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.58rem;
     font-weight: 700;
-    color: #71717a;
+    color: #64748b;
     letter-spacing: 0.6px;
     text-transform: uppercase;
     margin-bottom: 2px;
 }
 .ia-diag-mini-kpi .mini-val {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.98rem;
     font-weight: 800;
 }
-.ia-diag-mini-kpi .mini-val.cyan { color: #d8a348; }
-.ia-diag-mini-kpi .mini-val.pos { color: #3fb984; }
-.ia-diag-mini-kpi .mini-val.neg { color: #e06c65; }
-.ia-diag-mini-kpi .mini-val.neutral { color: #a1a1aa; }
+.ia-diag-mini-kpi .mini-val.cyan { color: #38bdf8; }
+.ia-diag-mini-kpi .mini-val.pos { color: #34d399; }
+.ia-diag-mini-kpi .mini-val.neg { color: #f87171; }
+.ia-diag-mini-kpi .mini-val.neutral { color: #94a3b8; }
 
 .ia-diag-desc-box {
-    background: rgba(216, 163, 72, 0.04);
-    border-left: 3px solid rgba(216, 163, 72, 0.31);
+    background: rgba(56, 189, 248, 0.04);
+    border-left: 3px solid rgba(56, 189, 248, 0.31);
     border-radius: 8px;
     padding: 10px 12px;
     line-height: 1.45;
 }
 .ia-diag-desc-title {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.74rem;
     font-weight: 700;
-    color: #d8a348;
+    color: #38bdf8;
     text-transform: uppercase;
     letter-spacing: 0.5px;
     margin-bottom: 4px;
 }
 .ia-diag-desc-text {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.80rem;
-    color: #a1a1aa;
+    color: #94a3b8;
     line-height: 1.45;
 }
 
 .ia-diag-conclusion {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.82rem;
-    color: #d4d4d8;
+    color: #cbd5e1;
     line-height: 1.5;
     background: rgba(255, 255, 255, 0.02);
     border-radius: 8px;
@@ -1089,15 +1089,15 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     gap: 8px;
 }
 .ia-diag-factors-title {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.75rem;
     font-weight: 700;
     letter-spacing: 0.4px;
     text-transform: uppercase;
     margin-bottom: 2px;
 }
-.ia-diag-factors-title.favor { color: #3fb984; }
-.ia-diag-factors-title.contra { color: #e06c65; }
+.ia-diag-factors-title.favor { color: #34d399; }
+.ia-diag-factors-title.contra { color: #f87171; }
 
 .ia-diag-list {
     margin: 0;
@@ -1108,49 +1108,49 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     gap: 5px;
 }
 .ia-diag-list li {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.80rem;
-    color: #d4d4d8;
+    color: #cbd5e1;
     line-height: 1.35;
     padding: 5px 8px 5px 12px;
     border-radius: 6px;
     position: relative;
 }
 .ia-diag-list.favor li {
-    background: rgba(63, 185, 132, 0.06);
-    border-left: 2px solid #3fb984;
+    background: rgba(16, 185, 129, 0.06);
+    border-left: 2px solid #10b981;
 }
 .ia-diag-list.contra li {
-    background: rgba(224, 108, 101, 0.06);
-    border-left: 2px solid #e06c65;
+    background: rgba(239, 68, 68, 0.06);
+    border-left: 2px solid #ef4444;
 }
 
 .ia-modal-user-card {
-    background: linear-gradient(135deg, rgba(216, 163, 72, 0.08), rgba(216, 163, 72, 0.04));
-    border: 1px solid rgba(216, 163, 72, 0.22);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.08), rgba(14, 165, 233, 0.04));
+    border: 1px solid rgba(56, 189, 248, 0.22);
     border-radius: 10px;
     padding: 10px 14px;
     margin-bottom: 16px;
 }
 .ia-modal-user-tag {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.62rem;
     font-weight: 700;
-    color: #d8a348;
+    color: #38bdf8;
     letter-spacing: 1px;
     text-transform: uppercase;
     margin-bottom: 4px;
 }
 .ia-modal-user-query {
-    font-family: 'IBM Plex Sans', sans-serif;
-    color: #f4f3ee;
+    font-family: 'Inter', sans-serif;
+    color: #f1f5f9;
     font-size: 0.94rem;
     font-weight: 500;
 }
 .ia-modal-bot-card {
-    background: linear-gradient(160deg, #141418 0%, #0e0e11 100%);
-    border: 1px solid rgba(161, 161, 170, 0.12);
-    border-left: 3px solid #d8a348;
+    background: linear-gradient(160deg, #131a29 0%, #0d121c 100%);
+    border: 1px solid rgba(148, 163, 184, 0.12);
+    border-left: 3px solid #38bdf8;
     border-radius: 10px;
     padding: 18px 20px;
     margin-bottom: 14px;
@@ -1164,54 +1164,54 @@ div[data-testid="stDialog"] button[data-testid="stBaseButton-header"] {
     padding-bottom: 8px;
 }
 .ia-modal-bot-title {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-weight: 700;
     color: #ffffff;
     font-size: 1.02rem;
 }
 .ia-modal-badge {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.64rem;
     font-weight: 700;
-    color: #d8a348;
-    background: rgba(216, 163, 72, 0.12);
-    border: 1px solid rgba(216, 163, 72, 0.30);
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.12);
+    border: 1px solid rgba(56, 189, 248, 0.30);
     border-radius: 6px;
     padding: 3px 8px;
     letter-spacing: 0.5px;
 }
 .ia-modal-badge.aviso {
-    color: #e7bc6a !important;
-    background: rgba(231, 188, 106, 0.12) !important;
-    border-color: rgba(231, 188, 106, 0.35) !important;
+    color: #fbbf24 !important;
+    background: rgba(251, 191, 36, 0.12) !important;
+    border-color: rgba(251, 191, 36, 0.35) !important;
 }
 .ia-modal-bot-text {
-    font-family: 'IBM Plex Sans', sans-serif;
-    color: #d4d4d8;
+    font-family: 'Inter', sans-serif;
+    color: #cbd5e1;
     font-size: 0.90rem;
     line-height: 1.65;
 }
 
 /* ── Expander Estilizado ──────────────────────────────────────────── */
 details[data-testid="stExpander"] {
-    background: #0e0e11 !important;
-    border: 1px solid rgba(161, 161, 170, 0.12) !important;
+    background: #0d121c !important;
+    border: 1px solid rgba(148, 163, 184, 0.12) !important;
     border-radius: 12px !important;
     margin-top: 16px !important;
 }
 details[data-testid="stExpander"] summary {
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-family: 'Inter', sans-serif !important;
     font-weight: 600 !important;
-    color: #e4e3dd !important;
+    color: #e2e8f0 !important;
 }
 details[data-testid="stExpander"] summary:hover {
-    color: #d8a348 !important;
+    color: #38bdf8 !important;
 }
 
 /* ── Shell para Estados Vacíos ────────────────────────────────────── */
 .ia-empty-shell {
-    background: linear-gradient(180deg, #121216 0%, #0e0e11 100%);
-    border: 1px dashed rgba(161, 161, 170, 0.22);
+    background: linear-gradient(180deg, #121826 0%, #0e1420 100%);
+    border: 1px dashed rgba(148, 163, 184, 0.22);
     border-radius: 16px;
     padding: 36px 28px;
     text-align: center;
@@ -1223,8 +1223,8 @@ details[data-testid="stExpander"] summary:hover {
     display: none;
 }
 .ia-empty-icon  { font-size: 2.2rem; margin-bottom: 10px; }
-.ia-empty-title { font-family:'IBM Plex Sans',sans-serif; font-size:1.05rem; font-weight:700; color:#e4e3dd; margin-bottom:6px; }
-.ia-empty-desc  { font-family:'IBM Plex Sans',sans-serif; font-size:0.84rem; color:#71717a; max-width:580px; margin:0 auto; line-height:1.5; }
+.ia-empty-title { font-family:'Inter',sans-serif; font-size:1.05rem; font-weight:700; color:#e2e8f0; margin-bottom:6px; }
+.ia-empty-desc  { font-family:'Inter',sans-serif; font-size:0.84rem; color:#64748b; max-width:580px; margin:0 auto; line-height:1.5; }
 
 /* ── Selectores Desplegables de Horizonte y Filtro de Señales en Radar e Historial ── */
 .st-key-ia_radar_hz_select,
@@ -1248,10 +1248,10 @@ details[data-testid="stExpander"] summary:hover {
     justify-content: flex-start !important;
     display: flex !important;
     width: 100% !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-family: 'Inter', sans-serif !important;
     font-size: 0.70rem !important;
     font-weight: 700 !important;
-    color: #a1a1aa !important;
+    color: #94a3b8 !important;
     letter-spacing: 1.2px !important;
     text-transform: uppercase !important;
     margin-bottom: 6px !important;
@@ -1262,10 +1262,10 @@ details[data-testid="stExpander"] summary:hover {
 .st-key-ia_hist_hz_select label[data-testid="stWidgetLabel"] p,
 .st-key-ia_desc_ticker_select label[data-testid="stWidgetLabel"] p {
     text-align: left !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-family: 'Inter', sans-serif !important;
     font-size: 0.70rem !important;
     font-weight: 700 !important;
-    color: #a1a1aa !important;
+    color: #94a3b8 !important;
     letter-spacing: 1.2px !important;
     text-transform: uppercase !important;
     margin: 0 !important;
@@ -1274,11 +1274,11 @@ details[data-testid="stExpander"] summary:hover {
 .st-key-ia_radar_conv_select div[data-testid="stSelectbox"] > div > div,
 .st-key-ia_hist_hz_select div[data-testid="stSelectbox"] > div > div,
 .st-key-ia_desc_ticker_select div[data-testid="stSelectbox"] > div > div {
-    background-color: #0e0e11 !important;
-    border: 1px solid rgba(216, 163, 72, 0.18) !important;
+    background-color: #0d121c !important;
+    border: 1px solid rgba(56, 189, 248, 0.18) !important;
     border-radius: 10px !important;
-    color: #d4d4d8 !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    color: #cbd5e1 !important;
+    font-family: 'Inter', sans-serif !important;
     font-size: 0.86rem !important;
     height: 42px !important;
     min-height: 42px !important;
@@ -1292,14 +1292,14 @@ details[data-testid="stExpander"] summary:hover {
 .st-key-ia_radar_conv_select div[data-testid="stSelectbox"] > div > div:hover,
 .st-key-ia_hist_hz_select div[data-testid="stSelectbox"] > div > div:hover,
 .st-key-ia_desc_ticker_select div[data-testid="stSelectbox"] > div > div:hover {
-    border-color: rgba(216, 163, 72, 0.38) !important;
+    border-color: rgba(56, 189, 248, 0.38) !important;
     box-shadow: none !important;
 }
 .st-key-ia_radar_hz_select div[data-testid="stSelectbox"] > div > div:focus-within,
 .st-key-ia_radar_conv_select div[data-testid="stSelectbox"] > div > div:focus-within,
 .st-key-ia_hist_hz_select div[data-testid="stSelectbox"] > div > div:focus-within,
 .st-key-ia_desc_ticker_select div[data-testid="stSelectbox"] > div > div:focus-within {
-    border-color: rgba(216, 163, 72, 0.43) !important;
+    border-color: rgba(56, 189, 248, 0.43) !important;
     box-shadow: none !important;
 }
 
@@ -1357,7 +1357,7 @@ details[data-testid="stExpander"] summary:hover {
     left: 18%;
     right: 18%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.52), transparent);
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.52), transparent);
     opacity: 0.65;
     transition: opacity 220ms var(--sl-ease), left 220ms var(--sl-ease), right 220ms var(--sl-ease);
 }
@@ -1394,14 +1394,14 @@ details[data-testid="stExpander"] summary:hover {
     font-size: 1.55rem;
     font-weight: 800;
     letter-spacing: -0.5px;
-    color: #f4f3ee;
+    color: #f1f5f9;
     line-height: 1.2;
     margin-bottom: 4px;
 }
-.ia-hist-kpi-value.cyan { color: #d8a348; }
-.ia-hist-kpi-value.pos { color: #3fb984; }
-.ia-hist-kpi-value.amber { color: #e7bc6a; }
-.ia-hist-kpi-value.neg { color: #e06c65; }
+.ia-hist-kpi-value.cyan { color: #38bdf8; }
+.ia-hist-kpi-value.pos { color: #34d399; }
+.ia-hist-kpi-value.amber { color: #fbbf24; }
+.ia-hist-kpi-value.neg { color: #f87171; }
 .ia-hist-kpi-caption {
     margin-top: auto;
     font-family: var(--sl-font-body);
@@ -1413,8 +1413,8 @@ details[data-testid="stExpander"] summary:hover {
 /* ── Pestañas del Área IA — Segmented Control Centrado y Simétrico ── */
 .stTabs [data-baseweb="tab-list"] {
     gap: 8px !important;
-    background: linear-gradient(180deg, rgba(16, 16, 20, 0.85) 0%, rgba(11, 11, 14, 0.95) 100%) !important;
-    border: 1px solid rgba(161, 161, 170, 0.12) !important;
+    background: linear-gradient(180deg, rgba(14, 18, 28, 0.85) 0%, rgba(9, 12, 19, 0.95) 100%) !important;
+    border: 1px solid rgba(148, 163, 184, 0.12) !important;
     border-radius: 14px !important;
     padding: 6px !important;
     margin: 12px auto 26px auto !important;
@@ -1423,8 +1423,8 @@ details[data-testid="stExpander"] summary:hover {
     box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
 }
 .stTabs [data-baseweb="tab"] {
-    color: #a1a1aa !important;
-    font-family: 'IBM Plex Sans', system-ui, -apple-system, sans-serif !important;
+    color: #94a3b8 !important;
+    font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif !important;
     font-size: 0.88rem !important;
     font-weight: 600 !important;
     border-radius: 10px !important;
@@ -1438,15 +1438,15 @@ details[data-testid="stExpander"] summary:hover {
 }
 .stTabs [data-baseweb="tab"]:hover {
     color: #ffffff !important;
-    background: rgba(216, 163, 72, 0.06) !important;
-    border-color: rgba(216, 163, 72, 0.15) !important;
+    background: rgba(56, 189, 248, 0.06) !important;
+    border-color: rgba(56, 189, 248, 0.15) !important;
 }
 .stTabs [data-baseweb="tab"][aria-selected="true"] {
-    background: linear-gradient(135deg, rgba(216, 163, 72, 0.18) 0%, rgba(216, 163, 72, 0.12) 100%) !important;
-    color: #d8a348 !important;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.18) 0%, rgba(14, 165, 233, 0.12) 100%) !important;
+    color: #38bdf8 !important;
     font-weight: 700 !important;
-    border: 1px solid rgba(216, 163, 72, 0.30) !important;
-    box-shadow: 0 2px 14px rgba(216, 163, 72, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    border: 1px solid rgba(56, 189, 248, 0.30) !important;
+    box-shadow: 0 2px 14px rgba(56, 189, 248, 0.18), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
 }
 .stTabs [data-baseweb="tab-highlight"],
 .stTabs [data-baseweb="tab-border"] {
@@ -1458,7 +1458,7 @@ details[data-testid="stExpander"] summary:hover {
     display: inline-flex;
     align-items: center;
     gap: 5px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-weight: 700;
     font-size: 0.70rem;
     padding: 3px 10px;
@@ -1469,58 +1469,58 @@ details[data-testid="stExpander"] summary:hover {
     white-space: nowrap;
 }
 .tag-badge.tag-cyan {
-    background: rgba(216, 163, 72, 0.09);
-    border: 1px solid rgba(216, 163, 72, 0.30);
-    color: #d8a348;
+    background: rgba(56, 189, 248, 0.09);
+    border: 1px solid rgba(56, 189, 248, 0.30);
+    color: #38bdf8;
     box-shadow: none;
 }
 .tag-badge.tag-amber {
-    background: rgba(216, 163, 72, 0.09);
-    border: 1px solid rgba(216, 163, 72, 0.32);
-    color: #e7bc6a;
+    background: rgba(245, 158, 11, 0.09);
+    border: 1px solid rgba(245, 158, 11, 0.32);
+    color: #fbbf24;
     box-shadow: none;
 }
 .tag-badge.tag-emerald, .tag-badge.tag-green {
-    background: rgba(63, 185, 132, 0.09);
-    border: 1px solid rgba(63, 185, 132, 0.32);
-    color: #3fb984;
+    background: rgba(16, 185, 129, 0.09);
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    color: #34d399;
     box-shadow: none;
 }
 .tag-badge.tag-rose, .tag-badge.tag-red {
-    background: rgba(224, 108, 101, 0.09);
-    border: 1px solid rgba(224, 108, 101, 0.32);
-    color: #e06c65;
+    background: rgba(239, 68, 68, 0.09);
+    border: 1px solid rgba(239, 68, 68, 0.32);
+    color: #f87171;
     box-shadow: none;
 }
 .tag-badge.tag-purple {
-    background: rgba(216, 163, 72, 0.09);
-    border: 1px solid rgba(216, 163, 72, 0.32);
-    color: #e7bc6a;
-    box-shadow: 0 0 10px rgba(216, 163, 72, 0.10);
+    background: rgba(168, 85, 247, 0.09);
+    border: 1px solid rgba(168, 85, 247, 0.32);
+    color: #c084fc;
+    box-shadow: 0 0 10px rgba(168, 85, 247, 0.10);
 }
 
 /* ── Avisos y tiras de estado de Historial ───────────────────────── */
 .ia-hist-status-strip {
-    background: linear-gradient(135deg, rgba(216, 163, 72, 0.06) 0%, rgba(15, 15, 18, 0.75) 100%);
-    border: 1px solid rgba(216, 163, 72, 0.18);
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.06) 0%, rgba(13, 16, 23, 0.75) 100%);
+    border: 1px solid rgba(56, 189, 248, 0.18);
     border-radius: 10px;
     padding: 10px 16px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.82rem;
-    color: #a1a1aa;
+    color: #94a3b8;
     margin-bottom: 12px;
 }
 .ia-hist-empty-notice {
     text-align: center;
-    color: #d4d4d8;
+    color: #cbd5e1;
     font-size: 0.88rem;
     padding: 32px 20px;
-    background: linear-gradient(180deg, rgba(15, 15, 18, 0.70) 0%, rgba(10, 10, 13, 0.85) 100%);
-    border: 1px dashed rgba(161, 161, 170, 0.22);
+    background: linear-gradient(180deg, rgba(13, 18, 30, 0.70) 0%, rgba(8, 11, 20, 0.85) 100%);
+    border: 1px dashed rgba(148, 163, 184, 0.22);
     box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
     border-radius: 14px;
     margin: 14px 0 16px 0;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     line-height: 1.6;
 }
 .ia-hist-empty-icon {
@@ -1531,12 +1531,12 @@ details[data-testid="stExpander"] summary:hover {
 .ia-hist-empty-title {
     font-size: 0.95rem;
     font-weight: 700;
-    color: #f4f3ee;
+    color: #f1f5f9;
     margin-bottom: 4px;
 }
 .ia-hist-empty-desc {
     font-size: 0.80rem;
-    color: #71717a;
+    color: #64748b;
     max-width: 540px;
     margin: 0 auto;
 }
@@ -1544,10 +1544,10 @@ details[data-testid="stExpander"] summary:hover {
 /* ── Botones de Reset y Gestión del Historial ─────────────────────── */
 .st-key-btn_trigger_limpiar_hist button,
 .st-key-btn_trigger_limpiar_hist_empty button {
-    background: rgba(224, 108, 101, 0.07) !important;
-    border: 1px solid rgba(224, 108, 101, 0.25) !important;
-    color: #e06c65 !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    background: rgba(239, 68, 68, 0.07) !important;
+    border: 1px solid rgba(239, 68, 68, 0.25) !important;
+    color: #f87171 !important;
+    font-family: 'Inter', sans-serif !important;
     font-size: 0.76rem !important;
     font-weight: 600 !important;
     border-radius: 8px !important;
@@ -1556,18 +1556,18 @@ details[data-testid="stExpander"] summary:hover {
 }
 .st-key-btn_trigger_limpiar_hist button:hover,
 .st-key-btn_trigger_limpiar_hist_empty button:hover {
-    background: rgba(224, 108, 101, 0.18) !important;
-    border-color: rgba(224, 108, 101, 0.50) !important;
+    background: rgba(239, 68, 68, 0.18) !important;
+    border-color: rgba(239, 68, 68, 0.50) !important;
     color: #ffffff !important;
-    box-shadow: 0 2px 10px rgba(224, 108, 101, 0.25) !important;
+    box-shadow: 0 2px 10px rgba(239, 68, 68, 0.25) !important;
 }
 
 /* ── Etiqueta Auxiliar de Control para Columnas Sincronizadas ── */
 .ia-control-label {
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-family: 'Inter', sans-serif !important;
     font-size: 0.70rem !important;
     font-weight: 700 !important;
-    color: #a1a1aa !important;
+    color: #94a3b8 !important;
     letter-spacing: 1.2px !important;
     text-transform: uppercase !important;
     margin-bottom: 6px !important;
@@ -1584,10 +1584,10 @@ details[data-testid="stExpander"] summary:hover {
 }
 .st-key-ia_btn_refrescar_panel button,
 .st-key-btn_trigger_refrescar_radar button {
-    background: rgba(216, 163, 72, 0.08) !important;
-    border: 1px solid rgba(216, 163, 72, 0.28) !important;
-    color: #d8a348 !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    background: rgba(56, 189, 248, 0.08) !important;
+    border: 1px solid rgba(56, 189, 248, 0.28) !important;
+    color: #38bdf8 !important;
+    font-family: 'Inter', sans-serif !important;
     font-size: 0.78rem !important;
     font-weight: 600 !important;
     border-radius: 9px !important;
@@ -1604,8 +1604,8 @@ details[data-testid="stExpander"] summary:hover {
 }
 .st-key-ia_btn_refrescar_panel button:hover,
 .st-key-btn_trigger_refrescar_radar button:hover {
-    background: rgba(216, 163, 72, 0.18) !important;
-    border-color: rgba(216, 163, 72, 0.43) !important;
+    background: rgba(56, 189, 248, 0.18) !important;
+    border-color: rgba(56, 189, 248, 0.43) !important;
     color: #ffffff !important;
     box-shadow: none !important;
 }
@@ -1620,30 +1620,30 @@ details[data-testid="stExpander"] summary:hover {
     border-bottom: 1px solid rgba(255, 255, 255, 0.07);
 }
 .ia-desc-section-num {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.78rem;
     font-weight: 800;
-    color: #d8a348;
-    background: rgba(216, 163, 72, 0.1);
-    border: 1px solid rgba(216, 163, 72, 0.28);
+    color: #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+    border: 1px solid rgba(56, 189, 248, 0.28);
     border-radius: 6px;
     padding: 3px 9px;
     line-height: 1;
 }
 .ia-desc-section-title {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 1.02rem;
     font-weight: 700;
-    color: #f4f3ee;
+    color: #f8fafc;
     letter-spacing: -0.02em;
 }
 
 /* ── Banners Institucionales con Estética Terminal ─────────────── */
 .ia-desc-banner,
 .ia-lab-banner {
-    background: linear-gradient(135deg, rgba(216, 163, 72, 0.05) 0%, rgba(15, 15, 18, 0.8) 100%);
-    border: 1px solid rgba(216, 163, 72, 0.26);
-    border-left: 4px solid #d8a348;
+    background: linear-gradient(135deg, rgba(245, 158, 11, 0.05) 0%, rgba(13, 17, 26, 0.8) 100%);
+    border: 1px solid rgba(245, 158, 11, 0.26);
+    border-left: 4px solid #f59e0b;
     border-radius: 12px;
     padding: 14px 20px;
     margin: 12px 0 20px 0;
@@ -1652,8 +1652,8 @@ details[data-testid="stExpander"] summary:hover {
 }
 .ia-desc-banner-head,
 .ia-lab-banner-head {
-    color: #e7bc6a;
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    color: #fbbf24;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-weight: 700;
     font-size: 0.84rem;
     display: flex;
@@ -1664,14 +1664,14 @@ details[data-testid="stExpander"] summary:hover {
 }
 .ia-desc-banner-body,
 .ia-lab-banner-body {
-    color: #a1a1aa;
-    font-family: 'IBM Plex Sans', sans-serif;
+    color: #94a3b8;
+    font-family: 'Inter', sans-serif;
     font-size: 0.78rem;
     line-height: 1.55;
 }
 .ia-desc-banner-body b,
 .ia-lab-banner-body b {
-    color: #e4e3dd;
+    color: #e2e8f0;
 }
 
 /* ── Barra de Metadatos del Panel Cuantitativo ──────────────────── */
@@ -1680,7 +1680,7 @@ details[data-testid="stExpander"] summary:hover {
     align-items: center;
     justify-content: flex-start;
     gap: 8px;
-    background: rgba(13, 13, 16, 0.78);
+    background: rgba(11, 17, 30, 0.78);
     border: 1px solid var(--sl-border-default);
     border-radius: 10px;
     padding: 6px 10px;
@@ -1704,13 +1704,13 @@ details[data-testid="stExpander"] summary:hover {
     text-overflow: ellipsis;
 }
 .ia-desc-meta-text b {
-    color: #e4e3dd;
+    color: #e2e8f0;
 }
 
 /* ── Tarjeta Visual de Rango 52 Semanas ──────────────────────────── */
 .ia-range-card {
-    background: linear-gradient(180deg, #141418 0%, #111115 100%);
-    border: 1px solid rgba(161, 161, 170, 0.12);
+    background: linear-gradient(180deg, #131a29 0%, #101623 100%);
+    border: 1px solid rgba(148, 163, 184, 0.12);
     border-radius: 14px;
     padding: 18px 24px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px -8px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
@@ -1736,18 +1736,18 @@ details[data-testid="stExpander"] summary:hover {
     text-align: right;
 }
 .ia-range-label {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.64rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 1.2px;
-    color: #71717a;
+    color: #64748b;
 }
 .ia-range-val {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 1.15rem;
     font-weight: 800;
-    color: #f4f3ee;
+    color: #f1f5f9;
 }
 .ia-range-track {
     width: 100%;
@@ -1760,7 +1760,7 @@ details[data-testid="stExpander"] summary:hover {
 }
 .ia-range-fill {
     height: 100%;
-    background: linear-gradient(90deg, #d8a348 0%, #3fb984 100%);
+    background: linear-gradient(90deg, #38bdf8 0%, #34d399 100%);
     border-radius: 999px;
     box-shadow: none;
     transition: width 0.4s ease;
@@ -1769,9 +1769,9 @@ details[data-testid="stExpander"] summary:hover {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.72rem;
-    color: #71717a;
+    color: #64748b;
     border-top: 1px solid rgba(255, 255, 255, 0.04);
     padding-top: 8px;
 }
@@ -1781,9 +1781,9 @@ details[data-testid="stExpander"] summary:hover {
     gap: 10px;
     margin-top: -6px;
     margin-bottom: 22px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.80rem;
-    color: #a1a1aa;
+    color: #94a3b8;
 }
 
 /* ── Chips y Badges de Historial y Laboratorio ───────────────────── */
@@ -1792,43 +1792,43 @@ details[data-testid="stExpander"] summary:hover {
     min-width: 150px;
     border-radius: 10px;
     padding: 8px 14px;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     border: 1px solid rgba(255, 255, 255, 0.08);
-    background: rgba(15, 15, 18, 0.6);
+    background: rgba(13, 17, 26, 0.6);
     display: flex;
     flex-direction: column;
     gap: 3px;
     transition: all 0.2s ease;
 }
 .ia-stat-chip:hover {
-    border-color: rgba(216, 163, 72, 0.25);
+    border-color: rgba(56, 189, 248, 0.25);
     box-shadow: none;
 }
 .ia-stat-chip.pos {
-    background: rgba(63, 185, 132, 0.05);
-    border-color: rgba(63, 185, 132, 0.25);
+    background: rgba(34, 197, 94, 0.05);
+    border-color: rgba(34, 197, 94, 0.25);
 }
 .ia-stat-chip.neg {
-    background: rgba(224, 108, 101, 0.05);
-    border-color: rgba(224, 108, 101, 0.25);
+    background: rgba(239, 68, 68, 0.05);
+    border-color: rgba(239, 68, 68, 0.25);
 }
 .ia-stat-chip.amber {
-    background: rgba(216, 163, 72, 0.05);
-    border-color: rgba(216, 163, 72, 0.25);
+    background: rgba(245, 158, 11, 0.05);
+    border-color: rgba(245, 158, 11, 0.25);
 }
 .ia-stat-chip.slate {
-    background: rgba(161, 161, 170, 0.05);
-    border-color: rgba(161, 161, 170, 0.2);
+    background: rgba(148, 163, 184, 0.05);
+    border-color: rgba(148, 163, 184, 0.2);
 }
 .ia-stat-chip-label {
     font-size: 0.66rem;
     font-weight: 700;
     text-transform: uppercase;
     letter-spacing: 0.8px;
-    color: #a1a1aa;
+    color: #94a3b8;
 }
 .ia-stat-chip-val {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.95rem;
     font-weight: 800;
     color: #ffffff;
@@ -1838,8 +1838,8 @@ details[data-testid="stExpander"] summary:hover {
 .ia-desc-table-wrap {
     width: 100%;
     overflow-x: auto;
-    background: linear-gradient(180deg, #111115 0%, #0e0e11 100%);
-    border: 1px solid rgba(161, 161, 170, 0.12);
+    background: linear-gradient(180deg, #111723 0%, #0d121c 100%);
+    border: 1px solid rgba(148, 163, 184, 0.12);
     border-radius: 12px;
     box-shadow: 0 1px 2px rgba(0, 0, 0, 0.24), 0 8px 24px -8px rgba(0, 0, 0, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.04);
     margin-bottom: 20px;
@@ -1847,33 +1847,33 @@ details[data-testid="stExpander"] summary:hover {
 .ia-desc-table {
     width: 100%;
     border-collapse: collapse;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.82rem;
     text-align: left;
 }
 .ia-desc-table thead tr {
-    background: rgba(15, 15, 18, 0.92);
-    border-bottom: 1px solid rgba(216, 163, 72, 0.22);
+    background: rgba(13, 18, 28, 0.92);
+    border-bottom: 1px solid rgba(56, 189, 248, 0.22);
 }
 .ia-desc-table th {
     padding: 12px 16px;
-    color: #a1a1aa;
+    color: #94a3b8;
     font-size: 0.68rem;
     font-weight: 700;
     letter-spacing: 1.1px;
     text-transform: uppercase;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
 }
 .ia-desc-table td {
     padding: 11px 16px;
     border-bottom: 1px solid rgba(255, 255, 255, 0.04);
-    color: #d4d4d8;
+    color: #cbd5e1;
 }
 .ia-desc-table tbody tr:last-child td {
     border-bottom: none;
 }
 .ia-desc-table tbody tr:hover {
-    background: rgba(216, 163, 72, 0.04);
+    background: rgba(56, 189, 248, 0.04);
 }
 
 /* ── Tarjetas Ejecutivas de Auditoría y Metodología ─────────────── */
@@ -1930,7 +1930,7 @@ details[data-testid="stExpander"] summary:hover {
     left: 16%;
     right: 16%;
     height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(216, 163, 72, 0.48), transparent);
+    background: linear-gradient(90deg, transparent, rgba(56, 189, 248, 0.48), transparent);
     opacity: 0.55;
     transition: opacity 220ms var(--sl-ease), left 220ms var(--sl-ease), right 220ms var(--sl-ease);
 }
@@ -1961,53 +1961,53 @@ details[data-testid="stExpander"] summary:hover {
     line-height: 1;
 }
 .ia-audit-title {
-    font-family: 'IBM Plex Sans', system-ui, sans-serif;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
     font-size: 0.96rem;
     font-weight: 700;
-    color: #f4f3ee;
+    color: #f8fafc;
     letter-spacing: -0.01em;
 }
 .ia-audit-desc {
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.84rem;
-    color: #a1a1aa;
+    color: #94a3b8;
     line-height: 1.6;
     margin-bottom: 8px;
 }
 .ia-audit-highlight {
-    background: rgba(15, 15, 18, 0.7);
+    background: rgba(13, 17, 26, 0.7);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 8px;
     padding: 8px 12px;
     margin-top: 10px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.74rem;
     line-height: 1.55;
-    color: #d4d4d8;
+    color: #cbd5e1;
     display: block;
 }
 .ia-audit-highlight.cyan {
-    border-color: rgba(216, 163, 72, 0.2);
-    color: #d8a348;
+    border-color: rgba(56, 189, 248, 0.2);
+    color: #38bdf8;
 }
 .ia-audit-highlight.amber {
-    border-color: rgba(216, 163, 72, 0.2);
-    color: #e7bc6a;
+    border-color: rgba(245, 158, 11, 0.2);
+    color: #fbbf24;
 }
 .ia-audit-highlight.emerald {
-    border-color: rgba(63, 185, 132, 0.2);
-    color: #3fb984;
+    border-color: rgba(16, 185, 129, 0.2);
+    color: #34d399;
 }
 .ia-audit-footer {
     text-align: center;
     margin-top: 20px;
     padding: 14px 22px;
-    background: linear-gradient(145deg, rgba(16, 16, 20, 0.7) 0%, rgba(11, 11, 14, 0.85) 100%);
-    border: 1px dashed rgba(161, 161, 170, 0.22);
+    background: linear-gradient(145deg, rgba(14, 18, 28, 0.7) 0%, rgba(9, 12, 19, 0.85) 100%);
+    border: 1px dashed rgba(148, 163, 184, 0.22);
     border-radius: 12px;
     font-size: 0.80rem;
-    color: #a1a1aa;
-    font-family: 'IBM Plex Sans', sans-serif;
+    color: #94a3b8;
+    font-family: 'Inter', sans-serif;
     box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35);
 }
 
@@ -2015,19 +2015,19 @@ details[data-testid="stExpander"] summary:hover {
 .ia-disclaimer {
     margin: 36px auto 16px auto;
     padding: 12px 22px;
-    background: rgba(15, 15, 18, 0.45);
+    background: rgba(13, 18, 30, 0.45);
     border: 1px solid rgba(255, 255, 255, 0.06);
     border-radius: 10px;
     text-align: center;
-    font-family: 'IBM Plex Sans', sans-serif;
+    font-family: 'Inter', sans-serif;
     font-size: 0.74rem;
-    color: #71717a;
+    color: #64748b;
     max-width: 820px;
     line-height: 1.55;
     letter-spacing: 0.15px;
 }
 .ia-disclaimer b {
-    color: #a1a1aa;
+    color: #94a3b8;
     font-weight: 600;
 }
 
@@ -2056,10 +2056,10 @@ details[data-testid="stExpander"] summary:hover {
     height: 6px;
 }
 .ia-table-scroll::-webkit-scrollbar-track {
-    background: rgba(12, 12, 15, 0.8);
+    background: rgba(11, 15, 25, 0.8);
 }
-.ia-table-scroll::-webkit-scrollbar-thumb { background: rgba(161, 161, 170, 0.20) !important; border-radius: 999px !important; }
-.ia-table-scroll::-webkit-scrollbar-thumb:hover { background: rgba(161, 161, 170, 0.36) !important; }
+.ia-table-scroll::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.20) !important; border-radius: 999px !important; }
+.ia-table-scroll::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.36) !important; }
 
 table.ia-custom-table,
 section[data-testid="stMain"] table.ia-custom-table {
@@ -2068,9 +2068,9 @@ section[data-testid="stMain"] table.ia-custom-table {
     table-layout: fixed !important;
     border-collapse: separate !important;
     border-spacing: 0 !important;
-    font-family: 'IBM Plex Sans', sans-serif !important;
+    font-family: 'Inter', sans-serif !important;
     font-size: 0.86rem !important;
-    color: #d4d4d8 !important;
+    color: #cbd5e1 !important;
     margin: 0 !important;
     padding: 0 !important;
     box-sizing: border-box !important;
@@ -2149,7 +2149,7 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
     gap: 4px;
     padding: 3px 9px;
     border-radius: 6px;
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-size: 0.72rem;
     font-weight: 700;
     letter-spacing: 0.4px;
@@ -2157,33 +2157,33 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
 }
 
 .ia-pill.alcista, .ia-pill.positivo, .ia-pill.acierto {
-    background: rgba(63, 185, 132, 0.12);
-    color: #3fb984;
-    border: 1px solid rgba(63, 185, 132, 0.3);
+    background: rgba(16, 185, 129, 0.12);
+    color: #34d399;
+    border: 1px solid rgba(16, 185, 129, 0.3);
 }
 
 .ia-pill.bajista, .ia-pill.negativo, .ia-pill.fallo {
-    background: rgba(224, 108, 101, 0.12);
-    color: #e06c65;
-    border: 1px solid rgba(224, 108, 101, 0.3);
+    background: rgba(239, 68, 68, 0.12);
+    color: #f87171;
+    border: 1px solid rgba(239, 68, 68, 0.3);
 }
 
 .ia-pill.lateral, .ia-pill.neutro {
-    background: rgba(216, 163, 72, 0.12);
-    color: #e7bc6a;
-    border: 1px solid rgba(216, 163, 72, 0.3);
+    background: rgba(245, 158, 11, 0.12);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.3);
 }
 
 .ia-pill.dividendo {
-    background: rgba(216, 163, 72, 0.12);
-    color: #e7bc6a;
-    border: 1px solid rgba(216, 163, 72, 0.35);
+    background: rgba(168, 85, 247, 0.12);
+    color: #c084fc;
+    border: 1px solid rgba(168, 85, 247, 0.35);
 }
 
 .ia-pill.resultados {
-    background: rgba(216, 163, 72, 0.12);
-    color: #d8a348;
-    border: 1px solid rgba(216, 163, 72, 0.35);
+    background: rgba(56, 189, 248, 0.12);
+    color: #38bdf8;
+    border: 1px solid rgba(56, 189, 248, 0.35);
 }
 
 .ia-pill.invalidada {
@@ -2194,21 +2194,21 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
 
 /* Formato numérico StockLab */
 .ia-mono-val {
-    font-family: 'IBM Plex Mono', monospace;
+    font-family: 'JetBrains Mono', monospace;
     font-weight: 600;
 }
 .ia-val-pos {
-    color: #3fb984;
+    color: #34d399;
 }
 .ia-val-neg {
-    color: #e06c65;
+    color: #f87171;
 }
 .ia-val-neutral {
-    color: #a1a1aa;
+    color: #94a3b8;
 }
 .ia-company-name {
     font-weight: 600;
-    color: #f4f3ee;
+    color: #f1f5f9;
 }
 
 /* ── Variante Compacta de Tabla (Radar Predictivo) ────────────────── */
@@ -2228,10 +2228,10 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
     width: 28px;
     height: 28px;
     border-radius: 8px;
-    background: rgba(216, 163, 72, 0.08);
-    border: 1px solid rgba(216, 163, 72, 0.24);
-    color: #e7bc6a !important;
-    font-family: 'IBM Plex Sans', sans-serif;
+    background: rgba(56, 189, 248, 0.08);
+    border: 1px solid rgba(56, 189, 248, 0.24);
+    color: #7dd3fc !important;
+    font-family: 'Inter', sans-serif;
     font-size: 0.88rem;
     font-weight: 700;
     line-height: 1;
@@ -2240,9 +2240,9 @@ table.ia-custom-table tbody td.text-right { text-align: right; }
     transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease, transform 0.15s ease;
 }
 .ia-eye-link:hover {
-    background: rgba(216, 163, 72, 0.20);
-    border-color: rgba(216, 163, 72, 0.50);
-    color: #f3d999 !important;
+    background: rgba(56, 189, 248, 0.20);
+    border-color: rgba(56, 189, 248, 0.50);
+    color: #e0f2fe !important;
     transform: translateY(-1px);
 }
 
@@ -2477,14 +2477,14 @@ def _md_a_html(texto: str) -> str:
     t = _re.sub(
         r"\[([^\]]+)\]\((https?://[^)\s]+)\)",
         r'<a href="\2" target="_blank" rel="noopener noreferrer" '
-        r'style="color:#d8a348; text-decoration:underline;">\1</a>',
+        r'style="color:#38bdf8; text-decoration:underline;">\1</a>',
         t,
     )
-    t = _re.sub(r"^#{2,4}\s+(.+)$", r'<div style="font-weight:700; color:#e4e3dd; margin:6px 0 2px 0;">\1</div>', t, flags=_re.M)
-    t = _re.sub(r"^&gt;\s*(.+)$", r'<div style="border-left:2px solid #d8a348; padding-left:10px; color:#a1a1aa; margin:4px 0;">\1</div>', t, flags=_re.M)
+    t = _re.sub(r"^#{2,4}\s+(.+)$", r'<div style="font-weight:700; color:#e2e8f0; margin:6px 0 2px 0;">\1</div>', t, flags=_re.M)
+    t = _re.sub(r"^&gt;\s*(.+)$", r'<div style="border-left:2px solid #38bdf8; padding-left:10px; color:#94a3b8; margin:4px 0;">\1</div>', t, flags=_re.M)
     # Convertir viñetas (-, *, •) ANTES de cursiva para evitar colisión con "* item *cursiva*"
     t = _re.sub(r"^[-*•]\s+(.+)$", r"• \1", t, flags=_re.M)
-    t = _re.sub(r"`([^`]+)`", r'<code style="background:rgba(216, 163, 72, 0.10); color:#e7bc6a; padding:1px 5px; border-radius:4px; font-size:0.84em;">\1</code>', t)
+    t = _re.sub(r"`([^`]+)`", r'<code style="background:rgba(56,189,248,0.10); color:#7dd3fc; padding:1px 5px; border-radius:4px; font-size:0.84em;">\1</code>', t)
     t = _re.sub(r"\*\*(.+?)\*\*", r"<b>\1</b>", t)
     t = _re.sub(r"(?<!\*)\*([^*\n]+?)\*(?!\*)", r"<i>\1</i>", t)
     return t.replace("\n", "<br>")
@@ -2591,18 +2591,18 @@ def _render_tabla_html(df: pd.DataFrame, max_height: int = 480,
 
         # Valores monetarios o numéricos clave
         if col_l in ["precio", "price"] or "precio" in col_l:
-            return f'<span class="ia-mono-val" style="color:#f4f3ee; font-weight:600;">{_html.escape(s)}</span>'
+            return f'<span class="ia-mono-val" style="color:#f1f5f9; font-weight:600;">{_html.escape(s)}</span>'
         if col_l == "score":
             try:
                 sv = float(s)
-                sc = "#3fb984" if sv >= 70 else ("#e7bc6a" if sv >= 40 else "#e06c65")
+                sc = "#34d399" if sv >= 70 else ("#fbbf24" if sv >= 40 else "#f87171")
                 return f'<span class="ia-mono-val" style="color:{sc}; font-weight:700;">{_html.escape(s)}</span>'
             except Exception:
-                return f'<span class="ia-mono-val" style="color:#71717a;">{_html.escape(s)}</span>'
+                return f'<span class="ia-mono-val" style="color:#64748b;">{_html.escape(s)}</span>'
         if col_l in ["confianza", "conf"]:
-            return f'<span class="ia-mono-val" style="color:#d8a348; font-weight:600;">{_html.escape(s)}</span>'
+            return f'<span class="ia-mono-val" style="color:#38bdf8; font-weight:600;">{_html.escape(s)}</span>'
         if col_l in ["fecha", "date"]:
-            return f'<span class="ia-mono-val" style="color:#a1a1aa;">{_html.escape(s)}</span>'
+            return f'<span class="ia-mono-val" style="color:#94a3b8;">{_html.escape(s)}</span>'
         if col_l in ["empresa", "nombre"]:
             return f'<span class="ia-company-name">{_html.escape(s)}</span>'
 
@@ -2689,14 +2689,14 @@ def _render_chat_item(item: dict, is_last: bool = False, msg_idx: int = 0) -> No
     tools = r.get("herramientas") or []
     if tools:
         pills = "".join(
-            f'<span style="font-family:\'IBM Plex Mono\',monospace; font-size:0.64rem; '
-            f'color:#e7bc6a; background:rgba(216, 163, 72, 0.09); border:1px solid rgba(216, 163, 72, 0.22); '
+            f'<span style="font-family:\'JetBrains Mono\',monospace; font-size:0.64rem; '
+            f'color:#7dd3fc; background:rgba(56,189,248,0.09); border:1px solid rgba(56,189,248,0.22); '
             f'border-radius:999px; padding:2px 8px;">{_html.escape(_TOOL_LABELS.get(t, t))}</span>'
             for t in tools[:5]
         )
-        tools_html = f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px;"><span style="font-size:0.66rem; color:#71717a; text-transform:uppercase; letter-spacing:0.06em;">Fuentes:</span>{pills}</div>'
+        tools_html = f'<div style="display:flex; flex-wrap:wrap; align-items:center; gap:6px; margin-bottom:10px;"><span style="font-size:0.66rem; color:#64748b; text-transform:uppercase; letter-spacing:0.06em;">Fuentes:</span>{pills}</div>'
     elif not es_local:
-        tools_html = '<div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;"><span style="font-size:0.66rem; color:#71717a; text-transform:uppercase; letter-spacing:0.06em;">Modo:</span><span style="font-family:\'IBM Plex Mono\',monospace; font-size:0.64rem; color:#a1a1aa; background:rgba(161, 161, 170, 0.08); border:1px solid rgba(161, 161, 170, 0.18); border-radius:999px; padding:2px 8px;">Conocimiento general</span></div>'
+        tools_html = '<div style="display:flex; align-items:center; gap:6px; margin-bottom:10px;"><span style="font-size:0.66rem; color:#64748b; text-transform:uppercase; letter-spacing:0.06em;">Modo:</span><span style="font-family:\'JetBrains Mono\',monospace; font-size:0.64rem; color:#94a3b8; background:rgba(148,163,184,0.08); border:1px solid rgba(148,163,184,0.18); border-radius:999px; padding:2px 8px;">Conocimiento general</span></div>'
     else:
         tools_html = ""
 
@@ -2723,7 +2723,7 @@ def _render_chat_item(item: dict, is_last: bool = False, msg_idx: int = 0) -> No
     sugs = r.get("sugerencias") or []
     if is_last and sugs:
         st.markdown(
-            '<div style="font-family:\'Inter\',sans-serif; font-size:0.70rem; color:#71717a; '
+            '<div style="font-family:\'Inter\',sans-serif; font-size:0.70rem; color:#64748b; '
             'text-transform:uppercase; letter-spacing:0.07em; margin:8px 0 4px 2px;">Continuar análisis</div>',
             unsafe_allow_html=True,
         )
@@ -2775,12 +2775,12 @@ def _render_inspeccion_activo(sub: pd.DataFrame, ticker: str, nombre: str,
         ultimo = float(closes.iloc[-1])
         extra_series = [
             {"label": "SMA20", "data": _pad_hist(sma20),
-             "color": "#e7bc6a", "dash": [4, 4], "width": 1.1},
+             "color": "#f59e0b", "dash": [4, 4], "width": 1.0},
             {"label": "SMA50", "data": _pad_hist(sma50),
-             "color": "#a1a1aa", "dash": [4, 4], "width": 1.1},
+             "color": "#8b5cf6", "dash": [4, 4], "width": 1.0},
         ]
 
-        color_linea = "#3fb984" if ultimo >= float(closes.iloc[0]) else "#e06c65"
+        color_linea = "#10B981" if ultimo >= float(closes.iloc[0]) else "#EF4444"
 
         render_stock_chart(
             labels=labels,
@@ -3033,11 +3033,11 @@ def _seccion_agente(ctx: dict) -> None:
                     f"<b>{m}</b>" + (f" ({llm_agent.LIMITES_DIARIOS[m]['requests']} consultas/día)" if llm_agent.LIMITES_DIARIOS.get(m, {}).get("requests", 0) >= 100 else "")
                     for m in alts_disp[:3]
                 )
-                alts_html = f'<div style="color: #e7bc6a; font-weight: 600;">Disponibles: {alts_fmt}</div>'
+                alts_html = f'<div style="color: #67e8f9; font-weight: 600;">Disponibles: {alts_fmt}</div>'
             else:
-                alts_html = '<div style="color: #a1a1aa; font-weight: 600;">Todos los modelos en la nube están agotados hoy (usando motor local).</div>'
+                alts_html = '<div style="color: #94a3b8; font-weight: 600;">Todos los modelos en la nube están agotados hoy (usando motor local).</div>'
             alerta_agotada_html = (
-                f'<div style="margin-top: 10px; font-family: \'Inter\', sans-serif; font-size: 0.74rem; color: #ea8b85; background: rgba(224, 108, 101, 0.08); border: 1px solid rgba(224, 108, 101, 0.25); border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">'
+                f'<div style="margin-top: 10px; font-family: \'Inter\', sans-serif; font-size: 0.74rem; color: #fca5a5; background: rgba(239, 68, 68, 0.08); border: 1px solid rgba(239, 68, 68, 0.25); border-radius: 8px; padding: 8px 12px; display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;">'
                 f'<div>Has alcanzado el límite diario de Google para <b>{modelo_activo}</b> ({req_lim}/{req_lim}). Las respuestas se generan mediante el motor local.</div>'
                 f'{alts_html}'
                 f'</div>'
@@ -3051,7 +3051,7 @@ def _seccion_agente(ctx: dict) -> None:
                 <div class="ia-usage-meta">
                     <div class="ia-usage-left">
                         <span class="ia-usage-dot-status {estado}"></span>
-                        <span class="ia-usage-title" style="{'color: #e06c65;' if agotada else ''}">{titulo_uso}</span>
+                        <span class="ia-usage-title" style="{'color: #f87171;' if agotada else ''}">{titulo_uso}</span>
                         <span class="ia-usage-model-tag">{modelo_activo}</span>
                     </div>
                     <div class="ia-usage-right">
@@ -3096,7 +3096,7 @@ def _seccion_agente(ctx: dict) -> None:
         with c_tit:
             st.markdown(
                 '<div style="font-family: \'Inter\', sans-serif; font-size: 0.82rem; '
-                'color: #71717a; font-weight: 600; margin-top: 18px;">'
+                'color: #64748b; font-weight: 600; margin-top: 18px;">'
                 f'Conversación ({len(hist_chat)} mensaje(s))</div>',
                 unsafe_allow_html=True,
             )
@@ -3381,8 +3381,8 @@ def _seccion_radar(radar: pd.DataFrame, tickers: tuple, nombres: tuple,
     # ── Pie del Radar: metadatos y estado del universo ──────────────
     st.markdown(
         f"""
-        <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 0.74rem; color: #71717a; padding: 6px 4px 10px 4px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.04); margin-top: 6px;">
-            <span>Modelo oficial <b style="color: #a1a1aa;">{MOTOR_VERSION}</b> · <b>{len(disp)}</b> empresas visualizadas ({filtro_elegido})</span>
+        <div style="font-family: 'Inter', sans-serif; font-size: 0.74rem; color: #64748b; padding: 6px 4px 10px 4px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255, 255, 255, 0.04); margin-top: 6px;">
+            <span>Modelo oficial <b style="color: #94a3b8;">{MOTOR_VERSION}</b> · <b>{len(disp)}</b> empresas visualizadas ({filtro_elegido})</span>
             <span>Universo BME Continuo + IBEX 35 · Emisión diaria consolidada</span>
         </div>
         """,
@@ -3423,12 +3423,12 @@ def _dialog_limpiar_historial(hz_key: str, hz_label: str, n_res_hz: int, n_res_t
         return
     st.markdown(
         """
-        <div style="background: rgba(216, 163, 72, 0.08); border: 1px solid rgba(216, 163, 72, 0.25);
-                    border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-family: 'IBM Plex Sans', sans-serif;">
-            <div style="color: #e7bc6a; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
+        <div style="background: rgba(59, 130, 246, 0.08); border: 1px solid rgba(59, 130, 246, 0.25);
+                    border-radius: 10px; padding: 12px 14px; margin-bottom: 16px; font-family: 'Inter', sans-serif;">
+            <div style="color: #60a5fa; font-weight: 700; font-size: 0.88rem; margin-bottom: 4px; display: flex; align-items: center; gap: 6px;">
                 <span>Archivado Histórico (Soft Delete)</span>
             </div>
-            <div style="color: #a1a1aa; font-size: 0.78rem; line-height: 1.5;">
+            <div style="color: #94a3b8; font-size: 0.78rem; line-height: 1.5;">
                 Las señales resueltas se moverán al archivo histórico. Se ocultan de la vista operativa diaria
                 pero <b>todos los registros y su auditoría se conservan intactos en la base de datos</b>.
                 No se destruye ninguna fila. Las señales en seguimiento activo no se verán afectadas.
@@ -3455,7 +3455,7 @@ def _dialog_limpiar_historial(hz_key: str, hz_label: str, n_res_hz: int, n_res_t
     else:
         st.markdown(
             f"""
-            <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 0.84rem; color: #d4d4d8; margin-bottom: 12px; background: rgba(15, 15, 18, 0.6); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
+            <div style="font-family: 'Inter', sans-serif; font-size: 0.84rem; color: #cbd5e1; margin-bottom: 12px; background: rgba(13,16,23,0.6); padding: 10px 14px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.06);">
                 Se archivarán las <b>{n_res_total}</b> predicciones resueltas del historial.
             </div>
             """,
@@ -3512,17 +3512,17 @@ def _render_tabla_referencias_ingenuas_html(tabla_c14: Optional[Dict], es_audito
         cod = r.get("codigo", "")
         nom = r.get("nombre", cod)
         is_motor = (cod == "motor")
-        row_style = "background: rgba(216, 163, 72, 0.07); font-weight: 700;" if is_motor else ""
-        nom_html = f"<b style='color:#d8a348;'>{nom}</b> <span class='tag-badge tag-cyan' style='font-size:0.60rem;'>OFICIAL</span>" if is_motor else f"<b>{nom}</b>"
+        row_style = "background: rgba(56, 189, 248, 0.07); font-weight: 700;" if is_motor else ""
+        nom_html = f"<b style='color:#38bdf8;'>{nom}</b> <span class='tag-badge tag-cyan' style='font-size:0.60rem;'>OFICIAL</span>" if is_motor else f"<b>{nom}</b>"
 
         # 3 clases v1
         t_v1 = r.get("tasa_acierto_3clases_v1")
         d_v1 = r.get("delta_vs_motor_3clases_v1_pp")
         t_v1_txt = f"{t_v1:.1f}%" if t_v1 is not None else "s/d"
         if is_motor:
-            d_v1_txt = "<span style='color:#a1a1aa; font-size:0.75rem;'>base</span>"
+            d_v1_txt = "<span style='color:#94a3b8; font-size:0.75rem;'>base</span>"
         elif d_v1 is not None:
-            color_d = "#3fb984" if d_v1 > 0 else ("#e06c65" if d_v1 < 0 else "#a1a1aa")
+            color_d = "#34d399" if d_v1 > 0 else ("#f87171" if d_v1 < 0 else "#94a3b8")
             d_v1_txt = f"<span style='color:{color_d}; font-size:0.75rem;'>{d_v1:+.2f} pp</span>"
         else:
             d_v1_txt = "-"
@@ -3532,9 +3532,9 @@ def _render_tabla_referencias_ingenuas_html(tabla_c14: Optional[Dict], es_audito
         d_v2 = r.get("delta_vs_motor_3clases_v2_pp")
         t_v2_txt = f"{t_v2:.1f}%" if t_v2 is not None else "s/d"
         if is_motor:
-            d_v2_txt = "<span style='color:#a1a1aa; font-size:0.75rem;'>base</span>"
+            d_v2_txt = "<span style='color:#94a3b8; font-size:0.75rem;'>base</span>"
         elif d_v2 is not None:
-            color_d = "#3fb984" if d_v2 > 0 else ("#e06c65" if d_v2 < 0 else "#a1a1aa")
+            color_d = "#34d399" if d_v2 > 0 else ("#f87171" if d_v2 < 0 else "#94a3b8")
             d_v2_txt = f"<span style='color:{color_d}; font-size:0.75rem;'>{d_v2:+.2f} pp</span>"
         else:
             d_v2_txt = "-"
@@ -3545,28 +3545,28 @@ def _render_tabla_referencias_ingenuas_html(tabla_c14: Optional[Dict], es_audito
         nd = int(r.get("n_direccionales") or 0)
         t_sig_txt = f"{t_sig:.1f}%" if t_sig is not None else "N/A"
         if is_motor:
-            d_sig_txt = "<span style='color:#a1a1aa; font-size:0.75rem;'>base</span>"
+            d_sig_txt = "<span style='color:#94a3b8; font-size:0.75rem;'>base</span>"
         elif d_sig is not None:
-            color_d = "#3fb984" if d_sig > 0 else ("#e06c65" if d_sig < 0 else "#a1a1aa")
+            color_d = "#34d399" if d_sig > 0 else ("#f87171" if d_sig < 0 else "#94a3b8")
             d_sig_txt = f"<span style='color:{color_d}; font-size:0.75rem;'>{d_sig:+.2f} pp</span>"
         else:
-            d_sig_txt = "<span style='color:#71717a; font-size:0.75rem;'>N/A</span>"
+            d_sig_txt = "<span style='color:#64748b; font-size:0.75rem;'>N/A</span>"
 
         # Inferencia IC 95%
         inf = r.get("inferencia_signo") if (r.get("inferencia_signo") and nd > 0) else r.get("inferencia_3clases") or {}
         if inf.get("ic95_inf") is not None and inf.get("ic95_sup") is not None:
             ic_txt = f"[{inf['ic95_inf']:.1f}%, {inf['ic95_sup']:.1f}%] &plusmn;{inf.get('ic95_semiancho_pct', 0.0):.1f} pp"
         else:
-            ic_txt = "<span style='color:#71717a;'>s/d</span>"
+            ic_txt = "<span style='color:#64748b;'>s/d</span>"
 
         rows_html.append(f"""
         <tr style="{row_style}">
-            <td style="font-family:'IBM Plex Sans', sans-serif;">{nom_html}</td>
-            <td style="font-family:'IBM Plex Mono', monospace;"><b>{t_v1_txt}</b> {d_v1_txt}</td>
-            <td style="font-family:'IBM Plex Mono', monospace;"><b>{t_v2_txt}</b> {d_v2_txt}</td>
-            <td style="font-family:'IBM Plex Mono', monospace;"><b>{t_sig_txt}</b> {d_sig_txt}</td>
-            <td style="font-family:'IBM Plex Mono', monospace; text-align:center;">{nd if nd > 0 else '0 (N/A)'}</td>
-            <td style="font-family:'IBM Plex Mono', monospace; font-size:0.76rem; color:#d4d4d8;">{ic_txt}</td>
+            <td style="font-family:'Inter', sans-serif;">{nom_html}</td>
+            <td style="font-family:'JetBrains Mono', monospace;"><b>{t_v1_txt}</b> {d_v1_txt}</td>
+            <td style="font-family:'JetBrains Mono', monospace;"><b>{t_v2_txt}</b> {d_v2_txt}</td>
+            <td style="font-family:'JetBrains Mono', monospace;"><b>{t_sig_txt}</b> {d_sig_txt}</td>
+            <td style="font-family:'JetBrains Mono', monospace; text-align:center;">{nd if nd > 0 else '0 (N/A)'}</td>
+            <td style="font-family:'JetBrains Mono', monospace; font-size:0.76rem; color:#cbd5e1;">{ic_txt}</td>
         </tr>
         """)
 
@@ -3661,11 +3661,11 @@ def _render_tabla_referencias_ingenuas_html(tabla_c14: Optional[Dict], es_audito
         """
     else:
         card_html = f"""
-        <div style="background: rgba(16, 16, 20, 0.6); border: 1px solid rgba(50, 50, 58, 0.6); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-family: 'IBM Plex Sans', sans-serif;">
+        <div style="background: rgba(15, 23, 42, 0.6); border: 1px solid rgba(51, 65, 85, 0.6); border-radius: 8px; padding: 12px 14px; margin-bottom: 14px; font-family: 'Inter', sans-serif;">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom: 8px; flex-wrap:wrap; gap:8px;">
                 <div style="display:flex; align-items:center; gap:8px;">
                     <span class="tag-badge tag-cyan" style="font-weight:700;">[C-14]</span>
-                    <span style="font-size:0.86rem; font-weight:700; color:#f4f3ee;">Tabla Completa de Referencias Ingenuas: Motor (v5-frozen) vs 5 Estrategias Base</span>
+                    <span style="font-size:0.86rem; font-weight:700; color:#f1f5f9;">Tabla Completa de Referencias Ingenuas: Motor (v5-frozen) vs 5 Estrategias Base</span>
                 </div>
                 <span class="tag-badge tag-cyan" style="font-size:0.70rem;">{et}</span>
             </div>
@@ -3686,7 +3686,7 @@ def _render_tabla_referencias_ingenuas_html(tabla_c14: Optional[Dict], es_audito
                     </tbody>
                 </table>
             </div>
-            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:0.73rem; color:#a1a1aa; flex-wrap:wrap; gap:8px;">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-top:8px; font-size:0.73rem; color:#94a3b8; flex-wrap:wrap; gap:8px;">
                 <span>Signo: el Motor <b>{sup_sig_txt}</b> | 3 Clases: <b>{sup_3c_footer}</b></span>
                 <span>Datos estrictamente &le; fecha_prediccion (cero look-ahead)</span>
             </div>
@@ -3845,7 +3845,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
             </div>
             <div class="ia-hist-kpi-value {tasa_cls}" style="font-size: {font_size_val};">{tasa_str}</div>
             {badge_insuficiente}
-            <div class="ia-hist-kpi-caption" style="color: #a1a1aa;" title="{caption_acierto}">{caption_acierto}</div>
+            <div class="ia-hist-kpi-caption" style="color: #94a3b8;" title="{caption_acierto}">{caption_acierto}</div>
         </div>
         <div class="ia-hist-kpi-card">
             <div class="ia-hist-kpi-head">
@@ -3853,7 +3853,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
             </div>
             <div class="ia-hist-kpi-value {signo_cls}" style="font-size: {font_size_val};">{signo_str}</div>
             {badge_insuficiente}
-            <div class="ia-hist-kpi-caption" style="color: #a1a1aa;" title="{caption_signo}">{caption_signo}</div>
+            <div class="ia-hist-kpi-caption" style="color: #94a3b8;" title="{caption_signo}">{caption_signo}</div>
         </div>
         <div class="ia-hist-kpi-card">
             <div class="ia-hist-kpi-head">
@@ -3908,7 +3908,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
                 f" &middot; Acierto de signo <b>{ts_txt}</b> sobre {nd_h} ALC/BAJ"
                 f" (Ref. azar: 50.0% &middot; Subidas: {rs_txt}{ic_h_s}){aviso_h}"
             )
-        hz_lineas_c09.append(f'<span>{txt_h} <span style="color:#71717a;">[{et_h}]</span></span>')
+        hz_lineas_c09.append(f'<span>{txt_h} <span style="color:#64748b;">[{et_h}]</span></span>')
     prelim_c09 = "" if muestra_suficiente else f" (Muestra insuficiente: {n_fechas_emision}/30 fechas de emisión)"
     st.html(f"""
     <div class="ia-regime-strip" style="margin-bottom: 10px; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
@@ -3938,7 +3938,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
         c11_part = ""
         if tasa_ap_c11 is not None and delta_ap_c11 is not None:
             c11_part = (
-                f' | Apertura S+1: <b style="color:#d8a348;">{tasa_ap_c11:.2f}%</b> '
+                f' | Apertura S+1: <b style="color:#f59e0b;">{tasa_ap_c11:.2f}%</b> '
                 f'({delta_ap_c11:+.2f} pp vs Cierre S)'
             )
         sig_ap_txt = f" &middot; Apertura S+1: <b>{sig_ap_c11:.1f}%</b>" if sig_ap_c11 is not None else ""
@@ -3949,7 +3949,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
         c10_strip_html = f"""
         <div class="ia-regime-strip" style="margin-bottom: 14px; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
             <span>Evaluacion C-10/C-11 (MEDIDO) &middot; {et_c10}:</span>
-            <span>Acierto en 3 clases &mdash; Precio: <b style="color:#d8a348;">{tasa_p_c10:.2f}%</b> vs Ret. Total (c/div): <b style="color:#3fb984;">{tasa_rt_c10:.2f}%</b>{c11_part} (Ref. siempre lateral: {lat_c10_txt})</span>
+            <span>Acierto en 3 clases &mdash; Precio: <b style="color:#38bdf8;">{tasa_p_c10:.2f}%</b> vs Ret. Total (c/div): <b style="color:#34d399;">{tasa_rt_c10:.2f}%</b>{c11_part} (Ref. siempre lateral: {lat_c10_txt})</span>
             <span>Acierto de signo (ALC/BAJ, n={nd_c10}) &mdash; Precio: <b>{sig_p_txt}</b> &middot; Ret. Total: <b>{sig_rt_txt}</b>{sig_ap_txt} (Ref. azar: 50.0% &middot; Subidas: {sub_c10_txt})</span>
             <span class="tag-badge tag-cyan">Ajuste por dividendo: {n_div_c10} señales</span>
         </div>
@@ -3992,7 +3992,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
         c12_strip_html = f"""
         <div class="ia-regime-strip" style="margin-bottom: 14px; justify-content: space-between; flex-wrap: wrap; gap: 10px;">
             <span>Evaluacion C-12 Zona Muerta k*sigma*sqrt(dias) (k=0.50) &middot; {et_c12}:</span>
-            <span>Acierto en 3 clases &mdash; v1 (fijo): <b style="color:#d8a348;">{tasa_v1_c12:.2f}%</b> vs v2 (vol): <b style="color:#3fb984;">{tasa_v2_c12:.2f}%</b> | Ref. siempre lateral (LATERAL real): v1 <b>{lat_v1_c12:.2f}%</b> vs v2 <b>{lat_v2_c12:.2f}%</b> ({terc_txt})</span>
+            <span>Acierto en 3 clases &mdash; v1 (fijo): <b style="color:#38bdf8;">{tasa_v1_c12:.2f}%</b> vs v2 (vol): <b style="color:#34d399;">{tasa_v2_c12:.2f}%</b> | Ref. siempre lateral (LATERAL real): v1 <b>{lat_v1_c12:.2f}%</b> vs v2 <b>{lat_v2_c12:.2f}%</b> ({terc_txt})</span>
             <span>Acierto de signo (ALC/BAJ, igual en v1 y v2): <b>{sig_c12_txt}</b> (Ref. azar: 50.0% &middot; Subidas: {sub_c12_txt})</span>
             <span class="tag-badge tag-cyan">{rango_txt}</span>
         </div>
@@ -4025,11 +4025,11 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
             if n_fechas_emision < 30:
                 st.markdown(
                     f"""
-                    <div style="background: rgba(216, 163, 72, 0.08); border: 1px solid rgba(216, 163, 72, 0.28); border-radius: 8px; padding: 10px 14px; font-family: 'IBM Plex Sans', sans-serif; margin-bottom: 14px;">
-                        <div style="color: #e7bc6a; font-weight: 700; font-size: 0.80rem; margin-bottom: 3px;">
+                    <div style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.28); border-radius: 8px; padding: 10px 14px; font-family: 'Inter', sans-serif; margin-bottom: 14px;">
+                        <div style="color: #fbbf24; font-weight: 700; font-size: 0.80rem; margin-bottom: 3px;">
                             MUESTRA INSUFICIENTE ({n_fechas_emision}/30 fechas de emision) &middot; {etiqueta_html}
                         </div>
-                        <div style="color: #a1a1aa; font-size: 0.74rem; line-height: 1.45;">
+                        <div style="color: #94a3b8; font-size: 0.74rem; line-height: 1.45;">
                             Por correlaci&oacute;n contempor&aacute;nea del mercado e inferencia honesta por bloques de sesi&oacute;n (C-13), las se&ntilde;ales de una misma fecha no son independientes.
                             Con {n_fechas_emision} fechas el error est&aacute;ndar robusto entre fechas (SE cluster) es significativamente mayor que el error ingenuo i.i.d. y la muestra no alcanza las <b>30 fechas m&iacute;nimas de emisi&oacute;n</b> requeridas para declarar significaci&oacute;n estad&iacute;stica ni sacar conclusiones definitivas.
                         </div>
@@ -4051,11 +4051,11 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
                 def _ret_html_c09(v) -> str:
                     if v is None:
                         return ""
-                    color_r = "#3fb984" if v >= 0 else "#e06c65"
+                    color_r = "#4ade80" if v >= 0 else "#f87171"
                     return f'<span style="font-size: 0.75rem; color: {color_r}; font-weight: 600; margin-left: 4px;">({v:+.2f}%)</span>'
 
                 u_lat_lbl = f"+/-{db_pred.UMBRALES_LATERAL.get(hz_sel_key, 0.8):.1f}%" if hz_sel_key != "Todos" else "en rango"
-                nota_c09 = 'style="font-size: 0.72rem; color: #a1a1aa; font-weight: 400;"'
+                nota_c09 = 'style="font-size: 0.72rem; color: #94a3b8; font-weight: 400;"'
 
                 box_base_lateral = f"""
                         <div class="ia-stat-chip slate">
@@ -4089,7 +4089,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
                         {box_base_lateral}
                         {box_signo}
                     </div>
-                    <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 0.72rem; color: #71717a; margin-bottom: 14px;">Muestra: {etiqueta_html}</div>
+                    <div style="font-family: 'Inter', sans-serif; font-size: 0.72rem; color: #64748b; margin-bottom: 14px;">Muestra: {etiqueta_html}</div>
                     """,
                     unsafe_allow_html=True,
                 )
@@ -4166,7 +4166,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
             with c_info:
                 st.markdown(
                     f"""
-                    <div style="font-family: 'IBM Plex Sans', sans-serif; font-size: 0.74rem; color: #71717a; padding-top: 6px;">
+                    <div style="font-family: 'Inter', sans-serif; font-size: 0.74rem; color: #64748b; padding-top: 6px;">
                         Mostrando las últimas <b>{n_res}</b> predicciones resueltas auditadas contra precio real.
                     </div>
                     """,
@@ -4225,7 +4225,7 @@ def _seccion_historial(radar: Optional[pd.DataFrame] = None) -> None:
             st.markdown(
                 f"""
                 <div class="ia-hist-status-strip">
-                    <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#3fb984;box-shadow:0 0 8px #3fb984;margin-right:6px;vertical-align:middle;"></span><b>{n_pend} señales vivas en seguimiento</b> ({hz_tag}) · Se liquidarán automáticamente al precio de cierre al llegar su vencimiento.
+                    <span style="display:inline-block;width:7px;height:7px;border-radius:50%;background:#34d399;box-shadow:0 0 8px #34d399;margin-right:6px;vertical-align:middle;"></span><b>{n_pend} señales vivas en seguimiento</b> ({hz_tag}) · Se liquidarán automáticamente al precio de cierre al llegar su vencimiento.
                 </div>
                 """,
                 unsafe_allow_html=True,
@@ -4508,8 +4508,8 @@ def _render_panel_descriptivo(
             <div class="ia-range-fill" style="width: {min(100.0, max(0.0, pos_rango_num)):.1f}%;"></div>
         </div>
         <div class="ia-range-footer">
-            <span>Control de calidad de datos: <b style="color:#a1a1aa;">{barras_excl}</b> barras anómalas excluidas en 52 semanas.</span>
-            <span>Cierre oficial analizado: <b style="color:#d8a348;">{_fmt_f(m_ext['precio_actual'], '.3f', ' €')}</b></span>
+            <span>Control de calidad de datos: <b style="color:#94a3b8;">{barras_excl}</b> barras anómalas excluidas en 52 semanas.</span>
+            <span>Cierre oficial analizado: <b style="color:#38bdf8;">{_fmt_f(m_ext['precio_actual'], '.3f', ' €')}</b></span>
         </div>
     </div>
     """
@@ -4577,8 +4577,8 @@ def _render_panel_descriptivo(
             <span class="ia-desc-section-num">03</span>
             <span class="ia-desc-section-title">Frecuencia Histórica de Movimientos Observados (Últimas 252 Sesiones)</span>
         </div>
-        <div class="ia-desc-banner" style="border-left-color: #e7bc6a; background: linear-gradient(135deg, rgba(216, 163, 72, 0.06) 0%, rgba(15, 15, 18, 0.75) 100%); border-color: rgba(216, 163, 72, 0.25); margin-bottom: 14px;">
-            <div class="ia-desc-banner-head" style="color: #f3d999;">
+        <div class="ia-desc-banner" style="border-left-color: #818cf8; background: linear-gradient(135deg, rgba(99, 102, 241, 0.06) 0%, rgba(13, 17, 26, 0.75) 100%); border-color: rgba(99, 102, 241, 0.25); margin-bottom: 14px;">
+            <div class="ia-desc-banner-head" style="color: #a5b4fc;">
                 <span>DISTRIBUCIÓN EMPÍRICA OBSERVADA</span>
             </div>
             <div class="ia-desc-banner-body">
@@ -4607,12 +4607,12 @@ def _render_panel_descriptivo(
     for _, row in df_frec.iterrows():
         obs_label = row.get("desc_obs", f"{row['n_observaciones']} barras")
         html_frec += f"""<tr>
-        <td style="font-weight:700; color:#d8a348; font-family: 'IBM Plex Mono', monospace;">{row['horizonte']}</td>
-        <td style="font-family: 'IBM Plex Mono', monospace;">&plusmn;{_fmt_f(row['umbral_pct'], '.1f', '%')}</td>
-        <td style="font-family: 'IBM Plex Mono', monospace; color:#d4d4d8;">{obs_label}</td>
-        <td style="color: #3fb984; font-weight:600; font-family: 'IBM Plex Mono', monospace;">{_fmt_f(row['frec_sube_pct'], '.1f', '%')}</td>
-        <td style="color: #e06c65; font-weight:600; font-family: 'IBM Plex Mono', monospace;">{_fmt_f(row['frec_baja_pct'], '.1f', '%')}</td>
-        <td style="font-weight:700; color:#f4f3ee; font-family: 'IBM Plex Mono', monospace;">{_fmt_f(row['frec_extremo_total_pct'], '.1f', '%')}</td>
+        <td style="font-weight:700; color:#38bdf8; font-family: 'JetBrains Mono', monospace;">{row['horizonte']}</td>
+        <td style="font-family: 'JetBrains Mono', monospace;">&plusmn;{_fmt_f(row['umbral_pct'], '.1f', '%')}</td>
+        <td style="font-family: 'JetBrains Mono', monospace; color:#cbd5e1;">{obs_label}</td>
+        <td style="color: #34d399; font-weight:600; font-family: 'JetBrains Mono', monospace;">{_fmt_f(row['frec_sube_pct'], '.1f', '%')}</td>
+        <td style="color: #f87171; font-weight:600; font-family: 'JetBrains Mono', monospace;">{_fmt_f(row['frec_baja_pct'], '.1f', '%')}</td>
+        <td style="font-weight:700; color:#f1f5f9; font-family: 'JetBrains Mono', monospace;">{_fmt_f(row['frec_extremo_total_pct'], '.1f', '%')}</td>
         <td><span class="tag-badge tag-cyan" style="padding: 2px 8px; font-size: 0.68rem; font-weight:700;">{row['etiqueta']}</span></td>
         </tr>"""
     html_frec += """</tbody></table></div>"""
@@ -4703,11 +4703,11 @@ def _render_panel_descriptivo(
                 ):
                     rv = m_sens.get(k_r)
                     if rv is not None and pd.notna(rv) and np.isfinite(float(rv)):
-                        rc = "#3fb984" if float(rv) >= 0 else "#e06c65"
+                        rc = "#34d399" if float(rv) >= 0 else "#f87171"
                         ret_pills.append(
-                            f'<span style="font-family:\'IBM Plex Mono\',monospace; font-size:0.70rem; '
-                            f'padding:2px 8px; border-radius:999px; background:rgba(16, 16, 20, 0.75); '
-                            f'border:1px solid rgba(161, 161, 170, 0.16); color:#a1a1aa;">'
+                            f'<span style="font-family:\'JetBrains Mono\',monospace; font-size:0.70rem; '
+                            f'padding:2px 8px; border-radius:999px; background:rgba(15,23,42,0.75); '
+                            f'border:1px solid rgba(148,163,184,0.16); color:#94a3b8;">'
                             f'{lbl_r} vs IBEX: <b style="color:{rc};">{float(rv):+.1f}%</b></span>'
                         )
                 pills_rel_html = "".join(ret_pills)
@@ -4715,11 +4715,11 @@ def _render_panel_descriptivo(
                     f"""
                     <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap;
                                 gap:8px; margin:14px 0 8px 0; padding:10px 14px; border-radius:10px;
-                                background:rgba(15, 15, 18, 0.65); border:1px solid rgba(161, 161, 170, 0.12);">
-                        <span style="font-family:'IBM Plex Sans',sans-serif; font-size:0.78rem; font-weight:600; color:#d4d4d8;">
+                                background:rgba(13,17,26,0.65); border:1px solid rgba(148,163,184,0.12);">
+                        <span style="font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; color:#cbd5e1;">
                             Evolución Relativa (Base 100 · {len(idx_rel_1y)} sesiones):
-                            <b style="color:#d8a348;">{empresas_dict.get(ticker_sel, ticker_sel)}</b> vs
-                            <b style="color:#d8a348;">IBEX 35</b>
+                            <b style="color:#38bdf8;">{empresas_dict.get(ticker_sel, ticker_sel)}</b> vs
+                            <b style="color:#f59e0b;">IBEX 35</b>
                         </span>
                         <div style="display:flex; flex-wrap:wrap; gap:6px;">{pills_rel_html}</div>
                     </div>
@@ -4727,7 +4727,7 @@ def _render_panel_descriptivo(
                 )
                 labels_rel = [pd.Timestamp(d).strftime("%d %b %Y") for d in idx_rel_1y]
                 ultimo_norm = float(norm_a.iloc[-1])
-                color_rel = "#3fb984" if ultimo_norm >= float(norm_i.iloc[-1]) else "#e06c65"
+                color_rel = "#38bdf8" if ultimo_norm >= float(norm_i.iloc[-1]) else "#f87171"
                 render_stock_chart(
                     labels=labels_rel,
                     prices=[round(float(x), 2) for x in norm_a.values],
@@ -4746,7 +4746,7 @@ def _render_panel_descriptivo(
                         {
                             "label": "IBEX 35 (Base 100)",
                             "data": [round(float(x), 2) for x in norm_i.values],
-                            "color": "#d8a348",
+                            "color": "#f59e0b",
                             "dash": [5, 4],
                             "width": 1.6,
                         }
@@ -4775,8 +4775,8 @@ def _render_panel_descriptivo(
             <span class="ia-desc-section-num">05</span>
             <span class="ia-desc-section-title">Ratios y Múltiplos Fundamentales Institucionales</span>
         </div>
-        <div style="font-size: 0.74rem; color: #71717a; margin-bottom: 12px; font-family: 'IBM Plex Sans', sans-serif;">
-            Fecha de snapshot en disco: <b style="color:#d8a348;">{fecha_fund}</b> · Fuente: <span style="color:#a1a1aa;">{data_fund.get('_data_source', 'Caché Local')}</span>
+        <div style="font-size: 0.74rem; color: #64748b; margin-bottom: 12px; font-family: 'Inter', sans-serif;">
+            Fecha de snapshot en disco: <b style="color:#38bdf8;">{fecha_fund}</b> · Fuente: <span style="color:#94a3b8;">{data_fund.get('_data_source', 'Caché Local')}</span>
         </div>
         """,
         unsafe_allow_html=True,

@@ -356,18 +356,18 @@ def _es_alerta_prioritaria(aviso: dict) -> bool:
 
 
 def _render_email_html(nombre: str, avisos: list[dict], app_url: str, es_resumen: bool = False) -> str:
-    color_map = {"positiva": "#3fb984", "critica": "#e06c65", "aviso": "#d8a348"}
+    color_map = {"positiva": "#34d399", "critica": "#f87171", "aviso": "#fbbf24"}
     bloques_html = []
     for a in avisos:
-        col = color_map.get(a.get("nivel"), "#d8a348")
+        col = color_map.get(a.get("nivel"), "#38bdf8")
         bloques_html.append(
-            f'<div style="background:#141418;border:1px solid #26262d;border-top:2px solid {col};'
-            f'border-radius:6px;padding:14px 16px;margin-bottom:10px;">'
+            f'<div style="background:#111a2c;border:1px solid #1e293b;border-left:4px solid {col};'
+            f'border-radius:10px;padding:14px 16px;margin-bottom:10px;">'
             f'<div style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;'
             f'color:{col};margin-bottom:4px;">{_html.escape(a["bloque"])}</div>'
-            f'<div style="font-size:15px;font-weight:700;color:#f4f3ee;margin-bottom:4px;">'
+            f'<div style="font-size:15px;font-weight:700;color:#f8fafc;margin-bottom:4px;">'
             f'{_proteger_tickers_html(a["titulo"])}</div>'
-            f'<div style="font-size:13px;color:#d4d4d8;line-height:1.5;">'
+            f'<div style="font-size:13px;color:#cbd5e1;line-height:1.5;">'
             f'{_proteger_tickers_html(a["detalle"])}</div>'
             f'</div>'
         )
@@ -384,23 +384,23 @@ def _render_email_html(nombre: str, avisos: list[dict], app_url: str, es_resumen
     return f"""<!DOCTYPE html>
 <html lang="es">
 <head><meta charset="utf-8"></head>
-<body style="margin:0;padding:24px;background:#09090b;font-family:-apple-system,BlinkMacSystemFont,'IBM Plex Sans','Segoe UI',Arial,sans-serif;color:#e4e3dd;">
-  <div style="max-width:600px;margin:0 auto;background:#0f0f12;border:1px solid #222227;border-top:2px solid #d8a348;border-radius:8px;padding:28px;">
-    <div style="font-size:22px;font-weight:700;color:#f4f3ee;letter-spacing:-0.03em;">StockLab</div>
-    <div style="font-size:11px;color:#d8a348;letter-spacing:0.14em;text-transform:uppercase;margin-bottom:18px;">
+<body style="margin:0;padding:24px;background:#080c15;font-family:Inter,Segoe UI,Arial,sans-serif;color:#eef2f8;">
+  <div style="max-width:600px;margin:0 auto;background:#0f1726;border:1px solid #1e293b;border-radius:16px;padding:28px;">
+    <div style="font-size:22px;font-weight:800;color:#ffffff;letter-spacing:-0.03em;">StockLab</div>
+    <div style="font-size:12px;color:#38bdf8;letter-spacing:0.12em;text-transform:uppercase;margin-bottom:18px;">
       TERMINAL DE INVERSIÓN · ALERTAS
     </div>
-    <p style="font-size:14px;color:#d4d4d8;margin:0 0 18px 0;">
+    <p style="font-size:14px;color:#cbd5e1;margin:0 0 18px 0;">
       Hola {_html.escape(nombre or 'inversor')}, {subtitulo}
     </p>
     {''.join(bloques_html)}
     <div style="margin-top:22px;text-align:center;">
-      <a href="{_html.escape(app_url)}" style="display:inline-block;background:#f4f3ee;color:#09090b;
-         font-weight:700;font-size:14px;text-decoration:none;padding:11px 24px;border-radius:5px;">
-        Abrir mi StockLab →
+      <a href="{_html.escape(app_url)}" style="display:inline-block;background:#38bdf8;color:#080c15;
+         font-weight:700;font-size:14px;text-decoration:none;padding:11px 24px;border-radius:10px;">
+        Abrir mi StockLab
       </a>
     </div>
-    <p style="margin-top:24px;padding-top:14px;border-top:1px solid #222227;font-size:11px;color:#71717a;line-height:1.5;">
+    <p style="margin-top:24px;padding-top:14px;border-top:1px solid #1e293b;font-size:11px;color:#64748b;line-height:1.5;">
       Puedes modificar o desactivar estos avisos en cualquier momento desde <b>Cuenta → Alertas Automáticas</b> dentro de StockLab.<br>
       Aviso informativo: este correo no constituye asesoramiento financiero ni recomendación de inversión.
     </p>
