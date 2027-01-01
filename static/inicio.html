@@ -3,15 +3,18 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>StockLab · Portal de Análisis, Guías y Terminal de la Bolsa Española (IBEX 35 y BME)</title>
+  <title>StockLab · Análisis, Guías y Terminal de la Bolsa Española (IBEX 35 y BME)</title>
   <meta name="description" content="StockLab es el portal independiente y terminal interactivo de análisis bursátil para el IBEX 35 y la Bolsa Española (BME): guías prácticas de fiscalidad IRPF, dividendos, ratios fundamentales, Tasa Tobin, comparativa de brókers y seguimiento de carteras." />
   <link rel="canonical" href="https://stock-lab.app/" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="StockLab · Análisis y Guías de la Bolsa Española (IBEX 35 y BME)" />
   <meta property="og:description" content="Guías educativas rigurosas sobre Bolsa Española, comparativa de brókers y terminal en vivo de 116 cotizadas del BME." />
   <meta property="og:url" content="https://stock-lab.app/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portal.css?v=264" />
   <script>
-    // Puente automático para enlaces de recuperación/magic-link de Supabase con fragmento #access_token
     if (window.location.hash && /access_token=|type=recovery|error_description=/.test(window.location.hash)) {
       window.location.replace('/terminal/' + window.location.hash);
     }
@@ -33,61 +36,6 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231b3b4e'/%3E%3Cstop offset='100%25' stop-color='%230e1e31'/%3E%3C/linearGradient%3E%3ClinearGradient id='b1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a5f3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d8fff8'/%3E%3Cstop offset='100%25' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0.75' y='0.75' width='34.5' height='34.5' rx='9.5' fill='url(%23bg)' stroke='%2338bdf8' stroke-opacity='0.48' stroke-width='1.2'/%3E%3Crect x='8.5' y='20' width='4' height='7.5' rx='1.4' fill='url(%23b1)'/%3E%3Crect x='16' y='14' width='4' height='13.5' rx='1.4' fill='url(%23b2)'/%3E%3Crect x='23.5' y='8' width='4' height='19.5' rx='1.4' fill='url(%23b3)'/%3E%3C/svg%3E" />
-  <style>
-    :root { --bg:#080c15; --surface:rgba(15,23,38,0.88); --surface-soft:rgba(11,17,30,0.72); --border:rgba(148,163,184,0.16); --accent:#38bdf8; --pos:#34d399; --text:#e2e8f0; --muted:#94a3b8; --heading:#f8fafc; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:radial-gradient(ellipse 80% 420px at 50% -12%, rgba(56,189,248,0.14), transparent 72%), var(--bg); color:var(--text); line-height:1.68; padding:24px 16px 56px; }
-    .wrap { max-width:1020px; margin:0 auto; }
-    header.nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-bottom:18px; margin-bottom:32px; border-bottom:1px solid var(--border); }
-    .brand { display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:var(--heading); }
-    .brand svg { width:38px; height:38px; border-radius:10px; flex-shrink:0; box-shadow:0 0 18px -4px rgba(56,189,248,0.45); }
-    .brand-title { font-weight:800; font-size:1.32rem; letter-spacing:-0.03em; display:block; line-height:1.05; }
-    .brand-sub { display:block; font-size:0.62rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
-    .nav-links { display:flex; align-items:center; flex-wrap:wrap; gap:14px; font-size:0.84rem; }
-    .nav-links a { color:#cbd5e1; text-decoration:none; font-weight:500; }
-    .nav-links a:hover, .nav-links a.active { color:#7dd3fc; }
-    .cta-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 22px; border-radius:11px; background:linear-gradient(135deg,#0ea5e9 0%,#3b82f6 52%,#6366f1 100%); border:1px solid rgba(125,211,252,0.55); color:#ffffff !important; font-weight:700; font-size:0.90rem; text-decoration:none; box-shadow:0 10px 26px -8px rgba(14,165,233,0.55); }
-    .cta-primary:hover { filter:brightness(1.06); }
-    .cta-secondary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 20px; border-radius:11px; background:rgba(15,23,38,0.9); border:1px solid rgba(148,163,184,0.28); color:#e2e8f0; font-weight:600; font-size:0.88rem; text-decoration:none; }
-    .cta-secondary:hover { border-color:rgba(56,189,248,0.48); color:#7dd3fc; }
-    .hero { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:38px 32px; margin-bottom:26px; box-shadow:0 24px 60px -24px rgba(0,0,0,0.72); }
-    .pill { display:inline-flex; align-items:center; gap:7px; padding:4px 12px; border-radius:999px; background:rgba(16,185,129,0.10); border:1px solid rgba(52,211,153,0.30); color:#6ee7b7; font-size:0.74rem; font-weight:600; margin-bottom:16px; }
-    h1 { margin:0 0 12px; font-size:2.15rem; line-height:1.15; letter-spacing:-0.035em; color:var(--heading); }
-    h1 span { color:#7dd3fc; }
-    .lead { font-size:0.99rem; color:#cbd5e1; max-width:780px; margin:0 0 22px; }
-    .hero-actions { display:flex; flex-wrap:wrap; gap:12px; align-items:center; }
-    .stats { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:26px; padding-top:22px; border-top:1px solid var(--border); }
-    .stat strong { display:block; font-size:1.25rem; color:var(--heading); letter-spacing:-0.02em; }
-    .stat span { font-size:0.80rem; color:var(--muted); }
-    .section-head { display:flex; justify-content:space-between; align-items:flex-end; flex-wrap:wrap; gap:10px; margin:30px 0 14px; }
-    .section-head h2 { margin:0; font-size:1.35rem; color:var(--heading); letter-spacing:-0.025em; }
-    .section-head span { font-size:0.82rem; color:var(--muted); }
-    .guides-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(290px,1fr)); gap:16px; margin-bottom:26px; }
-    .guide-card { display:flex; flex-direction:column; justify-content:space-between; background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; text-decoration:none; transition:border-color 0.2s, transform 0.2s; }
-    .guide-card:hover { border-color:rgba(56,189,248,0.48); transform:translateY(-2px); }
-    .guide-tag { display:inline-block; align-self:flex-start; font-size:0.69rem; font-weight:700; text-transform:uppercase; letter-spacing:0.08em; padding:3px 9px; border-radius:999px; background:rgba(56,189,248,0.11); color:#7dd3fc; border:1px solid rgba(56,189,248,0.26); margin-bottom:10px; }
-    .guide-card h3 { margin:0 0 8px; font-size:1.05rem; line-height:1.3; color:var(--heading); }
-    .guide-card p { margin:0 0 14px; font-size:0.86rem; color:#9cb0c9; }
-    .guide-more { font-size:0.82rem; font-weight:700; color:#7dd3fc; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:16px; margin-bottom:24px; }
-    .card { background:var(--surface); border:1px solid var(--border); border-radius:16px; padding:22px; }
-    .card h3 { margin:0 0 8px; font-size:1.02rem; color:#7dd3fc; }
-    .card p { margin:0; font-size:0.89rem; color:#cbd5e1; }
-    .section { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:28px; margin-bottom:22px; }
-    .section h2 { margin:0 0 12px; font-size:1.22rem; color:#7dd3fc; letter-spacing:-0.02em; }
-    .section h3 { margin:16px 0 6px; font-size:0.98rem; color:var(--heading); }
-    .section p, .section li { font-size:0.91rem; color:#cbd5e1; }
-    .section ul { padding-left:20px; margin:8px 0 10px; }
-    .section li { margin-bottom:6px; }
-    .faq-item { padding:14px 0; border-bottom:1px solid var(--border); }
-    .faq-item:last-child { border-bottom:none; padding-bottom:0; }
-    .faq-item strong { display:block; color:var(--heading); font-size:0.95rem; margin-bottom:4px; }
-    .faq-item p { margin:0; font-size:0.88rem; color:#9cb0c9; }
-    footer { margin-top:36px; padding-top:20px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; font-size:0.80rem; color:var(--muted); }
-    footer a { color:#7dd3fc; text-decoration:none; }
-    footer a:hover { text-decoration:underline; }
-    @media (max-width:640px) { .hero, .section { padding:24px 18px; } h1 { font-size:1.62rem; } .stats { grid-template-columns:1fr; } }
-  </style>
 
   <meta name="google-adsense-account" content="ca-pub-8214309501209879" />
   <meta name='impact-site-verification' value='c1e6578a-bab7-4f5f-919a-60223353f45c'>
@@ -96,10 +44,10 @@
   <!-- sl-adsense-verify-end -->
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
-      <a class="brand" href="/">
-        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="Logotipo oficial de StockLab">
+  <header class="sl-topbar">
+    <div class="sl-topbar-inner">
+      <a class="sl-brand" href="/">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="StockLab">
           <defs>
             <linearGradient id="sl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b3b4e"/><stop offset="100%" stop-color="#0e1e31"/></linearGradient>
             <linearGradient id="sl-b1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7dd3fc"/><stop offset="100%" stop-color="#38bdf8"/></linearGradient>
@@ -112,185 +60,349 @@
           <rect x="23.5" y="8" width="4" height="19.5" rx="1.4" fill="url(#sl-b3)"/>
         </svg>
         <span>
-          <span class="brand-title">StockLab</span>
-          <span class="brand-sub">Bolsa Española · BME</span>
+          <span class="sl-brand-name">StockLab</span>
+          <span class="sl-brand-sub">Terminal de Inversión</span>
         </span>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
-        <a class="active" href="/">Inicio</a>
+      <nav class="sl-nav" aria-label="Navegación principal">
+        <a class="is-active" href="/">Inicio</a>
         <a href="/guia-bolsa-espanola.html">Guía y Brókers</a>
         <a href="/fiscalidad-bolsa-espana.html">Fiscalidad</a>
         <a href="/dividendos-ibex-35.html">Dividendos</a>
+        <a href="/analisis-fundamental-ratios.html">Análisis</a>
         <a href="/sobre-stocklab.html">Sobre StockLab</a>
-        <a class="cta-primary" href="/terminal/">Abrir Terminal →</a>
       </nav>
-    </header>
+      <div class="sl-topbar-actions">
+        <a class="sl-btn sl-btn-primary" href="/terminal/">Abrir Terminal →</a>
+      </div>
+    </div>
+  </header>
 
-    <main>
-      <section class="hero">
-        <div class="pill">● Portal Educativo y Terminal Cuantitativo · IBEX 35 y Mercado Continuo (BME)</div>
-        <h1>StockLab: <span>análisis riguroso y guías prácticas de la Bolsa Española</span></h1>
-        <p class="lead">
-          <strong>StockLab</strong> combina una biblioteca editorial independiente sobre inversión en España (fiscalidad IRPF,
-          dividendos del IBEX 35, Tasa Tobin, ratios fundamentales y comparativa de brókers) con un <strong>terminal bursátil
-          interactivo</strong> que monitoriza las <strong>116 empresas cotizadas del BME</strong>, carteras reales y simuladas,
-          watchlist con alertas por correo y análisis cuantitativo.
-        </p>
-        <div class="hero-actions">
-          <a class="cta-primary" href="/terminal/">Abrir Terminal StockLab →</a>
-          <a class="cta-secondary" href="/guia-bolsa-espanola.html">Ver Comparativa de Brókers</a>
-          <a class="cta-secondary" href="#guias">Explorar Guías Educativas</a>
+  <main class="sl-home-main">
+    <div class="sl-container">
+      <!-- Hero dividido simétrico -->
+      <section class="sl-hero-grid" aria-label="Presentación de StockLab">
+        <div class="sl-hero-copy">
+          <div>
+            <div class="sl-kicker">Bolsa Española · IBEX 35 y Mercado Continuo</div>
+            <h1>Análisis bursátil y guías técnicas sobre el mercado español</h1>
+            <p class="sl-hero-lead">
+              <strong>StockLab</strong> reúne en una misma plataforma independiente una biblioteca editorial
+              sobre inversión en España —fiscalidad IRPF, dividendos, Tasa Tobin, valoración fundamental y brókers—
+              junto a un <strong>terminal cuantitativo en vivo</strong> que cubre las 116 cotizadas de Bolsas y
+              Mercados Españoles (BME).
+            </p>
+          </div>
+          <div class="sl-hero-actions">
+            <a class="sl-btn sl-btn-primary sl-btn-lg" href="/terminal/">Abrir Terminal StockLab →</a>
+            <a class="sl-btn sl-btn-accent sl-btn-lg" href="/guia-bolsa-espanola.html">Comparativa de Brókers</a>
+            <a class="sl-btn sl-btn-ghost sl-btn-lg" href="#biblioteca">Ver Guías</a>
+          </div>
         </div>
-        <div class="stats">
-          <div class="stat">
-            <strong>116 cotizadas BME</strong>
-            <span>Cobertura unificada del IBEX 35 y Mercado Continuo español</span>
+
+        <aside class="sl-telemetry" aria-label="Especificaciones del mercado BME">
+          <div>
+            <div class="sl-telemetry-head">
+              <span class="sl-telemetry-title">Cobertura · BME SIBE</span>
+              <span class="sl-badge-subtle">ESPAÑA</span>
+            </div>
+            <ul class="sl-kv-list">
+              <li><span class="sl-kv-label">Universo monitorizado</span><span class="sl-kv-val">116 cotizadas (.MC)</span></li>
+              <li><span class="sl-kv-label">Composición</span><span class="sl-kv-val">IBEX 35 + 81 Continuo</span></li>
+              <li><span class="sl-kv-label">Sesión continua</span><span class="sl-kv-val">09:00 – 17:30 CET</span></li>
+              <li><span class="sl-kv-label">Subasta apertura / cierre</span><span class="sl-kv-val">08:30 · 17:30 CET</span></li>
+              <li><span class="sl-kv-label">Impuesto ITF (Tasa Tobin)</span><span class="sl-kv-val">0,20 % (&gt; 1.000 M€)</span></li>
+            </ul>
           </div>
-          <div class="stat">
-            <strong>6 Guías Prácticas</strong>
-            <span>Fiscalidad española, dividendos, ratios, Tasa Tobin y gestión del riesgo</span>
+          <div class="sl-telemetry-foot">
+            <span>Modo Invitado sin registro</span>
+            <a href="/terminal/">Entrar al panel →</a>
           </div>
-          <div class="stat">
-            <strong>Gratis y Sin Registro</strong>
-            <span>Explora en Modo Invitado o guarda tu cartera cifrada con alertas 24/7</span>
-          </div>
+        </aside>
+      </section>
+
+      <!-- Banda de 3 KPIs simétricos (alineados con vista Empresas) -->
+      <section class="sl-kpi-strip" aria-label="Cifras principales de StockLab">
+        <div class="sl-kpi">
+          <div class="sl-kpi-num">116</div>
+          <div class="sl-kpi-label">Empresas en seguimiento</div>
+          <div class="sl-kpi-desc">IBEX 35 y Mercado Continuo con ficha fundamental y técnica unificada</div>
+        </div>
+        <div class="sl-kpi is-amber">
+          <div class="sl-kpi-num">06</div>
+          <div class="sl-kpi-label">Guías editoriales BME</div>
+          <div class="sl-kpi-desc">Fiscalidad IRPF, dividendos, ratios, Tasa Tobin, órdenes y brókers</div>
+        </div>
+        <div class="sl-kpi is-emerald">
+          <div class="sl-kpi-num">0 €</div>
+          <div class="sl-kpi-label">Acceso libre y alertas</div>
+          <div class="sl-kpi-desc">Lectura abierta, cartera simulada y cuenta privada cifrada RGPD</div>
         </div>
       </section>
 
-      <div class="section-head" id="guias">
-        <h2>Biblioteca Editorial sobre la Bolsa Española</h2>
-        <span>Guías originales, prácticas y actualizadas para inversores particulares en España</span>
+      <!-- Biblioteca Editorial (Grid 3x2 simétrico) -->
+      <div class="sl-section-head" id="biblioteca">
+        <h2 class="sl-section-title">Biblioteca Editorial sobre la Bolsa Española</h2>
+        <span class="sl-section-sub">Seis guías técnicas originales redactadas para inversores particulares en España</span>
       </div>
 
-      <section class="guides-grid" aria-label="Guías educativas de StockLab">
-        <a class="guide-card" href="/guia-bolsa-espanola.html">
+      <section class="sl-guides-grid" aria-label="Guías educativas de StockLab">
+        <a class="sl-guide-card" href="/guia-bolsa-espanola.html">
           <div>
-            <span class="guide-tag">Guía Esencial · Brókers</span>
+            <div class="sl-guide-top">
+              <span class="sl-guide-num">01</span>
+              <span class="sl-guide-cat">Brókers · BME</span>
+            </div>
             <h3>Cómo analizar la Bolsa Española y elegir bróker sin comisiones ocultas</h3>
-            <p>Estructura del IBEX 35 y el BME, indicadores técnicos y fundamentales esenciales, y tabla comparativa transparente de XTB, Trade Republic, MyInvestor, DEGIRO, IBKR y Openbank.</p>
+            <p>Estructura del IBEX 35 y Mercado Continuo, metodología de scoring y tabla transparente de XTB, Trade Republic, MyInvestor, DEGIRO, IBKR y Openbank.</p>
           </div>
-          <span class="guide-more">Leer guía completa →</span>
+          <div class="sl-guide-foot">
+            <span class="sl-guide-time">9 min lectura</span>
+            <span class="sl-guide-cta">Leer guía →</span>
+          </div>
         </a>
 
-        <a class="guide-card" href="/fiscalidad-bolsa-espana.html">
+        <a class="sl-guide-card" href="/fiscalidad-bolsa-espana.html">
           <div>
-            <span class="guide-tag">Fiscalidad · IRPF España</span>
-            <h3>Fiscalidad de Acciones y Dividendos en España: FIFO y Regla de los 2 Meses</h3>
-            <p>Tramos de la base del ahorro (19 %–30 %), cálculo exacto con el método FIFO, compensación de pérdidas con dividendos (25 %), regla antiaplicación de 61 días y Modelo 720.</p>
+            <div class="sl-guide-top">
+              <span class="sl-guide-num">02</span>
+              <span class="sl-guide-cat">Fiscalidad · IRPF</span>
+            </div>
+            <h3>Fiscalidad de acciones y dividendos en España: FIFO y regla de 2 meses</h3>
+            <p>Tramos de la base del ahorro (19 %–30 %), método FIFO obligatorio, compensación de pérdidas con dividendos (25 %), regla de 61 días y Modelo 720.</p>
           </div>
-          <span class="guide-more">Leer guía fiscal →</span>
+          <div class="sl-guide-foot">
+            <span class="sl-guide-time">8 min lectura</span>
+            <span class="sl-guide-cta">Leer guía →</span>
+          </div>
         </a>
 
-        <a class="guide-card" href="/dividendos-ibex-35.html">
+        <a class="sl-guide-card" href="/dividendos-ibex-35.html">
           <div>
-            <span class="guide-tag">Rentas · IBEX 35</span>
-            <h3>Guía de Dividendos en la Bolsa Española: Fechas Ex-Dividend, Payout y Scrip</h3>
-            <p>Cómo funcionan las 4 fechas clave, por qué descuenta la cotización en apertura, efectivo frente a scrip dividend, cobertura por flujo de caja libre y cómo evitar yield traps.</p>
+            <div class="sl-guide-top">
+              <span class="sl-guide-num">03</span>
+              <span class="sl-guide-cat">Rentas · IBEX 35</span>
+            </div>
+            <h3>Guía de dividendos en el IBEX 35: fechas ex-dividend, payout y scrip</h3>
+            <p>Las cuatro fechas clave de liquidación, descuento en apertura, efectivo frente a scrip dividend, cobertura por flujo de caja libre y trampas de dividendo.</p>
           </div>
-          <span class="guide-more">Leer guía de dividendos →</span>
+          <div class="sl-guide-foot">
+            <span class="sl-guide-time">8 min lectura</span>
+            <span class="sl-guide-cta">Leer guía →</span>
+          </div>
         </a>
 
-        <a class="guide-card" href="/analisis-fundamental-ratios.html">
+        <a class="sl-guide-card" href="/analisis-fundamental-ratios.html">
           <div>
-            <span class="guide-tag">Valoración · Ratios</span>
-            <h3>Cómo analizar una empresa española: PER, EV/EBITDA, ROE, Deuda y Señales</h3>
-            <p>Aprende a interpretar múltiplos sin confundir bancos con eléctricas ni cíclicas, evalúa la solidez del balance y combina fundamentales con SMA, RSI y Fuerza Relativa.</p>
+            <div class="sl-guide-top">
+              <span class="sl-guide-num">04</span>
+              <span class="sl-guide-cat">Fundamentales</span>
+            </div>
+            <h3>Cómo analizar una empresa española: PER, EV/EBITDA, ROE y señales</h3>
+            <p>Interpretación práctica de múltiplos según sector (banca, eléctricas, consumo, cíclicas y SOCIMIs), salud del balance y filtro técnico SMA, RSI y RS.</p>
           </div>
-          <span class="guide-more">Leer guía de análisis →</span>
+          <div class="sl-guide-foot">
+            <span class="sl-guide-time">9 min lectura</span>
+            <span class="sl-guide-cta">Leer guía →</span>
+          </div>
         </a>
 
-        <a class="guide-card" href="/tasa-tobin-espana.html">
+        <a class="sl-guide-card" href="/tasa-tobin-espana.html">
           <div>
-            <span class="guide-tag">Costes Reales · ITF</span>
-            <h3>Tasa Tobin en España (0,20 %): Empresas Sujetas, Exenciones y Break-Even</h3>
-            <p>Qué acciones españolas (&gt; 1.000 M€) pagan el Impuesto sobre Transacciones Financieras, qué operaciones están exentas y cuánto necesitas ganar para empatar tras costes.</p>
+            <div class="sl-guide-top">
+              <span class="sl-guide-num">05</span>
+              <span class="sl-guide-cat">Costes · ITF</span>
+            </div>
+            <h3>Tasa Tobin en España (0,20 %): empresas sujetas, exenciones y break-even</h3>
+            <p>Criterio oficial de 1.000 M€ de capitalización, operaciones exentas, impacto real en euros según bróker y deducción en el valor de adquisición del IRPF.</p>
           </div>
-          <span class="guide-more">Leer guía Tasa Tobin →</span>
+          <div class="sl-guide-foot">
+            <span class="sl-guide-time">6 min lectura</span>
+            <span class="sl-guide-cta">Leer guía →</span>
+          </div>
         </a>
 
-        <a class="guide-card" href="/ordenes-y-gestion-riesgo.html">
+        <a class="sl-guide-card" href="/ordenes-y-gestion-riesgo.html">
           <div>
-            <span class="guide-tag">Ejecución · Riesgo</span>
-            <h3>Órdenes en Bolsa y Gestión del Riesgo: Limitadas, Stop-Loss y Trailing Stop</h3>
-            <p>Horarios y subastas del BME (08:30–17:35), cuándo evitar órdenes a mercado, cómo situar un stop-loss según volatilidad (ATR) y cómo dimensionar posiciones con liquidez.</p>
+            <div class="sl-guide-top">
+              <span class="sl-guide-num">06</span>
+              <span class="sl-guide-cat">Ejecución · Riesgo</span>
+            </div>
+            <h3>Órdenes en Bolsa y gestión del riesgo: limitadas, stop-loss y trailing</h3>
+            <p>Subastas de apertura y cierre del BME, diferencias entre orden a mercado y limitada, stop-loss calibrado por volatilidad (ATR) y tamaño de posición.</p>
           </div>
-          <span class="guide-more">Leer guía de órdenes →</span>
+          <div class="sl-guide-foot">
+            <span class="sl-guide-time">8 min lectura</span>
+            <span class="sl-guide-cta">Leer guía →</span>
+          </div>
         </a>
       </section>
 
-      <article class="section">
-        <h2>Entender el mercado español: IBEX 35 y Mercado Continuo (BME)</h2>
-        <p>
-          <strong>Bolsas y Mercados Españoles (BME)</strong> centraliza la negociación de la renta variable cotizada en España a
-          través del Sistema de Interconexión Bursátil Español (SIBE), uniendo las bolsas de Madrid, Barcelona, Bilbao y Valencia
-          en un único libro de órdenes electrónico. Dentro de este universo destacan dos grandes niveles:
-        </p>
-        <ul>
-          <li><strong>IBEX 35:</strong> el índice selectivo de referencia de la economía española, compuesto por los 35 valores más líquidos y de mayor capitalización ajustada por capital flotante. Concentra compañías líderes globales en banca, energía renovable, moda, infraestructuras y turismo.</li>
-          <li><strong>Mercado Continuo (81 empresas adicionales en StockLab):</strong> abarca medianas y pequeñas cotizadas (<em>mid &amp; small caps</em>) de sectores industriales, farmacéuticos, inmobiliarios, tecnológicos y alimentación que a menudo pasan desapercibidas para el gran público y en muchos casos quedan exentas de la Tasa Tobin por capitalizar por debajo de 1.000 M€.</li>
-        </ul>
-        <p>
-          El enfoque de StockLab consiste en analizar ambos universos bajo criterios homogéneos: <strong>calidad fundamental</strong>,
-          <strong>oportunidad relativa</strong>, <strong>tendencia técnica</strong> y <strong>control estricto de costes reales</strong>
-          (comisiones, Tasa Tobin y retenciones fiscales).
-        </p>
-      </article>
-
-      <div class="section-head">
-        <h2>Qué incluye el Terminal Interactivo StockLab</h2>
-        <span>Accesible en <a href="/terminal/" style="color:#7dd3fc;text-decoration:none;">stock-lab.app/terminal/</a> desde ordenador y móvil</span>
+      <!-- Panorama del Mercado Español -->
+      <div class="sl-section-head">
+        <h2 class="sl-section-title">Estructura de la Bolsa Española (BME)</h2>
+        <span class="sl-section-sub">Contexto institucional del mercado cubierto por StockLab</span>
       </div>
 
-      <section class="grid-2" aria-label="Funcionalidades del terminal StockLab">
-        <article class="card">
-          <h3>Dashboard y Pulso del BME</h3>
-          <p>Resumen ejecutivo de cada sesión: evolución intradía del IBEX 35, amplitud del mercado (valores al alza vs a la baja), líderes de calidad y agenda corporativa de próximos dividendos y resultados.</p>
+      <article class="sl-panel">
+        <p style="margin:0 0 12px;font-size:0.93rem;">
+          <strong>Bolsas y Mercados Españoles (BME)</strong> integra la negociación electrónica de las bolsas de Madrid,
+          Barcelona, Bilbao y Valencia mediante el Sistema de Interconexión Bursátil Español (SIBE), unificando liquidez
+          y formación de precios en un único libro de órdenes. Dentro del parqué español conviven dos segmentos con
+          dinámicas muy diferenciadas que conviene evaluar con reglas homogéneas:
+        </p>
+        <div class="sl-mini-grid">
+          <div class="sl-mini-card">
+            <strong>IBEX 35 (35 valores de gran capitalización)</strong>
+            <p>Índice de referencia de la economía española ponderado por capitalización ajustada por capital flotante. Concentra entidades financieras, eléctricas, infraestructuras, moda y turismo con alta liquidez diaria y amplia cobertura institucional.</p>
+          </div>
+          <div class="sl-mini-card">
+            <strong>Mercado Continuo (81 empresas adicionales)</strong>
+            <p>Mediana y pequeña capitalización (<em>mid &amp; small caps</em>) de sectores industriales, farmacéuticos, inmobiliarios y tecnológicos. Suelen presentar horquillas más amplias y, cuando capitalizan bajo 1.000 M€, quedan exentas de la Tasa Tobin.</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- Módulos del Terminal (2x2 simétrico) -->
+      <div class="sl-section-head">
+        <h2 class="sl-section-title">Módulos del Terminal StockLab</h2>
+        <span class="sl-section-sub">Disponible en <a href="/terminal/">stock-lab.app/terminal/</a> desde escritorio y móvil</span>
+      </div>
+
+      <section class="sl-grid-2" aria-label="Funcionalidades del terminal">
+        <article class="sl-feature-card">
+          <div class="sl-feature-head">
+            <span class="sl-feature-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            </span>
+            <h3>Dashboard y Pulso del Mercado</h3>
+          </div>
+          <p>Resumen diario del IBEX 35, amplitud real de las 116 empresas (subidas frente a caídas), alertas activas sobre tus posiciones y agenda corporativa de próximos dividendos y resultados.</p>
         </article>
-        <article class="card">
-          <h3>Fichas de 116 Empresas y Ranking</h3>
-          <p>Gráficos interactivos con medias móviles (SMA 20/50), Índice de Salud Fundamental, titulares recientes con análisis de sentimiento y ranking cuantitativo filtrable y exportable en CSV.</p>
+
+        <article class="sl-feature-card">
+          <div class="sl-feature-head">
+            <span class="sl-feature-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/></svg>
+            </span>
+            <h3>Catálogo de 116 Empresas y Ranking</h3>
+          </div>
+          <p>Gráficos interactivos con medias móviles (SMA 20/50), Índice de Salud Fundamental adaptado a banca y empresas estándar, titulares recientes con sentimiento y ranking exportable en CSV.</p>
         </article>
-        <article class="card">
-          <h3>Cartera Real y Cartera Simulada</h3>
-          <p>Registra tus compras, ventas, comisiones y dividendos netos o ensaya tu estrategia con capital virtual sin arriesgar un solo euro, controlando liquidez y rentabilidad neta real.</p>
+
+        <article class="sl-feature-card">
+          <div class="sl-feature-head">
+            <span class="sl-feature-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 12V7H5a2 2 0 0 1 0-4h14v4"/><path d="M3 5v14a2 2 0 0 0 2 2h16v-5"/><path d="M18 12a2 2 0 0 0 0 4h4v-4Z"/></svg>
+            </span>
+            <h3>Cartera Real y Cartera Simulada</h3>
+          </div>
+          <p>Libro contable completo con control de liquidez, comisiones de bróker, Tasa Tobin y dividendos netos. Practica estrategias en modo simulado antes de operar con capital real.</p>
         </article>
-        <article class="card">
-          <h3>Watchlist, Alertas por Correo e IA</h3>
-          <p>Fija precios objetivo en caída o en ruptura, recibe avisos automáticos en tu correo cuando el mercado toque tus niveles y consulta el asistente analítico impulsado por Gemini.</p>
+
+        <article class="sl-feature-card">
+          <div class="sl-feature-head">
+            <span class="sl-feature-icon" aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
+            </span>
+            <h3>Watchlist, Alertas por Correo y Panel IA</h3>
+          </div>
+          <p>Define precios objetivo en caída o ruptura con avisos automáticos por correo electrónico y consulta estadísticas descriptivas de riesgo, volatilidad y correlación frente al IBEX 35.</p>
         </article>
       </section>
 
-      <article class="section" id="faq">
-        <h2>Preguntas frecuentes sobre StockLab</h2>
-        <div class="faq-item">
-          <strong>¿Es necesario registrarse para usar StockLab?</strong>
-          <p>No. Todas las guías educativas son 100 % abiertas y el terminal dispone de un <strong>Modo Invitado gratuito</strong> para consultar el Dashboard, las 116 empresas del BME, el Ranking y el análisis cuantitativo sin facilitar datos personales.</p>
-        </div>
-        <div class="faq-item">
-          <strong>¿Qué permisos solicita el inicio de sesión opcional con Google?</strong>
-          <p>Únicamente los permisos básicos de identidad (<code>openid</code>, <code>email</code> y <code>profile</code>) para aislar tu espacio privado (Cartera, Watchlist y alertas). StockLab nunca accede a tu Gmail, Drive ni contactos, y puedes borrar todos tus datos en un clic conforme al RGPD.</p>
-        </div>
-        <div class="faq-item">
-          <strong>¿StockLab es un bróker o presta asesoramiento financiero?</strong>
-          <p>No. StockLab es una plataforma independiente de información, análisis y educación financiera. No ejecutamos órdenes reales ni ofrecemos recomendaciones personalizadas de inversión; consulta siempre nuestra página <a href="/sobre-stocklab.html" style="color:#7dd3fc;">Sobre StockLab y Metodología</a> y las <a href="/condiciones.html" style="color:#7dd3fc;">Condiciones de Uso</a>.</p>
-        </div>
-        <div class="faq-item">
-          <strong>¿De dónde proceden las cotizaciones y ratios mostrados?</strong>
-          <p>Los precios, volúmenes, históricos de dividendos y métricas fundamentales proceden de proveedores públicos de datos financieros para el mercado español (<code>.MC</code>) y se contrastan de forma continua con chequeos automáticos de integridad.</p>
-        </div>
-      </article>
-    </main>
+      <!-- Preguntas frecuentes -->
+      <div class="sl-section-head" id="faq">
+        <h2 class="sl-section-title">Preguntas Frecuentes</h2>
+        <span class="sl-section-sub">Transparencia sobre acceso, privacidad y fuentes de datos</span>
+      </div>
 
-    <footer>
-      <span><strong>StockLab</strong> · Plataforma independiente de análisis y educación financiera · Contacto: <a href="mailto:rubenda340@gmail.com">rubenda340@gmail.com</a></span>
-      <span>
-        <a href="/sobre-stocklab.html">Sobre StockLab</a> ·
-        <a href="/guia-bolsa-espanola.html">Guía y Brókers</a> ·
-        <a href="/privacidad.html">Privacidad</a> ·
-        <a href="/condiciones.html">Condiciones</a> ·
-        <a href="/terminal/">Abrir Terminal</a>
-      </span>
-    </footer>
-  </div>
+      <section class="sl-faq-list" aria-label="Preguntas frecuentes">
+        <details open>
+          <summary>¿Es necesario crear cuenta para utilizar StockLab?</summary>
+          <div class="sl-faq-body">
+            No. Todas las guías educativas son públicas y el terminal incluye un <strong>Modo Invitado gratuito</strong>
+            que permite consultar el Dashboard, las 116 fichas de empresas, el Ranking y el panel cuantitativo sin
+            facilitar ningún dato personal. Solo necesitas cuenta si deseas guardar tu Cartera, tu Watchlist y recibir
+            alertas personalizadas por correo.
+          </div>
+        </details>
+        <details>
+          <summary>¿Qué permisos solicita el inicio de sesión opcional con Google?</summary>
+          <div class="sl-faq-body">
+            Solicitamos exclusivamente los permisos básicos de identidad (<code>openid</code>, <code>email</code> y
+            <code>profile</code>) para aislar tu espacio privado mediante políticas de seguridad por fila (RLS).
+            StockLab nunca accede a tu Gmail, Drive ni contactos, y puedes eliminar todos tus datos en cualquier momento
+            conforme al RGPD desde <em>Mi Cuenta y Alertas</em>.
+          </div>
+        </details>
+        <details>
+          <summary>¿StockLab es un bróker o presta asesoramiento financiero?</summary>
+          <div class="sl-faq-body">
+            No. StockLab es una plataforma independiente de información, análisis cuantitativo y educación financiera.
+            No intermediamos órdenes ni ofrecemos recomendaciones personalizadas de compra o venta. Consulta nuestra
+            página <a href="/sobre-stocklab.html">Sobre StockLab y Metodología</a> y las
+            <a href="/condiciones.html">Condiciones de Uso</a>.
+          </div>
+        </details>
+        <details>
+          <summary>¿De dónde proceden las cotizaciones, ratios y calendarios corporativos?</summary>
+          <div class="sl-faq-body">
+            Las series de precios, volúmenes, dividendos históricos y ratios fundamentales proceden de proveedores
+            públicos de datos de mercado para el parqué español (<code>.MC</code>) y pasan controles automatizados de
+            consistencia para detectar valores atípicos o saltos por ajustes corporativos.
+          </div>
+        </details>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sl-footer">
+    <div class="sl-footer-inner">
+      <div class="sl-footer-col">
+        <a class="sl-brand" href="/">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="StockLab">
+            <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.5" fill="#10253a" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.2"/>
+            <rect x="8.5" y="20" width="4" height="7.5" rx="1.4" fill="#38bdf8"/>
+            <rect x="16" y="14" width="4" height="13.5" rx="1.4" fill="#7dd3fc"/>
+            <rect x="23.5" y="8" width="4" height="19.5" rx="1.4" fill="#a5f3fc"/>
+          </svg>
+          <span>
+            <span class="sl-brand-name">StockLab</span>
+            <span class="sl-brand-sub">Terminal de Inversión</span>
+          </span>
+        </a>
+        <p>
+          Plataforma independiente de análisis bursátil y divulgación financiera centrada en la Bolsa Española (BME).
+          Contenido estrictamente informativo y educativo; no constituye asesoramiento financiero.
+        </p>
+      </div>
+      <div class="sl-footer-col">
+        <h4>Biblioteca BME</h4>
+        <ul class="sl-footer-links">
+          <li><a href="/guia-bolsa-espanola.html">Guía Bolsa y Brókers</a></li>
+          <li><a href="/fiscalidad-bolsa-espana.html">Fiscalidad IRPF y FIFO</a></li>
+          <li><a href="/dividendos-ibex-35.html">Dividendos IBEX 35</a></li>
+          <li><a href="/analisis-fundamental-ratios.html">Análisis Fundamental y Técnico</a></li>
+          <li><a href="/tasa-tobin-espana.html">Tasa Tobin (ITF 0,20 %)</a></li>
+          <li><a href="/ordenes-y-gestion-riesgo.html">Órdenes y Gestión del Riesgo</a></li>
+        </ul>
+      </div>
+      <div class="sl-footer-col">
+        <h4>Plataforma y Legal</h4>
+        <ul class="sl-footer-links">
+          <li><a href="/terminal/">Abrir Terminal Bursátil</a></li>
+          <li><a href="/sobre-stocklab.html">Sobre StockLab y Contacto</a></li>
+          <li><a href="/privacidad.html">Política de Privacidad (RGPD)</a></li>
+          <li><a href="/condiciones.html">Condiciones de Uso</a></li>
+          <li><a href="mailto:rubenda340@gmail.com">rubenda340@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sl-footer-bottom">
+      <span>© 2026–2027 StockLab · Bolsa Española (BME) · Proyecto independiente</span>
+      <span>Los datos mostrados tienen carácter divulgativo y pueden presentar retrasos de mercado.</span>
+    </div>
+  </footer>
 </body>
 </html>

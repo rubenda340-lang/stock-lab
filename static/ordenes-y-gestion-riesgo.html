@@ -8,8 +8,11 @@
   <link rel="canonical" href="https://stock-lab.app/ordenes-y-gestion-riesgo.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Tipos de Órdenes en Bolsa y Gestión del Riesgo en el BME" />
-  <meta property="og:description" content="Horarios y subastas de Bolsa de Madrid, órdenes limitadas, stop-loss, trailing stop y dimensionamiento de cartera." />
   <meta property="og:url" content="https://stock-lab.app/ordenes-y-gestion-riesgo.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portal.css?v=264" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,54 +26,6 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231b3b4e'/%3E%3Cstop offset='100%25' stop-color='%230e1e31'/%3E%3C/linearGradient%3E%3ClinearGradient id='b1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a5f3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d8fff8'/%3E%3Cstop offset='100%25' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0.75' y='0.75' width='34.5' height='34.5' rx='9.5' fill='url(%23bg)' stroke='%2338bdf8' stroke-opacity='0.48' stroke-width='1.2'/%3E%3Crect x='8.5' y='20' width='4' height='7.5' rx='1.4' fill='url(%23b1)'/%3E%3Crect x='16' y='14' width='4' height='13.5' rx='1.4' fill='url(%23b2)'/%3E%3Crect x='23.5' y='8' width='4' height='19.5' rx='1.4' fill='url(%23b3)'/%3E%3C/svg%3E" />
-  <style>
-    :root { --bg:#080c15; --surface:rgba(15,23,38,0.88); --surface-soft:rgba(11,17,30,0.72); --border:rgba(148,163,184,0.16); --accent:#38bdf8; --pos:#34d399; --warn:#fbbf24; --text:#e2e8f0; --muted:#94a3b8; --heading:#f8fafc; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:radial-gradient(ellipse 80% 420px at 50% -12%, rgba(56,189,248,0.14), transparent 72%), var(--bg); color:var(--text); line-height:1.7; padding:24px 16px 56px; }
-    .wrap { max-width:980px; margin:0 auto; }
-    header.nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-bottom:18px; margin-bottom:28px; border-bottom:1px solid var(--border); }
-    .brand { display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:var(--heading); }
-    .brand svg { width:36px; height:36px; border-radius:10px; flex-shrink:0; }
-    .brand-title { font-weight:800; font-size:1.26rem; letter-spacing:-0.03em; display:block; line-height:1.05; }
-    .brand-sub { display:block; font-size:0.60rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
-    .nav-links { display:flex; align-items:center; flex-wrap:wrap; gap:14px; font-size:0.84rem; }
-    .nav-links a { color:#cbd5e1; text-decoration:none; font-weight:500; }
-    .nav-links a:hover, .nav-links a.active { color:#7dd3fc; }
-    .cta-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius:10px; background:linear-gradient(135deg,#0ea5e9 0%,#3b82f6 52%,#6366f1 100%); border:1px solid rgba(125,211,252,0.55); color:#ffffff !important; font-weight:700; font-size:0.86rem; text-decoration:none; }
-    .crumb { font-size:0.78rem; color:var(--muted); margin-bottom:14px; }
-    .crumb a { color:#7dd3fc; text-decoration:none; }
-    .hero { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:34px 30px; margin-bottom:22px; box-shadow:0 24px 60px -24px rgba(0,0,0,0.72); }
-    .pill { display:inline-flex; align-items:center; gap:7px; padding:4px 12px; border-radius:999px; background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.30); color:#7dd3fc; font-size:0.74rem; font-weight:600; margin-bottom:14px; }
-    h1 { margin:0 0 10px; font-size:2.0rem; line-height:1.18; color:var(--heading); letter-spacing:-0.035em; }
-    .meta-row { font-size:0.80rem; color:var(--muted); margin-bottom:14px; }
-    .lead { font-size:0.97rem; color:#cbd5e1; margin:0 0 16px; }
-    .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-    .toc a { padding:6px 12px; border-radius:999px; font-size:0.79rem; font-weight:600; background:var(--surface-soft); border:1px solid var(--border); color:#cbd5e1; text-decoration:none; }
-    .toc a:hover { border-color:rgba(56,189,248,0.45); color:#7dd3fc; }
-    article.section { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:28px; margin-bottom:20px; }
-    article.section h2 { margin:0 0 12px; font-size:1.26rem; color:#7dd3fc; letter-spacing:-0.02em; }
-    p, li { font-size:0.93rem; color:#cbd5e1; }
-    ul, ol { padding-left:20px; margin:8px 0 12px; }
-    li { margin-bottom:6px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:12px; }
-    .mini-card { background:var(--surface-soft); border:1px solid var(--border); border-radius:13px; padding:16px 18px; }
-    .mini-card strong { color:var(--heading); display:block; margin-bottom:5px; font-size:0.94rem; }
-    .mini-card p { margin:0; font-size:0.86rem; color:#9cb0c9; }
-    .table-wrap { overflow-x:auto; margin-top:14px; border-radius:12px; border:1px solid var(--border); }
-    table { width:100%; border-collapse:collapse; min-width:560px; font-size:0.87rem; }
-    th, td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--border); }
-    th { background:rgba(11,17,30,0.92); color:#7dd3fc; font-weight:700; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; }
-    tr:last-child td { border-bottom:none; }
-    .example-box { background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.24); border-radius:14px; padding:16px 20px; margin:14px 0; }
-    .related-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:14px; }
-    .rel-card { display:block; background:var(--surface-soft); border:1px solid var(--border); border-radius:13px; padding:16px 18px; text-decoration:none; }
-    .rel-card:hover { border-color:rgba(56,189,248,0.45); }
-    .rel-card strong { display:block; color:var(--heading); font-size:0.93rem; margin-bottom:4px; }
-    .rel-card span { color:var(--muted); font-size:0.82rem; }
-    footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.80rem; color:var(--muted); }
-    footer a { color:#7dd3fc; text-decoration:none; }
-    @media (max-width:640px) { .hero, article.section { padding:22px 18px; } h1 { font-size:1.55rem; } }
-  </style>
 
   <meta name="google-adsense-account" content="ca-pub-8214309501209879" />
   <meta name='impact-site-verification' value='c1e6578a-bab7-4f5f-919a-60223353f45c'>
@@ -79,9 +34,9 @@
   <!-- sl-adsense-verify-end -->
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
-      <a class="brand" href="/">
+  <header class="sl-topbar">
+    <div class="sl-topbar-inner">
+      <a class="sl-brand" href="/">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="StockLab">
           <defs>
             <linearGradient id="sl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b3b4e"/><stop offset="100%" stop-color="#0e1e31"/></linearGradient>
@@ -94,176 +49,234 @@
           <rect x="16" y="14" width="4" height="13.5" rx="1.4" fill="url(#sl-b2)"/>
           <rect x="23.5" y="8" width="4" height="19.5" rx="1.4" fill="url(#sl-b3)"/>
         </svg>
-        <span><span class="brand-title">StockLab</span><span class="brand-sub">Bolsa Española · BME</span></span>
+        <span><span class="sl-brand-name">StockLab</span><span class="sl-brand-sub">Terminal de Inversión</span></span>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
+      <nav class="sl-nav" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/guia-bolsa-espanola.html">Guía y Brókers</a>
         <a href="/fiscalidad-bolsa-espana.html">Fiscalidad</a>
         <a href="/dividendos-ibex-35.html">Dividendos</a>
+        <a class="is-active" href="/analisis-fundamental-ratios.html">Análisis</a>
         <a href="/sobre-stocklab.html">Sobre StockLab</a>
-        <a class="cta-primary" href="/terminal/">Abrir Terminal →</a>
       </nav>
-    </header>
+      <div class="sl-topbar-actions">
+        <a class="sl-btn sl-btn-primary" href="/terminal/">Abrir Terminal →</a>
+      </div>
+    </div>
+  </header>
 
-    <div class="crumb"><a href="/">Inicio</a> › Guías Educativas › Órdenes y Gestión del Riesgo</div>
+  <main class="sl-doc-main">
+    <div class="sl-container">
+      <div class="sl-crumb"><a href="/">Inicio</a> <span>/</span> <span>Guías BME</span> <span>/</span> <span>Órdenes y Gestión del Riesgo</span></div>
 
-    <main>
-      <section class="hero">
-        <div class="pill">Ejecución y Disciplina · Horario BME y Control de Riesgo</div>
+      <section class="sl-doc-hero">
+        <div class="sl-kicker">Guía 06 · Ejecución y Disciplina · Horario BME y Control de Riesgo</div>
         <h1>Tipos de Órdenes en Bolsa y Gestión del Riesgo: Stop-Loss, Trailing Stop y Tamaño de Posición</h1>
-        <div class="meta-row">Por Equipo Editorial StockLab · Lectura estimada: 8 minutos · Actualizada Diciembre 2026</div>
-        <p class="lead">
+        <div class="sl-doc-meta">
+          <span>Equipo Editorial StockLab</span>
+          <span>·</span>
+          <span>Actualizada: Diciembre 2026</span>
+          <span>·</span>
+          <span>Lectura: 8 min</span>
+        </div>
+        <p class="sl-doc-lead">
           Tener razón al elegir una buena empresa sirve de poco si ejecutas una orden a mercado en un valor ilíquido o si
           concentras el 60 % de tus ahorros en una sola apuesta sin plan de salida. Esta guía explica el funcionamiento real de
           las sesiones de la Bolsa Española (BME), qué orden conviene usar en cada situación y cómo dimensionar tu riesgo con
           reglas objetivas.
         </p>
-        <div class="toc">
-          <a href="#horarios">1. Horarios y subastas del BME</a>
-          <a href="#ordenes">2. Tipos de órdenes bursátiles</a>
-          <a href="#stops">3. Stop-Loss y Trailing Stop</a>
-          <a href="#tamano">4. Tamaño de posición y liquidez</a>
-          <a href="#errores">5. Errores clásicos a evitar</a>
-        </div>
       </section>
 
-      <article class="section" id="horarios">
-        <h2>1. Horarios reales y subastas de la Bolsa Española (BME)</h2>
-        <p>
-          La contratación del Sistema de Interconexión Bursátil Español (SIBE / Mercado Continuo) opera de lunes a viernes
-          (excepto festivos oficiales de BME: 1 de enero, Viernes Santo, Lunes de Pascua, 1 de mayo, 25 y 26 de diciembre,
-          además de medias sesiones hasta las 14:00 el 24 y 31 de diciembre) en tres fases diferenciadas (hora peninsular):
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Tramo horario (Madrid)</th>
-                <th>Fase de mercado</th>
-                <th>Cómo debes actuar</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>08:30 – 09:00</strong></td>
-                <td>Subasta de apertura</td>
-                <td>Se introducen órdenes pero no se cruzan hasta las 09:00 (+30 s aleatorios). Evita órdenes a mercado en valores estrechos.</td>
-              </tr>
-              <tr>
-                <td><strong>09:00 – 17:30</strong></td>
-                <td>Mercado abierto (continuo)</td>
-                <td>Contratación continua. Los primeros 15–20 minutos concentran mayor volatilidad e spreads más amplios; a media mañana y última hora suele mejorar la liquidez.</td>
-              </tr>
-              <tr>
-                <td><strong>17:30 – 17:35</strong></td>
-                <td>Subasta de cierre</td>
-                <td>Se fija el precio oficial de cierre del día, concentrando gran parte del volumen institucional (fondos e índices).</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
+      <div class="sl-doc-layout">
+        <aside class="sl-aside" aria-label="Índice de la guía">
+          <div class="sl-toc-box">
+            <h2 class="sl-toc-title">En esta guía</h2>
+            <ul class="sl-toc-list">
+              <li><a href="#horarios">1. Horarios y subastas del BME</a></li>
+              <li><a href="#ordenes">2. Tipos de órdenes bursátiles</a></li>
+              <li><a href="#stops">3. Stop-Loss y Trailing Stop</a></li>
+              <li><a href="#tamano">4. Tamaño de posición y liquidez</a></li>
+              <li><a href="#errores">5. Errores clásicos a evitar</a></li>
+            </ul>
+          </div>
+          <div class="sl-aside-cta">
+            <strong>Cartera Simulada</strong>
+            <p>Practica entradas, stops y tamaños de bloque sin arriesgar capital real en StockLab.</p>
+            <a class="sl-btn sl-btn-accent" href="/terminal/">Abrir Terminal →</a>
+          </div>
+        </aside>
 
-      <article class="section" id="ordenes">
-        <h2>2. Las 4 órdenes esenciales que todo inversor debe dominar</h2>
-        <div class="grid-2">
-          <div class="mini-card">
-            <strong>Orden Limitada (la más recomendable)</strong>
-            <p>Fijas el precio máximo al que aceptas comprar o el mínimo al que aceptas vender. Garantiza que <strong>nunca pagarás más de lo previsto</strong>, algo vital en valores medianos o pequeños del Mercado Continuo con horquillas amplias.</p>
-          </div>
-          <div class="mini-card">
-            <strong>Orden a Mercado</strong>
-            <p>Se ejecuta de inmediato al mejor precio disponible en el libro de órdenes. Solo es razonable en valores muy líquidos del IBEX 35 (Inditex, BBVA, Santander, Iberdrola) durante sesión abierta; en valores pequeños puede causar deslizamientos severos.</p>
-          </div>
-          <div class="mini-card">
-            <strong>Orden Stop-Loss (de protección)</strong>
-            <p>Permanece dormida y solo se activa si el precio cae hasta tu nivel de disparo. Su objetivo es <strong>cortar una pérdida asumible</strong> antes de que se convierta en un desplome del -30 % o -50 % que paralice tu cartera.</p>
-          </div>
-          <div class="mini-card">
-            <strong>Orden Trailing Stop (stop dinámico)</strong>
-            <p>Sube automáticamente conforme la acción marca nuevos máximos, manteniendo una distancia fija o porcentual por debajo del precio. Nunca baja: te permite <strong>proteger beneficios acumulados</strong> sin poner techo a una buena tendencia.</p>
-          </div>
-        </div>
-      </article>
+        <div class="sl-doc-body">
+          <article class="sl-article-card" id="horarios">
+            <h2>1. Horarios reales y subastas de la Bolsa Española (BME)</h2>
+            <p>
+              La contratación del Sistema de Interconexión Bursátil Español (SIBE / Mercado Continuo) opera de lunes a viernes
+              (excepto festivos oficiales de BME: 1 de enero, Viernes Santo, Lunes de Pascua, 1 de mayo, 25 y 26 de diciembre,
+              además de medias sesiones hasta las 14:00 el 24 y 31 de diciembre) en tres fases diferenciadas (hora peninsular):
+            </p>
+            <div class="sl-table-wrap">
+              <table class="sl-table">
+                <thead>
+                  <tr>
+                    <th>Tramo horario (Madrid)</th>
+                    <th>Fase de mercado</th>
+                    <th>Cómo debes actuar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>08:30 – 09:00</strong></td>
+                    <td>Subasta de apertura</td>
+                    <td>Se introducen órdenes pero no se cruzan hasta las 09:00 (+30 s aleatorios). Evita órdenes a mercado en valores estrechos.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>09:00 – 17:30</strong></td>
+                    <td>Mercado abierto (continuo)</td>
+                    <td>Contratación continua. Los primeros 15–20 minutos concentran mayor volatilidad e spreads más amplios; a media mañana y última hora suele mejorar la liquidez.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>17:30 – 17:35</strong></td>
+                    <td>Subasta de cierre</td>
+                    <td>Se fija el precio oficial de cierre del día, concentrando gran parte del volumen institucional (fondos e índices).</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
 
-      <article class="section" id="stops">
-        <h2>3. Cómo colocar un Stop-Loss inteligente (evitando el ruido diario)</h2>
-        <p>
-          Un fallo muy común es colocar el stop-loss a un porcentaje arbitrario demasiado ceñido (por ejemplo, -1,5 % en un valor
-          que normalmente oscila un ±2 % cada día). El resultado es que el mercado te saca en el mínimo de la mañana para luego
-          subir sin ti.
-        </p>
-        <p>
-          Una referencia mucho más profesional es consultar la volatilidad media diaria del activo (<strong>ATR de 14 sesiones</strong>)
-          y los <strong>soportes técnicos recientes</strong>:
-        </p>
-        <ul>
-          <li>En valores defensivos de baja volatilidad (eléctricas, autopistas, consumo estable), un margen de protección del <strong>-3,5 % a -5,5 %</strong> suele respetar el ruido normal de la sesión.</li>
-          <li>En valores cíclicos o más volátiles (banca, turismo, renovables), conviene dar algo más de aire (<strong>-5,5 % a -7,5 %</strong>) ajustando a cambio el tamaño de la posición para que el riesgo en euros siga siendo idéntico.</li>
-          <li>Cuando una posición ya acumula una plusvalía neta superior al <strong>+3,5 % o +4 %</strong>, subir el stop al punto de equilibrio neto (<em>break-even</em>, incluyendo comisiones y Tasa Tobin) convierte la operación en una apuesta protegida.</li>
+          <article class="sl-article-card" id="ordenes">
+            <h2>2. Las 4 órdenes esenciales que todo inversor debe dominar</h2>
+            <div class="sl-mini-grid">
+              <div class="sl-mini-card">
+                <strong>Orden Limitada (la más recomendable)</strong>
+                <p>Fijas el precio máximo al que aceptas comprar o el mínimo al que aceptas vender. Garantiza que <strong>nunca pagarás más de lo previsto</strong>, algo vital en valores medianos o pequeños del Mercado Continuo con horquillas amplias.</p>
+              </div>
+              <div class="sl-mini-card">
+                <strong>Orden a Mercado</strong>
+                <p>Se ejecuta de inmediato al mejor precio disponible en el libro de órdenes. Solo es razonable en valores muy líquidos del IBEX 35 (Inditex, BBVA, Santander, Iberdrola) durante sesión abierta; en valores pequeños puede causar deslizamientos severos.</p>
+              </div>
+              <div class="sl-mini-card">
+                <strong>Orden Stop-Loss (de protección)</strong>
+                <p>Permanece dormida y solo se activa si el precio cae hasta tu nivel de disparo. Su objetivo es <strong>cortar una pérdida asumible</strong> antes de que se convierta en un desplome del -30 % o -50 % que paralice tu cartera.</p>
+              </div>
+              <div class="sl-mini-card">
+                <strong>Orden Trailing Stop (stop dinámico)</strong>
+                <p>Sube automáticamente conforme la acción marca nuevos máximos, manteniendo una distancia fija o porcentual por debajo del precio. Nunca baja: te permite <strong>proteger beneficios acumulados</strong> sin poner techo a una buena tendencia.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="sl-article-card" id="stops">
+            <h2>3. Cómo colocar un Stop-Loss inteligente (evitando el ruido diario)</h2>
+            <p>
+              Un fallo muy común es colocar el stop-loss a un porcentaje arbitrario demasiado ceñido (por ejemplo, -1,5 % en un valor
+              que normalmente oscila un ±2 % cada día). El resultado es que el mercado te saca en el mínimo de la mañana para luego
+              subir sin ti.
+            </p>
+            <p>
+              Una referencia mucho más profesional es consultar la volatilidad media diaria del activo (<strong>ATR de 14 sesiones</strong>)
+              y los <strong>soportes técnicos recientes</strong>:
+            </p>
+            <ul>
+              <li>En valores defensivos de baja volatilidad (eléctricas, autopistas, consumo estable), un margen de protección del <strong>-3,5 % a -5,5 %</strong> suele respetar el ruido normal de la sesión.</li>
+              <li>En valores cíclicos o más volátiles (banca, turismo, renovables), conviene dar algo más de aire (<strong>-5,5 % a -7,5 %</strong>) ajustando a cambio el tamaño de la posición para que el riesgo en euros siga siendo idéntico.</li>
+              <li>Cuando una posición ya acumula una plusvalía neta superior al <strong>+3,5 % o +4 %</strong>, subir el stop al punto de equilibrio neto (<em>break-even</em>, incluyendo comisiones y Tasa Tobin) convierte la operación en una apuesta protegida.</li>
+            </ul>
+          </article>
+
+          <article class="sl-article-card" id="tamano">
+            <h2>4. Tamaño de posición, diversificación y colchón de liquidez</h2>
+            <p>
+              Incluso la mejor selección de valores sufre rachas negativas. La matemática de las pérdidas es asimétrica: si pierdes un
+              <strong>10 %</strong> necesitas subir un <strong>11,1 %</strong> para recuperarte, pero si pierdes un <strong>50 %</strong>
+              necesitas duplicar tu capital (<strong>+100 %</strong>). Para proteger tu cuenta particular funcionan tres reglas simples:
+            </p>
+            <div class="sl-callout">
+              <strong>Ejemplo de estructura equilibrada para una cartera inicial de 2.000 € – 10.000 €:</strong>
+              <ul style="margin:8px 0 0;">
+                <li><strong>Bloques homogéneos (20 % – 25 % del patrimonio):</strong> dividir 2.000 € en 3 posiciones activas de ~500 € más un colchón táctico de ~500 € en liquidez evita comisiones excesivas sin jugarlo todo a una sola carta.</li>
+                <li><strong>Diversificación sectorial real:</strong> tener BBVA, Santander y CaixaBank a la vez no es diversificar (los tres reaccionan casi igual a los tipos del BCE). Combina sectores descorrelacionados (industria, consumo, energía, infraestructuras, banca).</li>
+                <li><strong>Filtro de liquidez:</strong> prioriza acciones que negocien suficiente volumen diario para entrar y salir con horquillas estrechas y precios transparentes.</li>
+              </ul>
+            </div>
+          </article>
+
+          <article class="sl-article-card" id="errores">
+            <h2>5. Cinco errores que arruinan rentabilidades en Bolsa</h2>
+            <ol>
+              <li><strong>Promediar a la baja sin tesis:</strong> añadir más dinero a una acción que cae -25 % solo porque «ahora está más barata» suele multiplicar el daño cuando el negocio tiene un problema estructural.</li>
+              <li><strong>Operar justo antes de resultados trimestrales:</strong> un resultado un 3 % por debajo del consenso puede provocar huecos de apertura de ±8 % que saltan por encima de cualquier stop.</li>
+              <li><strong>Ignorar comisiones y Tasa Tobin al fijar objetivos:</strong> cerrar operaciones buscando un +0,5 % bruto puede dejarte en negativo tras costes.</li>
+              <li><strong>No registrar las decisiones:</strong> si no anotas por qué compraste y dónde pensabas salir, terminarás improvisando por emoción.</li>
+              <li><strong>Pasar directamente a dinero real sin ensayar:</strong> practicar unas semanas en una <strong>Cartera Simulada</strong> como la de StockLab revela al instante tus propios sesgos psicológicos a coste cero.</li>
+            </ol>
+            <p style="margin-top:16px;">
+              <a class="sl-btn sl-btn-primary" href="/terminal/">Practicar en Cartera Simulada gratis en StockLab →</a>
+            </p>
+          </article>
+
+          <article class="sl-article-card">
+            <h2>Lectura recomendada</h2>
+            <div class="sl-related-grid">
+              <a class="sl-rel-card" href="/analisis-fundamental-ratios.html">
+                <strong>Análisis Fundamental y Señales Técnicas →</strong>
+                <span>Cómo filtrar empresas sólidas antes de definir tu orden de entrada.</span>
+              </a>
+              <a class="sl-rel-card" href="/tasa-tobin-espana.html">
+                <strong>Tasa Tobin en España (0,20 %) →</strong>
+                <span>Calcula el coste real de cada compra y tu break-even neto.</span>
+              </a>
+              <a class="sl-rel-card" href="/guia-bolsa-espanola.html">
+                <strong>Comparativa de Brókers en España →</strong>
+                <span>Qué brókers ofrecen órdenes limitadas, stop-loss y bajas comisiones en el BME.</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sl-footer">
+    <div class="sl-footer-inner">
+      <div class="sl-footer-col">
+        <a class="sl-brand" href="/">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="StockLab">
+            <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.5" fill="#10253a" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.2"/>
+            <rect x="8.5" y="20" width="4" height="7.5" rx="1.4" fill="#38bdf8"/>
+            <rect x="16" y="14" width="4" height="13.5" rx="1.4" fill="#7dd3fc"/>
+            <rect x="23.5" y="8" width="4" height="19.5" rx="1.4" fill="#a5f3fc"/>
+          </svg>
+          <span><span class="sl-brand-name">StockLab</span><span class="sl-brand-sub">Terminal de Inversión</span></span>
+        </a>
+        <p>Plataforma independiente de análisis bursátil y divulgación financiera centrada en la Bolsa Española (BME). Contenido estrictamente informativo y educativo; no constituye asesoramiento financiero.</p>
+      </div>
+      <div class="sl-footer-col">
+        <h4>Biblioteca BME</h4>
+        <ul class="sl-footer-links">
+          <li><a href="/guia-bolsa-espanola.html">Guía Bolsa y Brókers</a></li>
+          <li><a href="/fiscalidad-bolsa-espana.html">Fiscalidad IRPF y FIFO</a></li>
+          <li><a href="/dividendos-ibex-35.html">Dividendos IBEX 35</a></li>
+          <li><a href="/analisis-fundamental-ratios.html">Análisis Fundamental y Técnico</a></li>
+          <li><a href="/tasa-tobin-espana.html">Tasa Tobin (ITF 0,20 %)</a></li>
+          <li><a href="/ordenes-y-gestion-riesgo.html">Órdenes y Gestión del Riesgo</a></li>
         </ul>
-      </article>
-
-      <article class="section" id="tamano">
-        <h2>4. Tamaño de posición, diversificación y colchón de liquidez</h2>
-        <p>
-          Incluso la mejor selección de valores sufre rachas negativas. La matemática de las pérdidas es asimétrica: si pierdes un
-          <strong>10 %</strong> necesitas subir un <strong>11,1 %</strong> para recuperarte, pero si pierdes un <strong>50 %</strong>
-          necesitas duplicar tu capital (<strong>+100 %</strong>). Para proteger tu cuenta particular funcionan tres reglas simples:
-        </p>
-        <div class="example-box">
-          <strong>Ejemplo de estructura equilibrada para una cartera inicial de 2.000 € – 10.000 €:</strong>
-          <ul style="margin:8px 0 0;">
-            <li><strong>Bloques homogéneos (20 % – 25 % del patrimonio):</strong> dividir 2.000 € en 3 posiciones activas de ~500 € más un colchón táctico de ~500 € en liquidez evita comisiones excesivas sin jugarlo todo a una sola carta.</li>
-            <li><strong>Diversificación sectorial real:</strong> tener BBVA, Santander y CaixaBank a la vez no es diversificar (los tres reaccionan casi igual a los tipos del BCE). Combina sectores descorrelacionados (industria, consumo, energía, infraestructuras, banca).</li>
-            <li><strong>Filtro de liquidez:</strong> prioriza acciones que negocien suficiente volumen diario para entrar y salir con horquillas estrechas y precios transparentes.</li>
-          </ul>
-        </div>
-      </article>
-
-      <article class="section" id="errores">
-        <h2>5. Cinco errores que arruinan rentabilidades en Bolsa</h2>
-        <ol>
-          <li><strong>Promediar a la baja sin tesis:</strong> añadir más dinero a una acción que cae -25 % solo porque «ahora está más barata» suele multiplicar el daño cuando el negocio tiene un problema estructural.</li>
-          <li><strong>Operar justo antes de resultados trimestrales:</strong> un resultado un 3 % por debajo del consenso puede provocar huecos de apertura de ±8 % que saltan por encima de cualquier stop.</li>
-          <li><strong>Ignorar comisiones y Tasa Tobin al fijar objetivos:</strong> cerrar operaciones buscando un +0,5 % bruto puede dejarte en negativo tras costes.</li>
-          <li><strong>No registrar las decisiones:</strong> si no anotas por qué compraste y dónde pensabas salir, terminarás improvisando por emoción.</li>
-          <li><strong>Pasar directamente a dinero real sin ensayar:</strong> practicar unas semanas en una <strong>Cartera Simulada</strong> como la de StockLab revela al instante tus propios sesgos psicológicos a coste cero.</li>
-        </ol>
-        <p style="margin-top:16px;">
-          <a class="cta-primary" href="/terminal/">Practicar en Cartera Simulada gratis en StockLab →</a>
-        </p>
-      </article>
-
-      <article class="section">
-        <h2>Guías relacionadas</h2>
-        <div class="related-grid">
-          <a class="rel-card" href="/analisis-fundamental-ratios.html">
-            <strong>Análisis Fundamental y Señales Técnicas →</strong>
-            <span>Cómo filtrar empresas sólidas antes de definir tu orden de entrada.</span>
-          </a>
-          <a class="rel-card" href="/tasa-tobin-espana.html">
-            <strong>Tasa Tobin en España (0,20 %) →</strong>
-            <span>Calcula el coste real de cada compra y tu break-even neto.</span>
-          </a>
-          <a class="rel-card" href="/guia-bolsa-espanola.html">
-            <strong>Comparativa de Brókers en España →</strong>
-            <span>Qué brókers ofrecen órdenes limitadas, stop-loss y bajas comisiones en el BME.</span>
-          </a>
-        </div>
-      </article>
-    </main>
-
-    <footer>
-      <span><strong>StockLab</strong> · Contenido educativo independiente · Contacto: <a href="mailto:rubenda340@gmail.com">rubenda340@gmail.com</a></span>
-      <span>
-        <a href="/">Inicio</a> ·
-        <a href="/sobre-stocklab.html">Sobre StockLab</a> ·
-        <a href="/privacidad.html">Privacidad</a> ·
-        <a href="/condiciones.html">Condiciones</a>
-      </span>
-    </footer>
-  </div>
+      </div>
+      <div class="sl-footer-col">
+        <h4>Plataforma y Legal</h4>
+        <ul class="sl-footer-links">
+          <li><a href="/terminal/">Abrir Terminal Bursátil</a></li>
+          <li><a href="/sobre-stocklab.html">Sobre StockLab y Contacto</a></li>
+          <li><a href="/privacidad.html">Política de Privacidad (RGPD)</a></li>
+          <li><a href="/condiciones.html">Condiciones de Uso</a></li>
+          <li><a href="mailto:rubenda340@gmail.com">rubenda340@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="sl-footer-bottom">
+      <span>© 2026–2027 StockLab · Bolsa Española (BME) · Proyecto independiente</span>
+      <span>Los datos mostrados tienen carácter divulgativo y pueden presentar retrasos de mercado.</span>
+    </div>
+  </footer>
 </body>
 </html>

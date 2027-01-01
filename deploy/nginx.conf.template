@@ -87,8 +87,8 @@ http {
             add_header Cache-Control "public, max-age=3600";
         }
 
-        # Guías editoriales, páginas legales e imágenes en raíz limpia
-        location ~ ^/([a-z0-9-]+\.(?:html|png|ico|svg))$ {
+        # Guías editoriales, hojas de estilo, páginas legales e imágenes en raíz limpia
+        location ~ ^/([a-z0-9-]+\.(?:html|css|png|ico|svg))$ {
             root /app/static;
             try_files /$1 =404;
             add_header Cache-Control "public, max-age=300";
@@ -99,7 +99,7 @@ http {
             return 301 /;
         }
 
-        location ~ ^/app/static/([a-z0-9-]+\.(?:html|png|txt|xml))$ {
+        location ~ ^/app/static/([a-z0-9-]+\.(?:html|css|png|txt|xml))$ {
             return 301 /$1;
         }
 

@@ -8,8 +8,11 @@
   <link rel="canonical" href="https://stock-lab.app/analisis-fundamental-ratios.html" />
   <meta property="og:type" content="article" />
   <meta property="og:title" content="Cómo Analizar una Empresa de la Bolsa Española: Ratios Fundamentales y Técnicos" />
-  <meta property="og:description" content="Aprende a leer los ratios clave de las empresas del BME sin confundir sectores y a combinarlos con tendencia y momento." />
   <meta property="og:url" content="https://stock-lab.app/analisis-fundamental-ratios.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/portal.css?v=264" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -23,55 +26,6 @@
   }
   </script>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 36 36'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%231b3b4e'/%3E%3Cstop offset='100%25' stop-color='%230e1e31'/%3E%3C/linearGradient%3E%3ClinearGradient id='b1' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%237dd3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b2' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23a5f3fc'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3ClinearGradient id='b3' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%23d8fff8'/%3E%3Cstop offset='100%25' stop-color='%2367e8f9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='0.75' y='0.75' width='34.5' height='34.5' rx='9.5' fill='url(%23bg)' stroke='%2338bdf8' stroke-opacity='0.48' stroke-width='1.2'/%3E%3Crect x='8.5' y='20' width='4' height='7.5' rx='1.4' fill='url(%23b1)'/%3E%3Crect x='16' y='14' width='4' height='13.5' rx='1.4' fill='url(%23b2)'/%3E%3Crect x='23.5' y='8' width='4' height='19.5' rx='1.4' fill='url(%23b3)'/%3E%3C/svg%3E" />
-  <style>
-    :root { --bg:#080c15; --surface:rgba(15,23,38,0.88); --surface-soft:rgba(11,17,30,0.72); --border:rgba(148,163,184,0.16); --accent:#38bdf8; --pos:#34d399; --warn:#fbbf24; --text:#e2e8f0; --muted:#94a3b8; --heading:#f8fafc; }
-    * { box-sizing:border-box; }
-    body { margin:0; min-height:100vh; font-family:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:radial-gradient(ellipse 80% 420px at 50% -12%, rgba(56,189,248,0.14), transparent 72%), var(--bg); color:var(--text); line-height:1.7; padding:24px 16px 56px; }
-    .wrap { max-width:980px; margin:0 auto; }
-    header.nav { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:14px; padding-bottom:18px; margin-bottom:28px; border-bottom:1px solid var(--border); }
-    .brand { display:inline-flex; align-items:center; gap:12px; text-decoration:none; color:var(--heading); }
-    .brand svg { width:36px; height:36px; border-radius:10px; flex-shrink:0; }
-    .brand-title { font-weight:800; font-size:1.26rem; letter-spacing:-0.03em; display:block; line-height:1.05; }
-    .brand-sub { display:block; font-size:0.60rem; letter-spacing:0.16em; text-transform:uppercase; color:var(--muted); margin-top:2px; }
-    .nav-links { display:flex; align-items:center; flex-wrap:wrap; gap:14px; font-size:0.84rem; }
-    .nav-links a { color:#cbd5e1; text-decoration:none; font-weight:500; }
-    .nav-links a:hover, .nav-links a.active { color:#7dd3fc; }
-    .cta-primary { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:10px 18px; border-radius:10px; background:linear-gradient(135deg,#0ea5e9 0%,#3b82f6 52%,#6366f1 100%); border:1px solid rgba(125,211,252,0.55); color:#ffffff !important; font-weight:700; font-size:0.86rem; text-decoration:none; }
-    .crumb { font-size:0.78rem; color:var(--muted); margin-bottom:14px; }
-    .crumb a { color:#7dd3fc; text-decoration:none; }
-    .hero { background:var(--surface); border:1px solid var(--border); border-radius:20px; padding:34px 30px; margin-bottom:22px; box-shadow:0 24px 60px -24px rgba(0,0,0,0.72); }
-    .pill { display:inline-flex; align-items:center; gap:7px; padding:4px 12px; border-radius:999px; background:rgba(56,189,248,0.10); border:1px solid rgba(56,189,248,0.30); color:#7dd3fc; font-size:0.74rem; font-weight:600; margin-bottom:14px; }
-    h1 { margin:0 0 10px; font-size:2.0rem; line-height:1.18; color:var(--heading); letter-spacing:-0.035em; }
-    .meta-row { font-size:0.80rem; color:var(--muted); margin-bottom:14px; }
-    .lead { font-size:0.97rem; color:#cbd5e1; margin:0 0 16px; }
-    .toc { display:flex; flex-wrap:wrap; gap:8px; margin-top:12px; }
-    .toc a { padding:6px 12px; border-radius:999px; font-size:0.79rem; font-weight:600; background:var(--surface-soft); border:1px solid var(--border); color:#cbd5e1; text-decoration:none; }
-    .toc a:hover { border-color:rgba(56,189,248,0.45); color:#7dd3fc; }
-    article.section { background:var(--surface); border:1px solid var(--border); border-radius:18px; padding:28px; margin-bottom:20px; }
-    article.section h2 { margin:0 0 12px; font-size:1.26rem; color:#7dd3fc; letter-spacing:-0.02em; }
-    article.section h3 { margin:18px 0 6px; font-size:1.02rem; color:var(--heading); }
-    p, li { font-size:0.93rem; color:#cbd5e1; }
-    ul, ol { padding-left:20px; margin:8px 0 12px; }
-    li { margin-bottom:6px; }
-    .grid-2 { display:grid; grid-template-columns:repeat(auto-fit,minmax(260px,1fr)); gap:14px; margin-top:12px; }
-    .mini-card { background:var(--surface-soft); border:1px solid var(--border); border-radius:13px; padding:16px 18px; }
-    .mini-card strong { color:var(--heading); display:block; margin-bottom:5px; font-size:0.94rem; }
-    .mini-card p { margin:0; font-size:0.86rem; color:#9cb0c9; }
-    .table-wrap { overflow-x:auto; margin-top:14px; border-radius:12px; border:1px solid var(--border); }
-    table { width:100%; border-collapse:collapse; min-width:600px; font-size:0.87rem; }
-    th, td { text-align:left; padding:11px 14px; border-bottom:1px solid var(--border); }
-    th { background:rgba(11,17,30,0.92); color:#7dd3fc; font-weight:700; font-size:0.78rem; text-transform:uppercase; letter-spacing:0.05em; }
-    tr:last-child td { border-bottom:none; }
-    .example-box { background:rgba(56,189,248,0.06); border:1px solid rgba(56,189,248,0.24); border-radius:14px; padding:16px 20px; margin:14px 0; }
-    .related-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:14px; margin-top:14px; }
-    .rel-card { display:block; background:var(--surface-soft); border:1px solid var(--border); border-radius:13px; padding:16px 18px; text-decoration:none; }
-    .rel-card:hover { border-color:rgba(56,189,248,0.45); }
-    .rel-card strong { display:block; color:var(--heading); font-size:0.93rem; margin-bottom:4px; }
-    .rel-card span { color:var(--muted); font-size:0.82rem; }
-    footer { margin-top:34px; padding-top:18px; border-top:1px solid var(--border); display:flex; justify-content:space-between; flex-wrap:wrap; gap:10px; font-size:0.80rem; color:var(--muted); }
-    footer a { color:#7dd3fc; text-decoration:none; }
-    @media (max-width:640px) { .hero, article.section { padding:22px 18px; } h1 { font-size:1.55rem; } }
-  </style>
 
   <meta name="google-adsense-account" content="ca-pub-8214309501209879" />
   <meta name='impact-site-verification' value='c1e6578a-bab7-4f5f-919a-60223353f45c'>
@@ -80,9 +34,9 @@
   <!-- sl-adsense-verify-end -->
 </head>
 <body>
-  <div class="wrap">
-    <header class="nav">
-      <a class="brand" href="/">
+  <header class="sl-topbar">
+    <div class="sl-topbar-inner">
+      <a class="sl-brand" href="/">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="StockLab">
           <defs>
             <linearGradient id="sl-bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1b3b4e"/><stop offset="100%" stop-color="#0e1e31"/></linearGradient>
@@ -95,200 +49,258 @@
           <rect x="16" y="14" width="4" height="13.5" rx="1.4" fill="url(#sl-b2)"/>
           <rect x="23.5" y="8" width="4" height="19.5" rx="1.4" fill="url(#sl-b3)"/>
         </svg>
-        <span><span class="brand-title">StockLab</span><span class="brand-sub">Bolsa Española · BME</span></span>
+        <span><span class="sl-brand-name">StockLab</span><span class="sl-brand-sub">Terminal de Inversión</span></span>
       </a>
-      <nav class="nav-links" aria-label="Navegación principal">
+      <nav class="sl-nav" aria-label="Navegación principal">
         <a href="/">Inicio</a>
         <a href="/guia-bolsa-espanola.html">Guía y Brókers</a>
         <a href="/fiscalidad-bolsa-espana.html">Fiscalidad</a>
         <a href="/dividendos-ibex-35.html">Dividendos</a>
+        <a class="is-active" href="/analisis-fundamental-ratios.html">Análisis</a>
         <a href="/sobre-stocklab.html">Sobre StockLab</a>
-        <a class="cta-primary" href="/terminal/">Abrir Terminal →</a>
       </nav>
-    </header>
+      <div class="sl-topbar-actions">
+        <a class="sl-btn sl-btn-primary" href="/terminal/">Abrir Terminal →</a>
+      </div>
+    </div>
+  </header>
 
-    <div class="crumb"><a href="/">Inicio</a> › Guías Educativas › Análisis Fundamental y Técnico</div>
+  <main class="sl-doc-main">
+    <div class="sl-container">
+      <div class="sl-crumb"><a href="/">Inicio</a> <span>/</span> <span>Guías BME</span> <span>/</span> <span>Análisis Fundamental y Técnico</span></div>
 
-    <main>
-      <section class="hero">
-        <div class="pill">Metodología Bursátil · Valoración + Tendencia</div>
+      <section class="sl-doc-hero">
+        <div class="sl-kicker">Guía 04 · Metodología Bursátil · Valoración + Tendencia</div>
         <h1>Cómo Analizar una Empresa Española Paso a Paso: PER, ROE, Deuda y Señales Técnicas</h1>
-        <div class="meta-row">Por Equipo Editorial StockLab · Lectura estimada: 9 minutos · Actualizada Diciembre 2026</div>
-        <p class="lead">
+        <div class="sl-doc-meta">
+          <span>Equipo Editorial StockLab</span>
+          <span>·</span>
+          <span>Actualizada: Diciembre 2026</span>
+          <span>·</span>
+          <span>Lectura: 9 min</span>
+        </div>
+        <p class="sl-doc-lead">
           El análisis fundamental responde a la pregunta <strong>«¿qué empresa merece estar en mi radar?»</strong>, mientras que
           el análisis técnico responde a <strong>«¿en qué momento y con qué riesgo conviene entrar?»</strong>. En esta guía
           recorremos los ratios que realmente importan en las 116 cotizadas de la Bolsa Española, cómo cambian de un sector a
           otro y cómo integrarlos en una lista de comprobación repetible.
         </p>
-        <div class="toc">
-          <a href="#valoracion">1. Ratios de valoración</a>
-          <a href="#calidad">2. Calidad y rentabilidad</a>
-          <a href="#balance">3. Salud del balance y deuda</a>
-          <a href="#sectores">4. Diferencias por sector BME</a>
-          <a href="#tecnico">5. Filtro técnico (SMA, RSI y RS)</a>
-          <a href="#checklist">6. Lista de comprobación rápida</a>
-        </div>
       </section>
 
-      <article class="section" id="valoracion">
-        <h2>1. Valoración: pagar un precio razonable por cada euro de beneficio</h2>
-        <p>
-          Una compañía excelente puede convertirse en una mala inversión si se compra a un múltiplo desorbitado, y una empresa
-          aparentemente «barata» puede ser una trampa si sus beneficios están cayendo. Estos son los tres múltiplos de valoración
-          fundamentales:
-        </p>
-        <div class="grid-2">
-          <div class="mini-card">
-            <strong>PER (Price / Earnings Ratio)</strong>
-            <p>Divide el precio de la acción entre el beneficio por acción anual (BPA). Indica cuántos años de beneficios actuales estás pagando. Un PER de 12x equivale aproximadamente a un 8,3 % de rentabilidad implícita sobre beneficios (<em>earnings yield</em>).</p>
+      <div class="sl-doc-layout">
+        <aside class="sl-aside" aria-label="Índice de la guía">
+          <div class="sl-toc-box">
+            <h2 class="sl-toc-title">En esta guía</h2>
+            <ul class="sl-toc-list">
+              <li><a href="#valoracion">1. Ratios de valoración</a></li>
+              <li><a href="#calidad">2. Calidad y rentabilidad</a></li>
+              <li><a href="#balance">3. Salud del balance y deuda</a></li>
+              <li><a href="#sectores">4. Diferencias por sector BME</a></li>
+              <li><a href="#tecnico">5. Filtro técnico (SMA, RSI y RS)</a></li>
+              <li><a href="#checklist">6. Lista de comprobación rápida</a></li>
+            </ul>
           </div>
-          <div class="mini-card">
-            <strong>EV / EBITDA</strong>
-            <p>Compara el valor total de la empresa (capitalización + deuda neta) frente a su beneficio operativo antes de amortizaciones e impuestos. Es superior al PER para comparar compañías industriales, eléctricas o telecos con distintos niveles de endeudamiento.</p>
+          <div class="sl-aside-cta">
+            <strong>Salud Fundamental</strong>
+            <p>Consulta PER, ROE, márgenes y gráficos SMA 20/50 de las 116 cotizadas del BME.</p>
+            <a class="sl-btn sl-btn-accent" href="/terminal/">Abrir Terminal →</a>
           </div>
-          <div class="mini-card">
-            <strong>Precio / Valor Contable (P/VC o P/B)</strong>
-            <p>Esencial en <strong>bancos y aseguradoras</strong> (donde la deuda es parte del negocio y el EV/EBITDA carece de sentido). Relaciona el precio de mercado con los fondos propios tangibles por acción.</p>
-          </div>
-          <div class="mini-card">
-            <strong>Free Cash Flow Yield (FCF Yield)</strong>
-            <p>Mide cuánto flujo de caja libre genera el negocio respecto a su valor en bolsa. A diferencia del beneficio neto contable, la caja libre es mucho más difícil de maquillar y revela la capacidad real de pagar dividendos o reducir deuda.</p>
-          </div>
-        </div>
-      </article>
+        </aside>
 
-      <article class="section" id="calidad">
-        <h2>2. Calidad del negocio: ROE, ROIC y márgenes operativos</h2>
-        <p>
-          Dos empresas que cotizan a PER 14x no valen lo mismo si una obtiene retornos del 22 % sobre su capital y la otra apenas
-          cubre el coste de financiación. Para medir la <strong>ventaja competitiva</strong> de una cotizada española conviene
-          revisar conjuntamente:
-        </p>
-        <ul>
-          <li><strong>ROE (Return on Equity):</strong> beneficio neto dividido entre patrimonio neto. Un ROE sostenido superior al <strong>14 %–15 %</strong> sin apalancamiento desmedido suele señalar un negocio con buen poder de fijación de precios.</li>
-          <li><strong>Margen operativo (EBIT / Ventas):</strong> revela cuánto beneficio queda tras pagar los costes directos y estructura antes de intereses e impuestos. Márgenes estables o crecientes a lo largo de varios años delatan disciplina operativa.</li>
-          <li><strong>Crecimiento orgánico de ingresos y BPA:</strong> evita evaluar un único trimestre extraordinario; observa si las ventas y beneficios mantienen una tendencia constructiva en ventana de 3 a 5 años.</li>
+        <div class="sl-doc-body">
+          <article class="sl-article-card" id="valoracion">
+            <h2>1. Valoración: pagar un precio razonable por cada euro de beneficio</h2>
+            <p>
+              Una compañía excelente puede convertirse en una mala inversión si se compra a un múltiplo desorbitado, y una empresa
+              aparentemente «barata» puede ser una trampa si sus beneficios están cayendo. Estos son los cuatro múltiplos de valoración
+              fundamentales:
+            </p>
+            <div class="sl-mini-grid">
+              <div class="sl-mini-card">
+                <strong>PER (Price / Earnings Ratio)</strong>
+                <p>Divide el precio de la acción entre el beneficio por acción anual (BPA). Indica cuántos años de beneficios actuales estás pagando. Un PER de 12x equivale aproximadamente a un 8,3 % de rentabilidad implícita sobre beneficios (<em>earnings yield</em>).</p>
+              </div>
+              <div class="sl-mini-card">
+                <strong>EV / EBITDA</strong>
+                <p>Compara el valor total de la empresa (capitalización + deuda neta) frente a su beneficio operativo antes de amortizaciones e impuestos. Es superior al PER para comparar compañías industriales, eléctricas o telecos con distintos niveles de endeudamiento.</p>
+              </div>
+              <div class="sl-mini-card">
+                <strong>Precio / Valor Contable (P/VC o P/B)</strong>
+                <p>Esencial en <strong>bancos y aseguradoras</strong> (donde la deuda es parte del negocio y el EV/EBITDA carece de sentido). Relaciona el precio de mercado con los fondos propios tangibles por acción.</p>
+              </div>
+              <div class="sl-mini-card">
+                <strong>Free Cash Flow Yield (FCF Yield)</strong>
+                <p>Mide cuánto flujo de caja libre genera el negocio respecto a su valor en bolsa. A diferencia del beneficio neto contable, la caja libre es mucho más difícil de maquillar y revela la capacidad real de pagar dividendos o reducir deuda.</p>
+              </div>
+            </div>
+          </article>
+
+          <article class="sl-article-card" id="calidad">
+            <h2>2. Calidad del negocio: ROE, ROIC y márgenes operativos</h2>
+            <p>
+              Dos empresas que cotizan a PER 14x no valen lo mismo si una obtiene retornos del 22 % sobre su capital y la otra apenas
+              cubre el coste de financiación. Para medir la <strong>ventaja competitiva</strong> de una cotizada española conviene
+              revisar conjuntamente:
+            </p>
+            <ul>
+              <li><strong>ROE (Return on Equity):</strong> beneficio neto dividido entre patrimonio neto. Un ROE sostenido superior al <strong>14 %–15 %</strong> sin apalancamiento desmedido suele señalar un negocio con buen poder de fijación de precios.</li>
+              <li><strong>Margen operativo (EBIT / Ventas):</strong> revela cuánto beneficio queda tras pagar los costes directos y estructura antes de intereses e impuestos. Márgenes estables o crecientes a lo largo de varios años delatan disciplina operativa.</li>
+              <li><strong>Crecimiento orgánico de ingresos y BPA:</strong> evita evaluar un único trimestre extraordinario; observa si las ventas y beneficios mantienen una tendencia constructiva en ventana de 3 a 5 años.</li>
+            </ul>
+          </article>
+
+          <article class="sl-article-card" id="balance">
+            <h2>3. Solidez del balance: la deuda como filtro de supervivencia</h2>
+            <p>
+              Las grandes caídas permanentes en Bolsa rara vez se deben a un mal trimestre aislado; casi siempre se producen cuando una
+              compañía combina <strong>deuda elevada + caída de ingresos + refinanciación cara</strong>, lo que termina en ampliaciones
+              de capital dilutivas. El indicador más claro para empresas no financieras es la ratio <strong>Deuda Neta / EBITDA</strong>:
+            </p>
+            <ul>
+              <li><strong>Caja neta (&lt; 0x) o Deuda Neta / EBITDA &lt; 1,5x:</strong> balance muy sólido; capacidad de resistir recesiones, recomprar acciones o aprovechar adquisiciones.</li>
+              <li><strong>Entre 1,5x y 3,0x:</strong> rango razonable en compañías estables con ingresos predecibles (concesiones, infraestructuras, redes reguladas).</li>
+              <li><strong>Por encima de 3,5x–4,0x:</strong> zona de vigilancia estrecha, especialmente en negocios cíclicos o intensivos en capital como aerolíneas, acero o promociones inmobiliarias.</li>
+            </ul>
+          </article>
+
+          <article class="sl-article-card" id="sectores">
+            <h2>4. No compares peras con manzanas: métricas clave por sector en el BME</h2>
+            <p>
+              El IBEX 35 tiene una composición sectorial muy marcada (banca, energía/utilities, infraestructuras, consumo y turismo).
+              Aplicar el mismo listón de PER o deuda a todos los sectores genera conclusiones erróneas:
+            </p>
+            <div class="sl-table-wrap">
+              <table class="sl-table">
+                <thead>
+                  <tr>
+                    <th>Sector en el BME</th>
+                    <th>Métricas prioritarias</th>
+                    <th>Trampa habitual a evitar</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td><strong>Banca y Seguros</strong></td>
+                    <td>ROTE / ROE, P/Valor Contable Tangible, ratio CET1 y morosidad</td>
+                    <td>Usar Deuda/EBITDA o EV/EBITDA (no aplican a entidades financieras).</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Eléctricas y Utilities</strong></td>
+                    <td>EV/EBITDA, Deuda Neta/EBITDA, cobertura del dividendo por caja</td>
+                    <td>Ignorar el coste de la deuda cuando suben los tipos de interés.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Consumo, Moda y Tecnología</strong></td>
+                    <td>Margen operativo, crecimiento de ventas comparables, caja neta, ROIC</td>
+                    <td>Descartar una empresa excelente solo por un PER superior a 20x si crece con caja neta.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Industria, Acero y Cíclicas</strong></td>
+                    <td>Márgenes en media de ciclo, balance en la parte baja y capex</td>
+                    <td>Comprar en el pico del ciclo cuando el PER parece «regalado» (5x–6x) justo antes de que caigan los beneficios.</td>
+                  </tr>
+                  <tr>
+                    <td><strong>Inmobiliario y SOCIMIs</strong></td>
+                    <td>Descuento sobre NAV (valor neto de activos), ocupación y LTV (deuda sobre activos)</td>
+                    <td>Confiar en el BPA contable sin aislar revalorizaciones puntuales de inmuebles.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </article>
+
+          <article class="sl-article-card" id="tecnico">
+            <h2>5. Combinando fundamentales con el filtro técnico: tendencia, RSI y Fuerza Relativa</h2>
+            <p>
+              Incluso cuando una empresa aprueba con nota el examen fundamental, entrar en plena caída libre suele desgastar la
+              paciencia del inversor. El análisis técnico sencillo sirve como <strong>cinturón de seguridad de timing</strong>:
+            </p>
+            <ul>
+              <li><strong>Medias móviles (SMA 20, SMA 50 y SMA 200):</strong> cuando el precio cotiza por encima de su SMA 50 y SMA 200 con pendiente positiva, la tendencia de fondo juega a tu favor.</li>
+              <li><strong>RSI (14 sesiones):</strong> mide la velocidad del movimiento reciente en escala 0–100. Comprar con RSI extremo (&gt; 75–80) aumenta la probabilidad de sufrir una corrección inmediata; entradas con RSI sano (40–62) en valores alcistas ofrecen mejor relación riesgo/beneficio.</li>
+              <li><strong>Fuerza Relativa (RS) frente al IBEX 35:</strong> compara si la acción lo está haciendo mejor o peor que el índice español en el último mes y trimestre. Priorizar líderes con RS positiva evita quedarse atrapado en rezagadas crónicas.</li>
+              <li><strong>Volumen relativo (RVOL):</strong> una ruptura al alza acompañada de volumen superior a su media de 20 sesiones tiene mucha mayor fiabilidad que un rebote sin volumen.</li>
+            </ul>
+          </article>
+
+          <article class="sl-article-card" id="checklist">
+            <h2>6. Lista de comprobación en 5 pasos antes de comprar una acción española</h2>
+            <div class="sl-callout">
+              <ol style="margin:0;">
+                <li><strong>Entiende el negocio:</strong> ¿cómo gana dinero y qué podría estropearlo en los próximos 12–24 meses?</li>
+                <li><strong>Revisa el Índice de Salud Fundamental en StockLab:</strong> verifica rentabilidad (ROE/margen), valoración relativa a su sector y deuda manejable.</li>
+                <li><strong>Comprueba el calendario corporativo:</strong> evita abrir posiciones nuevas 1–2 días antes de una presentación de resultados trimestrales si no buscas asumir volatilidad de evento.</li>
+                <li><strong>Valida la estructura técnica:</strong> tendencia constructiva, RSI sin sobrecompra extrema y distancia lógica hasta un nivel de soporte donde situar tu stop-loss.</li>
+                <li><strong>Calcula el coste real y tamaño de posición:</strong> incluye comisiones del bróker y la Tasa Tobin (0,20 %) si capitaliza más de 1.000 M€.</li>
+              </ol>
+            </div>
+            <p style="margin-top:16px;">
+              <a class="sl-btn sl-btn-primary" href="/terminal/">Analizar las 116 empresas del BME en StockLab →</a>
+            </p>
+          </article>
+
+          <article class="sl-article-card">
+            <h2>Lectura recomendada</h2>
+            <div class="sl-related-grid">
+              <a class="sl-rel-card" href="/ordenes-y-gestion-riesgo.html">
+                <strong>Órdenes en Bolsa y Gestión del Riesgo →</strong>
+                <span>Cómo definir tamaño de posición, stop-loss por volatilidad (ATR) y trailing stop.</span>
+              </a>
+              <a class="sl-rel-card" href="/tasa-tobin-espana.html">
+                <strong>Tasa Tobin en España (0,20 %) →</strong>
+                <span>Cómo calcular exactamente el coste de entrada y el break-even en el BME.</span>
+              </a>
+              <a class="sl-rel-card" href="/guia-bolsa-espanola.html">
+                <strong>Guía del IBEX 35 y Comparativa de Brókers →</strong>
+                <span>Estructura del mercado español y comisiones reales de los principales brókers.</span>
+              </a>
+            </div>
+          </article>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="sl-footer">
+    <div class="sl-footer-inner">
+      <div class="sl-footer-col">
+        <a class="sl-brand" href="/">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" role="img" aria-label="StockLab">
+            <rect x="0.75" y="0.75" width="34.5" height="34.5" rx="9.5" fill="#10253a" stroke="#38bdf8" stroke-opacity="0.48" stroke-width="1.2"/>
+            <rect x="8.5" y="20" width="4" height="7.5" rx="1.4" fill="#38bdf8"/>
+            <rect x="16" y="14" width="4" height="13.5" rx="1.4" fill="#7dd3fc"/>
+            <rect x="23.5" y="8" width="4" height="19.5" rx="1.4" fill="#a5f3fc"/>
+          </svg>
+          <span><span class="sl-brand-name">StockLab</span><span class="sl-brand-sub">Terminal de Inversión</span></span>
+        </a>
+        <p>Plataforma independiente de análisis bursátil y divulgación financiera centrada en la Bolsa Española (BME). Contenido estrictamente informativo y educativo; no constituye asesoramiento financiero.</p>
+      </div>
+      <div class="sl-footer-col">
+        <h4>Biblioteca BME</h4>
+        <ul class="sl-footer-links">
+          <li><a href="/guia-bolsa-espanola.html">Guía Bolsa y Brókers</a></li>
+          <li><a href="/fiscalidad-bolsa-espana.html">Fiscalidad IRPF y FIFO</a></li>
+          <li><a href="/dividendos-ibex-35.html">Dividendos IBEX 35</a></li>
+          <li><a href="/analisis-fundamental-ratios.html">Análisis Fundamental y Técnico</a></li>
+          <li><a href="/tasa-tobin-espana.html">Tasa Tobin (ITF 0,20 %)</a></li>
+          <li><a href="/ordenes-y-gestion-riesgo.html">Órdenes y Gestión del Riesgo</a></li>
         </ul>
-      </article>
-
-      <article class="section" id="balance">
-        <h2>3. Solidez del balance: la deuda como filtro de supervivencia</h2>
-        <p>
-          Las grandes caídas permanentes en Bolsa rara vez se deben a un mal trimestre aislado; casi siempre se producen cuando una
-          compañía combina <strong>deuda elevada + caída de ingresos + refinanciación cara</strong>, lo que termina en ampliaciones
-          de capital dilutivas. El indicador más claro para empresas no financieras es la ratio <strong>Deuda Neta / EBITDA</strong>:
-        </p>
-        <ul>
-          <li><strong>Caja neta (&lt; 0x) o Deuda Neta / EBITDA &lt; 1,5x:</strong> balance muy sólido; capacidad de resistir recesiones, recomprar acciones o aprovechar adquisiciones.</li>
-          <li><strong>Entre 1,5x y 3,0x:</strong> rango razonable en compañías estables con ingresos predecibles (concesiones, infraestructuras, redes reguladas).</li>
-          <li><strong>Por encima de 3,5x–4,0x:</strong> zona de vigilancia estrecha, especialmente en negocios cíclicos o intensivos en capital como aerolíneas, acero o promociones inmobiliarias.</li>
+      </div>
+      <div class="sl-footer-col">
+        <h4>Plataforma y Legal</h4>
+        <ul class="sl-footer-links">
+          <li><a href="/terminal/">Abrir Terminal Bursátil</a></li>
+          <li><a href="/sobre-stocklab.html">Sobre StockLab y Contacto</a></li>
+          <li><a href="/privacidad.html">Política de Privacidad (RGPD)</a></li>
+          <li><a href="/condiciones.html">Condiciones de Uso</a></li>
+          <li><a href="mailto:rubenda340@gmail.com">rubenda340@gmail.com</a></li>
         </ul>
-      </article>
-
-      <article class="section" id="sectores">
-        <h2>4. No compares peras con manzanas: métricas clave por sector en el BME</h2>
-        <p>
-          El IBEX 35 tiene una composición sectorial muy marcada (banca, energía/utilities, infraestructuras, consumo y turismo).
-          Aplicar el mismo listón de PER o deuda a todos los sectores genera conclusiones erróneas:
-        </p>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>Sector en el BME</th>
-                <th>Métricas prioritarias</th>
-                <th>Trampa habitual a evitar</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td><strong>Banca y Seguros</strong></td>
-                <td>ROTE / ROE, P/Valor Contable Tangible, ratio CET1 y morosidad</td>
-                <td>Usar Deuda/EBITDA o EV/EBITDA (no aplican a entidades financieras).</td>
-              </tr>
-              <tr>
-                <td><strong>Eléctricas y Utilities</strong></td>
-                <td>EV/EBITDA, Deuda Neta/EBITDA, cobertura del dividendo por caja</td>
-                <td>Ignorar el coste de la deuda cuando suben los tipos de interés.</td>
-              </tr>
-              <tr>
-                <td><strong>Consumo, Moda y Tecnología</strong></td>
-                <td>Margen operativo, crecimiento de ventas comparables, caja neta, ROIC</td>
-                <td>Descartar una empresa excelente solo por un PER superior a 20x si crece con caja neta.</td>
-              </tr>
-              <tr>
-                <td><strong>Industria, Acero y Cíclicas</strong></td>
-                <td>Márgenes en media de ciclo, balance en la parte baja y capex</td>
-                <td>Comprar en el pico del ciclo cuando el PER parece «regalado» (5x–6x) justo antes de que caigan los beneficios.</td>
-              </tr>
-              <tr>
-                <td><strong>Inmobiliario y SOCIMIs</strong></td>
-                <td>Descuento sobre NAV (valor neto de activos), ocupación y LTV (deuda sobre activos)</td>
-                <td>Confiar en el BPA contable sin aislar revalorizaciones puntuales de inmuebles.</td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </article>
-
-      <article class="section" id="tecnico">
-        <h2>5. Combinando fundamentales con el filtro técnico: tendencia, RSI y Fuerza Relativa</h2>
-        <p>
-          Incluso cuando una empresa aprueba con nota el examen fundamental, entrar en plena caída libre suele desgastar la
-          paciencia del inversor. El análisis técnico sencillo sirve como <strong>cinturón de seguridad de timing</strong>:
-        </p>
-        <ul>
-          <li><strong>Medias móviles (SMA 20, SMA 50 y SMA 200):</strong> cuando el precio cotiza por encima de su SMA 50 y SMA 200 con pendiente positiva, la tendencia de fondo juega a tu favor.</li>
-          <li><strong>RSI (14 sesiones):</strong> mide la velocidad del movimiento reciente en escala 0–100. Comprar con RSI extremo (&gt; 75–80) aumenta la probabilidad de sufrir una corrección inmediata; entradas con RSI sano (40–62) en valores alcistas ofrecen mejor relación riesgo/beneficio.</li>
-          <li><strong>Fuerza Relativa (RS) frente al IBEX 35:</strong> compara si la acción lo está haciendo mejor o peor que el índice español en el último mes y trimestre. Priorizar líderes con RS positiva evita quedarse atrapado en rezagadas crónicas.</li>
-          <li><strong>Volumen relativo (RVOL):</strong> una ruptura al alza acompañada de volumen superior a su media de 20 sesiones tiene mucha mayor fiabilidad que un rebote sin volumen.</li>
-        </ul>
-      </article>
-
-      <article class="section" id="checklist">
-        <h2>6. Lista de comprobación en 5 pasos antes de comprar una acción española</h2>
-        <div class="example-box">
-          <ol style="margin:0;">
-            <li><strong>Entiende el negocio:</strong> ¿cómo gana dinero y qué podría estropearlo en los próximos 12–24 meses?</li>
-            <li><strong>Revisa el Índice de Salud Fundamental en StockLab:</strong> verifica rentabilidad (ROE/margen), valoración relativa a su sector y deuda manejable.</li>
-            <li><strong>Comprueba el calendario corporativo:</strong> evita abrir posiciones nuevas 1–2 días antes de una presentación de resultados trimestrales si no buscas asumir volatilidad de evento.</li>
-            <li><strong>Valida la estructura técnica:</strong> tendencia constructiva, RSI sin sobrecompra extrema y distancia lógica hasta un nivel de soporte donde situar tu stop-loss.</li>
-            <li><strong>Calcula el coste real y tamaño de posición:</strong> incluye comisiones del bróker y la Tasa Tobin (0,20 %) si capitaliza más de 1.000 M€.</li>
-          </ol>
-        </div>
-        <p style="margin-top:16px;">
-          <a class="cta-primary" href="/terminal/">Analizar las 116 empresas del BME en StockLab →</a>
-        </p>
-      </article>
-
-      <article class="section">
-        <h2>Guías relacionadas</h2>
-        <div class="related-grid">
-          <a class="rel-card" href="/ordenes-y-gestion-riesgo.html">
-            <strong>Órdenes en Bolsa y Gestión del Riesgo →</strong>
-            <span>Cómo definir tamaño de posición, stop-loss por volatilidad (ATR) y trailing stop.</span>
-          </a>
-          <a class="rel-card" href="/tasa-tobin-espana.html">
-            <strong>Tasa Tobin en España (0,20 %) →</strong>
-            <span>Cómo calcular exactamente el coste de entrada y el break-even en el BME.</span>
-          </a>
-          <a class="rel-card" href="/guia-bolsa-espanola.html">
-            <strong>Guía del IBEX 35 y Comparativa de Brókers →</strong>
-            <span>Estructura del mercado español y comisiones reales de los principales brókers.</span>
-          </a>
-        </div>
-      </article>
-    </main>
-
-    <footer>
-      <span><strong>StockLab</strong> · Contenido educativo independiente · Contacto: <a href="mailto:rubenda340@gmail.com">rubenda340@gmail.com</a></span>
-      <span>
-        <a href="/">Inicio</a> ·
-        <a href="/sobre-stocklab.html">Sobre StockLab</a> ·
-        <a href="/privacidad.html">Privacidad</a> ·
-        <a href="/condiciones.html">Condiciones</a>
-      </span>
-    </footer>
-  </div>
+      </div>
+    </div>
+    <div class="sl-footer-bottom">
+      <span>© 2026–2027 StockLab · Bolsa Española (BME) · Proyecto independiente</span>
+      <span>Los datos mostrados tienen carácter divulgativo y pueden presentar retrasos de mercado.</span>
+    </div>
+  </footer>
 </body>
 </html>
